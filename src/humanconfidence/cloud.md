@@ -2,7 +2,7 @@
 
 This guide puts a gate in front of the pages you choose. Before your server sends one of them, it gets Human Confidence for the visitor from the 51Degrees cloud and decides what to send. The worked example gates a retailer's product pages and price API, and the same gate suits a publisher's articles, a listing site's search results, a sign-up form, or any API that serves one person at a time.
 
-You need a holding page, one server file in Node.js, PHP or Python, and a @ref Services_Cloud_ResourceKeys "Resource Key". There's no 51Degrees package to install on the server.
+You need a holding page, one server file in Node.js, PHP, or Python, and two keys. A @ref Services_Cloud_ResourceKeys "Resource Key" goes in the page, and the License Key from your plan stays on the server. There's no 51Degrees package to install on the server.
 
 If you'd rather see how much of your traffic is people before you change what anyone gets, start with @ref HumanConfidence_Analytics.
 
@@ -10,25 +10,30 @@ If you'd rather see how much of your traffic is people before you change what an
 
 # How it works
 
-1. The first request for a protected page gets a small holding page instead. It runs the 51Degrees script, posts the script's values to your server and reloads. A person sees it for a moment.
-2. Your server sends those values to the cloud along with the request headers the cloud uses and the visitor's IP address. Human Confidence comes back in the response, and the server caches it in the session for 30 minutes.
-3. The server serves the page for High. In the examples Medium goes to a challenge and Low to a page about licensing your data, which you change to suit your site. The check is done on the server because anything a browser sends can be forged.
+1. The first request for a protected page gets a small holding page instead. It runs the 51Degrees script, posts what the script found to your server and reloads. A person sees it for a few seconds.
+2. While the script runs, the browser also runs the 51Degrees browser tests. The cloud judges their answers and gives the page Human Confidence as a sealed result, and `HumanConfidenceSource` is Active. The browser can carry the sealed result, but it can't read or change it.
+3. Your server sends the sealed result back to the cloud with its License Key, and the cloud answers with the value. This is called redeeming. A sealed result redeems once, within 10 seconds.
+4. When the holding page posts no sealed result, for example because the tests couldn't run, the server treats the visit as Medium, as the cloud does for a sealed result that doesn't redeem.
+5. The server caches the value in the session for 30 minutes. It serves the page for High. In the examples Medium goes to a challenge and Low to a page about licensing your data, which you change to suit your site.
+
+The server never takes a value from the browser. A browser can send any value it likes, but it can't make a sealed result the cloud will redeem.
 
 # Step 1. Create a Resource Key
 
-[Create a Resource Key from this link](https://configure.51degrees.com/AQRVdgJ-fPDE5gU130g). It opens with the properties Human Confidence needs already ticked. Add the License Key from your plan. A free License Key won't work, because Human Confidence starts at Pro.
+[Create a Resource Key from this link](https://configure.51degrees.com/AQRVdgJ-fPDE5gU130g). It opens with the properties Human Confidence needs already ticked. Check that HumanConfidenceSource is ticked too, and tick it if it isn't. Add the License Key from your plan. A free License Key won't work, because Human Confidence starts at Pro.
 
 Don't add other properties to this key. Some properties carry a script of their own that the holding page has to run, and each of those slows it down.
 
-Leave the domain list empty. The server calls the cloud with the same key, and a server request has no `Origin` header, so a key limited to domains fails with `401` and `This resource key is not authorised for the domain ''`. If you want the limit anyway, send an `Origin` header naming one of your domains on the server's request, for example `Origin: https://www.example.com`.
+The key sits in the holding page where anyone can read it, so limit it to your own domains. The server redeems with the License Key alone, so the limit doesn't affect the server. To try the gate on your own computer, use a key with an empty domain list.
 
-Only the Resource Key goes in the holding page, never the License Key.
+Only the Resource Key goes in the holding page. The License Key stays on your server, where it redeems the sealed results. Redeem with the License Key you added to the Resource Key. A License Key that belongs to another customer gets `unreadable`.
 
-To check the key, open `https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.json` in a browser. You should see this. Unknown is right at this point, because there is insufficient evidence to give a rating.
+To check the key, open `https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.json` in a browser. You should see High, Medium, or Low. The value comes from the request alone at this point, because no browser tests have run, so `humanconfidencesource` is Passive.
 
 ```json
 "derived": {
-  "humanconfidence": "Unknown"
+  "humanconfidence": "High",
+  "humanconfidencesource": "Passive"
 }
 ```
 
@@ -47,49 +52,72 @@ Save this as `holding.html` next to your server code. The server code in step 3 
 <body>
   <p>Checking your browser. This needs JavaScript and cookies.</p>
   <script>
-    // Send the values the 51Degrees script stored, in cookies whose names
-    // start 51D_, to the server once. Then reload to get the real page.
+    // Send what the 51Degrees script found to the server once. Then reload
+    // to get the real page.
     var sent = false;
-    function check() {
+    function check(data) {
       if (sent || !navigator.cookieEnabled) return;
       sent = true;
       var values = new URLSearchParams();
-      document.cookie.split('; ').forEach(function (cookie) {
-        var equals = cookie.indexOf('=');
-        if (cookie.indexOf('51D_') === 0) {
-          values.append(cookie.slice(0, equals), cookie.slice(equals + 1));
-        }
-      });
+      var derived = data && data.derived;
+      if (derived && derived.humanconfidencesource === 'Active') {
+        // A sealed result that only your server can redeem. Pass it on as
+        // it is.
+        values.append('sealedResult', derived.humanconfidence);
+      }
+      // Reload once the server has answered, or after five seconds if the
+      // post fails or stalls.
+      function reload() { location.reload(); }
+      setTimeout(reload, 5000);
       fetch('/human-check', { method: 'POST', body: values })
-        .then(function () { location.reload(); });
+        .then(reload, reload);
     }
-    // Never hold a visitor for more than three seconds.
-    setTimeout(check, 3000);
+    // Wait up to ten seconds for the script, then check without it.
+    setTimeout(check, 10000);
   </script>
   <!-- Check once the 51Degrees script has finished. If the script cannot
        load, check anyway, and the server decides with what it has. -->
-  <script src="https://cloud.51degrees.com/api/v4/RESOURCE_KEY.js?fod-js-enable-cookies=true"
+  <script src="https://cloud.51degrees.com/api/v4/RESOURCE_KEY.js"
           onload="fod.complete(check)" onerror="check()"></script>
 </body>
 </html>
 ```
 
-- `fod-js-enable-cookies=true` asks the 51Degrees script to keep its values in cookies with names that start `51D_`. Without the parameter, the script keeps the values in session storage, which your server cannot read. See @ref PipelineApi_Features_ClientSideEvidence for more.
-- Clients that don't run JavaScript, such as curl, stay on the holding page.
+- `fod.complete` calls `check` with the values once the script has finished, the browser tests included. The tests take a few seconds on a slow device, which is why the page waits up to ten seconds for them. After that the page checks without them, so the server's answer is Medium, and a sealed result that arrives later isn't used.
+- The page posts the sealed result as soon as the script finishes, because a sealed result redeems only within 10 seconds.
+- The page reloads once the server has answered the post, or after five more seconds if the post fails or stalls. A server that never got the post hasn't checked the session, so the reload gets the holding page again and the check runs again.
+- The gate keeps its answer in a session cookie, so a browser with cookies turned off stays on the holding page, as do clients that don't run JavaScript, such as curl.
+- If the page sets a Content Security Policy, the policy must allow the browser tests. See *What your page's Content Security Policy must allow* on @ref HumanConfidence_Overview.
 
-# Step 3. Ask the cloud from your server and decide
+# Step 3. Redeem on your server and decide
 
 1. The server code sends the holding page to any session it has not checked, with `Cache-Control: no-store` so that no cache keeps the holding page.
-2. When the holding page posts to `/human-check`, the server asks the cloud. It posts a form to `https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.json` with the visitor's headers, every `51D_` value, and the visitor's IP address as `client-ip`. It reads `derived.humanconfidence` from the JSON response and caches it in the session.
-3. Every later request for a protected page or API uses the cached value.
+2. When the holding page posts a sealed result to `/human-check`, the server redeems it. It posts `sealedResult`, the sealed result exactly as the page sent it, and `license`, the License Key, to `https://cloud.51degrees.com/api/v4/hc/redeem`.
+3. When the holding page posts no sealed result, the server treats the visit as Medium. The server doesn't ask the cloud for a Passive value of its own, because a value for the server's own call says nothing about the visitor.
+4. The server caches the value in the session, and every later request for a protected page or API uses the cached value.
+
+The redeem call answers with `humanConfidence` and `status`. `status` says what happened to the sealed result, and `humanConfidence` is Medium for every `status` but `success`, because the value can't be worked out from a sealed result that didn't redeem.
+
+| `status` | Meaning | `humanConfidence` |
+| --- | --- | --- |
+| `success` | The sealed result redeemed. | High, Medium, or Low, the value the cloud worked out. |
+| `expired` | Genuine but older than 10 seconds. | Medium |
+| `replayed` | Already redeemed. | Medium |
+| `unreadable` | Not a sealed result this License Key can redeem, a missing or wrong transaction value, or a sealed result that was changed. The cloud doesn't say which. | Medium |
+| `unconfirmed` | The cloud couldn't confirm that this is the first use. You can retry. | Medium |
+
+Every answer about a sealed result is HTTP 200, except `unconfirmed`, which is HTTP 503. A `success` or `expired` answer also gives `verifiedAt` and `secondsSinceVerified`. A call the cloud refuses, for example one with a License Key it doesn't accept, gets an HTTP error status such as 401, and has no `humanConfidence`.
+
+The examples read `status` and log it with the value. For `success`, `expired`, `replayed` and `unreadable` they use `humanConfidence` as the value, so every `status` but `success` gives Medium. They treat `unconfirmed` and a refused call as the cloud not answering, as the next paragraph describes, and log only the HTTP status, because the answer to a refused License Key repeats the key.
 
 Things to check when you adapt the code:
 
-- The server sends only the headers the cloud uses, as the 51Degrees SDKs do. Their names are the entries starting `header.` in the list at https://cloud.51degrees.com/api/v4/evidencekeys. Other headers, such as `Authorization`, stay on your server. The Node.js and Python examples read that list on their first check and keep it. The PHP example reads it on every check, because PHP keeps nothing between requests, so cache it if you check often.
-- The server sets `client-ip` last. A visitor's own `Client-IP` header can't then replace the address. If your site sits behind a load balancer or a CDN, make sure the address is the visitor's and not the load balancer's. Each example has a comment where this matters.
-- Node.js writes IPv4 addresses in the form `::ffff:203.0.113.7`. The Node.js code removes the `::ffff:` part before sending the address.
+- Redeem each sealed result once, and use the value for everything that visit needs, such as the gate and your analytics. A second redeem of the same sealed result answers `replayed`, and Medium.
+- Keep the License Key on your server. The cloud refuses a License Key sent from a browser.
+- A page can bind its sealed result to one transaction. Add a `transaction` parameter to the script's address, holding a single-use value your server issued for that page view. Your server then sends the same value to `hc/redeem` as `transaction`, and the sealed result doesn't redeem without it. The examples don't use one.
+- A server that already calls the cloud for other properties can redeem in that call instead. It posts the sealed result as `humanconfidence` to `https://cloud.51degrees.com/api/v4/json`, with the License Key in the `X-51D-License-Key` header and `derived.humanconfidence` among the properties it names in `values`, and reads the value from `derived.humanconfidence`. The same rule applies, once and within 10 seconds.
 
-If the cloud can't be reached, takes longer than 2 seconds to answer a request, or returns an error status, the server lets the visitor through for that page and tries again on the next request. A check that also reads the evidence key list makes two requests, each with its own 2 second limit. If the cloud does respond but with Unknown, the visitor gets your challenge (step 4). The example price API only answers sessions that are High, so it refuses calls until a check has worked.
+If the cloud can't be reached, takes longer than 2 seconds to answer, answers `unconfirmed`, or refuses the call, the server lets the visitor through for that page and tries again on the next request, with a new sealed result. The example price API only answers sessions that are High, so it refuses calls until a check has worked.
 
 @startsnippets
 @showsnippet{node,Node.js}
@@ -101,7 +129,7 @@ This uses Express and needs Node.js 18 or later. Save it as `server.mjs` next to
 
 ```bash
 npm install express express-session
-RESOURCE_KEY=YOUR_RESOURCE_KEY SESSION_SECRET=any-long-random-text node server.mjs
+RESOURCE_KEY=YOUR_RESOURCE_KEY LICENSE_KEY=YOUR_LICENSE_KEY SESSION_SECRET=any-long-random-text node server.mjs
 ```
 
 ```js
@@ -112,51 +140,44 @@ import session from 'express-session';
 
 const CLOUD = 'https://cloud.51degrees.com/api/v4/';
 const KEY = process.env.RESOURCE_KEY;
+const LICENSE = process.env.LICENSE_KEY; // stays on the server, never in a page
 const KEEP_MS = 30 * 60 * 1000; // ask the cloud again after 30 minutes
 const TIMEOUT_MS = 2000; // 2 second limit, so a slow cloud cannot hang the website
 const HOLDING_PAGE = readFileSync(new URL('holding.html', import.meta.url),
   'utf8').replace('RESOURCE_KEY', KEY);
 
-// The request headers the cloud uses, read on the first check and kept.
-// Only these are sent.
-let headerNames;
-async function cloudHeaders() {
-  headerNames ??= new Set((await (await fetch(CLOUD + 'evidencekeys',
-    { signal: AbortSignal.timeout(TIMEOUT_MS) })).json())
-    .filter((key) => key.startsWith('header.'))
-    .map((key) => key.slice(7).toLowerCase()));
-  return headerNames;
+// Redeems the sealed result the page posted. Returns High, Medium or Low,
+// and Medium whenever status isn't success. Throws for unconfirmed (503)
+// and for a refused call, which the caller treats as no answer.
+async function redeem(sealedResult) {
+  const response = await fetch(CLOUD + 'hc/redeem', {
+    method: 'POST',
+    body: new URLSearchParams({ sealedResult, license: LICENSE }),
+    signal: AbortSignal.timeout(TIMEOUT_MS)
+  });
+  // Only the HTTP status, because a refused License Key is repeated in
+  // the answer.
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const json = await response.json();
+  console.log(`Human Confidence ${json.humanConfidence} (${json.status})`);
+  return json.humanConfidence;
 }
 
 const app = express();
-// Behind a load balancer or CDN, uncomment this so req.ip is the visitor.
-// app.set('trust proxy', 1);
 app.use(express.urlencoded({ extended: false }));
 app.use(session({
   secret: process.env.SESSION_SECRET, resave: false, saveUninitialized: false
 }));
 
-// The holding page posts the 51D_ values here. Ask the cloud, keep the answer.
+// The holding page posts here. Redeem the sealed result, keep the answer.
 app.post('/human-check', async (req, res) => {
-  // Node writes IPv4 as ::ffff:a.b.c.d.
-  const ip = req.ip.replace(/^::ffff:/, '');
-  let answer;
+  let answer = 'Medium'; // no sealed result, so the browser tests didn't run
   try {
-    const headers = await cloudHeaders();
-    const evidence = new URLSearchParams();
-    for (const [name, value] of Object.entries(req.headers)) {
-      if (headers.has(name)) evidence.set(name, value);
+    if (req.body?.sealedResult) {
+      answer = await redeem(req.body.sealedResult);
+    } else {
+      console.log('Human Confidence Medium (no sealed result)');
     }
-    for (const [name, value] of Object.entries(req.body ?? {})) {
-      if (name.startsWith('51D_')) evidence.set(name, value);
-    }
-    evidence.set('client-ip', ip); // set last, so no header can replace it
-    const response = await fetch(CLOUD + KEY + '.json', {
-      method: 'POST', body: evidence, signal: AbortSignal.timeout(TIMEOUT_MS)
-    });
-    const json = await response.json();
-    if (!response.ok) throw new Error(JSON.stringify(json.errors));
-    answer = json.derived?.humanconfidence ?? 'Unknown';
   } catch (error) {
     // The cloud could not answer. Let the visitor through once, and check
     // again on the next request.
@@ -164,7 +185,6 @@ app.post('/human-check', async (req, res) => {
     req.session.human = { once: true };
     return res.sendStatus(204);
   }
-  if (answer === 'Low') console.log('Low:', ip, req.get('user-agent'));
   req.session.human = { answer, until: Date.now() + KEEP_MS };
   res.sendStatus(204);
 });
@@ -208,7 +228,7 @@ app.listen(3000, () => console.log('Open http://localhost:3000/products/1'));
 This needs PHP 8 or later. Save it as `index.php` next to `holding.html`, then run this command to try it with the server built into PHP.
 
 ```bash
-RESOURCE_KEY=YOUR_RESOURCE_KEY php -S localhost:3000 index.php
+RESOURCE_KEY=YOUR_RESOURCE_KEY LICENSE_KEY=YOUR_LICENSE_KEY php -S localhost:3000 index.php
 ```
 
 ```php
@@ -220,64 +240,49 @@ const TIMEOUT_SECONDS = 2; // 2 second limit, so a slow cloud cannot hang the we
 
 session_start();
 
-// Calls the cloud. Returns the JSON answer, or null if the cloud could not
-// answer in time or answered with an error.
-function cloud(string $path, array $http = []): ?array
+// Redeems the sealed result the page posted. Returns High, Medium or Low,
+// and Medium whenever status isn't success. Returns null if the cloud could
+// not answer in time, answered unconfirmed (503), or refused the call.
+function redeem(string $sealedResult): ?string
 {
-    $http['timeout'] = TIMEOUT_SECONDS;
-    $body = @file_get_contents(CLOUD . $path, false,
-        stream_context_create(['http' => $http]));
-    if ($body === false) {
-        error_log('51Degrees: ' . (error_get_last()['message'] ?? 'no answer'));
-        return null;
-    }
-    return json_decode($body, true);
-}
-
-// The holding page posts the 51D_ values here. Ask the cloud, keep the answer.
-function human_check(): void
-{
-    // Behind a load balancer or CDN, use the visitor's address it passes on,
-    // not REMOTE_ADDR.
-    $ip = preg_replace('/^::ffff:/', '', $_SERVER['REMOTE_ADDR']);
-    $json = null;
-    $keys = cloud('evidencekeys');
-    if ($keys !== null) {
-        // The request headers the cloud uses. Only these are sent.
-        $headers = [];
-        foreach ($keys as $key) {
-            if (str_starts_with($key, 'header.')) {
-                $headers[strtolower(substr($key, 7))] = true;
-            }
-        }
-        $evidence = [];
-        foreach (getallheaders() as $name => $value) {
-            if (isset($headers[strtolower($name)])) {
-                $evidence[strtolower($name)] = $value;
-            }
-        }
-        foreach ($_POST as $name => $value) {
-            if (str_starts_with($name, '51D_')) {
-                $evidence[$name] = $value;
-            }
-        }
-        $evidence['client-ip'] = $ip; // set last, so no header can replace it
-        $json = cloud(getenv('RESOURCE_KEY') . '.json', [
+    $body = @file_get_contents(CLOUD . 'hc/redeem', false,
+        stream_context_create(['http' => [
             'method' => 'POST',
             'header' => 'Content-Type: application/x-www-form-urlencoded',
-            'content' => http_build_query($evidence),
-        ]);
+            'content' => http_build_query([
+                'sealedResult' => $sealedResult,
+                // The License Key stays on the server, never in a page.
+                'license' => getenv('LICENSE_KEY'),
+            ]),
+            'timeout' => TIMEOUT_SECONDS,
+        ]]));
+    // An HTTP error status gives false.
+    $json = $body === false ? null : json_decode($body, true);
+    if (!isset($json['humanConfidence'])) {
+        // Only the HTTP status, because a refused License Key is repeated in
+        // the answer.
+        error_log('51Degrees: ' . ($http_response_header[0] ?? 'no answer'));
+        return null;
     }
+    error_log("Human Confidence {$json['humanConfidence']} ({$json['status']})");
+    return $json['humanConfidence'];
+}
+
+// The holding page posts here. Redeem the sealed result, keep the answer.
+function human_check(): void
+{
     http_response_code(204);
-    if ($json === null) {
+    $answer = 'Medium'; // no sealed result, so the browser tests didn't run
+    if (!empty($_POST['sealedResult'])) {
+        $answer = redeem($_POST['sealedResult']);
+    } else {
+        error_log('Human Confidence Medium (no sealed result)');
+    }
+    if ($answer === null) {
         // The cloud could not answer. Let the visitor through once, and check
         // again on the next request.
         $_SESSION['human'] = ['once' => true];
         return;
-    }
-    $answer = $json['derived']['humanconfidence'] ?? 'Unknown';
-    if ($answer === 'Low') {
-        error_log("Low: $ip " . ($_SERVER['HTTP_USER_AGENT'] ?? ''));
     }
     $_SESSION['human'] = ['answer' => $answer, 'until' => time() + KEEP_SECONDS];
 }
@@ -341,7 +346,7 @@ This uses Flask and needs Python 3.9 or later. Save it as `app.py` next to `hold
 
 ```bash
 pip install flask
-RESOURCE_KEY=YOUR_RESOURCE_KEY SECRET_KEY=any-long-random-text python app.py
+RESOURCE_KEY=YOUR_RESOURCE_KEY LICENSE_KEY=YOUR_LICENSE_KEY SECRET_KEY=any-long-random-text python app.py
 ```
 
 ```python
@@ -358,57 +363,48 @@ from flask import Flask, abort, redirect, request, session
 
 CLOUD = 'https://cloud.51degrees.com/api/v4/'
 KEY = os.environ['RESOURCE_KEY']
+LICENSE = os.environ['LICENSE_KEY']  # stays on the server, never in a page
 KEEP_SECONDS = 30 * 60  # ask the cloud again after 30 minutes
 TIMEOUT_SECONDS = 2  # 2 second limit, so a slow cloud cannot hang the website
 HOLDING_PAGE = (pathlib.Path(__file__).with_name('holding.html')
                 .read_text().replace('RESOURCE_KEY', KEY))
-HEADERS = None  # the request headers the cloud uses, read on the first check
 
 app = Flask(__name__)
 app.secret_key = os.environ['SECRET_KEY']
-# Behind a load balancer or CDN, uncomment these so remote_addr is the visitor.
-# from werkzeug.middleware.proxy_fix import ProxyFix
-# app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)
 
 
-def cloud_headers():
-    """The request headers the cloud uses, read once and kept. Only these are
-    sent."""
-    global HEADERS
-    if HEADERS is None:
-        with urllib.request.urlopen(CLOUD + 'evidencekeys',
-                                    timeout=TIMEOUT_SECONDS) as response:
-            HEADERS = {key[7:].lower() for key in json.load(response)
-                       if key.startswith('header.')}
-    return HEADERS
+def redeem(sealed_result):
+    """Redeems the sealed result the page posted. Returns High, Medium or
+    Low, and Medium whenever status isn't success. Raises an error for
+    unconfirmed (503) and for a refused call, which the caller treats as no
+    answer. The error names only the HTTP status, never the License Key."""
+    body = urllib.parse.urlencode({'sealedResult': sealed_result,
+                                   'license': LICENSE}).encode()
+    with urllib.request.urlopen(CLOUD + 'hc/redeem', body,
+                                timeout=TIMEOUT_SECONDS) as response:
+        answer = json.load(response)
+    app.logger.warning('Human Confidence %s (%s)',
+                       answer['humanConfidence'], answer['status'])
+    return answer['humanConfidence']
 
 
 @app.post('/human-check')
 def human_check():
-    """The holding page posts the 51D_ values here. Ask the cloud, keep the
+    """The holding page posts here. Redeem the sealed result, keep the
     answer."""
-    ip = request.remote_addr.removeprefix('::ffff:')
+    answer = 'Medium'  # no sealed result, so the browser tests didn't run
+    sealed_result = request.form.get('sealedResult')
     try:
-        headers = cloud_headers()
-        evidence = {name.lower(): value
-                    for name, value in request.headers.items()
-                    if name.lower() in headers}
-        evidence.update({name: value for name, value in request.form.items()
-                         if name.startswith('51D_')})
-        evidence['client-ip'] = ip  # set last, so no header can replace it
-        body = urllib.parse.urlencode(evidence).encode()
-        with urllib.request.urlopen(CLOUD + KEY + '.json', body,
-                                    timeout=TIMEOUT_SECONDS) as response:
-            derived = json.load(response).get('derived', {})
-        answer = derived.get('humanconfidence', 'Unknown')
-    except (OSError, ValueError) as error:
+        if sealed_result:
+            answer = redeem(sealed_result)
+        else:
+            app.logger.warning('Human Confidence Medium (no sealed result)')
+    except (OSError, ValueError, KeyError) as error:
         # The cloud could not answer. Let the visitor through once, and check
         # again on the next request.
         app.logger.error('51Degrees: %s', error)
         session['human'] = {'once': True}
         return '', 204
-    if answer == 'Low':
-        app.logger.warning('Low: %s %s', ip, request.user_agent)
     session['human'] = {'answer': answer, 'until': time.time() + KEEP_SECONDS}
     return '', 204
 
@@ -490,18 +486,18 @@ A Low visit is almost always software, so you can serve it something made for so
 
 Whatever Low gets, send Medium somewhere a person can prove themselves, and let the search engines you want through by name.
 
-The examples send Medium and Unknown to `/challenge` and Low to `/automated-access`, and the example price API refuses every session that is not High. Replace those two pages with your own. When a visitor passes your challenge, set the cached value to High so they can carry on.
+The examples send Medium and Unknown to `/challenge` and Low to `/automated-access`, and the example price API refuses every session that is not High. Replace those two pages with your own. When a visitor passes your challenge, record that in the session apart from the Human Confidence value, and let a session that has passed through to your pages and APIs. Passing your challenge never changes the value, so your analytics keep the value the cloud gave.
 
 Search engine crawlers get the holding page too, like any session the gate has not checked. If your product pages must appear in search results, let genuine search engine crawlers skip the gate. [Google](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests) and [Bing](https://www.bing.com/webmasters/help/how-to-verify-bingbot-3905dc26) explain how to check that a crawler really is theirs.
 
 # Test it
 
-Start one of the servers with your key and try the following. The addresses are the same whichever server you run.
+Start one of the servers with your keys and try the following. The addresses are the same whichever server you run.
 
 1. Run `curl -i http://localhost:3000/products/1`. You get the holding page. curl runs no JavaScript, so it never gets further.
 2. Run `curl -i http://localhost:3000/api/prices/1`. The response is `403 Forbidden`. Nothing has checked the session yet.
-3. Open http://localhost:3000/products/1 in your browser. After a moment the browser shows the challenge page. When you test on your own computer, expect Medium. On a public server, the same browser normally gets High and the product page.
-4. Open the same address in a headless browser, for example with Playwright. The browser reaches `/automated-access`, and the server logs a line that starts `Low:`.
+3. Open http://localhost:3000/products/1 in your browser. After a few seconds the browser shows the product page for High, the challenge page for Medium, or the page at `/automated-access` for Low. The server logs a line such as `Human Confidence High (success)`, meaning the server redeemed the sealed result. `Human Confidence Medium (no sealed result)` means the browser tests didn't run, or didn't finish within ten seconds.
+4. If your browser got the product page, open http://localhost:3000/api/prices/1 in the same browser. The price API answers, because the session is High.
 
 # Find out more
 
