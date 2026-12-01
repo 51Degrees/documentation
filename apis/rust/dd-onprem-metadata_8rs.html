@@ -80,14 +80,15 @@ Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a7962d5989b4e5d6c359f2cda12ec99ea"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Print the data file's publish date and data tier.  <br /></td></tr>
 <tr class="c-table__row memitem:af93a301d1f0b0afc3d87136e193dd147" id="r_af93a301d1f0b0afc3d87136e193dd147"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#af93a301d1f0b0afc3d87136e193dd147">output_components</a> (engine:&amp;DeviceDetectionOnPremiseEngine)</td></tr>
 <tr class="c-table__row memdesc:af93a301d1f0b0afc3d87136e193dd147"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Print each component with its properties, and each property's category, value type, description, data tiers and first few possible values.  <br /></td></tr>
-<tr class="c-table__row memitem:a124e1f120bf5280a0e16a8f307a8a48a" id="r_a124e1f120bf5280a0e16a8f307a8a48a"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a124e1f120bf5280a0e16a8f307a8a48a">output_evidence_keys</a> (keys:&amp;[String])</td></tr>
+<tr class="c-table__row memitem:a124e1f120bf5280a0e16a8f307a8a48a" id="r_a124e1f120bf5280a0e16a8f307a8a48a"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a124e1f120bf5280a0e16a8f307a8a48a">output_evidence_keys</a> (keys:&amp;[<a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>])</td></tr>
 <tr class="c-table__row memdesc:a124e1f120bf5280a0e16a8f307a8a48a"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Print the evidence keys device detection accepts.  <br /></td></tr>
-<tr class="c-table__row memitem:af481150ab8aeea0a02be2ee8636d9d35" id="r_af481150ab8aeea0a02be2ee8636d9d35"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#af481150ab8aeea0a02be2ee8636d9d35">output_enterprise_properties</a> (available:&amp;[String])</td></tr>
+<tr class="c-table__row memitem:af481150ab8aeea0a02be2ee8636d9d35" id="r_af481150ab8aeea0a02be2ee8636d9d35"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#af481150ab8aeea0a02be2ee8636d9d35">output_enterprise_properties</a> (available:&amp;[<a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>])</td></tr>
 <tr class="c-table__row memdesc:af481150ab8aeea0a02be2ee8636d9d35"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Print whether the data file carries each property only the Enterprise data file has.  <br /></td></tr>
 <tr class="c-table__row memitem:a6fcdc58603a2286f8d5ff499f3d9c995" id="r_a6fcdc58603a2286f8d5ff499f3d9c995"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a6fcdc58603a2286f8d5ff499f3d9c995">value_type_name</a> (value_type:PropertyValueType) -&gt; &amp;'static <a class="el" href="#a59c09f4d2e77fa42c030902215658830">str</a></td></tr>
 <tr class="c-table__row memdesc:a6fcdc58603a2286f8d5ff499f3d9c995"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A short display name for a property value type, used in the metadata listing.  <br /></td></tr>
 <tr class="c-table__row memitem:a685047298dbf9911e9f06a366e9b1bb4" id="r_a685047298dbf9911e9f06a366e9b1bb4"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a685047298dbf9911e9f06a366e9b1bb4">main</a> () -&gt; Result&lt;()&gt;</td></tr>
 <tr class="c-table__row memdesc:a685047298dbf9911e9f06a366e9b1bb4"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Resolve the data file then run the example, with the same fallback chain as the other on-premise examples (argument, env var, Lite file).  <br /></td></tr>
+<tr class="c-table__row memitem:ab0d8442f2dd2f080a16fe9f2ca93008e" id="r_ab0d8442f2dd2f080a16fe9f2ca93008e"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#ab0d8442f2dd2f080a16fe9f2ca93008e">names_the_float_type</a> ()</td></tr>
 <tr class="c-table__row memitem:a19499d1af805265d1f66dd6aab1f2303" id="r_a19499d1af805265d1f66dd6aab1f2303"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a19499d1af805265d1f66dd6aab1f2303">runs_against_the_lite_data_file</a> ()</td></tr>
 <tr class="c-table__row memdesc:a19499d1af805265d1f66dd6aab1f2303"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Run the example against the Lite Hash file, skipping when none is present.  <br /></td></tr>
 </table><table class="c-table c-table--directory">
@@ -126,6 +127,27 @@ Variables</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Resolve the data file then run the example, with the same fallback chain as the other on-premise examples (argument, env var, Lite file). </p>
+
+</div>
+</div>
+<a id="ab0d8442f2dd2f080a16fe9f2ca93008e" name="ab0d8442f2dd2f080a16fe9f2ca93008e"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ab0d8442f2dd2f080a16fe9f2ca93008e">&#9670;&#160;</a></span>names_the_float_type()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn names_the_float_type </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
 
 </div>
 </div>

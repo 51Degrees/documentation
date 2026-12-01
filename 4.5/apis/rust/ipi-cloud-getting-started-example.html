@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ipi-cloud-gett
 <h1 class="g-docs__page-title">Getting Started (IP Intelligence, Cloud) </h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
-<div class="textblock"><p>Cloud IP-intelligence getting-started console example.</p>
+<div class="textblock"><p><a class="el" href="struct_cloud.html" title="What the fake cloud was sent, and how it answers a json call that carries a sealed value.">Cloud</a> IP-intelligence getting-started console example.</p>
 <p>See the descriptive block at the bottom of this file for the full narrative.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">pub fn <a class="code hl_function" href="dd-cloud-configurator_8rs.html#ac7e55d94d4b0d30224a9605be73e557f">run</a>(options: <a class="code hl_struct" href="struct_options.html">Options</a>) -&gt; Result&lt;()&gt; {</div>
 <div class="c-code__line">    <span class="c-code__comment">// Build the cloud pipeline. This is the only crate an application needs to</span></div>
@@ -75,15 +75,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ipi-cloud-gett
 <div class="c-code__line">    <span class="c-code__keywordflow">if</span> let <a class="code hl_function" href="data__file__check_8rs.html#af237e159d58cb9c57a1bd88cfd455988">Some</a>(<a class="code hl_variable" href="dd-cloud-configurator_8rs.html#ae83ce8e91df378a7e5b2f394db2631ad">endpoint</a>) = options.endpoint {</div>
 <div class="c-code__line">        builder = builder.endpoint(<a class="code hl_variable" href="dd-cloud-configurator_8rs.html#ae83ce8e91df378a7e5b2f394db2631ad">endpoint</a>);</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line">    let pipeline = builder</div>
+<div class="c-code__line">    let <a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a> = builder</div>
 <div class="c-code__line">        .build()</div>
 <div class="c-code__line">        .context(<span class="c-code__stringliteral">&quot;failed to build the cloud IP-intelligence pipeline&quot;</span>)?;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment">// Run a representative IPv4 and IPv6 address through the pipeline. IP</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// Intelligence is location and network aware, so a single address maps to a</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// set of network and location properties.</span></div>
-<div class="c-code__line">    <a class="code hl_function" href="ipi-cloud-getting-started_8rs.html#a29b89e87fbe7e61ad002a5a4ade448c6">analyse_ip</a>(&amp;pipeline, <span class="c-code__stringliteral">&quot;185.28.167.77&quot;</span>)?;</div>
-<div class="c-code__line">    <a class="code hl_function" href="ipi-cloud-getting-started_8rs.html#a29b89e87fbe7e61ad002a5a4ade448c6">analyse_ip</a>(&amp;pipeline, <span class="c-code__stringliteral">&quot;2001:4860:4860::8888&quot;</span>)?;</div>
+<div class="c-code__line">    <a class="code hl_function" href="ipi-cloud-getting-started_8rs.html#a29b89e87fbe7e61ad002a5a4ade448c6">analyse_ip</a>(&amp;<a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>, <span class="c-code__stringliteral">&quot;185.28.167.77&quot;</span>)?;</div>
+<div class="c-code__line">    <a class="code hl_function" href="ipi-cloud-getting-started_8rs.html#a29b89e87fbe7e61ad002a5a4ade448c6">analyse_ip</a>(&amp;<a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>, <span class="c-code__stringliteral">&quot;2001:4860:4860::8888&quot;</span>)?;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    Ok(())</div>
 <div class="c-code__line">}</div>

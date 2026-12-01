@@ -78,15 +78,19 @@ Classes</h2></td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-func-members" class="g-docs__section-heading"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="c-table__row memitem:af90a144a3f359110b5207ebf61e11f81" id="r_af90a144a3f359110b5207ebf61e11f81"><td class="c-table__cell">pub&#160;struct&#160;<a class="el" href="struct_options.html">Options</a>&#160;</td><td class="c-table__cell"><a class="el" href="#af90a144a3f359110b5207ebf61e11f81">build_app</a> (client:DidClient) -&gt; Router</td></tr>
-<tr class="c-table__row memdesc:af90a144a3f359110b5207ebf61e11f81"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Build the demo router, ready to serve.  <br /></td></tr>
+<tr class="c-table__row memitem:afdaf63c24fd50de7f626ec5771fd524c" id="r_afdaf63c24fd50de7f626ec5771fd524c"><td class="c-table__cell">pub&#160;struct&#160;<a class="el" href="struct_options.html">Options</a>&#160;</td><td class="c-table__cell"><a class="el" href="#afdaf63c24fd50de7f626ec5771fd524c">build_app</a> (client:DidClient, proxy:bool) -&gt; Router</td></tr>
+<tr class="c-table__row memdesc:afdaf63c24fd50de7f626ec5771fd524c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Build the demo router, ready to serve.  <br /></td></tr>
+<tr class="c-table__row memitem:af355889c9d21b2fd0f57d3fc30a14dfc" id="r_af355889c9d21b2fd0f57d3fc30a14dfc"><td class="c-table__cell">pub&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#af355889c9d21b2fd0f57d3fc30a14dfc">app_with_proxy</a> (client:DidClient, proxy:anyhow::Result&lt; Router &gt;) -&gt; Router</td></tr>
+<tr class="c-table__row memdesc:af355889c9d21b2fd0f57d3fc30a14dfc"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The demo router with the route through this server when it was built.  <br /></td></tr>
+<tr class="c-table__row memitem:a3744a32fd72384a4bb4b3dc83d7a7573" id="r_a3744a32fd72384a4bb4b3dc83d7a7573"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a3744a32fd72384a4bb4b3dc83d7a7573">proxy_router</a> (resource_key:&amp;str, endpoint:&amp;str) -&gt; anyhow::Result&lt; Router &gt;</td></tr>
+<tr class="c-table__row memdesc:a3744a32fd72384a4bb4b3dc83d7a7573"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The two routes the browser uses when it reaches the service through this server rather than calling it directly: the client script, and the callback the script sends its evidence to.  <br /></td></tr>
 <tr class="c-table__row memitem:af67073091407fa1ec0df32fe1f167375" id="r_af67073091407fa1ec0df32fe1f167375"><td class="c-table__cell">pub&#160;async&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#af67073091407fa1ec0df32fe1f167375">run</a> (options:Options) -&gt; anyhow::Result&lt;()&gt;</td></tr>
 <tr class="c-table__row memdesc:af67073091407fa1ec0df32fe1f167375"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Serve the demo over TCP until interrupted.  <br /></td></tr>
-<tr class="c-table__row memitem:a900ebc29fdda041ddb43399e87907758" id="r_a900ebc29fdda041ddb43399e87907758"><td class="c-table__cell">async&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#a900ebc29fdda041ddb43399e87907758">home</a> (<a class="el" href="ipi-onprem-getting-started_8rs.html#a765d7f7e6be90ef9d21be14d1d5a52d8">State</a>(demo):<a class="el" href="ipi-onprem-getting-started_8rs.html#a765d7f7e6be90ef9d21be14d1d5a52d8">State</a>&lt; Demo &gt;) -&gt; Response</td></tr>
-<tr class="c-table__row memdesc:a900ebc29fdda041ddb43399e87907758"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The page, with a fresh single-use challenge per load.  <br /></td></tr>
-<tr class="c-table__row memitem:a4075f0d07f347de08096ff0a523f18c4" id="r_a4075f0d07f347de08096ff0a523f18c4"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a4075f0d07f347de08096ff0a523f18c4">page_with_find_out_more</a> () -&gt; String</td></tr>
+<tr class="c-table__row memitem:a4520c2885933001f086ed524353d95b2" id="r_a4520c2885933001f086ed524353d95b2"><td class="c-table__cell">async&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#a4520c2885933001f086ed524353d95b2">home</a> (<a class="el" href="ipi-onprem-getting-started_8rs.html#ab982b6d9dbdc0341874829b630256c86">State</a>(<a class="el" href="human__confidence__web_8rs.html#a46c695a8e860860a6a6635d87aaabb5f">demo</a>):<a class="el" href="ipi-onprem-getting-started_8rs.html#ab982b6d9dbdc0341874829b630256c86">State</a>&lt; Demo &gt;, headers:HeaderMap) -&gt; Response</td></tr>
+<tr class="c-table__row memdesc:a4520c2885933001f086ed524353d95b2"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The page, with a fresh single-use challenge per load.  <br /></td></tr>
+<tr class="c-table__row memitem:a4075f0d07f347de08096ff0a523f18c4" id="r_a4075f0d07f347de08096ff0a523f18c4"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a4075f0d07f347de08096ff0a523f18c4">page_with_find_out_more</a> () -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a></td></tr>
 <tr class="c-table__row memdesc:a4075f0d07f347de08096ff0a523f18c4"><td class="c-table__cell">&#160;</td><td class="c-table__cell">[<code><a class="el" href="#a1c510d631618262111140484eef8b43e" title="The demo page, embedded so the binary is self-contained.">PAGE</a></code>] with a "Find out more" section, set apart by a rule, before its closing body tag.  <br /></td></tr>
-<tr class="c-table__row memitem:a4815b394c76d8def5294a16672523455" id="r_a4815b394c76d8def5294a16672523455"><td class="c-table__cell">struct&#160;<a class="el" href="struct_redeem_query.html">RedeemQuery</a>&#160;</td><td class="c-table__cell"><a class="el" href="#a4815b394c76d8def5294a16672523455">redeem</a> (<a class="el" href="ipi-onprem-getting-started_8rs.html#a765d7f7e6be90ef9d21be14d1d5a52d8">State</a>(demo):<a class="el" href="ipi-onprem-getting-started_8rs.html#a765d7f7e6be90ef9d21be14d1d5a52d8">State</a>&lt; Demo &gt;, Query(query):Query&lt; <a class="el" href="struct_redeem_query.html">RedeemQuery</a> &gt;) -&gt; Response</td></tr>
+<tr class="c-table__row memitem:a4815b394c76d8def5294a16672523455" id="r_a4815b394c76d8def5294a16672523455"><td class="c-table__cell">struct&#160;<a class="el" href="struct_redeem_query.html">RedeemQuery</a>&#160;</td><td class="c-table__cell"><a class="el" href="#a4815b394c76d8def5294a16672523455">redeem</a> (<a class="el" href="ipi-onprem-getting-started_8rs.html#ab982b6d9dbdc0341874829b630256c86">State</a>(<a class="el" href="human__confidence__web_8rs.html#a46c695a8e860860a6a6635d87aaabb5f">demo</a>):<a class="el" href="ipi-onprem-getting-started_8rs.html#ab982b6d9dbdc0341874829b630256c86">State</a>&lt; Demo &gt;, Query(query):Query&lt; <a class="el" href="struct_redeem_query.html">RedeemQuery</a> &gt;) -&gt; Response</td></tr>
 <tr class="c-table__row memdesc:a4815b394c76d8def5294a16672523455"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The server-side step.  <br /></td></tr>
 <tr class="c-table__row memitem:a407db93a61b6666eb19ed48546410a12" id="r_a407db93a61b6666eb19ed48546410a12"><td class="c-table__cell">async&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#a407db93a61b6666eb19ed48546410a12">redeem_with</a> (client:&amp;DidClient, query:&amp;RedeemQuery) -&gt; Response</td></tr>
 <tr class="c-table__row memdesc:a407db93a61b6666eb19ed48546410a12"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The lines a developer copies into their own server.  <br /></td></tr>
@@ -110,10 +114,14 @@ Variables</h2></td></tr>
 <tr class="c-table__row memitem:a59c09f4d2e77fa42c030902215658830" id="r_a59c09f4d2e77fa42c030902215658830"><td class="c-table__cell">const&#160;&amp;&#160;</td><td class="c-table__cell"><a class="el" href="#a59c09f4d2e77fa42c030902215658830">str</a></td></tr>
 <tr class="c-table__row memitem:a805ed70a39a9a624522e11acdd62eac7" id="r_a805ed70a39a9a624522e11acdd62eac7"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a805ed70a39a9a624522e11acdd62eac7">PAGE_CSS_ROUTE</a></td></tr>
 <tr class="c-table__row memdesc:a805ed70a39a9a624522e11acdd62eac7"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The route the demo page's relative stylesheet URL resolves to.  <br /></td></tr>
-<tr class="c-table__row memitem:adbbe510a37f177c138ebb598c3fdb161" id="r_adbbe510a37f177c138ebb598c3fdb161"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#adbbe510a37f177c138ebb598c3fdb161">DEFAULT_PORT</a></td></tr>
-<tr class="c-table__row memdesc:adbbe510a37f177c138ebb598c3fdb161"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The port the demo listens on when <code>PORT</code> is not set.  <br /></td></tr>
+<tr class="c-table__row memitem:abb85c23c5bcc71acf386af7f1a53cb6f" id="r_abb85c23c5bcc71acf386af7f1a53cb6f"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#abb85c23c5bcc71acf386af7f1a53cb6f">FINGERPRINT_HEADERS</a></td></tr>
+<tr class="c-table__row memdesc:abb85c23c5bcc71acf386af7f1a53cb6f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The request headers something terminating the connection in front of this server uses to pass on the TLS and HTTP/2 fingerprints it worked out.  <br /></td></tr>
+<tr class="c-table__row memitem:a1da378fe7bb0e71428a3ab6eb6bc5078" id="r_a1da378fe7bb0e71428a3ab6eb6bc5078"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a1da378fe7bb0e71428a3ab6eb6bc5078">CONTACT_URL</a> = [&quot;ja4&quot;, &quot;h2&quot;]</td></tr>
+<tr class="c-table__row memdesc:a1da378fe7bb0e71428a3ab6eb6bc5078"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Where the page sends a visitor whose account holds no licence keys, so the licence-scoped identifiers the demo shows cannot be created.  <br /></td></tr>
 <tr class="c-table__row memitem:a2bf24c93d1195dabf1a29fd882091b65" id="r_a2bf24c93d1195dabf1a29fd882091b65"><td class="c-table__cell">pub&#160;struct&#160;<a class="el" href="struct_options.html">Options</a>&#160;</td><td class="c-table__cell"><a class="el" href="#a2bf24c93d1195dabf1a29fd882091b65">DidClient</a></td></tr>
 <tr class="c-table__row memdesc:a2bf24c93d1195dabf1a29fd882091b65"><td class="c-table__cell">&#160;</td><td class="c-table__cell">What every handler needs, carried as the router's state.  <br /></td></tr>
+<tr class="c-table__row memitem:a082ad21e6866e9a190dc89595dcc37ae" id="r_a082ad21e6866e9a190dc89595dcc37ae"><td class="c-table__cell">pub&#160;struct&#160;<a class="el" href="struct_options.html">Options</a>&#160;</td><td class="c-table__cell"><a class="el" href="#a082ad21e6866e9a190dc89595dcc37ae">bool</a></td></tr>
+<tr class="c-table__row memdesc:a082ad21e6866e9a190dc89595dcc37ae"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Whether the route through this server was built, so the page offers it only when it works.  <br /></td></tr>
 <tr class="c-table__row memitem:a24c9862ac5f6607db5ac0195209a4755" id="r_a24c9862ac5f6607db5ac0195209a4755"><td class="c-table__cell">pub&#160;</td><td class="c-table__cell"><a class="el" href="#a24c9862ac5f6607db5ac0195209a4755">client</a></td></tr>
 <tr class="c-table__row memdesc:a24c9862ac5f6607db5ac0195209a4755"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The cloud client the server redeems through, built once at start-up from the resource key, the optional licence key and the endpoint.  <br /></td></tr>
 <tr class="c-table__row memitem:a130d69dc98a7553dd1c8d6b4811dd5ba" id="r_a130d69dc98a7553dd1c8d6b4811dd5ba"><td class="c-table__cell">pub&#160;pub&#160;</td><td class="c-table__cell"><a class="el" href="#a130d69dc98a7553dd1c8d6b4811dd5ba">address</a></td></tr>
@@ -126,8 +134,36 @@ Variables</h2></td></tr>
 <tr class="c-table__row memitem:abf8a22f2b5eee41a0d9340aa894ace3f" id="r_abf8a22f2b5eee41a0d9340aa894ace3f"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#abf8a22f2b5eee41a0d9340aa894ace3f">RESOURCE_KEY</a></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Function Documentation</h2>
-<a id="af90a144a3f359110b5207ebf61e11f81" name="af90a144a3f359110b5207ebf61e11f81"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#af90a144a3f359110b5207ebf61e11f81">&#9670;&#160;</a></span>build_app()</h2>
+<a id="af355889c9d21b2fd0f57d3fc30a14dfc" name="af355889c9d21b2fd0f57d3fc30a14dfc"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#af355889c9d21b2fd0f57d3fc30a14dfc">&#9670;&#160;</a></span>app_with_proxy()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">pub fn app_with_proxy </td>
+          <td>(</td>
+          <td class="c-table__cell">client:DidClient</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">proxy:anyhow::Result&lt; Router &gt;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>&#160;) -&gt; Router</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The demo router with the route through this server when it was built. </p>
+<p>When it was not, the direct route still works on its own, so the demo says why and serves the page without offering the other route. </p>
+
+</div>
+</div>
+<a id="afdaf63c24fd50de7f626ec5771fd524c" name="afdaf63c24fd50de7f626ec5771fd524c"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#afdaf63c24fd50de7f626ec5771fd524c">&#9670;&#160;</a></span>build_app()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -137,8 +173,12 @@ Variables</h2></td></tr>
             <tr class="c-table__row">
               <td class="c-table__cell">pub struct <a class="el" href="struct_options.html">Options</a> build_app </td>
           <td>(</td>
-          <td class="c-table__cell">client:DidClient</td>          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> -&gt; Router</td>
+          <td class="c-table__cell">client:DidClient</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">proxy:bool</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>&#160;) -&gt; Router</td>
         </tr>
           </table>
         </div>
@@ -146,7 +186,7 @@ Variables</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Build the demo router, ready to serve. </p>
-<p>It is returned rather than served so the test can drive it in process with <code>tower::ServiceExt::oneshot</code> while [<code><a class="el" href="#af67073091407fa1ec0df32fe1f167375" title="Serve the demo over TCP until interrupted.">run</a></code>] serves it over TCP. The test builds the client over an injected transport, so no cloud is called. </p>
+<p>It is returned rather than served so the test can drive it in process with <code>tower::ServiceExt::oneshot</code> while [<code><a class="el" href="#af67073091407fa1ec0df32fe1f167375" title="Serve the demo over TCP until interrupted.">run</a></code>] serves it over TCP. The test builds the client over an injected transport, so no cloud is called. <code>proxy</code> says whether the route through this server is mounted beside it. </p>
 
 </div>
 </div>
@@ -225,8 +265,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="a900ebc29fdda041ddb43399e87907758" name="a900ebc29fdda041ddb43399e87907758"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a900ebc29fdda041ddb43399e87907758">&#9670;&#160;</a></span>home()</h2>
+<a id="a4520c2885933001f086ed524353d95b2" name="a4520c2885933001f086ed524353d95b2"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a4520c2885933001f086ed524353d95b2">&#9670;&#160;</a></span>home()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -236,8 +276,12 @@ Variables</h2></td></tr>
             <tr class="c-table__row">
               <td class="c-table__cell">async fn home </td>
           <td>(</td>
-          <td class="c-table__cell"><a class="el" href="ipi-onprem-getting-started_8rs.html#a765d7f7e6be90ef9d21be14d1d5a52d8">State</a>(demo):<a class="el" href="ipi-onprem-getting-started_8rs.html#a765d7f7e6be90ef9d21be14d1d5a52d8">State</a>&lt; Demo &gt;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> -&gt; Response</td>
+          <td class="c-table__cell"><a class="el" href="ipi-onprem-getting-started_8rs.html#ab982b6d9dbdc0341874829b630256c86">State</a>(<a class="el" href="human__confidence__web_8rs.html#a46c695a8e860860a6a6635d87aaabb5f">demo</a>):<a class="el" href="ipi-onprem-getting-started_8rs.html#ab982b6d9dbdc0341874829b630256c86">State</a>&lt; Demo &gt;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">headers:HeaderMap</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>&#160;) -&gt; Response</td>
         </tr>
           </table>
         </div>
@@ -307,7 +351,7 @@ Variables</h2></td></tr>
               <td class="c-table__cell">fn page_with_find_out_more </td>
           <td>(</td>
           <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> -&gt; String</td>
+          <td> -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a></td>
         </tr>
           </table>
         </div>
@@ -316,6 +360,34 @@ Variables</h2></td></tr>
 
 <p>[<code><a class="el" href="#a1c510d631618262111140484eef8b43e" title="The demo page, embedded so the binary is self-contained.">PAGE</a></code>] with a "Find out more" section, set apart by a rule, before its closing body tag. </p>
 <p>The section is added here so the page file stays the same as every other language's copy. </p>
+
+</div>
+</div>
+<a id="a3744a32fd72384a4bb4b3dc83d7a7573" name="a3744a32fd72384a4bb4b3dc83d7a7573"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a3744a32fd72384a4bb4b3dc83d7a7573">&#9670;&#160;</a></span>proxy_router()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn proxy_router </td>
+          <td>(</td>
+          <td class="c-table__cell">resource_key:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">endpoint:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span>&#160;) -&gt; anyhow::Result&lt; Router &gt;</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The two routes the browser uses when it reaches the service through this server rather than calling it directly: the client script, and the callback the script sends its evidence to. </p>
+<p>Only the two endpoint handlers are mounted, not the per-request middleware the web integration usually adds, because the demo's own page, stylesheet and redeem routes have no use for a result and running the pipeline for each of them would call the service on every request. </p>
 
 </div>
 </div>
@@ -330,7 +402,7 @@ Variables</h2></td></tr>
             <tr class="c-table__row">
               <td class="c-table__cell">struct <a class="el" href="struct_redeem_query.html">RedeemQuery</a> redeem </td>
           <td>(</td>
-          <td class="c-table__cell"><a class="el" href="ipi-onprem-getting-started_8rs.html#a765d7f7e6be90ef9d21be14d1d5a52d8">State</a>(demo):<a class="el" href="ipi-onprem-getting-started_8rs.html#a765d7f7e6be90ef9d21be14d1d5a52d8">State</a>&lt; Demo &gt;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>, </td>
+          <td class="c-table__cell"><a class="el" href="ipi-onprem-getting-started_8rs.html#ab982b6d9dbdc0341874829b630256c86">State</a>(<a class="el" href="human__confidence__web_8rs.html#a46c695a8e860860a6a6635d87aaabb5f">demo</a>):<a class="el" href="ipi-onprem-getting-started_8rs.html#ab982b6d9dbdc0341874829b630256c86">State</a>&lt; Demo &gt;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>, </td>
         </tr>
         <tr class="c-table__row">
           <td class="c-table__cell"></td>
@@ -468,6 +540,26 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="a082ad21e6866e9a190dc89595dcc37ae" name="a082ad21e6866e9a190dc89595dcc37ae"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a082ad21e6866e9a190dc89595dcc37ae">&#9670;&#160;</a></span>bool</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">pub struct <a class="el" href="struct_options.html">Options</a> bool</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Whether the route through this server was built, so the page offers it only when it works. </p>
+
+</div>
+</div>
 <a id="aca84610778e3035b7c701981a269cf08" name="aca84610778e3035b7c701981a269cf08"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#aca84610778e3035b7c701981a269cf08">&#9670;&#160;</a></span>challenge</h2>
 
@@ -506,8 +598,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="adbbe510a37f177c138ebb598c3fdb161" name="adbbe510a37f177c138ebb598c3fdb161"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#adbbe510a37f177c138ebb598c3fdb161">&#9670;&#160;</a></span>DEFAULT_PORT</h2>
+<a id="a1da378fe7bb0e71428a3ab6eb6bc5078" name="a1da378fe7bb0e71428a3ab6eb6bc5078"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a1da378fe7bb0e71428a3ab6eb6bc5078">&#9670;&#160;</a></span>CONTACT_URL</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -515,14 +607,14 @@ Variables</h2></td></tr>
         <div class="g-table g-table--overflow">
           <table class="c-table c-table--article">
             <tr class="c-table__row">
-              <td class="c-table__cell">const DEFAULT_PORT</td>
+              <td class="c-table__cell">const CONTACT_URL = [&quot;ja4&quot;, &quot;h2&quot;]</td>
             </tr>
           </table>
         </div>
       </div>
 </div><div class="c-member__body">
 
-<p>The port the demo listens on when <code>PORT</code> is not set. </p>
+<p>Where the page sends a visitor whose account holds no licence keys, so the licence-scoped identifiers the demo shows cannot be created. </p>
 
 </div>
 </div>
@@ -564,6 +656,27 @@ Variables</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The links the page and the console output end with. </p>
+
+</div>
+</div>
+<a id="abb85c23c5bcc71acf386af7f1a53cb6f" name="abb85c23c5bcc71acf386af7f1a53cb6f"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#abb85c23c5bcc71acf386af7f1a53cb6f">&#9670;&#160;</a></span>FINGERPRINT_HEADERS</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const FINGERPRINT_HEADERS</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The request headers something terminating the connection in front of this server uses to pass on the TLS and HTTP/2 fingerprints it worked out. </p>
+<p>These are the names the service accepts as evidence, so a header that arrives is forwarded to it unchanged and the page says nothing is missing. </p>
 
 </div>
 </div>

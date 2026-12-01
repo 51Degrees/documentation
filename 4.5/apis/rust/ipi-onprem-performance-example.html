@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ipi-onprem-per
 <div class="c-code__line">    <span class="c-code__comment">// lookup speed differently. The performance options documentation explains</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// each one (the compare example shows them side by side):</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// https://51degrees.com/documentation/_device_detection__features__performance_options.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-rust&amp;utm_content=examples-ip-intelligence-examples-src-bin-ipi-onprem-performance.rs&amp;utm_term=performance-options</span></div>
-<div class="c-code__line">    let pipeline: Arc&lt;Pipeline&gt; = IpIntelligencePipelineBuilder::on_premise(&amp;options.data_file)</div>
+<div class="c-code__line">    let <a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>: Arc&lt;Pipeline&gt; = IpIntelligencePipelineBuilder::on_premise(&amp;options.data_file)</div>
 <div class="c-code__line">        .performance_profile(PerformanceProfile::InMemory)</div>
 <div class="c-code__line">        .properties([<span class="c-code__stringliteral">&quot;Asn&quot;</span>])</div>
 <div class="c-code__line">        .auto_update(<span class="c-code__keyword">false</span>)</div>
@@ -105,10 +105,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ipi-onprem-per
 <div class="c-code__line">    <span class="c-code__comment">// into the headline numbers, so the benchmark measures steady state.</span></div>
 <div class="c-code__line">    writeln!(out)?;</div>
 <div class="c-code__line">    writeln!(out, <span class="c-code__stringliteral">&quot;Warming up ...&quot;</span>)?;</div>
-<div class="c-code__line">    let <a class="code hl_variable" href="dd-cloud-getting-started_8rs.html#a0f751db03e526b165039876c46a8930e">_</a> = benchmark(&amp;pipeline, &amp;<a class="code hl_variable" href="ipi-onprem-getting-started_8rs.html#a7707ba8c1851ca9fb8ad30d7096bfdb0">ips</a>, 1, options.iterations);</div>
+<div class="c-code__line">    let <a class="code hl_variable" href="dd-cloud-getting-started_8rs.html#a0f751db03e526b165039876c46a8930e">_</a> = benchmark(&amp;<a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>, &amp;<a class="code hl_variable" href="ipi-onprem-getting-started_8rs.html#a7707ba8c1851ca9fb8ad30d7096bfdb0">ips</a>, 1, options.iterations);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    writeln!(out, <span class="c-code__stringliteral">&quot;Single-threaded pass ...&quot;</span>)?;</div>
-<div class="c-code__line">    let single = benchmark(&amp;pipeline, &amp;<a class="code hl_variable" href="ipi-onprem-getting-started_8rs.html#a7707ba8c1851ca9fb8ad30d7096bfdb0">ips</a>, 1, options.iterations);</div>
+<div class="c-code__line">    let single = benchmark(&amp;<a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>, &amp;<a class="code hl_variable" href="ipi-onprem-getting-started_8rs.html#a7707ba8c1851ca9fb8ad30d7096bfdb0">ips</a>, 1, options.iterations);</div>
 <div class="c-code__line">    report(out, <span class="c-code__stringliteral">&quot;Single-threaded&quot;</span>, &amp;single, 1)?;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    writeln!(out)?;</div>
@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ipi-onprem-per
 <div class="c-code__line">        <span class="c-code__stringliteral">&quot;Multi-threaded pass ({} threads) ...&quot;</span>,</div>
 <div class="c-code__line">        options.thread_count</div>
 <div class="c-code__line">    )?;</div>
-<div class="c-code__line">    let multi = benchmark(&amp;pipeline, &amp;<a class="code hl_variable" href="ipi-onprem-getting-started_8rs.html#a7707ba8c1851ca9fb8ad30d7096bfdb0">ips</a>, options.thread_count, options.iterations);</div>
+<div class="c-code__line">    let multi = benchmark(&amp;<a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>, &amp;<a class="code hl_variable" href="ipi-onprem-getting-started_8rs.html#a7707ba8c1851ca9fb8ad30d7096bfdb0">ips</a>, options.thread_count, options.iterations);</div>
 <div class="c-code__line">    report(out, <span class="c-code__stringliteral">&quot;Multi-threaded&quot;</span>, &amp;multi, options.thread_count)?;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment">// The nightly performance graphs read this file. The example writes it</span></div>

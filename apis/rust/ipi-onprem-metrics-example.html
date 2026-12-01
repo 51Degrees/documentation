@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ipi-onprem-met
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment">// The profile decides how much of the data file is held in memory, and so</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// how fast each lookup is, but not the answers. See DEFAULT_PROFILE.</span></div>
-<div class="c-code__line">    let pipeline: Arc&lt;Pipeline&gt; = IpIntelligencePipelineBuilder::on_premise(&amp;options.data_file)</div>
+<div class="c-code__line">    let <a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>: Arc&lt;Pipeline&gt; = IpIntelligencePipelineBuilder::on_premise(&amp;options.data_file)</div>
 <div class="c-code__line">        .performance_profile(options.profile)</div>
 <div class="c-code__line">        .properties(<a class="code hl_variable" href="ipi-onprem-compare_8rs.html#ac8726dbd9b190080d254c629c41a3c1c">REQUESTED_PROPERTIES</a>.iter().copied())</div>
 <div class="c-code__line">        .auto_update(<span class="c-code__keyword">false</span>)</div>
@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ipi-onprem-met
 <div class="c-code__line">    writeln!(out)?;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keywordflow">for</span> <a class="code hl_variable" href="ipi-cloud-metadata_8rs.html#a2471e68871ec580a162997ded52956ad">ip</a> in &amp;options.ips {</div>
-<div class="c-code__line">        <a class="code hl_function" href="ipi-onprem-metrics_8rs.html#ad0671e9435d52a2d2226f27ce214e3fd">report_lookup</a>(&amp;pipeline, <a class="code hl_variable" href="ipi-cloud-metadata_8rs.html#a2471e68871ec580a162997ded52956ad">ip</a>, &amp;<a class="code hl_variable" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5">available</a>, out)?;</div>
+<div class="c-code__line">        <a class="code hl_function" href="ipi-onprem-metrics_8rs.html#ad0671e9435d52a2d2226f27ce214e3fd">report_lookup</a>(&amp;<a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>, <a class="code hl_variable" href="ipi-cloud-metadata_8rs.html#a2471e68871ec580a162997ded52956ad">ip</a>, &amp;<a class="code hl_variable" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5">available</a>, out)?;</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keywordflow">if</span> options.profile == PerformanceProfile::LowMemory {</div>

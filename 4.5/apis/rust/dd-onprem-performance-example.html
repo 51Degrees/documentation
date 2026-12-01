@@ -67,17 +67,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dd-onprem-perf
 <div class="textblock"><p>On-premise performance-benchmark console example. See the descriptive block at the bottom of this file for the full write-up.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">pub fn <a class="code hl_function" href="dd-cloud-configurator_8rs.html#ac7e55d94d4b0d30224a9605be73e557f">run</a>(options: <a class="code hl_struct" href="struct_example_options.html">ExampleOptions</a>) -&gt; Result&lt;()&gt; {</div>
 <div class="c-code__line">    <span class="c-code__comment">// Load the User-Agents to benchmark against.</span></div>
-<div class="c-code__line">    let user_agents = load_user_agents(&amp;options.user_agents_file, options.max_user_agents)?;</div>
+<div class="c-code__line">    let user_agents = load_user_agents(&amp;options.evidence_file, options.max_user_agents)?;</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">if</span> user_agents.is_empty() {</div>
 <div class="c-code__line">        anyhow::bail!(</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;no User-Agents were loaded from &#39;{}&#39;&quot;</span>,</div>
-<div class="c-code__line">            options.user_agents_file.display()</div>
+<div class="c-code__line">            options.evidence_file.display()</div>
 <div class="c-code__line">        );</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">    println!(</div>
 <div class="c-code__line">        <span class="c-code__stringliteral">&quot;Loaded {} User-Agent(s) from &#39;{}&#39;.&quot;</span>,</div>
 <div class="c-code__line">        user_agents.len(),</div>
-<div class="c-code__line">        options.user_agents_file.display()</div>
+<div class="c-code__line">        options.evidence_file.display()</div>
 <div class="c-code__line">    );</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment">// Build the benchmark pipeline. Requesting a single property keeps detection</span></div>
@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dd-onprem-perf
 <div class="c-code__line">    <span class="c-code__comment">// The InMemory profile loads the whole data set into memory for the fastest</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// detections. See the performance options documentation at the bottom for the</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// trade-offs between the profiles.</span></div>
-<div class="c-code__line">    let pipeline = build_benchmark_pipeline(&amp;options.data_file, PerformanceProfile::InMemory)?;</div>
+<div class="c-code__line">    let <a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a> = build_benchmark_pipeline(&amp;options.data_file, PerformanceProfile::InMemory)?;</div>
 <div class="c-code__line">    device_detection_examples::print_data_file_warnings(</div>
 <div class="c-code__line">        &amp;options.data_file,</div>
 <div class="c-code__line">        PerformanceProfile::InMemory,</div>
@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dd-onprem-perf
 <div class="c-code__line">    <span class="c-code__comment">// A warm-up pass primes the data set and the caches so the first detections</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// do not skew the timed figures.</span></div>
 <div class="c-code__line">    println!(<span class="c-code__stringliteral">&quot;Warming up ...&quot;</span>);</div>
-<div class="c-code__line">    let <a class="code hl_variable" href="dd-cloud-getting-started_8rs.html#a0f751db03e526b165039876c46a8930e">_</a> = benchmark(&amp;pipeline, &amp;user_agents, options.thread_count, 1)?;</div>
+<div class="c-code__line">    let <a class="code hl_variable" href="dd-cloud-getting-started_8rs.html#a0f751db03e526b165039876c46a8930e">_</a> = benchmark(&amp;<a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>, &amp;user_agents, options.thread_count, 1)?;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    println!(</div>
 <div class="c-code__line">        <span class="c-code__stringliteral">&quot;Running {} pass(es) of {} detection(s) across {} thread(s) ...&quot;</span>,</div>
@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dd-onprem-perf
 <div class="c-code__line">        options.thread_count</div>
 <div class="c-code__line">    );</div>
 <div class="c-code__line">    let <a class="code hl_variable" href="fodid-web-creator-context_8rs.html#a71b4cb0e03b217e733bdef1a89459109">result</a> = benchmark(</div>
-<div class="c-code__line">        &amp;pipeline,</div>
+<div class="c-code__line">        &amp;<a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>,</div>
 <div class="c-code__line">        &amp;user_agents,</div>
 <div class="c-code__line">        options.thread_count,</div>
 <div class="c-code__line">        options.passes,</div>

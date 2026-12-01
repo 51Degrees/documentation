@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dd-onprem-gett
 <div class="c-code__line">    <span class="c-code__comment">// operation leave it on, which is the builder&#39;s default. Automatic</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// data-file updates are off too, so no licence key is needed; see the</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// update-data-file example for them.</span></div>
-<div class="c-code__line">    let pipeline = DeviceDetectionPipelineBuilder::on_premise(&amp;options.data_file)</div>
+<div class="c-code__line">    let <a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a> = DeviceDetectionPipelineBuilder::on_premise(&amp;options.data_file)</div>
 <div class="c-code__line">        <span class="c-code__comment">// The low-memory profile streams data from disk on demand. It is enough</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// for this example; see the performance example for the trade-offs.</span></div>
 <div class="c-code__line">        .performance_profile(options.profile)</div>
@@ -84,13 +84,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dd-onprem-gett
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment">// The properties the engine can return are those its data file carries.</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// The free Lite file does not carry the Enterprise properties.</span></div>
-<div class="c-code__line">    let <a class="code hl_variable" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5">available</a> = device_detection_examples::available_properties(&amp;pipeline);</div>
+<div class="c-code__line">    let <a class="code hl_variable" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5">available</a> = device_detection_examples::available_properties(&amp;<a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment">// One pipeline is built once and reused as a factory for many flow data</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// instances. In a real application it would be a long-lived singleton. Here</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// it processes a desktop and a mobile User-Agent in turn.</span></div>
 <div class="c-code__line">    <span class="c-code__keywordflow">for</span> (<a class="code hl_variable" href="ip-intelligence-examples_2src_2web__support_2mod_8rs.html#aff76208710c0eea5f0fc0aa60f296fcf">label</a>, pairs) in <a class="code hl_function" href="dd-onprem-getting-started_8rs.html#a5be50f5e0061e2790a9f84d347068831">representative_evidence</a>() {</div>
-<div class="c-code__line">        <a class="code hl_function" href="dd-cloud-getting-started_8rs.html#a418da7fcd46be2042e5e4a5ad92c2a99">analyse_evidence</a>(&amp;pipeline, <a class="code hl_variable" href="ip-intelligence-examples_2src_2web__support_2mod_8rs.html#aff76208710c0eea5f0fc0aa60f296fcf">label</a>, &amp;pairs, &amp;<a class="code hl_variable" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5">available</a>)?;</div>
+<div class="c-code__line">        <a class="code hl_function" href="dd-cloud-getting-started_8rs.html#a418da7fcd46be2042e5e4a5ad92c2a99">analyse_evidence</a>(&amp;<a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>, <a class="code hl_variable" href="ip-intelligence-examples_2src_2web__support_2mod_8rs.html#aff76208710c0eea5f0fc0aa60f296fcf">label</a>, &amp;pairs, &amp;<a class="code hl_variable" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5">available</a>)?;</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment">// Print the standard data-file warnings. The pipeline holds the engine, but</span></div>

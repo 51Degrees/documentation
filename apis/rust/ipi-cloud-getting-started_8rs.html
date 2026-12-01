@@ -78,7 +78,7 @@ Functions</h2></td></tr>
 <tr class="c-table__row memdesc:aba3f12f75d2aa525a41a3da34beb616b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The example logic: build a cloud IP-intelligence pipeline from a resource key, then analyse an IPv4 and an IPv6 address, printing the network and location properties for each.  <br /></td></tr>
 <tr class="c-table__row memitem:a29b89e87fbe7e61ad002a5a4ade448c6" id="r_a29b89e87fbe7e61ad002a5a4ade448c6"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a29b89e87fbe7e61ad002a5a4ade448c6">analyse_ip</a> (pipeline:&amp;Arc&lt; Pipeline &gt;, ip:&amp;str) -&gt; Result&lt;()&gt;</td></tr>
 <tr class="c-table__row memdesc:a29b89e87fbe7e61ad002a5a4ade448c6"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Process a single IP address and print the IP-intelligence results.  <br /></td></tr>
-<tr class="c-table__row memitem:a438cda7833e289627ebeb85cfdb89625" id="r_a438cda7833e289627ebeb85cfdb89625"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a438cda7833e289627ebeb85cfdb89625">print_string_property</a> (name:&amp;str, property:&amp;AspectPropertyValue&lt; String &gt;)</td></tr>
+<tr class="c-table__row memitem:a438cda7833e289627ebeb85cfdb89625" id="r_a438cda7833e289627ebeb85cfdb89625"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a438cda7833e289627ebeb85cfdb89625">print_string_property</a> (name:&amp;str, property:&amp;AspectPropertyValue&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;)</td></tr>
 <tr class="c-table__row memdesc:a438cda7833e289627ebeb85cfdb89625"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Print a plain string property, or its no-value message when absent.  <br /></td></tr>
 <tr class="c-table__row memitem:afafe96e6ef2ede235c95265480a2ae07" id="r_afafe96e6ef2ede235c95265480a2ae07"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#afafe96e6ef2ede235c95265480a2ae07">print_double_property</a> (name:&amp;str, property:&amp;AspectPropertyValue&lt; f32 &gt;)</td></tr>
 <tr class="c-table__row memdesc:afafe96e6ef2ede235c95265480a2ae07"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Print a plain floating-point property (latitude or longitude).  <br /></td></tr>
@@ -86,7 +86,7 @@ Functions</h2></td></tr>
 <tr class="c-table__row memdesc:abccb11be61bffc871a8ff958b89abc21"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Print a plain integer property (accuracy radius or time-zone offset).  <br /></td></tr>
 <tr class="c-table__row memitem:a0edae8bdf9851297f82fa0580c15060d" id="r_a0edae8bdf9851297f82fa0580c15060d"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a0edae8bdf9851297f82fa0580c15060d">print_bool_property</a> (name:&amp;str, property:&amp;AspectPropertyValue&lt; <a class="el" href="data__paths_8rs.html#ace367d07d2cbc650fd186739e5511adb">bool</a> &gt;)</td></tr>
 <tr class="c-table__row memdesc:a0edae8bdf9851297f82fa0580c15060d"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Print a plain boolean property (a network flag).  <br /></td></tr>
-<tr class="c-table__row memitem:a537b69dfb63389da33efc814fafc3acf" id="r_a537b69dfb63389da33efc814fafc3acf"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a537b69dfb63389da33efc814fafc3acf">print_weighted_property</a> (name:&amp;str, property:&amp;AspectPropertyValue&lt; Vec&lt; WeightedValue&lt; String &gt; &gt; &gt;)</td></tr>
+<tr class="c-table__row memitem:a537b69dfb63389da33efc814fafc3acf" id="r_a537b69dfb63389da33efc814fafc3acf"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a537b69dfb63389da33efc814fafc3acf">print_weighted_property</a> (name:&amp;str, property:&amp;AspectPropertyValue&lt; Vec&lt; WeightedValue&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt; &gt; &gt;)</td></tr>
 <tr class="c-table__row memdesc:a537b69dfb63389da33efc814fafc3acf"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Print a weighted property (the country-code distributions, <code><a class="el" href="ipi-onprem-getting-started_8rs.html#a7c00cae4aeb6106a3784bc0885e0507c">Mcc</a></code>) as a comma-separated list of <code><a class="el" href="ip-intelligence-examples_2src_2web__support_2mod_8rs.html#a451961dd347700d7bb5d36beec33eb80" title="The resolved value, or the no-value message.">value</a> (weight)</code> candidates ordered most probable first, or its no-value message when absent.  <br /></td></tr>
 <tr class="c-table__row memitem:a685047298dbf9911e9f06a366e9b1bb4" id="r_a685047298dbf9911e9f06a366e9b1bb4"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a685047298dbf9911e9f06a366e9b1bb4">main</a> () -&gt; Result&lt;()&gt;</td></tr>
 <tr class="c-table__row memdesc:a685047298dbf9911e9f06a366e9b1bb4"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Read the resource key and optional endpoint from the environment (or the first command-line argument) and run the example.  <br /></td></tr>
@@ -255,7 +255,7 @@ Variables</h2></td></tr>
         <tr class="c-table__row">
           <td class="c-table__cell"></td>
           <td></td>
-          <td class="c-table__cell">property:&amp;AspectPropertyValue&lt; String &gt;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>&#160;)</td>
+          <td class="c-table__cell">property:&amp;AspectPropertyValue&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>&#160;)</td>
         </tr>
           </table>
         </div>
@@ -282,7 +282,7 @@ Variables</h2></td></tr>
         <tr class="c-table__row">
           <td class="c-table__cell"></td>
           <td></td>
-          <td class="c-table__cell">property:&amp;AspectPropertyValue&lt; Vec&lt; WeightedValue&lt; String &gt; &gt; &gt;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>&#160;)</td>
+          <td class="c-table__cell">property:&amp;AspectPropertyValue&lt; Vec&lt; WeightedValue&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt; &gt; &gt;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>&#160;)</td>
         </tr>
           </table>
         </div>

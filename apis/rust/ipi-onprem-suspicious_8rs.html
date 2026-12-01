@@ -77,20 +77,20 @@ Classes</h2></td></tr>
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-func-members" class="g-docs__section-heading"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="c-table__row memitem:a6f46caea8ef2116e6868901462d62778" id="r_a6f46caea8ef2116e6868901462d62778"><td class="c-table__cell">pub&#160;struct&#160;<a class="el" href="struct_example_options.html">ExampleOptions</a>&#160;</td><td class="c-table__cell"><a class="el" href="#a6f46caea8ef2116e6868901462d62778">from_env</a> () -&gt; Option&lt; Self &gt;</td></tr>
-<tr class="c-table__row memdesc:a6f46caea8ef2116e6868901462d62778"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Default options, reading the Enterprise file when its share is reachable and otherwise the free Lite file.  <br /></td></tr>
+<tr class="c-table__row memdesc:a6f46caea8ef2116e6868901462d62778"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Default options, reading the file <code>_51DEGREES_IPI_PATH</code> names when it is set and otherwise the free Lite file.  <br /></td></tr>
 <tr class="c-table__row memitem:a8ec87ce59a7730398990e6de32fb8cb4" id="r_a8ec87ce59a7730398990e6de32fb8cb4"><td class="c-table__cell">pub&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#a8ec87ce59a7730398990e6de32fb8cb4">for_tier</a> (<a class="el" href="data__paths_8rs.html#a29e87adf1760ab44a6a8d86c736658f8">tier:examples_shared::IpiTier</a>) -&gt; Option&lt; Self &gt;</td></tr>
 <tr class="c-table__row memdesc:a8ec87ce59a7730398990e6de32fb8cb4"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="struct_options.html" title="Options that drive [run].">Options</a> pinned to a specific data-file tier.  <br /></td></tr>
 <tr class="c-table__row memitem:ac10497ea1a8e7d45645db7ecb88335c8" id="r_ac10497ea1a8e7d45645db7ecb88335c8"><td class="c-table__cell">struct&#160;<a class="el" href="struct_suspicious_inputs.html">SuspiciousInputs</a>&#160;</td><td class="c-table__cell"><a class="el" href="#ac10497ea1a8e7d45645db7ecb88335c8">run</a> (options:&amp;ExampleOptions, out:&amp;<a class="el" href="star__sign_8rs.html#a4dfb142d47a422e580aa3795ccce5db6">mut</a> dyn Write) -&gt; anyhow::Result&lt;()&gt;</td></tr>
 <tr class="c-table__row memdesc:ac10497ea1a8e7d45645db7ecb88335c8"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Run the suspicious example against the supplied options, writing all output to <code>out</code>.  <br /></td></tr>
-<tr class="c-table__row memitem:af2dc442a56306865d4801d8b7833e23b" id="r_af2dc442a56306865d4801d8b7833e23b"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#af2dc442a56306865d4801d8b7833e23b">assess_ip</a> (pipeline:&amp;Arc&lt; Pipeline &gt;, ip:&amp;str, available:&amp;[String], out:&amp;<a class="el" href="star__sign_8rs.html#a4dfb142d47a422e580aa3795ccce5db6">mut</a> dyn Write,) -&gt; anyhow::Result&lt;()&gt;</td></tr>
+<tr class="c-table__row memitem:af2dc442a56306865d4801d8b7833e23b" id="r_af2dc442a56306865d4801d8b7833e23b"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#af2dc442a56306865d4801d8b7833e23b">assess_ip</a> (pipeline:&amp;Arc&lt; Pipeline &gt;, ip:&amp;str, available:&amp;[<a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>], out:&amp;<a class="el" href="star__sign_8rs.html#a4dfb142d47a422e580aa3795ccce5db6">mut</a> dyn Write,) -&gt; anyhow::Result&lt;()&gt;</td></tr>
 <tr class="c-table__row memdesc:af2dc442a56306865d4801d8b7833e23b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Assess one IP address and print the contributing values plus the verdict.  <br /></td></tr>
-<tr class="c-table__row memitem:a4180682d09b5e37276a55a5121cea614" id="r_a4180682d09b5e37276a55a5121cea614"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a4180682d09b5e37276a55a5121cea614">shown</a> (name:&amp;str, value:String, available:&amp;[String]) -&gt; String</td></tr>
+<tr class="c-table__row memitem:a4180682d09b5e37276a55a5121cea614" id="r_a4180682d09b5e37276a55a5121cea614"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a4180682d09b5e37276a55a5121cea614">shown</a> (name:&amp;str, value:String, available:&amp;[<a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>]) -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a></td></tr>
 <tr class="c-table__row memdesc:a4180682d09b5e37276a55a5121cea614"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The text for a property's line, being <code><a class="el" href="ip-intelligence-examples_2src_2web__support_2mod_8rs.html#a451961dd347700d7bb5d36beec33eb80" title="The resolved value, or the no-value message.">value</a></code> when the data file carries the property, otherwise why there is none.  <br /></td></tr>
-<tr class="c-table__row memitem:acfe09709081f4d740983d4948a96f7da" id="r_acfe09709081f4d740983d4948a96f7da"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#acfe09709081f4d740983d4948a96f7da">plain_string</a> (ip_data:&amp;IpIntelligenceDataBase, name:&amp;str) -&gt; String</td></tr>
+<tr class="c-table__row memitem:acfe09709081f4d740983d4948a96f7da" id="r_acfe09709081f4d740983d4948a96f7da"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#acfe09709081f4d740983d4948a96f7da">plain_string</a> (ip_data:&amp;IpIntelligenceDataBase, name:&amp;str) -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a></td></tr>
 <tr class="c-table__row memdesc:acfe09709081f4d740983d4948a96f7da"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Read a plain string property, or <code>(no <a class="el" href="ip-intelligence-examples_2src_2web__support_2mod_8rs.html#a451961dd347700d7bb5d36beec33eb80" title="The resolved value, or the no-value message.">value</a>)</code> when it has none.  <br /></td></tr>
 <tr class="c-table__row memitem:a75bc210badf8344444c862160f5ff3aa" id="r_a75bc210badf8344444c862160f5ff3aa"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a75bc210badf8344444c862160f5ff3aa">is_suspicious</a> (inputs:&amp;SuspiciousInputs) -&gt; <a class="el" href="data__paths_8rs.html#ace367d07d2cbc650fd186739e5511adb">bool</a></td></tr>
 <tr class="c-table__row memdesc:a75bc210badf8344444c862160f5ff3aa"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The three-branch heuristic for deciding whether an IP looks suspicious.  <br /></td></tr>
-<tr class="c-table__row memitem:ab4f8aba90e17ec049d3efb4513510721" id="r_ab4f8aba90e17ec049d3efb4513510721"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#ab4f8aba90e17ec049d3efb4513510721">top_string</a> (ip_data:&amp;IpIntelligenceDataBase, name:&amp;str) -&gt; Option&lt; String &gt;</td></tr>
+<tr class="c-table__row memitem:ab4f8aba90e17ec049d3efb4513510721" id="r_ab4f8aba90e17ec049d3efb4513510721"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#ab4f8aba90e17ec049d3efb4513510721">top_string</a> (ip_data:&amp;IpIntelligenceDataBase, name:&amp;str) -&gt; Option&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td></tr>
 <tr class="c-table__row memdesc:ab4f8aba90e17ec049d3efb4513510721"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Read a property as text, being its plain string value, or otherwise the most probable candidate of a weighted list.  <br /></td></tr>
 <tr class="c-table__row memitem:a071371602e6e27c3693b993375af8d0f" id="r_a071371602e6e27c3693b993375af8d0f"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a071371602e6e27c3693b993375af8d0f">top_integer</a> (ip_data:&amp;IpIntelligenceDataBase, name:&amp;str) -&gt; i64</td></tr>
 <tr class="c-table__row memdesc:a071371602e6e27c3693b993375af8d0f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Read a property as an integer, being its plain integer value, or otherwise [<code><a class="el" href="#ab4f8aba90e17ec049d3efb4513510721" title="Read a property as text, being its plain string value, or otherwise the most probable candidate of a ...">top_string</a></code>] parsed to an <code>i64</code>, tolerating a trailing fractional part.  <br /></td></tr>
@@ -230,7 +230,7 @@ Variables</h2></td></tr>
       </div>
 </div><div class="c-member__body">
 
-<p>Default options, reading the Enterprise file when its share is reachable and otherwise the free Lite file. </p>
+<p>Default options, reading the file <code>_51DEGREES_IPI_PATH</code> names when it is set and otherwise the free Lite file. </p>
 <p>The diversity and behavioral properties are only present in an Enterprise file, so the judgement is made only when an Enterprise file is resolved. </p>
 
 </div>
@@ -346,7 +346,7 @@ Variables</h2></td></tr>
         <tr class="c-table__row">
           <td class="c-table__cell"></td>
           <td></td>
-          <td class="c-table__cell">name:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span>&#160;) -&gt; String</td>
+          <td class="c-table__cell">name:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span>&#160;) -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a></td>
         </tr>
           </table>
         </div>
@@ -406,7 +406,7 @@ Variables</h2></td></tr>
         <tr class="c-table__row">
           <td class="c-table__cell"></td>
           <td></td>
-          <td class="c-table__cell">available:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>[String]&#160;) -&gt; String</td>
+          <td class="c-table__cell">available:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>[String]&#160;) -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a></td>
         </tr>
           </table>
         </div>
@@ -536,7 +536,7 @@ Variables</h2></td></tr>
         <tr class="c-table__row">
           <td class="c-table__cell"></td>
           <td></td>
-          <td class="c-table__cell">name:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span>&#160;) -&gt; Option&lt; String &gt;</td>
+          <td class="c-table__cell">name:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span>&#160;) -&gt; Option&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td>
         </tr>
           </table>
         </div>

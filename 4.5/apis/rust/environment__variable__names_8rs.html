@@ -65,59 +65,141 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('environment__v
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
 <table class="c-table c-table--directory">
+<tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-nested-classes" class="g-docs__section-heading"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="c-table__row memitem:Listed" id="r_Listed"><td class="c-table__cell">struct &#160;</td><td class="c-table__cell"><a class="el" href="struct_listed.html">Listed</a></td></tr>
+<tr class="c-table__row memdesc:"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The names the repository's list holds, read from the first cell of each table row.  <a href="struct_listed.html#details">More...</a><br /></td></tr>
+</table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-func-members" class="g-docs__section-heading"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="c-table__row memitem:a28cb113f89e86e51d4f3c135dc6ce365" id="r_a28cb113f89e86e51d4f3c135dc6ce365"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a28cb113f89e86e51d4f3c135dc6ce365">still_read</a> (relative:&amp;str, name:&amp;str) -&gt; <a class="el" href="data__paths_8rs.html#ace367d07d2cbc650fd186739e5511adb">bool</a></td></tr>
-<tr class="c-table__row memdesc:a28cb113f89e86e51d4f3c135dc6ce365"><td class="c-table__cell">&#160;</td><td class="c-table__cell">True when <code>name</code> is a deprecated name that the file at <code>relative</code> may hold, because the code there still reads it.  <br /></td></tr>
 <tr class="c-table__row memitem:a494fe9ff773fa49e005aad0e40680f83" id="r_a494fe9ff773fa49e005aad0e40680f83"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a494fe9ff773fa49e005aad0e40680f83">repository_root</a> () -&gt; <a class="el" href="ipi-web-getting-started-onprem_8rs.html#a36282740ed407fcac2ef7800fa2fbaf2">PathBuf</a></td></tr>
 <tr class="c-table__row memdesc:a494fe9ff773fa49e005aad0e40680f83"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The repository root, two levels above this crate.  <br /></td></tr>
-<tr class="c-table__row memitem:add0825e47dcfccef808e3729eecfd1ad" id="r_add0825e47dcfccef808e3729eecfd1ad"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#add0825e47dcfccef808e3729eecfd1ad">tracked_files</a> (root:&amp;Path) -&gt; Vec&lt; String &gt;</td></tr>
+<tr class="c-table__row memitem:add0825e47dcfccef808e3729eecfd1ad" id="r_add0825e47dcfccef808e3729eecfd1ad"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#add0825e47dcfccef808e3729eecfd1ad">tracked_files</a> (root:&amp;Path) -&gt; Vec&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td></tr>
 <tr class="c-table__row memdesc:add0825e47dcfccef808e3729eecfd1ad"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The files git tracks, as paths relative to <code>root</code>.  <br /></td></tr>
-<tr class="c-table__row memitem:a85eb9fc1fc104cfcdb324ae23266eab7" id="r_a85eb9fc1fc104cfcdb324ae23266eab7"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a85eb9fc1fc104cfcdb324ae23266eab7">is_name_byte</a> (byte:u8) -&gt; <a class="el" href="data__paths_8rs.html#ace367d07d2cbc650fd186739e5511adb">bool</a></td></tr>
+<tr class="c-table__row memitem:aa4cd7c9e53816f9fed1176021b9132e6" id="r_aa4cd7c9e53816f9fed1176021b9132e6"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#aa4cd7c9e53816f9fed1176021b9132e6">tracked_file_contents</a> (root:&amp;Path) -&gt; Vec&lt;(<a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>, Vec&lt; u8 &gt;)&gt;</td></tr>
+<tr class="c-table__row memdesc:aa4cd7c9e53816f9fed1176021b9132e6"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Each tracked file that is a file here, with its bytes.  <br /></td></tr>
+<tr class="c-table__row memitem:a85eb9fc1fc104cfcdb324ae23266eab7" id="r_a85eb9fc1fc104cfcdb324ae23266eab7"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a85eb9fc1fc104cfcdb324ae23266eab7">is_name_byte</a> (byte:u8) -&gt; <a class="el" href="#abe5109fb7f757d11e2ecc92ff90dbe9f">bool</a></td></tr>
 <tr class="c-table__row memdesc:a85eb9fc1fc104cfcdb324ae23266eab7"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A byte that can be part of an environment variable name.  <br /></td></tr>
-<tr class="c-table__row memitem:a4581d7e329d8ad9bda11fec11d4f7d1e" id="r_a4581d7e329d8ad9bda11fec11d4f7d1e"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a4581d7e329d8ad9bda11fec11d4f7d1e">digit_initial_names</a> (line:&amp;[u8]) -&gt; Vec&lt; String &gt;</td></tr>
+<tr class="c-table__row memitem:a216b0cd95ac3eb3dbd0044b865e7bb27" id="r_a216b0cd95ac3eb3dbd0044b865e7bb27"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a216b0cd95ac3eb3dbd0044b865e7bb27">name_at</a> (line:&amp;[u8], at:usize) -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a></td></tr>
+<tr class="c-table__row memdesc:a216b0cd95ac3eb3dbd0044b865e7bb27"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The name that starts at <code>at</code>, which runs to the first byte that cannot be part of one.  <br /></td></tr>
+<tr class="c-table__row memitem:a4581d7e329d8ad9bda11fec11d4f7d1e" id="r_a4581d7e329d8ad9bda11fec11d4f7d1e"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a4581d7e329d8ad9bda11fec11d4f7d1e">digit_initial_names</a> (line:&amp;[u8]) -&gt; Vec&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td></tr>
 <tr class="c-table__row memdesc:a4581d7e329d8ad9bda11fec11d4f7d1e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Each name in <code>line</code> that starts with [<code><a class="el" href="#a3072620afda9851aa4ab33cbbd56f66b" title="The start of a name that a shell cannot set, split so this file does not match itself.">DIGIT_INITIAL</a></code>] and is not the end of a longer name, such as one with a leading underscore.  <br /></td></tr>
-<tr class="c-table__row memitem:a22483815b91ac3a7d23ea09a8c1e4c0c" id="r_a22483815b91ac3a7d23ea09a8c1e4c0c"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a22483815b91ac3a7d23ea09a8c1e4c0c">is_workflow</a> (relative:&amp;str) -&gt; <a class="el" href="data__paths_8rs.html#ace367d07d2cbc650fd186739e5511adb">bool</a></td></tr>
+<tr class="c-table__row memitem:a22483815b91ac3a7d23ea09a8c1e4c0c" id="r_a22483815b91ac3a7d23ea09a8c1e4c0c"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a22483815b91ac3a7d23ea09a8c1e4c0c">is_workflow</a> (relative:&amp;str) -&gt; <a class="el" href="#abe5109fb7f757d11e2ecc92ff90dbe9f">bool</a></td></tr>
 <tr class="c-table__row memdesc:a22483815b91ac3a7d23ea09a8c1e4c0c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">True for a file in which every name is an environment variable's, being a workflow, whose <code>env</code> keys are names.  <br /></td></tr>
-<tr class="c-table__row memitem:aa8d9b835bc60a380c4936782a8b8899e" id="r_aa8d9b835bc60a380c4936782a8b8899e"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#aa8d9b835bc60a380c4936782a8b8899e">spelled_out_names</a> (line:&amp;[u8], workflow:bool) -&gt; Vec&lt; String &gt;</td></tr>
-<tr class="c-table__row memdesc:aa8d9b835bc60a380c4936782a8b8899e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Each name in <code>line</code> that starts with [<code><a class="el" href="#a7f16c6682ac0b3e1c3bda53565a31d44" title="The start of a name with the number spelled out in words, split so this file does not match itself.">SPELLED_OUT</a></code>], is not the end of a longer name or one of [<code><a class="el" href="#ac36740d2a5232ebcf900283bbfc15535" title="The start of the C library&#39;s own names, such as the definitions it is compiled with,...">C_LIBRARY</a></code>]'s, and is written where an environment variable is named.  <br /></td></tr>
-<tr class="c-table__row memitem:ac2abf46e408619e6b72c4df8bc233ab5" id="r_ac2abf46e408619e6b72c4df8bc233ab5"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#ac2abf46e408619e6b72c4df8bc233ab5">the_spelled_out_matcher_finds_only_environment_variable_names</a> ()</td></tr>
-<tr class="c-table__row memitem:a8670fb91cc1a1f455ccd597ad554b4a0" id="r_a8670fb91cc1a1f455ccd597ad554b4a0"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a8670fb91cc1a1f455ccd597ad554b4a0">no_file_names_a_variable_with_the_number_spelled_out</a> ()</td></tr>
-<tr class="c-table__row memitem:a63e504ff26b2533b2b97c78383c2f91d" id="r_a63e504ff26b2533b2b97c78383c2f91d"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a63e504ff26b2533b2b97c78383c2f91d">the_name_matcher_finds_only_names_that_start_with_the_digit</a> ()</td></tr>
-<tr class="c-table__row memitem:a477bd54aa0f2a2d05f3edf05e13b1a6c" id="r_a477bd54aa0f2a2d05f3edf05e13b1a6c"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a477bd54aa0f2a2d05f3edf05e13b1a6c">a_deprecated_name_is_allowed_only_where_it_is_still_read</a> ()</td></tr>
-<tr class="c-table__row memitem:aa948cdd43bb4d8e833b1c093017d1d20" id="r_aa948cdd43bb4d8e833b1c093017d1d20"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#aa948cdd43bb4d8e833b1c093017d1d20">no_file_names_a_variable_that_starts_with_a_digit</a> ()</td></tr>
+<tr class="c-table__row memitem:aaa0f7bc5672c85a6a38d7e7661090de8" id="r_aaa0f7bc5672c85a6a38d7e7661090de8"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#aaa0f7bc5672c85a6a38d7e7661090de8">is_test</a> (relative:&amp;str) -&gt; <a class="el" href="#abe5109fb7f757d11e2ecc92ff90dbe9f">bool</a></td></tr>
+<tr class="c-table__row memdesc:aaa0f7bc5672c85a6a38d7e7661090de8"><td class="c-table__cell">&#160;</td><td class="c-table__cell">True when <code>relative</code> is a test file of an example crate, which the examples workflow runs with the names only CI uses.  <br /></td></tr>
+<tr class="c-table__row memitem:aa8d9b835bc60a380c4936782a8b8899e" id="r_aa8d9b835bc60a380c4936782a8b8899e"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#aa8d9b835bc60a380c4936782a8b8899e">spelled_out_names</a> (line:&amp;[u8], workflow:bool) -&gt; Vec&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td></tr>
+<tr class="c-table__row memdesc:aa8d9b835bc60a380c4936782a8b8899e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Each name in <code>line</code> that starts with [<code><a class="el" href="#a9ac7ba2d0ce75fa5582f3b944ce3ade1" title="The start of a name with the number spelled out in words, split so this file does not match itself.">SPELLED_OUT</a></code>], is not the end of a longer name or one of [<code><a class="el" href="#ac36740d2a5232ebcf900283bbfc15535" title="The start of the C library&#39;s own names, such as the definitions it is compiled with,...">C_LIBRARY</a></code>]'s, and is written where an environment variable is named.  <br /></td></tr>
+<tr class="c-table__row memitem:a7b884ef82dc0ff4547ada6aa2e2a3745" id="r_a7b884ef82dc0ff4547ada6aa2e2a3745"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a7b884ef82dc0ff4547ada6aa2e2a3745">our_names</a> (line:&amp;[u8]) -&gt; Vec&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td></tr>
+<tr class="c-table__row memdesc:a7b884ef82dc0ff4547ada6aa2e2a3745"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Each 51Degrees name in <code>line</code>, being [<code><a class="el" href="#aadbd83513c8c092b4364c1a0c1e1f0d6" title="The start of every name 51Degrees defines.">OURS</a></code>] and at least one more name byte, that is not the end of a longer name.  <br /></td></tr>
+<tr class="c-table__row memitem:a16243e417eb97f93eb56d60f9642c26a" id="r_a16243e417eb97f93eb56d60f9642c26a"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a16243e417eb97f93eb56d60f9642c26a">rust_names_read</a> (line:&amp;str) -&gt; Vec&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td></tr>
+<tr class="c-table__row memdesc:a16243e417eb97f93eb56d60f9642c26a"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The names <code>line</code> of a Rust file reads or sets: the string literal after one of [<code><a class="el" href="#a8419e55928549503da632cd0d43ba26e" title="The text straight before a name that Rust code reads or sets, where the name is a string literal that...">RUST_BEFORE_LITERAL</a></code>], the name after one of [<code><a class="el" href="#a2b019c88a46d852b1d2eb9fc31a9fa6e" title="The text straight before a name a build script sets or watches.">BUILD_SCRIPT_BEFORE</a></code>], and the string a constant whose own name says it holds an environment variable's name is given.  <br /></td></tr>
+<tr class="c-table__row memitem:af08cc3a45e96b6cf004101fc0a6eeaf9" id="r_af08cc3a45e96b6cf004101fc0a6eeaf9"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#af08cc3a45e96b6cf004101fc0a6eeaf9">script_names_read</a> (line:&amp;str) -&gt; Vec&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td></tr>
+<tr class="c-table__row memdesc:af08cc3a45e96b6cf004101fc0a6eeaf9"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The names <code>line</code> of a script, a workflow or a document reads: the name after one of [<code><a class="el" href="#aee5e38c83d31f1ccc43f893e849e78bb" title="The text straight before a name that PowerShell or a workflow expression reads, whatever the case of ...">SCRIPT_BEFORE</a></code>], where that is not the end of a longer word.  <br /></td></tr>
+<tr class="c-table__row memitem:ae1e765e77f273153b8e733846cf483d4" id="r_ae1e765e77f273153b8e733846cf483d4"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#ae1e765e77f273153b8e733846cf483d4">workflow_key</a> (line:&amp;str) -&gt; Option&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td></tr>
+<tr class="c-table__row memdesc:ae1e765e77f273153b8e733846cf483d4"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The name a workflow line sets as the key of an <code>env</code> block, which is written in capitals where an input or a step's own key is not.  <br /></td></tr>
+<tr class="c-table__row memitem:afb9cf9575921d8a59fe9d91799bfad64" id="r_afb9cf9575921d8a59fe9d91799bfad64"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#afb9cf9575921d8a59fe9d91799bfad64">workflow_written</a> (line:&amp;str) -&gt; Option&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td></tr>
+<tr class="c-table__row memdesc:afb9cf9575921d8a59fe9d91799bfad64"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The name a workflow line writes for the steps after it, as in <code>echo "NAME=<a class="el" href="ip-intelligence-examples_2src_2web__support_2mod_8rs.html#a451961dd347700d7bb5d36beec33eb80" title="The resolved value, or the no-value message.">value</a>" &gt;&gt; "$GITHUB_ENV"</code>.  <br /></td></tr>
+<tr class="c-table__row memitem:a508b503f8c76487863d4b10648c62382" id="r_a508b503f8c76487863d4b10648c62382"><td class="c-table__cell">struct&#160;<a class="el" href="struct_listed.html">Listed</a>&#160;</td><td class="c-table__cell"><a class="el" href="#a508b503f8c76487863d4b10648c62382">read</a> (text:&amp;str) -&gt; Self</td></tr>
+<tr class="c-table__row memitem:a34e7a75f0315f50d2f5a8cc63c9cf242" id="r_a34e7a75f0315f50d2f5a8cc63c9cf242"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a34e7a75f0315f50d2f5a8cc63c9cf242">a_workflow_reads_the_resource_keys_from_the_secrets</a> ()</td></tr>
+<tr class="c-table__row memitem:ad747fcd8725a424a3feefa2d499ef4e7" id="r_ad747fcd8725a424a3feefa2d499ef4e7"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#ad747fcd8725a424a3feefa2d499ef4e7">a_workflow_reads_only_the_listed_names_from_the_variables</a> ()</td></tr>
+<tr class="c-table__row memitem:a96ad5fa302e120bae3efc600646c6bfd" id="r_a96ad5fa302e120bae3efc600646c6bfd"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a96ad5fa302e120bae3efc600646c6bfd">indent</a> (line:&amp;str) -&gt; <a class="el" href="hardware__lookup_8rs.html#a6beac28897d393ff5130c8bb86349811">usize</a></td></tr>
+<tr class="c-table__row memdesc:a96ad5fa302e120bae3efc600646c6bfd"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The number of spaces <code>line</code> starts with.  <br /></td></tr>
+<tr class="c-table__row memitem:a8496aa46137b2fb6bebe69a4efa8537c" id="r_a8496aa46137b2fb6bebe69a4efa8537c"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a8496aa46137b2fb6bebe69a4efa8537c">is_filler</a> (line:&amp;str) -&gt; <a class="el" href="#abe5109fb7f757d11e2ecc92ff90dbe9f">bool</a></td></tr>
+<tr class="c-table__row memdesc:a8496aa46137b2fb6bebe69a4efa8537c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">True for a line that belongs to whatever block is around it, being empty or a comment.  <br /></td></tr>
+<tr class="c-table__row memitem:afece43857aa410a97bc8cce233f35ddb" id="r_afece43857aa410a97bc8cce233f35ddb"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#afece43857aa410a97bc8cce233f35ddb">block_around</a> (lines:&amp;[&amp;<a class="el" href="dd-cloud-configurator_8rs.html#af99483e1224efe9ddfe4c99d7caa54ac">str</a>], at:usize, least:usize) -&gt; Vec&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td></tr>
+<tr class="c-table__row memdesc:afece43857aa410a97bc8cce233f35ddb"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The lines around line <code>at</code> that are indented by <code>least</code> or more, which are the lines of the job or the step <code>at</code> is in.  <br /></td></tr>
+<tr class="c-table__row memitem:a4cea612509c6834d89acb6421bdf563a" id="r_a4cea612509c6834d89acb6421bdf563a"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a4cea612509c6834d89acb6421bdf563a">shared_call_faults</a> (text:&amp;str) -&gt; Vec&lt;(<a class="el" href="hardware__lookup_8rs.html#a6beac28897d393ff5130c8bb86349811">usize</a>, &amp;'static str)&gt;</td></tr>
+<tr class="c-table__row memdesc:a4cea612509c6834d89acb6421bdf563a"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Each place where the workflow <code>text</code> hands a secret to a shared workflow or a shared step in a way other than the one way, as the number of the line that calls it and what is wrong.  <br /></td></tr>
+<tr class="c-table__row memitem:a2f1e6f25c7618a09b159be02aebb4b53" id="r_a2f1e6f25c7618a09b159be02aebb4b53"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a2f1e6f25c7618a09b159be02aebb4b53">the_shared_call_matcher_finds_each_other_way_of_passing_a_secret</a> ()</td></tr>
+<tr class="c-table__row memitem:a3b224a00c004c6c73acff924f9f5e44e" id="r_a3b224a00c004c6c73acff924f9f5e44e"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a3b224a00c004c6c73acff924f9f5e44e">every_shared_workflow_inherits_its_secrets</a> ()</td></tr>
+<tr class="c-table__row memitem:a4587e943f9a0e7ba69220075e6200f23" id="r_a4587e943f9a0e7ba69220075e6200f23"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a4587e943f9a0e7ba69220075e6200f23">is_data_source</a> (asset:&amp;str) -&gt; <a class="el" href="#abe5109fb7f757d11e2ecc92ff90dbe9f">bool</a></td></tr>
+<tr class="c-table__row memdesc:a4587e943f9a0e7ba69220075e6200f23"><td class="c-table__cell">&#160;</td><td class="c-table__cell">True for an asset that names a bulk data source, being lower case letters, digits, and hyphens before <code>.<a class="el" href="dd-cloud-options-file_8rs.html#a9ff443a58ba578c5fe35d5125a69481a">json</a></code>, with no hyphen first.  <br /></td></tr>
+<tr class="c-table__row memitem:ac33f0889e42071836c913a0c52359e6b" id="r_ac33f0889e42071836c913a0c52359e6b"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#ac33f0889e42071836c913a0c52359e6b">needs_license</a> (asset:&amp;str) -&gt; <a class="el" href="#abe5109fb7f757d11e2ecc92ff90dbe9f">bool</a></td></tr>
+<tr class="c-table__row memdesc:ac33f0889e42071836c913a0c52359e6b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">True for an asset the shared fetch step downloads with the license key.  <br /></td></tr>
+<tr class="c-table__row memitem:aebe8974cf338496dc033a9a0d0d96d4f" id="r_aebe8974cf338496dc033a9a0d0d96d4f"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#aebe8974cf338496dc033a9a0d0d96d4f">without_comment</a> (line:&amp;str) -&gt; &amp;str</td></tr>
+<tr class="c-table__row memdesc:aebe8974cf338496dc033a9a0d0d96d4f"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><code>line</code> without a comment that follows white space.  <br /></td></tr>
+<tr class="c-table__row memitem:ab93b22aaf1befc47530dd389257cc9a5" id="r_ab93b22aaf1befc47530dd389257cc9a5"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#ab93b22aaf1befc47530dd389257cc9a5">unquote</a> (value:&amp;str) -&gt; &amp;str</td></tr>
+<tr class="c-table__row memdesc:ab93b22aaf1befc47530dd389257cc9a5"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><code><a class="el" href="ip-intelligence-examples_2src_2web__support_2mod_8rs.html#a451961dd347700d7bb5d36beec33eb80" title="The resolved value, or the no-value message.">value</a></code> without white space and the quotes around it.  <br /></td></tr>
+<tr class="c-table__row memitem:a3884e3a0fe1ca0a6524492adbe3ecd97" id="r_a3884e3a0fe1ca0a6524492adbe3ecd97"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a3884e3a0fe1ca0a6524492adbe3ecd97">key_and_value</a> (text:&amp;str) -&gt;(&amp;str, &amp;str)</td></tr>
+<tr class="c-table__row memdesc:a3884e3a0fe1ca0a6524492adbe3ecd97"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The key and the value of <code>text</code>, as <code>key: <a class="el" href="ip-intelligence-examples_2src_2web__support_2mod_8rs.html#a451961dd347700d7bb5d36beec33eb80" title="The resolved value, or the no-value message.">value</a></code>.  <br /></td></tr>
+<tr class="c-table__row memitem:aa262627bae0aa393d19a31a1d634fa58" id="r_aa262627bae0aa393d19a31a1d634fa58"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#aa262627bae0aa393d19a31a1d634fa58">step_inputs</a> (block:&amp;[<a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>], least:usize) -&gt; Vec&lt;(<a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>, Vec&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;)&gt;</td></tr>
+<tr class="c-table__row memdesc:aa262627bae0aa393d19a31a1d634fa58"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The inputs a step is given under <code>with:</code>, each with its values, from the step's lines as [<code><a class="el" href="#afece43857aa410a97bc8cce233f35ddb" title="The lines around line at that are indented by least or more, which are the lines of the job or the st...">block_around</a></code>] gives them, with its keys indented by.  <br /></td></tr>
+<tr class="c-table__row memitem:acf384f0b2e1912511228254bdac7937e" id="r_acf384f0b2e1912511228254bdac7937e"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#acf384f0b2e1912511228254bdac7937e">input_values&lt; 'a &gt;</a> (inputs:&amp;'a[(<a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>, Vec&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;)], name:&amp;str) -&gt; Vec&lt;&amp;'a str &gt;</td></tr>
+<tr class="c-table__row memdesc:acf384f0b2e1912511228254bdac7937e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The values of the input <code>name</code> among <code>inputs</code>.  <br /></td></tr>
+<tr class="c-table__row memitem:a7c7f3f1482ac52cf5df5a88af7ca8f8e" id="r_a7c7f3f1482ac52cf5df5a88af7ca8f8e"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a7c7f3f1482ac52cf5df5a88af7ca8f8e">path_covers</a> (path:&amp;str, asset:&amp;str) -&gt; <a class="el" href="#abe5109fb7f757d11e2ecc92ff90dbe9f">bool</a></td></tr>
+<tr class="c-table__row memdesc:a7c7f3f1482ac52cf5df5a88af7ca8f8e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">True when the <code>path</code> value <code>path</code> covers <code>asset</code>, which the shared fetch step writes to the <code>assets</code> folder in the workspace. A path that starts with <code>!</code> leaves files out, so it covers nothing.  <br /></td></tr>
+<tr class="c-table__row memitem:aa6879b09245c6590b0bfb45b0c39a679" id="r_aa6879b09245c6590b0bfb45b0c39a679"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#aa6879b09245c6590b0bfb45b0c39a679">kept_files</a> (line:usize, paths:&amp;[<a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>], licensed:&amp;[<a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>]) -&gt; Vec&lt;(<a class="el" href="hardware__lookup_8rs.html#a6beac28897d393ff5130c8bb86349811">usize</a>, <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>)&gt;</td></tr>
+<tr class="c-table__row memdesc:aa6879b09245c6590b0bfb45b0c39a679"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Each licensed file among <code>licensed</code> that a step keeping <code>paths</code> covers, with <code>line</code>.  <br /></td></tr>
+<tr class="c-table__row memitem:a2bd9b41cef65e38e415c150a95ada2a2" id="r_a2bd9b41cef65e38e415c150a95ada2a2"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a2bd9b41cef65e38e415c150a95ada2a2">kept_at_job_end</a> (kept_at_end:&amp;[(<a class="el" href="hardware__lookup_8rs.html#a6beac28897d393ff5130c8bb86349811">usize</a>, Vec&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;)], licensed:&amp;[<a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>],) -&gt; Vec&lt;(<a class="el" href="hardware__lookup_8rs.html#a6beac28897d393ff5130c8bb86349811">usize</a>, <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>)&gt;</td></tr>
+<tr class="c-table__row memdesc:a2bd9b41cef65e38e415c150a95ada2a2"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The licensed files that the cache steps which save when the job ends, <code>kept_at_end</code>, keep of <code>licensed</code>, the files fetched in the job.  <br /></td></tr>
+<tr class="c-table__row memitem:a3f63f8eb6e64019d95470a35684fa691" id="r_a3f63f8eb6e64019d95470a35684fa691"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a3f63f8eb6e64019d95470a35684fa691">cached_licensed_files</a> (text:&amp;str) -&gt; Vec&lt;(<a class="el" href="hardware__lookup_8rs.html#a6beac28897d393ff5130c8bb86349811">usize</a>, <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>)&gt;</td></tr>
+<tr class="c-table__row memdesc:a3f63f8eb6e64019d95470a35684fa691"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Each licensed data file that a step in the workflow <code>text</code> keeps in the Actions cache or in an artifact, with the number of the line that calls the step. The shared fetch step keeps its whole folder, so a call that asks for the cache after a licensed file was fetched in the same job keeps that file too. A cache save or an artifact upload after the fetch keeps the file when its <code>path</code> covers it, and the cache step that saves when the job ends does so wherever it is in the job.  <br /></td></tr>
+<tr class="c-table__row memitem:acb180999e380f6ca90dca31be9fffadc" id="r_acb180999e380f6ca90dca31be9fffadc"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#acb180999e380f6ca90dca31be9fffadc">the_fetch_matcher_finds_each_cached_licensed_file</a> ()</td></tr>
+<tr class="c-table__row memitem:afd8066ddc1144c1c9c24e37f309daf95" id="r_afd8066ddc1144c1c9c24e37f309daf95"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#afd8066ddc1144c1c9c24e37f309daf95">no_workflow_caches_a_licensed_data_file</a> ()</td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-var-members" class="g-docs__section-heading"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="c-table__row memitem:a3072620afda9851aa4ab33cbbd56f66b" id="r_a3072620afda9851aa4ab33cbbd56f66b"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a3072620afda9851aa4ab33cbbd56f66b">DIGIT_INITIAL</a></td></tr>
 <tr class="c-table__row memdesc:a3072620afda9851aa4ab33cbbd56f66b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The start of a name that a shell cannot set, split so this file does not match itself.  <br /></td></tr>
-<tr class="c-table__row memitem:a4eeb0a2c31cc2ba05c6febf3530ee141" id="r_a4eeb0a2c31cc2ba05c6febf3530ee141"><td class="c-table__cell">const&#160;const&#160;</td><td class="c-table__cell"><a class="el" href="#a4eeb0a2c31cc2ba05c6febf3530ee141">DEPRECATED_CLOUD_ENDPOINT</a></td></tr>
-<tr class="c-table__row memdesc:a4eeb0a2c31cc2ba05c6febf3530ee141"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The deprecated name of the cloud endpoint variable, split so this file does not match itself.  <br /></td></tr>
-<tr class="c-table__row memitem:aafd27d115ac6159ee25311b7b714b49e" id="r_aafd27d115ac6159ee25311b7b714b49e"><td class="c-table__cell">const&#160;const&#160;const&#160;</td><td class="c-table__cell"><a class="el" href="#aafd27d115ac6159ee25311b7b714b49e">DEPRECATED_RESOURCE_KEY</a></td></tr>
-<tr class="c-table__row memdesc:aafd27d115ac6159ee25311b7b714b49e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The deprecated name of the resource key variable, which one workflow step still reads, split so this file does not match itself.  <br /></td></tr>
-<tr class="c-table__row memitem:a0cb7aeea9eaf8558de5485aeb62f1fad" id="r_a0cb7aeea9eaf8558de5485aeb62f1fad"><td class="c-table__cell">const&#160;const&#160;const&#160;const&#160;</td><td class="c-table__cell"><a class="el" href="#a0cb7aeea9eaf8558de5485aeb62f1fad">DEPRECATED_CXX_DIR</a></td></tr>
-<tr class="c-table__row memdesc:a0cb7aeea9eaf8558de5485aeb62f1fad"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The deprecated name of the variable that points a build at a checkout of the C sources, split so this file does not match itself.  <br /></td></tr>
-<tr class="c-table__row memitem:acd85d65386843b0000a287d20be218bc" id="r_acd85d65386843b0000a287d20be218bc"><td class="c-table__cell">const&#160;const&#160;const&#160;const&#160;</td><td class="c-table__cell"><a class="el" href="#acd85d65386843b0000a287d20be218bc">ONE_CXX_DIR</a></td></tr>
-<tr class="c-table__row memitem:a541d583a78206656bb0fc16a639b2593" id="r_a541d583a78206656bb0fc16a639b2593"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a541d583a78206656bb0fc16a639b2593">STILL_READ</a></td></tr>
-<tr class="c-table__row memdesc:a541d583a78206656bb0fc16a639b2593"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Each deprecated name that may still be written, with the folders of the crates that still read it.  <br /></td></tr>
-<tr class="c-table__row memitem:a683d61e1374511e882a656ccfd626642" id="r_a683d61e1374511e882a656ccfd626642"><td class="c-table__cell">const&#160;&amp;const&#160;</td><td class="c-table__cell"><a class="el" href="#a683d61e1374511e882a656ccfd626642">SHARED_READER</a></td></tr>
-<tr class="c-table__row memdesc:a683d61e1374511e882a656ccfd626642"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The folder of the file every test and example reads a renamed variable through, which holds each of [<code><a class="el" href="#a854e7c99f5470747bab54798d814e1b4" title="The deprecated names [SHARED_READER] reads, each split so this file does not match itself.">READ_THROUGH_SHARED_READER</a></code>] once.  <br /></td></tr>
-<tr class="c-table__row memitem:a854e7c99f5470747bab54798d814e1b4" id="r_a854e7c99f5470747bab54798d814e1b4"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a854e7c99f5470747bab54798d814e1b4">READ_THROUGH_SHARED_READER</a></td></tr>
-<tr class="c-table__row memdesc:a854e7c99f5470747bab54798d814e1b4"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The deprecated names [<code><a class="el" href="#a683d61e1374511e882a656ccfd626642" title="The folder of the file every test and example reads a renamed variable through, which holds each of [...">SHARED_READER</a></code>] reads, each split so this file does not match itself.  <br /></td></tr>
-<tr class="c-table__row memitem:a7f16c6682ac0b3e1c3bda53565a31d44" id="r_a7f16c6682ac0b3e1c3bda53565a31d44"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a7f16c6682ac0b3e1c3bda53565a31d44">SPELLED_OUT</a></td></tr>
-<tr class="c-table__row memdesc:a7f16c6682ac0b3e1c3bda53565a31d44"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The start of a name with the number spelled out in words, split so this file does not match itself.  <br /></td></tr>
-<tr class="c-table__row memitem:aa23c1915f8648ad396763d555cdedc16" id="r_aa23c1915f8648ad396763d555cdedc16"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#aa23c1915f8648ad396763d555cdedc16">ONE_</a></td></tr>
+<tr class="c-table__row memitem:a9ac7ba2d0ce75fa5582f3b944ce3ade1" id="r_a9ac7ba2d0ce75fa5582f3b944ce3ade1"><td class="c-table__cell">const&#160;const&#160;</td><td class="c-table__cell"><a class="el" href="#a9ac7ba2d0ce75fa5582f3b944ce3ade1">SPELLED_OUT</a></td></tr>
+<tr class="c-table__row memdesc:a9ac7ba2d0ce75fa5582f3b944ce3ade1"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The start of a name with the number spelled out in words, split so this file does not match itself.  <br /></td></tr>
+<tr class="c-table__row memitem:ae7a55facbd3df06c838d8ac63907f490" id="r_ae7a55facbd3df06c838d8ac63907f490"><td class="c-table__cell">const&#160;const&#160;</td><td class="c-table__cell"><a class="el" href="#ae7a55facbd3df06c838d8ac63907f490">ONE_</a></td></tr>
 <tr class="c-table__row memitem:ac36740d2a5232ebcf900283bbfc15535" id="r_ac36740d2a5232ebcf900283bbfc15535"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#ac36740d2a5232ebcf900283bbfc15535">C_LIBRARY</a></td></tr>
 <tr class="c-table__row memdesc:ac36740d2a5232ebcf900283bbfc15535"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The start of the C library's own names, such as the definitions it is compiled with, which are not environment variables.  <br /></td></tr>
 <tr class="c-table__row memitem:ac88b492fcf2f8f8fe35e9631ad8d8596" id="r_ac88b492fcf2f8f8fe35e9631ad8d8596"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#ac88b492fcf2f8f8fe35e9631ad8d8596">ONE_DEGREES_</a></td></tr>
+<tr class="c-table__row memitem:aadbd83513c8c092b4364c1a0c1e1f0d6" id="r_aadbd83513c8c092b4364c1a0c1e1f0d6"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#aadbd83513c8c092b4364c1a0c1e1f0d6">OURS</a></td></tr>
+<tr class="c-table__row memdesc:aadbd83513c8c092b4364c1a0c1e1f0d6"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The start of every name 51Degrees defines.  <br /></td></tr>
+<tr class="c-table__row memitem:a9f7153cd82685b14fe7cddce0069f015" id="r_a9f7153cd82685b14fe7cddce0069f015"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a9f7153cd82685b14fe7cddce0069f015">LIST</a></td></tr>
+<tr class="c-table__row memdesc:a9f7153cd82685b14fe7cddce0069f015"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The repository's list of the names it reads, relative to its root.  <br /></td></tr>
+<tr class="c-table__row memitem:a79af024315cc82f0f12b3dc86443c59e" id="r_a79af024315cc82f0f12b3dc86443c59e"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a79af024315cc82f0f12b3dc86443c59e">OTHER_TOOLS_HEADING</a></td></tr>
+<tr class="c-table__row memdesc:a79af024315cc82f0f12b3dc86443c59e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The heading of the list's table of names other tools define.  <br /></td></tr>
+<tr class="c-table__row memitem:ac2e05548d65db510431460725638fd5f" id="r_ac2e05548d65db510431460725638fd5f"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#ac2e05548d65db510431460725638fd5f">CI_SECRETS_HEADING</a></td></tr>
+<tr class="c-table__row memdesc:ac2e05548d65db510431460725638fd5f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The heading of the list's table of the secrets and variables only CI uses, which have no <code>_51DEGREES_</code> start because no customer sets them.  <br /></td></tr>
+<tr class="c-table__row memitem:a1e75767081512420aeddca812a0db8ed" id="r_a1e75767081512420aeddca812a0db8ed"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a1e75767081512420aeddca812a0db8ed">PERSON_SETS_HEADING</a></td></tr>
+<tr class="c-table__row memdesc:a1e75767081512420aeddca812a0db8ed"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The heading of the list's table of the names a person sets, which have no organization secret.  <br /></td></tr>
+<tr class="c-table__row memitem:a70edcc02c7a3276d7a06ec69287af336" id="r_a70edcc02c7a3276d7a06ec69287af336"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a70edcc02c7a3276d7a06ec69287af336">THIS_FILE</a></td></tr>
+<tr class="c-table__row memdesc:a70edcc02c7a3276d7a06ec69287af336"><td class="c-table__cell">&#160;</td><td class="c-table__cell">This file, relative to the repository root.  <br /></td></tr>
 <tr class="c-table__row memitem:a989b4b0f93ffba94864fd6ebbd7d4a7c" id="r_a989b4b0f93ffba94864fd6ebbd7d4a7c"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a989b4b0f93ffba94864fd6ebbd7d4a7c">NAME_BEFORE</a></td></tr>
 <tr class="c-table__row memdesc:a989b4b0f93ffba94864fd6ebbd7d4a7c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The bytes after which a name in code, a script or a document is an environment variable's, as in a string, a code span, <code>NAME=<a class="el" href="ip-intelligence-examples_2src_2web__support_2mod_8rs.html#a451961dd347700d7bb5d36beec33eb80" title="The resolved value, or the no-value message.">value</a></code> or <code>$NAME</code>.  <br /></td></tr>
 <tr class="c-table__row memitem:af4add83eda8292304caf1ece67af0167" id="r_af4add83eda8292304caf1ece67af0167"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#af4add83eda8292304caf1ece67af0167">ENV_BEFORE</a></td></tr>
 <tr class="c-table__row memdesc:af4add83eda8292304caf1ece67af0167"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The text after which a name is an environment variable's in PowerShell and in a workflow expression, as in <code>$env:NAME</code> and <code>env.NAME</code>.  <br /></td></tr>
+<tr class="c-table__row memitem:a8419e55928549503da632cd0d43ba26e" id="r_a8419e55928549503da632cd0d43ba26e"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a8419e55928549503da632cd0d43ba26e">RUST_BEFORE_LITERAL</a> = [&quot;env:&quot;, &quot;env.&quot;]</td></tr>
+<tr class="c-table__row memdesc:a8419e55928549503da632cd0d43ba26e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The text straight before a name that Rust code reads or sets, where the name is a string literal that follows, with white space allowed between.  <br /></td></tr>
+<tr class="c-table__row memitem:a2b019c88a46d852b1d2eb9fc31a9fa6e" id="r_a2b019c88a46d852b1d2eb9fc31a9fa6e"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a2b019c88a46d852b1d2eb9fc31a9fa6e">BUILD_SCRIPT_BEFORE</a></td></tr>
+<tr class="c-table__row memdesc:a2b019c88a46d852b1d2eb9fc31a9fa6e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The text straight before a name a build script sets or watches.  <br /></td></tr>
+<tr class="c-table__row memitem:aee5e38c83d31f1ccc43f893e849e78bb" id="r_aee5e38c83d31f1ccc43f893e849e78bb"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#aee5e38c83d31f1ccc43f893e849e78bb">SCRIPT_BEFORE</a> = [&quot;rustc-env=&quot;, &quot;rerun-if-env-changed=&quot;]</td></tr>
+<tr class="c-table__row memdesc:aee5e38c83d31f1ccc43f893e849e78bb"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The text straight before a name that PowerShell or a workflow expression reads, whatever the case of the first letter.  <br /></td></tr>
+<tr class="c-table__row memitem:af8b71311b4a8a8f4ce3e89447245d5d5" id="r_af8b71311b4a8a8f4ce3e89447245d5d5"><td class="c-table__cell">ours&#160;</td><td class="c-table__cell"><a class="el" href="#af8b71311b4a8a8f4ce3e89447245d5d5">__pad0__</a></td></tr>
+<tr class="c-table__row memdesc:af8b71311b4a8a8f4ce3e89447245d5d5"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The 51Degrees names.  <br /></td></tr>
+<tr class="c-table__row memitem:a2a6c4636a036a96c6cbf2757638b47ad" id="r_a2a6c4636a036a96c6cbf2757638b47ad"><td class="c-table__cell">ours&#160;</td><td class="c-table__cell"><a class="el" href="#a2a6c4636a036a96c6cbf2757638b47ad">other_tools</a></td></tr>
+<tr class="c-table__row memdesc:a2a6c4636a036a96c6cbf2757638b47ad"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The names other tools define.  <br /></td></tr>
+<tr class="c-table__row memitem:aedc47c431eae389c63e21b309cb79dab" id="r_aedc47c431eae389c63e21b309cb79dab"><td class="c-table__cell">ours&#160;</td><td class="c-table__cell"><a class="el" href="#aedc47c431eae389c63e21b309cb79dab">ci_secrets</a></td></tr>
+<tr class="c-table__row memdesc:aedc47c431eae389c63e21b309cb79dab"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The secrets and variables only CI uses.  <br /></td></tr>
+<tr class="c-table__row memitem:a474cd3543aef5196d10bb56e9f510a57" id="r_a474cd3543aef5196d10bb56e9f510a57"><td class="c-table__cell">ours&#160;</td><td class="c-table__cell"><a class="el" href="#a474cd3543aef5196d10bb56e9f510a57">person_sets</a></td></tr>
+<tr class="c-table__row memdesc:a474cd3543aef5196d10bb56e9f510a57"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The names a person sets.  <br /></td></tr>
+<tr class="c-table__row memitem:a511f61d90cdd25d7446388a76c15a643" id="r_a511f61d90cdd25d7446388a76c15a643"><td class="c-table__cell">ours&#160;</td><td class="c-table__cell"><a class="el" href="#a511f61d90cdd25d7446388a76c15a643">other_tool_prefixes</a></td></tr>
+<tr class="c-table__row memdesc:a511f61d90cdd25d7446388a76c15a643"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The starts of the names other tools define, each written in the list with a <code>*</code> after it.  <br /></td></tr>
+<tr class="c-table__row memitem:abe5109fb7f757d11e2ecc92ff90dbe9f" id="r_abe5109fb7f757d11e2ecc92ff90dbe9f"><td class="c-table__cell">fn&#160;allows&#160;self&#160;</td><td class="c-table__cell"><a class="el" href="#abe5109fb7f757d11e2ecc92ff90dbe9f">bool</a></td></tr>
+<tr class="c-table__row memdesc:abe5109fb7f757d11e2ecc92ff90dbe9f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">True when the list allows <code>name</code> to be read.  <br /></td></tr>
+<tr class="c-table__row memitem:a40c8e1b7f7959e2b269eadd431b48abb" id="r_a40c8e1b7f7959e2b269eadd431b48abb"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a40c8e1b7f7959e2b269eadd431b48abb">VARIABLES</a></td></tr>
+<tr class="c-table__row memdesc:a40c8e1b7f7959e2b269eadd431b48abb"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The names a workflow reads from the organization's variables, the cloud and the staging cloud.  <br /></td></tr>
+<tr class="c-table__row memitem:ad8549b9456114b9c181fb7a0edeb7360" id="r_ad8549b9456114b9c181fb7a0edeb7360"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#ad8549b9456114b9c181fb7a0edeb7360">SHARED</a></td></tr>
+<tr class="c-table__row memdesc:ad8549b9456114b9c181fb7a0edeb7360"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The start of the address of a workflow or a step shared between repositories.  <br /></td></tr>
+<tr class="c-table__row memitem:a1150088dcb466a3255b5d4c2d36ea091" id="r_a1150088dcb466a3255b5d4c2d36ea091"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a1150088dcb466a3255b5d4c2d36ea091">SHARED_WORKFLOW</a></td></tr>
+<tr class="c-table__row memdesc:a1150088dcb466a3255b5d4c2d36ea091"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The part of an address that makes it a shared workflow, which a job calls, rather than a shared step.  <br /></td></tr>
+<tr class="c-table__row memitem:a422991ae78d588bd28954952759aa284" id="r_a422991ae78d588bd28954952759aa284"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a422991ae78d588bd28954952759aa284">FETCH_ASSETS</a></td></tr>
+<tr class="c-table__row memdesc:a422991ae78d588bd28954952759aa284"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The address of the shared step that fetches data files, before its ref, in lower case because GitHub reads an owner in any case.  <br /></td></tr>
+<tr class="c-table__row memitem:a8a20e695da15f4dd7d02d7aae900f293" id="r_a8a20e695da15f4dd7d02d7aae900f293"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a8a20e695da15f4dd7d02d7aae900f293">KEEPS_PATH_NOW</a></td></tr>
+<tr class="c-table__row memdesc:a8a20e695da15f4dd7d02d7aae900f293"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The addresses of the steps that keep their <code>path</code> when they run, being the cache's save step and the artifact upload.  <br /></td></tr>
+<tr class="c-table__row memitem:a1294fc73c2a7716391da91e2faa66c6d" id="r_a1294fc73c2a7716391da91e2faa66c6d"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a1294fc73c2a7716391da91e2faa66c6d">KEEPS_PATH_AT_END</a> = [&quot;actions/cache/save@&quot;, &quot;actions/upload-artifact@&quot;]</td></tr>
+<tr class="c-table__row memdesc:a1294fc73c2a7716391da91e2faa66c6d"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The address of the cache step that keeps its <code>path</code> when the job ends, whatever its place in the job.  <br /></td></tr>
+<tr class="c-table__row memitem:ad8d71d755963ab55d1762d40eb3a88ab" id="r_ad8d71d755963ab55d1762d40eb3a88ab"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#ad8d71d755963ab55d1762d40eb3a88ab">LICENSED_ASSETS</a></td></tr>
+<tr class="c-table__row memdesc:ad8d71d755963ab55d1762d40eb3a88ab"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The assets the shared fetch step downloads with the data license key, as common-ci's steps/fetch-assets.ps1 lists them. Every bulk data source, named as in [<code><a class="el" href="#a4587e943f9a0e7ba69220075e6200f23" title="True for an asset that names a bulk data source, being lower case letters, digits,...">is_data_source</a></code>], needs the key as well.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Function Documentation</h2>
-<a id="a477bd54aa0f2a2d05f3edf05e13b1a6c" name="a477bd54aa0f2a2d05f3edf05e13b1a6c"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a477bd54aa0f2a2d05f3edf05e13b1a6c">&#9670;&#160;</a></span>a_deprecated_name_is_allowed_only_where_it_is_still_read()</h2>
+<a id="ad747fcd8725a424a3feefa2d499ef4e7" name="ad747fcd8725a424a3feefa2d499ef4e7"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ad747fcd8725a424a3feefa2d499ef4e7">&#9670;&#160;</a></span>a_workflow_reads_only_the_listed_names_from_the_variables()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -125,7 +207,7 @@ Variables</h2></td></tr>
         <div class="g-table g-table--overflow">
           <table class="c-table c-table--article">
             <tr class="c-table__row">
-              <td class="c-table__cell">fn a_deprecated_name_is_allowed_only_where_it_is_still_read </td>
+              <td class="c-table__cell">fn a_workflow_reads_only_the_listed_names_from_the_variables </td>
           <td>(</td>
           <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -134,6 +216,83 @@ Variables</h2></td></tr>
         </div>
       </div>
 </div><div class="c-member__body">
+
+</div>
+</div>
+<a id="a34e7a75f0315f50d2f5a8cc63c9cf242" name="a34e7a75f0315f50d2f5a8cc63c9cf242"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a34e7a75f0315f50d2f5a8cc63c9cf242">&#9670;&#160;</a></span>a_workflow_reads_the_resource_keys_from_the_secrets()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn a_workflow_reads_the_resource_keys_from_the_secrets </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
+<a id="afece43857aa410a97bc8cce233f35ddb" name="afece43857aa410a97bc8cce233f35ddb"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#afece43857aa410a97bc8cce233f35ddb">&#9670;&#160;</a></span>block_around()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn block_around </td>
+          <td>(</td>
+          <td class="c-table__cell">lines:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>[&amp;str], </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">at:usize</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">least:usize</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>&#160;) -&gt; Vec&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The lines around line <code>at</code> that are indented by <code>least</code> or more, which are the lines of the job or the step <code>at</code> is in. </p>
+<p>A step's first line is taken as indented to its key, after the <code>- </code>. </p>
+
+</div>
+</div>
+<a id="a3f63f8eb6e64019d95470a35684fa691" name="a3f63f8eb6e64019d95470a35684fa691"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a3f63f8eb6e64019d95470a35684fa691">&#9670;&#160;</a></span>cached_licensed_files()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn cached_licensed_files </td>
+          <td>(</td>
+          <td class="c-table__cell">text:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span></td><td>)</td>
+          <td> -&gt; Vec&lt;(<a class="el" href="hardware__lookup_8rs.html#a6beac28897d393ff5130c8bb86349811">usize</a>, <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>)&gt;</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Each licensed data file that a step in the workflow <code>text</code> keeps in the Actions cache or in an artifact, with the number of the line that calls the step. The shared fetch step keeps its whole folder, so a call that asks for the cache after a licensed file was fetched in the same job keeps that file too. A cache save or an artifact upload after the fetch keeps the file when its <code>path</code> covers it, and the cache step that saves when the job ends does so wherever it is in the job. </p>
 
 </div>
 </div>
@@ -149,7 +308,7 @@ Variables</h2></td></tr>
               <td class="c-table__cell">fn digit_initial_names </td>
           <td>(</td>
           <td class="c-table__cell">line:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>[u8]</td><td>)</td>
-          <td> -&gt; Vec&lt; String &gt;</td>
+          <td> -&gt; Vec&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td>
         </tr>
           </table>
         </div>
@@ -157,6 +316,123 @@ Variables</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Each name in <code>line</code> that starts with [<code><a class="el" href="#a3072620afda9851aa4ab33cbbd56f66b" title="The start of a name that a shell cannot set, split so this file does not match itself.">DIGIT_INITIAL</a></code>] and is not the end of a longer name, such as one with a leading underscore. </p>
+
+</div>
+</div>
+<a id="a3b224a00c004c6c73acff924f9f5e44e" name="a3b224a00c004c6c73acff924f9f5e44e"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a3b224a00c004c6c73acff924f9f5e44e">&#9670;&#160;</a></span>every_shared_workflow_inherits_its_secrets()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn every_shared_workflow_inherits_its_secrets </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
+<a id="a96ad5fa302e120bae3efc600646c6bfd" name="a96ad5fa302e120bae3efc600646c6bfd"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a96ad5fa302e120bae3efc600646c6bfd">&#9670;&#160;</a></span>indent()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn indent </td>
+          <td>(</td>
+          <td class="c-table__cell">line:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="hardware__lookup_8rs.html#a6beac28897d393ff5130c8bb86349811">usize</a></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The number of spaces <code>line</code> starts with. </p>
+
+</div>
+</div>
+<a id="acf384f0b2e1912511228254bdac7937e" name="acf384f0b2e1912511228254bdac7937e"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#acf384f0b2e1912511228254bdac7937e">&#9670;&#160;</a></span>input_values&lt; 'a &gt;()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn input_values&lt; '<a class="el" href="live__cloud_8rs.html#a4124bc0a9335c27f086f24ba207a4912">a</a> &gt; </td>
+          <td>(</td>
+          <td class="c-table__cell">inputs:&amp;'</td>          <td class="c-table__cell"><span class="paramname"><em>a</em></span>[(String, Vec&lt; String &gt;)], </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">name:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span>&#160;) -&gt; Vec&lt;&amp; '<a class="el" href="live__cloud_8rs.html#a4124bc0a9335c27f086f24ba207a4912">a</a> <a class="el" href="dd-cloud-configurator_8rs.html#af99483e1224efe9ddfe4c99d7caa54ac">str</a> &gt;</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The values of the input <code>name</code> among <code>inputs</code>. </p>
+
+</div>
+</div>
+<a id="a4587e943f9a0e7ba69220075e6200f23" name="a4587e943f9a0e7ba69220075e6200f23"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a4587e943f9a0e7ba69220075e6200f23">&#9670;&#160;</a></span>is_data_source()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn is_data_source </td>
+          <td>(</td>
+          <td class="c-table__cell">asset:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="data__paths_8rs.html#ace367d07d2cbc650fd186739e5511adb">bool</a></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>True for an asset that names a bulk data source, being lower case letters, digits, and hyphens before <code>.<a class="el" href="dd-cloud-options-file_8rs.html#a9ff443a58ba578c5fe35d5125a69481a">json</a></code>, with no hyphen first. </p>
+
+</div>
+</div>
+<a id="a8496aa46137b2fb6bebe69a4efa8537c" name="a8496aa46137b2fb6bebe69a4efa8537c"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a8496aa46137b2fb6bebe69a4efa8537c">&#9670;&#160;</a></span>is_filler()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn is_filler </td>
+          <td>(</td>
+          <td class="c-table__cell">line:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="data__paths_8rs.html#ace367d07d2cbc650fd186739e5511adb">bool</a></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>True for a line that belongs to whatever block is around it, being empty or a comment. </p>
 
 </div>
 </div>
@@ -183,6 +459,29 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="aaa0f7bc5672c85a6a38d7e7661090de8" name="aaa0f7bc5672c85a6a38d7e7661090de8"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aaa0f7bc5672c85a6a38d7e7661090de8">&#9670;&#160;</a></span>is_test()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn is_test </td>
+          <td>(</td>
+          <td class="c-table__cell">relative:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="data__paths_8rs.html#ace367d07d2cbc650fd186739e5511adb">bool</a></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>True when <code>relative</code> is a test file of an example crate, which the examples workflow runs with the names only CI uses. </p>
+
+</div>
+</div>
 <a id="a22483815b91ac3a7d23ea09a8c1e4c0c" name="a22483815b91ac3a7d23ea09a8c1e4c0c"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a22483815b91ac3a7d23ea09a8c1e4c0c">&#9670;&#160;</a></span>is_workflow()</h2>
 
@@ -206,8 +505,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="aa948cdd43bb4d8e833b1c093017d1d20" name="aa948cdd43bb4d8e833b1c093017d1d20"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aa948cdd43bb4d8e833b1c093017d1d20">&#9670;&#160;</a></span>no_file_names_a_variable_that_starts_with_a_digit()</h2>
+<a id="a2bd9b41cef65e38e415c150a95ada2a2" name="a2bd9b41cef65e38e415c150a95ada2a2"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a2bd9b41cef65e38e415c150a95ada2a2">&#9670;&#160;</a></span>kept_at_job_end()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -215,7 +514,139 @@ Variables</h2></td></tr>
         <div class="g-table g-table--overflow">
           <table class="c-table c-table--article">
             <tr class="c-table__row">
-              <td class="c-table__cell">fn no_file_names_a_variable_that_starts_with_a_digit </td>
+              <td class="c-table__cell">fn kept_at_job_end </td>
+          <td>(</td>
+          <td class="c-table__cell">kept_at_end:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>[(usize, Vec&lt; String &gt;)], </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">licensed:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>[String]&#160;) -&gt; Vec&lt;(<a class="el" href="hardware__lookup_8rs.html#a6beac28897d393ff5130c8bb86349811">usize</a>, <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>)&gt;</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The licensed files that the cache steps which save when the job ends, <code>kept_at_end</code>, keep of <code>licensed</code>, the files fetched in the job. </p>
+
+</div>
+</div>
+<a id="aa6879b09245c6590b0bfb45b0c39a679" name="aa6879b09245c6590b0bfb45b0c39a679"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aa6879b09245c6590b0bfb45b0c39a679">&#9670;&#160;</a></span>kept_files()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn kept_files </td>
+          <td>(</td>
+          <td class="c-table__cell">line:usize</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">paths:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>[String], </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">licensed:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>[String]&#160;) -&gt; Vec&lt;(<a class="el" href="hardware__lookup_8rs.html#a6beac28897d393ff5130c8bb86349811">usize</a>, <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>)&gt;</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Each licensed file among <code>licensed</code> that a step keeping <code>paths</code> covers, with <code>line</code>. </p>
+
+</div>
+</div>
+<a id="a3884e3a0fe1ca0a6524492adbe3ecd97" name="a3884e3a0fe1ca0a6524492adbe3ecd97"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a3884e3a0fe1ca0a6524492adbe3ecd97">&#9670;&#160;</a></span>key_and_value()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn key_and_value </td>
+          <td>(</td>
+          <td class="c-table__cell">text:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span></td><td>)</td>
+          <td> -&gt;(&amp;<a class="el" href="dd-cloud-configurator_8rs.html#af99483e1224efe9ddfe4c99d7caa54ac">str</a>, &amp;<a class="el" href="dd-cloud-configurator_8rs.html#af99483e1224efe9ddfe4c99d7caa54ac">str</a>)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The key and the value of <code>text</code>, as <code>key: <a class="el" href="ip-intelligence-examples_2src_2web__support_2mod_8rs.html#a451961dd347700d7bb5d36beec33eb80" title="The resolved value, or the no-value message.">value</a></code>. </p>
+
+</div>
+</div>
+<a id="a216b0cd95ac3eb3dbd0044b865e7bb27" name="a216b0cd95ac3eb3dbd0044b865e7bb27"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a216b0cd95ac3eb3dbd0044b865e7bb27">&#9670;&#160;</a></span>name_at()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn name_at </td>
+          <td>(</td>
+          <td class="c-table__cell">line:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>[u8], </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">at:usize</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>&#160;) -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The name that starts at <code>at</code>, which runs to the first byte that cannot be part of one. </p>
+
+</div>
+</div>
+<a id="ac33f0889e42071836c913a0c52359e6b" name="ac33f0889e42071836c913a0c52359e6b"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ac33f0889e42071836c913a0c52359e6b">&#9670;&#160;</a></span>needs_license()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn needs_license </td>
+          <td>(</td>
+          <td class="c-table__cell">asset:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="data__paths_8rs.html#ace367d07d2cbc650fd186739e5511adb">bool</a></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>True for an asset the shared fetch step downloads with the license key. </p>
+
+</div>
+</div>
+<a id="afd8066ddc1144c1c9c24e37f309daf95" name="afd8066ddc1144c1c9c24e37f309daf95"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#afd8066ddc1144c1c9c24e37f309daf95">&#9670;&#160;</a></span>no_workflow_caches_a_licensed_data_file()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn no_workflow_caches_a_licensed_data_file </td>
           <td>(</td>
           <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -227,8 +658,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="a8670fb91cc1a1f455ccd597ad554b4a0" name="a8670fb91cc1a1f455ccd597ad554b4a0"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a8670fb91cc1a1f455ccd597ad554b4a0">&#9670;&#160;</a></span>no_file_names_a_variable_with_the_number_spelled_out()</h2>
+<a id="a7b884ef82dc0ff4547ada6aa2e2a3745" name="a7b884ef82dc0ff4547ada6aa2e2a3745"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a7b884ef82dc0ff4547ada6aa2e2a3745">&#9670;&#160;</a></span>our_names()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -236,10 +667,60 @@ Variables</h2></td></tr>
         <div class="g-table g-table--overflow">
           <table class="c-table c-table--article">
             <tr class="c-table__row">
-              <td class="c-table__cell">fn no_file_names_a_variable_with_the_number_spelled_out </td>
+              <td class="c-table__cell">fn our_names </td>
           <td>(</td>
-          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="c-table__cell">line:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>[u8]</td><td>)</td>
+          <td> -&gt; Vec&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Each 51Degrees name in <code>line</code>, being [<code><a class="el" href="#aadbd83513c8c092b4364c1a0c1e1f0d6" title="The start of every name 51Degrees defines.">OURS</a></code>] and at least one more name byte, that is not the end of a longer name. </p>
+
+</div>
+</div>
+<a id="a7c7f3f1482ac52cf5df5a88af7ca8f8e" name="a7c7f3f1482ac52cf5df5a88af7ca8f8e"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a7c7f3f1482ac52cf5df5a88af7ca8f8e">&#9670;&#160;</a></span>path_covers()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn path_covers </td>
+          <td>(</td>
+          <td class="c-table__cell">path:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
           <td></td>
+          <td class="c-table__cell">asset:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span>&#160;) -&gt; <a class="el" href="data__paths_8rs.html#ace367d07d2cbc650fd186739e5511adb">bool</a></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>True when the <code>path</code> value <code>path</code> covers <code>asset</code>, which the shared fetch step writes to the <code>assets</code> folder in the workspace. A path that starts with <code>!</code> leaves files out, so it covers nothing. </p>
+
+</div>
+</div>
+<a id="a508b503f8c76487863d4b10648c62382" name="a508b503f8c76487863d4b10648c62382"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a508b503f8c76487863d4b10648c62382">&#9670;&#160;</a></span>read()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">struct <a class="el" href="struct_listed.html">Listed</a> read </td>
+          <td>(</td>
+          <td class="c-table__cell">text:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span></td><td>)</td>
+          <td> -&gt; Self</td>
         </tr>
           </table>
         </div>
@@ -271,6 +752,76 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="a16243e417eb97f93eb56d60f9642c26a" name="a16243e417eb97f93eb56d60f9642c26a"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a16243e417eb97f93eb56d60f9642c26a">&#9670;&#160;</a></span>rust_names_read()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn rust_names_read </td>
+          <td>(</td>
+          <td class="c-table__cell">line:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span></td><td>)</td>
+          <td> -&gt; Vec&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The names <code>line</code> of a Rust file reads or sets: the string literal after one of [<code><a class="el" href="#a8419e55928549503da632cd0d43ba26e" title="The text straight before a name that Rust code reads or sets, where the name is a string literal that...">RUST_BEFORE_LITERAL</a></code>], the name after one of [<code><a class="el" href="#a2b019c88a46d852b1d2eb9fc31a9fa6e" title="The text straight before a name a build script sets or watches.">BUILD_SCRIPT_BEFORE</a></code>], and the string a constant whose own name says it holds an environment variable's name is given. </p>
+
+</div>
+</div>
+<a id="af08cc3a45e96b6cf004101fc0a6eeaf9" name="af08cc3a45e96b6cf004101fc0a6eeaf9"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#af08cc3a45e96b6cf004101fc0a6eeaf9">&#9670;&#160;</a></span>script_names_read()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn script_names_read </td>
+          <td>(</td>
+          <td class="c-table__cell">line:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span></td><td>)</td>
+          <td> -&gt; Vec&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The names <code>line</code> of a script, a workflow or a document reads: the name after one of [<code><a class="el" href="#aee5e38c83d31f1ccc43f893e849e78bb" title="The text straight before a name that PowerShell or a workflow expression reads, whatever the case of ...">SCRIPT_BEFORE</a></code>], where that is not the end of a longer word. </p>
+
+</div>
+</div>
+<a id="a4cea612509c6834d89acb6421bdf563a" name="a4cea612509c6834d89acb6421bdf563a"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a4cea612509c6834d89acb6421bdf563a">&#9670;&#160;</a></span>shared_call_faults()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn shared_call_faults </td>
+          <td>(</td>
+          <td class="c-table__cell">text:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span></td><td>)</td>
+          <td> -&gt; Vec&lt;(<a class="el" href="hardware__lookup_8rs.html#a6beac28897d393ff5130c8bb86349811">usize</a>, &amp; 'static <a class="el" href="dd-cloud-configurator_8rs.html#af99483e1224efe9ddfe4c99d7caa54ac">str</a>)&gt;</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Each place where the workflow <code>text</code> hands a secret to a shared workflow or a shared step in a way other than the one way, as the number of the line that calls it and what is wrong. </p>
+<p>A job that calls a shared workflow passes <code>secrets: inherit</code> and names no secret. A shared step reads its keys from the environment, so it is given no secret as an input. </p>
+
+</div>
+</div>
 <a id="aa8d9b835bc60a380c4936782a8b8899e" name="aa8d9b835bc60a380c4936782a8b8899e"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#aa8d9b835bc60a380c4936782a8b8899e">&#9670;&#160;</a></span>spelled_out_names()</h2>
 
@@ -287,20 +838,20 @@ Variables</h2></td></tr>
         <tr class="c-table__row">
           <td class="c-table__cell"></td>
           <td></td>
-          <td class="c-table__cell">workflow:bool</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>&#160;) -&gt; Vec&lt; String &gt;</td>
+          <td class="c-table__cell">workflow:bool</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>&#160;) -&gt; Vec&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td>
         </tr>
           </table>
         </div>
       </div>
 </div><div class="c-member__body">
 
-<p>Each name in <code>line</code> that starts with [<code><a class="el" href="#a7f16c6682ac0b3e1c3bda53565a31d44" title="The start of a name with the number spelled out in words, split so this file does not match itself.">SPELLED_OUT</a></code>], is not the end of a longer name or one of [<code><a class="el" href="#ac36740d2a5232ebcf900283bbfc15535" title="The start of the C library&#39;s own names, such as the definitions it is compiled with,...">C_LIBRARY</a></code>]'s, and is written where an environment variable is named. </p>
+<p>Each name in <code>line</code> that starts with [<code><a class="el" href="#a9ac7ba2d0ce75fa5582f3b944ce3ade1" title="The start of a name with the number spelled out in words, split so this file does not match itself.">SPELLED_OUT</a></code>], is not the end of a longer name or one of [<code><a class="el" href="#ac36740d2a5232ebcf900283bbfc15535" title="The start of the C library&#39;s own names, such as the definitions it is compiled with,...">C_LIBRARY</a></code>]'s, and is written where an environment variable is named. </p>
 <p>In a workflow that is anywhere, and elsewhere it is straight after one of [<code><a class="el" href="#a989b4b0f93ffba94864fd6ebbd7d4a7c" title="The bytes after which a name in code, a script or a document is an environment variable&#39;s,...">NAME_BEFORE</a></code>] or [<code><a class="el" href="#af4add83eda8292304caf1ece67af0167" title="The text after which a name is an environment variable&#39;s in PowerShell and in a workflow expression,...">ENV_BEFORE</a></code>]. </p>
 
 </div>
 </div>
-<a id="a28cb113f89e86e51d4f3c135dc6ce365" name="a28cb113f89e86e51d4f3c135dc6ce365"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a28cb113f89e86e51d4f3c135dc6ce365">&#9670;&#160;</a></span>still_read()</h2>
+<a id="aa262627bae0aa393d19a31a1d634fa58" name="aa262627bae0aa393d19a31a1d634fa58"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aa262627bae0aa393d19a31a1d634fa58">&#9670;&#160;</a></span>step_inputs()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -308,26 +859,27 @@ Variables</h2></td></tr>
         <div class="g-table g-table--overflow">
           <table class="c-table c-table--article">
             <tr class="c-table__row">
-              <td class="c-table__cell">fn still_read </td>
+              <td class="c-table__cell">fn step_inputs </td>
           <td>(</td>
-          <td class="c-table__cell">relative:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span>, </td>
+          <td class="c-table__cell">block:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>[String], </td>
         </tr>
         <tr class="c-table__row">
           <td class="c-table__cell"></td>
           <td></td>
-          <td class="c-table__cell">name:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span>&#160;) -&gt; <a class="el" href="data__paths_8rs.html#ace367d07d2cbc650fd186739e5511adb">bool</a></td>
+          <td class="c-table__cell">least:usize</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>&#160;) -&gt; Vec&lt;(<a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>, Vec&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;)&gt;</td>
         </tr>
           </table>
         </div>
       </div>
 </div><div class="c-member__body">
 
-<p>True when <code>name</code> is a deprecated name that the file at <code>relative</code> may hold, because the code there still reads it. </p>
+<p>The inputs a step is given under <code>with:</code>, each with its values, from the step's lines as [<code><a class="el" href="#afece43857aa410a97bc8cce233f35ddb" title="The lines around line at that are indented by least or more, which are the lines of the job or the st...">block_around</a></code>] gives them, with its keys indented by. </p>
+<p><code>least</code>. A block value such as <code>assets: |</code> gives one value per line. Inputs in flow style, as <code>with: { assets: one, cache: true }</code>, are read when they are on the one line. </p>
 
 </div>
 </div>
-<a id="a63e504ff26b2533b2b97c78383c2f91d" name="a63e504ff26b2533b2b97c78383c2f91d"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a63e504ff26b2533b2b97c78383c2f91d">&#9670;&#160;</a></span>the_name_matcher_finds_only_names_that_start_with_the_digit()</h2>
+<a id="acb180999e380f6ca90dca31be9fffadc" name="acb180999e380f6ca90dca31be9fffadc"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#acb180999e380f6ca90dca31be9fffadc">&#9670;&#160;</a></span>the_fetch_matcher_finds_each_cached_licensed_file()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -335,7 +887,7 @@ Variables</h2></td></tr>
         <div class="g-table g-table--overflow">
           <table class="c-table c-table--article">
             <tr class="c-table__row">
-              <td class="c-table__cell">fn the_name_matcher_finds_only_names_that_start_with_the_digit </td>
+              <td class="c-table__cell">fn the_fetch_matcher_finds_each_cached_licensed_file </td>
           <td>(</td>
           <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -347,8 +899,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="ac2abf46e408619e6b72c4df8bc233ab5" name="ac2abf46e408619e6b72c4df8bc233ab5"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ac2abf46e408619e6b72c4df8bc233ab5">&#9670;&#160;</a></span>the_spelled_out_matcher_finds_only_environment_variable_names()</h2>
+<a id="a2f1e6f25c7618a09b159be02aebb4b53" name="a2f1e6f25c7618a09b159be02aebb4b53"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a2f1e6f25c7618a09b159be02aebb4b53">&#9670;&#160;</a></span>the_shared_call_matcher_finds_each_other_way_of_passing_a_secret()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -356,7 +908,7 @@ Variables</h2></td></tr>
         <div class="g-table g-table--overflow">
           <table class="c-table c-table--article">
             <tr class="c-table__row">
-              <td class="c-table__cell">fn the_spelled_out_matcher_finds_only_environment_variable_names </td>
+              <td class="c-table__cell">fn the_shared_call_matcher_finds_each_other_way_of_passing_a_secret </td>
           <td>(</td>
           <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -365,6 +917,30 @@ Variables</h2></td></tr>
         </div>
       </div>
 </div><div class="c-member__body">
+
+</div>
+</div>
+<a id="aa4cd7c9e53816f9fed1176021b9132e6" name="aa4cd7c9e53816f9fed1176021b9132e6"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aa4cd7c9e53816f9fed1176021b9132e6">&#9670;&#160;</a></span>tracked_file_contents()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn tracked_file_contents </td>
+          <td>(</td>
+          <td class="c-table__cell">root:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>Path</em></span></td><td>)</td>
+          <td> -&gt; Vec&lt;(<a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>, Vec&lt; u8 &gt;)&gt;</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Each tracked file that is a file here, with its bytes. </p>
+<p>A submodule is tracked as a directory, and its files belong to another repository. </p>
 
 </div>
 </div>
@@ -380,7 +956,7 @@ Variables</h2></td></tr>
               <td class="c-table__cell">fn tracked_files </td>
           <td>(</td>
           <td class="c-table__cell">root:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>Path</em></span></td><td>)</td>
-          <td> -&gt; Vec&lt; String &gt;</td>
+          <td> -&gt; Vec&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td>
         </tr>
           </table>
         </div>
@@ -391,7 +967,169 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="ab93b22aaf1befc47530dd389257cc9a5" name="ab93b22aaf1befc47530dd389257cc9a5"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ab93b22aaf1befc47530dd389257cc9a5">&#9670;&#160;</a></span>unquote()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn unquote </td>
+          <td>(</td>
+          <td class="c-table__cell">value:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span></td><td>)</td>
+          <td> -&gt; &amp;<a class="el" href="dd-cloud-configurator_8rs.html#af99483e1224efe9ddfe4c99d7caa54ac">str</a></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p><code><a class="el" href="ip-intelligence-examples_2src_2web__support_2mod_8rs.html#a451961dd347700d7bb5d36beec33eb80" title="The resolved value, or the no-value message.">value</a></code> without white space and the quotes around it. </p>
+
+</div>
+</div>
+<a id="aebe8974cf338496dc033a9a0d0d96d4f" name="aebe8974cf338496dc033a9a0d0d96d4f"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aebe8974cf338496dc033a9a0d0d96d4f">&#9670;&#160;</a></span>without_comment()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn without_comment </td>
+          <td>(</td>
+          <td class="c-table__cell">line:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span></td><td>)</td>
+          <td> -&gt; &amp;<a class="el" href="dd-cloud-configurator_8rs.html#af99483e1224efe9ddfe4c99d7caa54ac">str</a></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p><code>line</code> without a comment that follows white space. </p>
+
+</div>
+</div>
+<a id="ae1e765e77f273153b8e733846cf483d4" name="ae1e765e77f273153b8e733846cf483d4"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ae1e765e77f273153b8e733846cf483d4">&#9670;&#160;</a></span>workflow_key()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn workflow_key </td>
+          <td>(</td>
+          <td class="c-table__cell">line:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span></td><td>)</td>
+          <td> -&gt; Option&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The name a workflow line sets as the key of an <code>env</code> block, which is written in capitals where an input or a step's own key is not. </p>
+
+</div>
+</div>
+<a id="afb9cf9575921d8a59fe9d91799bfad64" name="afb9cf9575921d8a59fe9d91799bfad64"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#afb9cf9575921d8a59fe9d91799bfad64">&#9670;&#160;</a></span>workflow_written()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn workflow_written </td>
+          <td>(</td>
+          <td class="c-table__cell">line:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span></td><td>)</td>
+          <td> -&gt; Option&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The name a workflow line writes for the steps after it, as in <code>echo "NAME=<a class="el" href="ip-intelligence-examples_2src_2web__support_2mod_8rs.html#a451961dd347700d7bb5d36beec33eb80" title="The resolved value, or the no-value message.">value</a>" &gt;&gt; "$GITHUB_ENV"</code>. </p>
+
+</div>
+</div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="g-docs__section-heading">Variable Documentation</h2>
+<a id="af8b71311b4a8a8f4ce3e89447245d5d5" name="af8b71311b4a8a8f4ce3e89447245d5d5"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#af8b71311b4a8a8f4ce3e89447245d5d5">&#9670;&#160;</a></span>__pad0__</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">ours __pad0__</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The 51Degrees names. </p>
+
+</div>
+</div>
+<a id="abe5109fb7f757d11e2ecc92ff90dbe9f" name="abe5109fb7f757d11e2ecc92ff90dbe9f"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#abe5109fb7f757d11e2ecc92ff90dbe9f">&#9670;&#160;</a></span>bool</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn allows self bool</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>True when the list allows <code>name</code> to be read. </p>
+
+</div>
+</div>
+<a id="a2b019c88a46d852b1d2eb9fc31a9fa6e" name="a2b019c88a46d852b1d2eb9fc31a9fa6e"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a2b019c88a46d852b1d2eb9fc31a9fa6e">&#9670;&#160;</a></span>BUILD_SCRIPT_BEFORE</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const BUILD_SCRIPT_BEFORE</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">                           = [</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;env::var(&quot;</span>,</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;env::var_os(&quot;</span>,</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;env!(&quot;</span>,</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;option_env!(&quot;</span>,</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;set_var(&quot;</span>,</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;remove_var(&quot;</span>,</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;.env(&quot;</span>,</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;.env_remove(&quot;</span>,</div>
+<div class="c-code__line">]</div>
+</div><!-- fragment -->
+<p>The text straight before a name a build script sets or watches. </p>
+
+</div>
+</div>
 <a id="ac36740d2a5232ebcf900283bbfc15535" name="ac36740d2a5232ebcf900283bbfc15535"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#ac36740d2a5232ebcf900283bbfc15535">&#9670;&#160;</a></span>C_LIBRARY</h2>
 
@@ -412,8 +1150,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="a4eeb0a2c31cc2ba05c6febf3530ee141" name="a4eeb0a2c31cc2ba05c6febf3530ee141"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a4eeb0a2c31cc2ba05c6febf3530ee141">&#9670;&#160;</a></span>DEPRECATED_CLOUD_ENDPOINT</h2>
+<a id="aedc47c431eae389c63e21b309cb79dab" name="aedc47c431eae389c63e21b309cb79dab"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aedc47c431eae389c63e21b309cb79dab">&#9670;&#160;</a></span>ci_secrets</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -421,19 +1159,19 @@ Variables</h2></td></tr>
         <div class="g-table g-table--overflow">
           <table class="c-table c-table--article">
             <tr class="c-table__row">
-              <td class="c-table__cell">const const DEPRECATED_CLOUD_ENDPOINT</td>
+              <td class="c-table__cell">ours ci_secrets</td>
             </tr>
           </table>
         </div>
       </div>
 </div><div class="c-member__body">
 
-<p>The deprecated name of the cloud endpoint variable, split so this file does not match itself. </p>
+<p>The secrets and variables only CI uses. </p>
 
 </div>
 </div>
-<a id="a0cb7aeea9eaf8558de5485aeb62f1fad" name="a0cb7aeea9eaf8558de5485aeb62f1fad"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a0cb7aeea9eaf8558de5485aeb62f1fad">&#9670;&#160;</a></span>DEPRECATED_CXX_DIR</h2>
+<a id="ac2e05548d65db510431460725638fd5f" name="ac2e05548d65db510431460725638fd5f"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ac2e05548d65db510431460725638fd5f">&#9670;&#160;</a></span>CI_SECRETS_HEADING</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -441,34 +1179,14 @@ Variables</h2></td></tr>
         <div class="g-table g-table--overflow">
           <table class="c-table c-table--article">
             <tr class="c-table__row">
-              <td class="c-table__cell">const const const const DEPRECATED_CXX_DIR</td>
+              <td class="c-table__cell">const CI_SECRETS_HEADING</td>
             </tr>
           </table>
         </div>
       </div>
 </div><div class="c-member__body">
 
-<p>The deprecated name of the variable that points a build at a checkout of the C sources, split so this file does not match itself. </p>
-
-</div>
-</div>
-<a id="aafd27d115ac6159ee25311b7b714b49e" name="aafd27d115ac6159ee25311b7b714b49e"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aafd27d115ac6159ee25311b7b714b49e">&#9670;&#160;</a></span>DEPRECATED_RESOURCE_KEY</h2>
-
-<div class="c-member__main">
-<div class="c-member__head">
-      <div class="c-member__split">
-        <div class="g-table g-table--overflow">
-          <table class="c-table c-table--article">
-            <tr class="c-table__row">
-              <td class="c-table__cell">const const const DEPRECATED_RESOURCE_KEY</td>
-            </tr>
-          </table>
-        </div>
-      </div>
-</div><div class="c-member__body">
-
-<p>The deprecated name of the resource key variable, which one workflow step still reads, split so this file does not match itself. </p>
+<p>The heading of the list's table of the secrets and variables only CI uses, which have no <code>_51DEGREES_</code> start because no customer sets them. </p>
 
 </div>
 </div>
@@ -512,6 +1230,106 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="a422991ae78d588bd28954952759aa284" name="a422991ae78d588bd28954952759aa284"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a422991ae78d588bd28954952759aa284">&#9670;&#160;</a></span>FETCH_ASSETS</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const FETCH_ASSETS</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The address of the shared step that fetches data files, before its ref, in lower case because GitHub reads an owner in any case. </p>
+
+</div>
+</div>
+<a id="a1294fc73c2a7716391da91e2faa66c6d" name="a1294fc73c2a7716391da91e2faa66c6d"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a1294fc73c2a7716391da91e2faa66c6d">&#9670;&#160;</a></span>KEEPS_PATH_AT_END</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const KEEPS_PATH_AT_END = [&quot;actions/cache/save@&quot;, &quot;actions/upload-artifact@&quot;]</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The address of the cache step that keeps its <code>path</code> when the job ends, whatever its place in the job. </p>
+
+</div>
+</div>
+<a id="a8a20e695da15f4dd7d02d7aae900f293" name="a8a20e695da15f4dd7d02d7aae900f293"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a8a20e695da15f4dd7d02d7aae900f293">&#9670;&#160;</a></span>KEEPS_PATH_NOW</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const KEEPS_PATH_NOW</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The addresses of the steps that keep their <code>path</code> when they run, being the cache's save step and the artifact upload. </p>
+
+</div>
+</div>
+<a id="ad8d71d755963ab55d1762d40eb3a88ab" name="ad8d71d755963ab55d1762d40eb3a88ab"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ad8d71d755963ab55d1762d40eb3a88ab">&#9670;&#160;</a></span>LICENSED_ASSETS</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const LICENSED_ASSETS</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The assets the shared fetch step downloads with the data license key, as common-ci's steps/fetch-assets.ps1 lists them. Every bulk data source, named as in [<code><a class="el" href="#a4587e943f9a0e7ba69220075e6200f23" title="True for an asset that names a bulk data source, being lower case letters, digits,...">is_data_source</a></code>], needs the key as well. </p>
+
+</div>
+</div>
+<a id="a9f7153cd82685b14fe7cddce0069f015" name="a9f7153cd82685b14fe7cddce0069f015"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a9f7153cd82685b14fe7cddce0069f015">&#9670;&#160;</a></span>LIST</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const LIST</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The repository's list of the names it reads, relative to its root. </p>
+
+</div>
+</div>
 <a id="a989b4b0f93ffba94864fd6ebbd7d4a7c" name="a989b4b0f93ffba94864fd6ebbd7d4a7c"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a989b4b0f93ffba94864fd6ebbd7d4a7c">&#9670;&#160;</a></span>NAME_BEFORE</h2>
 
@@ -532,8 +1350,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="aa23c1915f8648ad396763d555cdedc16" name="aa23c1915f8648ad396763d555cdedc16"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aa23c1915f8648ad396763d555cdedc16">&#9670;&#160;</a></span>ONE_</h2>
+<a id="ae7a55facbd3df06c838d8ac63907f490" name="ae7a55facbd3df06c838d8ac63907f490"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ae7a55facbd3df06c838d8ac63907f490">&#9670;&#160;</a></span>ONE_</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -541,25 +1359,7 @@ Variables</h2></td></tr>
         <div class="g-table g-table--overflow">
           <table class="c-table c-table--article">
             <tr class="c-table__row">
-              <td class="c-table__cell">const ONE_</td>
-            </tr>
-          </table>
-        </div>
-      </div>
-</div><div class="c-member__body">
-
-</div>
-</div>
-<a id="acd85d65386843b0000a287d20be218bc" name="acd85d65386843b0000a287d20be218bc"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#acd85d65386843b0000a287d20be218bc">&#9670;&#160;</a></span>ONE_CXX_DIR</h2>
-
-<div class="c-member__main">
-<div class="c-member__head">
-      <div class="c-member__split">
-        <div class="g-table g-table--overflow">
-          <table class="c-table c-table--article">
-            <tr class="c-table__row">
-              <td class="c-table__cell">const const const const ONE_CXX_DIR</td>
+              <td class="c-table__cell">const const ONE_</td>
             </tr>
           </table>
         </div>
@@ -586,8 +1386,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="a854e7c99f5470747bab54798d814e1b4" name="a854e7c99f5470747bab54798d814e1b4"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a854e7c99f5470747bab54798d814e1b4">&#9670;&#160;</a></span>READ_THROUGH_SHARED_READER</h2>
+<a id="a511f61d90cdd25d7446388a76c15a643" name="a511f61d90cdd25d7446388a76c15a643"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a511f61d90cdd25d7446388a76c15a643">&#9670;&#160;</a></span>other_tool_prefixes</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -595,19 +1395,19 @@ Variables</h2></td></tr>
         <div class="g-table g-table--overflow">
           <table class="c-table c-table--article">
             <tr class="c-table__row">
-              <td class="c-table__cell">const READ_THROUGH_SHARED_READER</td>
+              <td class="c-table__cell">ours other_tool_prefixes</td>
             </tr>
           </table>
         </div>
       </div>
 </div><div class="c-member__body">
 
-<p>The deprecated names [<code><a class="el" href="#a683d61e1374511e882a656ccfd626642" title="The folder of the file every test and example reads a renamed variable through, which holds each of [...">SHARED_READER</a></code>] reads, each split so this file does not match itself. </p>
+<p>The starts of the names other tools define, each written in the list with a <code>*</code> after it. </p>
 
 </div>
 </div>
-<a id="a683d61e1374511e882a656ccfd626642" name="a683d61e1374511e882a656ccfd626642"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a683d61e1374511e882a656ccfd626642">&#9670;&#160;</a></span>SHARED_READER</h2>
+<a id="a2a6c4636a036a96c6cbf2757638b47ad" name="a2a6c4636a036a96c6cbf2757638b47ad"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a2a6c4636a036a96c6cbf2757638b47ad">&#9670;&#160;</a></span>other_tools</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -615,37 +1415,19 @@ Variables</h2></td></tr>
         <div class="g-table g-table--overflow">
           <table class="c-table c-table--article">
             <tr class="c-table__row">
-              <td class="c-table__cell">const &amp; const SHARED_READER</td>
+              <td class="c-table__cell">ours other_tools</td>
             </tr>
           </table>
         </div>
       </div>
 </div><div class="c-member__body">
-<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">                    = [</div>
-<div class="c-code__line">    (<a class="code hl_variable" href="#a4eeb0a2c31cc2ba05c6febf3530ee141">DEPRECATED_CLOUD_ENDPOINT</a>, &amp;[<span class="c-code__stringliteral">&quot;cloud-request-engine/&quot;</span>]),</div>
-<div class="c-code__line">    (</div>
-<div class="c-code__line">        <a class="code hl_variable" href="#aafd27d115ac6159ee25311b7b714b49e">DEPRECATED_RESOURCE_KEY</a>,</div>
-<div class="c-code__line">        &amp;[<span class="c-code__stringliteral">&quot;.github/workflows/pull-request.yml&quot;</span>],</div>
-<div class="c-code__line">    ),</div>
-<div class="c-code__line">    (</div>
-<div class="c-code__line">        <a class="code hl_variable" href="#a0cb7aeea9eaf8558de5485aeb62f1fad">DEPRECATED_CXX_DIR</a>,</div>
-<div class="c-code__line">        &amp;[</div>
-<div class="c-code__line">            <span class="c-code__stringliteral">&quot;common-sys/&quot;</span>,</div>
-<div class="c-code__line">            <span class="c-code__stringliteral">&quot;device-detection-sys/&quot;</span>,</div>
-<div class="c-code__line">            <span class="c-code__stringliteral">&quot;ip-intelligence-sys/&quot;</span>,</div>
-<div class="c-code__line">        ],</div>
-<div class="c-code__line">    ),</div>
-<div class="c-code__line">]</div>
-<div class="ttc" id="aenvironment__variable__names_8rs_html_a0cb7aeea9eaf8558de5485aeb62f1fad"><div class="ttname"><a href="#a0cb7aeea9eaf8558de5485aeb62f1fad">DEPRECATED_CXX_DIR</a></div><div class="ttdeci">const const const const DEPRECATED_CXX_DIR</div><div class="ttdoc">The deprecated name of the variable that points a build at a checkout of the C sources,...</div><div class="ttdef"><b>Definition</b> environment_variable_names.rs:53</div></div>
-<div class="ttc" id="aenvironment__variable__names_8rs_html_a4eeb0a2c31cc2ba05c6febf3530ee141"><div class="ttname"><a href="#a4eeb0a2c31cc2ba05c6febf3530ee141">DEPRECATED_CLOUD_ENDPOINT</a></div><div class="ttdeci">const const DEPRECATED_CLOUD_ENDPOINT</div><div class="ttdoc">The deprecated name of the cloud endpoint variable, split so this file does not match itself.</div><div class="ttdef"><b>Definition</b> environment_variable_names.rs:45</div></div>
-<div class="ttc" id="aenvironment__variable__names_8rs_html_aafd27d115ac6159ee25311b7b714b49e"><div class="ttname"><a href="#aafd27d115ac6159ee25311b7b714b49e">DEPRECATED_RESOURCE_KEY</a></div><div class="ttdeci">const const const DEPRECATED_RESOURCE_KEY</div><div class="ttdoc">The deprecated name of the resource key variable, which one workflow step still reads,...</div><div class="ttdef"><b>Definition</b> environment_variable_names.rs:49</div></div>
-</div><!-- fragment -->
-<p>The folder of the file every test and example reads a renamed variable through, which holds each of [<code><a class="el" href="#a854e7c99f5470747bab54798d814e1b4" title="The deprecated names [SHARED_READER] reads, each split so this file does not match itself.">READ_THROUGH_SHARED_READER</a></code>] once. </p>
+
+<p>The names other tools define. </p>
 
 </div>
 </div>
-<a id="a7f16c6682ac0b3e1c3bda53565a31d44" name="a7f16c6682ac0b3e1c3bda53565a31d44"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a7f16c6682ac0b3e1c3bda53565a31d44">&#9670;&#160;</a></span>SPELLED_OUT</h2>
+<a id="a79af024315cc82f0f12b3dc86443c59e" name="a79af024315cc82f0f12b3dc86443c59e"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a79af024315cc82f0f12b3dc86443c59e">&#9670;&#160;</a></span>OTHER_TOOLS_HEADING</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -653,7 +1435,167 @@ Variables</h2></td></tr>
         <div class="g-table g-table--overflow">
           <table class="c-table c-table--article">
             <tr class="c-table__row">
-              <td class="c-table__cell">const SPELLED_OUT</td>
+              <td class="c-table__cell">const OTHER_TOOLS_HEADING</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The heading of the list's table of names other tools define. </p>
+
+</div>
+</div>
+<a id="aadbd83513c8c092b4364c1a0c1e1f0d6" name="aadbd83513c8c092b4364c1a0c1e1f0d6"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aadbd83513c8c092b4364c1a0c1e1f0d6">&#9670;&#160;</a></span>OURS</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const OURS</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The start of every name 51Degrees defines. </p>
+
+</div>
+</div>
+<a id="a474cd3543aef5196d10bb56e9f510a57" name="a474cd3543aef5196d10bb56e9f510a57"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a474cd3543aef5196d10bb56e9f510a57">&#9670;&#160;</a></span>person_sets</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">ours person_sets</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The names a person sets. </p>
+
+</div>
+</div>
+<a id="a1e75767081512420aeddca812a0db8ed" name="a1e75767081512420aeddca812a0db8ed"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a1e75767081512420aeddca812a0db8ed">&#9670;&#160;</a></span>PERSON_SETS_HEADING</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const PERSON_SETS_HEADING</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The heading of the list's table of the names a person sets, which have no organization secret. </p>
+
+</div>
+</div>
+<a id="a8419e55928549503da632cd0d43ba26e" name="a8419e55928549503da632cd0d43ba26e"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a8419e55928549503da632cd0d43ba26e">&#9670;&#160;</a></span>RUST_BEFORE_LITERAL</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const RUST_BEFORE_LITERAL = [&quot;env:&quot;, &quot;env.&quot;]</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The text straight before a name that Rust code reads or sets, where the name is a string literal that follows, with white space allowed between. </p>
+
+</div>
+</div>
+<a id="aee5e38c83d31f1ccc43f893e849e78bb" name="aee5e38c83d31f1ccc43f893e849e78bb"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aee5e38c83d31f1ccc43f893e849e78bb">&#9670;&#160;</a></span>SCRIPT_BEFORE</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const SCRIPT_BEFORE = [&quot;rustc-env=&quot;, &quot;rerun-if-env-changed=&quot;]</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The text straight before a name that PowerShell or a workflow expression reads, whatever the case of the first letter. </p>
+
+</div>
+</div>
+<a id="ad8549b9456114b9c181fb7a0edeb7360" name="ad8549b9456114b9c181fb7a0edeb7360"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ad8549b9456114b9c181fb7a0edeb7360">&#9670;&#160;</a></span>SHARED</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const SHARED</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The start of the address of a workflow or a step shared between repositories. </p>
+
+</div>
+</div>
+<a id="a1150088dcb466a3255b5d4c2d36ea091" name="a1150088dcb466a3255b5d4c2d36ea091"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a1150088dcb466a3255b5d4c2d36ea091">&#9670;&#160;</a></span>SHARED_WORKFLOW</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const SHARED_WORKFLOW</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The part of an address that makes it a shared workflow, which a job calls, rather than a shared step. </p>
+
+</div>
+</div>
+<a id="a9ac7ba2d0ce75fa5582f3b944ce3ade1" name="a9ac7ba2d0ce75fa5582f3b944ce3ade1"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a9ac7ba2d0ce75fa5582f3b944ce3ade1">&#9670;&#160;</a></span>SPELLED_OUT</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const const SPELLED_OUT</td>
             </tr>
           </table>
         </div>
@@ -664,8 +1606,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="a541d583a78206656bb0fc16a639b2593" name="a541d583a78206656bb0fc16a639b2593"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a541d583a78206656bb0fc16a639b2593">&#9670;&#160;</a></span>STILL_READ</h2>
+<a id="a70edcc02c7a3276d7a06ec69287af336" name="a70edcc02c7a3276d7a06ec69287af336"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a70edcc02c7a3276d7a06ec69287af336">&#9670;&#160;</a></span>THIS_FILE</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -673,15 +1615,36 @@ Variables</h2></td></tr>
         <div class="g-table g-table--overflow">
           <table class="c-table c-table--article">
             <tr class="c-table__row">
-              <td class="c-table__cell">const STILL_READ</td>
+              <td class="c-table__cell">const THIS_FILE</td>
             </tr>
           </table>
         </div>
       </div>
 </div><div class="c-member__body">
 
-<p>Each deprecated name that may still be written, with the folders of the crates that still read it. </p>
-<p>Anywhere else the name is refused. </p>
+<p>This file, relative to the repository root. </p>
+<p>Its own tests write names that nothing reads. </p>
+
+</div>
+</div>
+<a id="a40c8e1b7f7959e2b269eadd431b48abb" name="a40c8e1b7f7959e2b269eadd431b48abb"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a40c8e1b7f7959e2b269eadd431b48abb">&#9670;&#160;</a></span>VARIABLES</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const VARIABLES</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The names a workflow reads from the organization's variables, the cloud and the staging cloud. </p>
+<p>Every key is a secret. </p>
 
 </div>
 </div>

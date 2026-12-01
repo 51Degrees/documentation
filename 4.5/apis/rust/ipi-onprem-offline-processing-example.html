@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ipi-onprem-off
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment">// LowMemory keeps the data file on disk, which suits a long batch run that</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// does not want to pay the memory cost of loading the whole file.</span></div>
-<div class="c-code__line">    let pipeline: Arc&lt;Pipeline&gt; = IpIntelligencePipelineBuilder::on_premise(&amp;options.data_file)</div>
+<div class="c-code__line">    let <a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>: Arc&lt;Pipeline&gt; = IpIntelligencePipelineBuilder::on_premise(&amp;options.data_file)</div>
 <div class="c-code__line">        .performance_profile(PerformanceProfile::LowMemory)</div>
 <div class="c-code__line">        .properties(<a class="code hl_variable" href="ipi-onprem-offline-processing_8rs.html#adf3e1d05295506c9fae1be6adaf00230">REPORTED_PROPERTIES</a>.iter().copied())</div>
 <div class="c-code__line">        .auto_update(<span class="c-code__keyword">false</span>)</div>
@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ipi-onprem-off
 <div class="c-code__line">    )?;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keywordflow">for</span> record in &amp;records {</div>
-<div class="c-code__line">        <a class="code hl_function" href="ipi-onprem-offline-processing_8rs.html#a7d790bbe10fae7fe46da2ed718690d60">analyse_record</a>(&amp;pipeline, record, &amp;<a class="code hl_variable" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5">available</a>, out)?;</div>
+<div class="c-code__line">        <a class="code hl_function" href="ipi-onprem-offline-processing_8rs.html#a7d790bbe10fae7fe46da2ed718690d60">analyse_record</a>(&amp;<a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>, record, &amp;<a class="code hl_variable" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5">available</a>, out)?;</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">    writeln!(out, <span class="c-code__stringliteral">&quot;...&quot;</span>)?;</div>
 <div class="c-code__line"> </div>

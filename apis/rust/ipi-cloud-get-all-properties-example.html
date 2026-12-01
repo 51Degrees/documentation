@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ipi-cloud-get-
 <h1 class="g-docs__page-title">Get All Properties (IP Intelligence, Cloud) </h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
-<div class="textblock"><p>Cloud IP-intelligence get-all-properties console example.</p>
+<div class="textblock"><p><a class="el" href="struct_cloud.html" title="What the fake cloud was sent, and how it answers a json call that carries a sealed value.">Cloud</a> IP-intelligence get-all-properties console example.</p>
 <p>See the descriptive block at the bottom of this file for the full narrative.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">pub fn <a class="code hl_function" href="dd-cloud-configurator_8rs.html#ac7e55d94d4b0d30224a9605be73e557f">run</a>(options: <a class="code hl_struct" href="struct_options.html">Options</a>) -&gt; Result&lt;()&gt; {</div>
 <div class="c-code__line">    <span class="c-code__comment">// Build the cloud pipeline. A console example never adds the</span></div>
@@ -75,12 +75,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ipi-cloud-get-
 <div class="c-code__line">    <span class="c-code__keywordflow">if</span> let <a class="code hl_function" href="data__file__check_8rs.html#af237e159d58cb9c57a1bd88cfd455988">Some</a>(<a class="code hl_variable" href="dd-cloud-configurator_8rs.html#ae83ce8e91df378a7e5b2f394db2631ad">endpoint</a>) = options.endpoint {</div>
 <div class="c-code__line">        builder = builder.endpoint(<a class="code hl_variable" href="dd-cloud-configurator_8rs.html#ae83ce8e91df378a7e5b2f394db2631ad">endpoint</a>);</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line">    let pipeline = builder</div>
+<div class="c-code__line">    let <a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a> = builder</div>
 <div class="c-code__line">        .build()</div>
 <div class="c-code__line">        .context(<span class="c-code__stringliteral">&quot;failed to build the cloud IP-intelligence pipeline&quot;</span>)?;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment">// Add the client IP as evidence and process it.</span></div>
-<div class="c-code__line">    let <a class="code hl_variable" href="star__sign_8rs.html#a4dfb142d47a422e580aa3795ccce5db6">mut</a> data = pipeline.create_flow_data_with(</div>
+<div class="c-code__line">    let <a class="code hl_variable" href="star__sign_8rs.html#a4dfb142d47a422e580aa3795ccce5db6">mut</a> data = <a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>.create_flow_data_with(</div>
 <div class="c-code__line">        Evidence::builder()</div>
 <div class="c-code__line">            .add(<a class="code hl_variable" href="ipi-cloud-get-all-properties_8rs.html#ace022a29563ed7cbd82d7bfe115d7108">CLIENT_IP_EVIDENCE_KEY</a>, <a class="code hl_variable" href="ipi-cloud-get-all-properties_8rs.html#a247f2fdf5ab83c37ebf10fefa08214b0">SAMPLE_IP</a>)</div>
 <div class="c-code__line">            .build(),</div>

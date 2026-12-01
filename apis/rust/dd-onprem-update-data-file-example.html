@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dd-onprem-upda
 <div class="g-docs__primary" id="primary">
 <div class="textblock"><p>On-premise data-file-update console example. See the descriptive block at the bottom of this file for the full write-up.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">pub fn <a class="code hl_function" href="dd-cloud-configurator_8rs.html#ac7e55d94d4b0d30224a9605be73e557f">run</a>(options: <a class="code hl_struct" href="struct_example_options.html">ExampleOptions</a>) -&gt; Result&lt;()&gt; {</div>
-<div class="c-code__line">    <a class="code hl_function" href="dd-onprem-update-data-file_8rs.html#a5caf829093fe9ad6269a6ed4e8a0f92e">describe_update_mechanisms</a>(options.license_key.as_deref());</div>
+<div class="c-code__line">    <a class="code hl_function" href="dd-onprem-update-data-file_8rs.html#a753aec0f4556090987bfcccb480b6fed">describe_update_mechanisms</a>(options.license_key.as_deref(), options.product.as_deref());</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment">// The data update service drives all four mechanisms. One service instance is</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// shared across the engines an application builds; here a single engine uses</span></div>
@@ -85,17 +85,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dd-onprem-upda
 <div class="c-code__line">    let config = DataFileConfiguration::builder(&amp;options.data_file)</div>
 <div class="c-code__line">        <span class="c-code__comment">// Off so `build` does not block; see the startup section in the docs.</span></div>
 <div class="c-code__line">        .update_on_startup(<span class="c-code__keyword">false</span>)</div>
-<div class="c-code__line">        <span class="c-code__comment">// Watch the file on disk and reload when it is replaced, while</span></div>
-<div class="c-code__line">        <span class="c-code__comment">// automatic updates are on.</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// Watch the file on disk and reload when it is replaced. The watcher</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// needs no license key and runs whether automatic updates are on or off.</span></div>
 <div class="c-code__line">        .file_system_watcher_enabled(<span class="c-code__keyword">true</span>)</div>
-<div class="c-code__line">        <span class="c-code__comment">// Poll the distributor for a newer file on an interval. Automatic</span></div>
-<div class="c-code__line">        <span class="c-code__comment">// updates are the master switch for polling and the watcher alike.</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// Poll the distributor for a newer file on an interval, which needs a</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// license key.</span></div>
 <div class="c-code__line">        .automatic_updates_enabled(options.license_key.is_some())</div>
 <div class="c-code__line">        <span class="c-code__comment">// A short interval purely so the example does not appear idle; a real</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// deployment uses around 30 minutes.</span></div>
 <div class="c-code__line">        .polling_interval_seconds(30 * 60)</div>
 <div class="c-code__line">        <span class="c-code__comment">// Stagger many instances so they do not all poll at once.</span></div>
 <div class="c-code__line">        .max_randomisation_seconds(10 * 60)</div>
+<div class="c-code__line">        .data_update_url(options.update_url.as_str())</div>
+<div class="c-code__line">        <span class="c-code__comment">// The product to ask for. Empty, which is no product, unless one was</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// given.</span></div>
+<div class="c-code__line">        .data_update_product(options.product.clone().unwrap_or_default())</div>
 <div class="c-code__line">        <span class="c-code__comment">// The license keys a real update URL is built from. Empty here unless a</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// key was supplied.</span></div>
 <div class="c-code__line">        .data_update_license_keys(options.license_key.iter().cloned())</div>
@@ -119,22 +123,25 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dd-onprem-upda
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment">// --- Programmatic (on-demand) update -------------------------------------</span></div>
 <div class="c-code__line">    <span class="c-code__comment">//</span></div>
-<div class="c-code__line">    <span class="c-code__comment">// Trigger an immediate update check. With no remote URL configured (the case</span></div>
-<div class="c-code__line">    <span class="c-code__comment">// here, since the Lite file has none), the service refreshes the engine from</span></div>
-<div class="c-code__line">    <span class="c-code__comment">// the file on disk only when that file is newer than the one the engine was</span></div>
-<div class="c-code__line">    <span class="c-code__comment">// built from, which is a safe no-network check. With the file unchanged the</span></div>
-<div class="c-code__line">    <span class="c-code__comment">// status is `NotNeeded`, and a `Success` status means the engine reloaded</span></div>
-<div class="c-code__line">    <span class="c-code__comment">// its data set from the file.</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// Trigger an immediate update check. With automatic updates on, as they</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// are with a license key, the service polls the update URL. A 304 gives</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// `NotNeeded`, and `Success` means the engine reloaded its data set from</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// a newer file. Without a key automatic updates are off, and a check</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// would only refresh from the file on disk, so the run skips it.</span></div>
 <div class="c-code__line">    println!();</div>
-<div class="c-code__line">    println!(<span class="c-code__stringliteral">&quot;Triggering a programmatic update check ...&quot;</span>);</div>
-<div class="c-code__line">    let as_engine: Arc&lt;dyn OnPremiseAspectEngine&gt; = engine.clone();</div>
-<div class="c-code__line">    match service.check_for_update(&amp;as_engine, None) {</div>
-<div class="c-code__line">        Ok(status) =&gt; println!(<span class="c-code__stringliteral">&quot;Programmatic update check status: {status:?}&quot;</span>),</div>
-<div class="c-code__line">        Err(error) =&gt; {</div>
-<div class="c-code__line">            <span class="c-code__comment">// A failed check is expected when a real remote update is attempted</span></div>
-<div class="c-code__line">            <span class="c-code__comment">// without a valid license, so it is reported, not fatal.</span></div>
-<div class="c-code__line">            println!(<span class="c-code__stringliteral">&quot;Programmatic update check did not apply an update: {error}&quot;</span>);</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> options.license_key.is_some() {</div>
+<div class="c-code__line">        println!(<span class="c-code__stringliteral">&quot;Triggering a programmatic update check ...&quot;</span>);</div>
+<div class="c-code__line">        let as_engine: Arc&lt;dyn OnPremiseAspectEngine&gt; = engine.clone();</div>
+<div class="c-code__line">        match service.check_for_update(&amp;as_engine, None) {</div>
+<div class="c-code__line">            Ok(status) =&gt; println!(<span class="c-code__stringliteral">&quot;Programmatic update check status: {status:?}&quot;</span>),</div>
+<div class="c-code__line">            Err(error) =&gt; {</div>
+<div class="c-code__line">                <span class="c-code__comment">// A key that does not hold the data file&#39;s product fails the</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// check, so it is reported, not fatal.</span></div>
+<div class="c-code__line">                println!(<span class="c-code__stringliteral">&quot;Programmatic update check did not apply an update: {error}&quot;</span>);</div>
+<div class="c-code__line">            }</div>
 <div class="c-code__line">        }</div>
+<div class="c-code__line">    } <span class="c-code__keywordflow">else</span> {</div>
+<div class="c-code__line">        println!(<span class="c-code__stringliteral">&quot;No license key, so no programmatic update check is made.&quot;</span>);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment">// --- Direct programmatic refresh -----------------------------------------</span></div>

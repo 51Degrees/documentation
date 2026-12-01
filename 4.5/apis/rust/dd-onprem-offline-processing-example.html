@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dd-onprem-offl
 <div class="c-code__line">    <span class="c-code__comment">// should not share usage with 51Degrees, because it lacks the full evidence</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// the data back-end needs and would be discarded. In normal operation, on</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// a web server, leave usage sharing on, which is the builder&#39;s default.</span></div>
-<div class="c-code__line">    let pipeline = DeviceDetectionPipelineBuilder::on_premise(&amp;options.data_file)</div>
+<div class="c-code__line">    let <a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a> = DeviceDetectionPipelineBuilder::on_premise(&amp;options.data_file)</div>
 <div class="c-code__line">        .performance_profile(PerformanceProfile::LowMemory)</div>
 <div class="c-code__line">        .share_usage(<span class="c-code__keyword">false</span>)</div>
 <div class="c-code__line">        <span class="c-code__comment">// Off so no licence key is needed.</span></div>
@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dd-onprem-offl
 <div class="c-code__line">        .context(<span class="c-code__stringliteral">&quot;failed to build the on-premise device-detection pipeline&quot;</span>)?;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment">// The properties the engine can return are those its data file carries.</span></div>
-<div class="c-code__line">    let <a class="code hl_variable" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5">available</a> = device_detection_examples::available_properties(&amp;pipeline);</div>
+<div class="c-code__line">    let <a class="code hl_variable" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5">available</a> = device_detection_examples::available_properties(&amp;<a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment">// Read the whole evidence file. It is a multi-document YAML stream, one</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// document per record, each a map of evidence key to value.</span></div>
@@ -99,13 +99,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dd-onprem-offl
 <div class="c-code__line">        )</div>
 <div class="c-code__line">    })?;</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    let <a class="code hl_variable" href="star__sign_8rs.html#a4dfb142d47a422e580aa3795ccce5db6">mut</a> processed = 0usize;</div>
+<div class="c-code__line">    let <a class="code hl_variable" href="star__sign_8rs.html#a4dfb142d47a422e580aa3795ccce5db6">mut</a> processed = 0<a class="code hl_variable" href="hardware__lookup_8rs.html#a6beac28897d393ff5130c8bb86349811">usize</a>;</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">for</span> record in <a class="code hl_function" href="dd-onprem-offline-processing_8rs.html#ac37e5f0a047e15d50f37c6ae36c359c8">evidence_records</a>(&amp;yaml) {</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">if</span> processed &gt;= options.max_records {</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">break</span>;</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">        let record = record.context(<span class="c-code__stringliteral">&quot;failed to parse an evidence record&quot;</span>)?;</div>
-<div class="c-code__line">        let <a class="code hl_variable" href="fodid-web-creator-context_8rs.html#a71b4cb0e03b217e733bdef1a89459109">result</a> = <a class="code hl_function" href="dd-cloud-getting-started_8rs.html#a418da7fcd46be2042e5e4a5ad92c2a99">analyse_evidence</a>(&amp;pipeline, &amp;record, &amp;<a class="code hl_variable" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5">available</a>)?;</div>
+<div class="c-code__line">        let <a class="code hl_variable" href="fodid-web-creator-context_8rs.html#a71b4cb0e03b217e733bdef1a89459109">result</a> = <a class="code hl_function" href="dd-cloud-getting-started_8rs.html#a418da7fcd46be2042e5e4a5ad92c2a99">analyse_evidence</a>(&amp;<a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>, &amp;record, &amp;<a class="code hl_variable" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5">available</a>)?;</div>
 <div class="c-code__line">        <a class="code hl_function" href="dd-onprem-offline-processing_8rs.html#ab9386b1eccda85c64718e788670e142f">write_record</a>(&amp;<a class="code hl_variable" href="star__sign_8rs.html#a4dfb142d47a422e580aa3795ccce5db6">mut</a> output, &amp;<a class="code hl_variable" href="fodid-web-creator-context_8rs.html#a71b4cb0e03b217e733bdef1a89459109">result</a>)?;</div>
 <div class="c-code__line">        processed += 1;</div>
 <div class="c-code__line">    }</div>

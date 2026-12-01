@@ -74,21 +74,21 @@ Classes</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="c-table__row memitem:ad0c2824278fe83f467fdf5cc24646eae" id="r_ad0c2824278fe83f467fdf5cc24646eae"><td class="c-table__cell">pub&#160;struct&#160;<a class="el" href="struct_display_value.html">DisplayValue</a>&#160;</td><td class="c-table__cell"><a class="el" href="#ad0c2824278fe83f467fdf5cc24646eae">T</a> (property:&amp;str, label:&amp;str, value:&amp;AspectPropertyValue&lt; T &gt;, render:impl Fn(&amp;T) -&gt; String,) -&gt; <a class="el" href="struct_display_value.html">DisplayValue</a></td></tr>
 <tr class="c-table__row memdesc:ad0c2824278fe83f467fdf5cc24646eae"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Reduce a plain [<code>AspectPropertyValue</code>] to its display value, rendering the value with the supplied closure.  <br /></td></tr>
-<tr class="c-table__row memitem:ae6f7419a540241e5be3b14632e1d4b47" id="r_ae6f7419a540241e5be3b14632e1d4b47"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#ae6f7419a540241e5be3b14632e1d4b47">display_weighted</a> (property:&amp;str, label:&amp;str, value:&amp;AspectPropertyValue&lt; Vec&lt; WeightedValue&lt; String &gt; &gt; &gt;,) -&gt; <a class="el" href="struct_display_value.html">DisplayValue</a></td></tr>
+<tr class="c-table__row memitem:ae6f7419a540241e5be3b14632e1d4b47" id="r_ae6f7419a540241e5be3b14632e1d4b47"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#ae6f7419a540241e5be3b14632e1d4b47">display_weighted</a> (property:&amp;str, label:&amp;str, value:&amp;AspectPropertyValue&lt; Vec&lt; WeightedValue&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt; &gt; &gt;,) -&gt; <a class="el" href="struct_display_value.html">DisplayValue</a></td></tr>
 <tr class="c-table__row memdesc:ae6f7419a540241e5be3b14632e1d4b47"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Reduce a weighted [<code>AspectPropertyValue</code>] to its display value, rendering each candidate as <code><a class="el" href="#a451961dd347700d7bb5d36beec33eb80" title="The resolved value, or the no-value message.">value</a> (weight)</code> ordered high weighting first and joined with commas.  <br /></td></tr>
 <tr class="c-table__row memitem:a2649a738cd16a426741908cdf1d8317b" id="r_a2649a738cd16a426741908cdf1d8317b"><td class="c-table__cell">pub&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#a2649a738cd16a426741908cdf1d8317b">display_values</a> (ip:&amp;dyn IpIntelligenceData) -&gt; Vec&lt; <a class="el" href="struct_display_value.html">DisplayValue</a> &gt;</td></tr>
 <tr class="c-table__row memdesc:a2649a738cd16a426741908cdf1d8317b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Gather the displayed IP-intelligence properties from the result, read through the strongly-typed accessors.  <br /></td></tr>
-<tr class="c-table__row memitem:a0bce7d2857efc6cf26996dc0a2ed4c91" id="r_a0bce7d2857efc6cf26996dc0a2ed4c91"><td class="c-table__cell">pub&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#a0bce7d2857efc6cf26996dc0a2ed4c91">mark_enterprise_only</a> (values:&amp;mut[<a class="el" href="struct_display_value.html">DisplayValue</a>], available:&amp;[String])</td></tr>
+<tr class="c-table__row memitem:a0bce7d2857efc6cf26996dc0a2ed4c91" id="r_a0bce7d2857efc6cf26996dc0a2ed4c91"><td class="c-table__cell">pub&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#a0bce7d2857efc6cf26996dc0a2ed4c91">mark_enterprise_only</a> (values:&amp;mut[<a class="el" href="struct_display_value.html">DisplayValue</a>], available:&amp;[<a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>])</td></tr>
 <tr class="c-table__row memdesc:a0bce7d2857efc6cf26996dc0a2ed4c91"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Replace the value of each row for a property only the Enterprise data file carries, when the data file in use does not carry it, with a note saying so.  <br /></td></tr>
-<tr class="c-table__row memitem:a6a76df3785c6cc9eb1bf754f860ea93d" id="r_a6a76df3785c6cc9eb1bf754f860ea93d"><td class="c-table__cell">pub&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#a6a76df3785c6cc9eb1bf754f860ea93d">enterprise_message_html</a> (missing:&amp;[&amp;<a class="el" href="#ad52a815b6f792fa6fbe0a8f6229df989">str</a>]) -&gt; String</td></tr>
+<tr class="c-table__row memitem:a6a76df3785c6cc9eb1bf754f860ea93d" id="r_a6a76df3785c6cc9eb1bf754f860ea93d"><td class="c-table__cell">pub&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#a6a76df3785c6cc9eb1bf754f860ea93d">enterprise_message_html</a> (missing:&amp;[&amp;<a class="el" href="#ad52a815b6f792fa6fbe0a8f6229df989">str</a>]) -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a></td></tr>
 <tr class="c-table__row memdesc:a6a76df3785c6cc9eb1bf754f860ea93d"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A message naming the Enterprise properties the data file does not carry, with a link to ask about a copy of the Enterprise data file.  <br /></td></tr>
-<tr class="c-table__row memitem:a823d1d7c5ceed1e546532f61fde38810" id="r_a823d1d7c5ceed1e546532f61fde38810"><td class="c-table__cell">pub&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#a823d1d7c5ceed1e546532f61fde38810">find_out_more_html</a> (repositories:&amp;[&amp;<a class="el" href="#ad52a815b6f792fa6fbe0a8f6229df989">str</a>]) -&gt; String</td></tr>
+<tr class="c-table__row memitem:a823d1d7c5ceed1e546532f61fde38810" id="r_a823d1d7c5ceed1e546532f61fde38810"><td class="c-table__cell">pub&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#a823d1d7c5ceed1e546532f61fde38810">find_out_more_html</a> (repositories:&amp;[&amp;<a class="el" href="#ad52a815b6f792fa6fbe0a8f6229df989">str</a>]) -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a></td></tr>
 <tr class="c-table__row memdesc:a823d1d7c5ceed1e546532f61fde38810"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The "Find out more" section that ends every page, set apart by a rule.  <br /></td></tr>
-<tr class="c-table__row memitem:aa7f5ccddf338286331865e607251505a" id="r_aa7f5ccddf338286331865e607251505a"><td class="c-table__cell">pub&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#aa7f5ccddf338286331865e607251505a">results_table</a> (values:&amp;[<a class="el" href="struct_display_value.html">DisplayValue</a>]) -&gt; String</td></tr>
+<tr class="c-table__row memitem:aa7f5ccddf338286331865e607251505a" id="r_aa7f5ccddf338286331865e607251505a"><td class="c-table__cell">pub&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#aa7f5ccddf338286331865e607251505a">results_table</a> (values:&amp;[<a class="el" href="struct_display_value.html">DisplayValue</a>]) -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a></td></tr>
 <tr class="c-table__row memdesc:aa7f5ccddf338286331865e607251505a"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Render the server-side IP-intelligence results as a two-column <code>.c-eg-table</code> (property, value).  <br /></td></tr>
-<tr class="c-table__row memitem:a10b7c1491913f69da6ff0af0057790b3" id="r_a10b7c1491913f69da6ff0af0057790b3"><td class="c-table__cell">pub&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#a10b7c1491913f69da6ff0af0057790b3">coordinates</a> (ip:&amp;dyn IpIntelligenceData) -&gt; Option&lt;(String, String)&gt;</td></tr>
+<tr class="c-table__row memitem:a10b7c1491913f69da6ff0af0057790b3" id="r_a10b7c1491913f69da6ff0af0057790b3"><td class="c-table__cell">pub&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#a10b7c1491913f69da6ff0af0057790b3">coordinates</a> (ip:&amp;dyn IpIntelligenceData) -&gt; Option&lt;(<a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>, <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>)&gt;</td></tr>
 <tr class="c-table__row memdesc:a10b7c1491913f69da6ff0af0057790b3"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Extract the latitude and longitude from the result as display strings, if both resolved to a value.  <br /></td></tr>
-<tr class="c-table__row memitem:ab807d38d38f24a69afabee3214b2e38c" id="r_ab807d38d38f24a69afabee3214b2e38c"><td class="c-table__cell">pub&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#ab807d38d38f24a69afabee3214b2e38c">map_init_script</a> (coordinates:&amp;Option&lt;(String, String)&gt;) -&gt; String</td></tr>
+<tr class="c-table__row memitem:ab807d38d38f24a69afabee3214b2e38c" id="r_ab807d38d38f24a69afabee3214b2e38c"><td class="c-table__cell">pub&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#ab807d38d38f24a69afabee3214b2e38c">map_init_script</a> (coordinates:&amp;Option&lt;(<a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>, <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>)&gt;) -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a></td></tr>
 <tr class="c-table__row memdesc:ab807d38d38f24a69afabee3214b2e38c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Build the inline <code>&lt;script&gt;</code> that initializes the Leaflet location map for the supplied coordinates.  <br /></td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-var-members" class="g-docs__section-heading"><a id="var-members" name="var-members"></a>
@@ -107,7 +107,7 @@ Variables</h2></td></tr>
 <tr class="c-table__row memitem:a491ba2143ee68a92234491a45e9848ef" id="r_a491ba2143ee68a92234491a45e9848ef"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a491ba2143ee68a92234491a45e9848ef">MAP_CANVAS_ID</a></td></tr>
 <tr class="c-table__row memitem:a1d7bc800cf1221657cc927261220f2f3" id="r_a1d7bc800cf1221657cc927261220f2f3"><td class="c-table__cell">pub&#160;const&#160;</td><td class="c-table__cell"><a class="el" href="#a1d7bc800cf1221657cc927261220f2f3">CLOUD_CONTACT_BANNER</a></td></tr>
 <tr class="c-table__row memdesc:a1d7bc800cf1221657cc927261220f2f3"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The contact-us banner shown on the cloud page, inviting the reader to discuss an on-premise deployment.  <br /></td></tr>
-<tr class="c-table__row memitem:a56775557c44392d81639399093d08751" id="r_a56775557c44392d81639399093d08751"><td class="c-table__cell">pub&#160;const&#160;which&#160;resolves&#160;a&#160;limited&#160;set&#160;of&#160;network&#160;and&#160;location&#160;<a class="el" href="examples-shared_2src_2lib_8rs.html#a3299cecbddd2fc69d121f1e70c6fb7c9">properties</a>&#160;A&#160;paid&#160;<a class="el" href="data__paths_8rs.html#adec5bd66711aa1a0e8023b8eb8076c9e">Enterprise</a>&#160;data&#160;file&#160;adds&#160;far&#160;more&#160;detailed&#160;and&#160;accurate&#160;</td><td class="c-table__cell"><a class="el" href="#a56775557c44392d81639399093d08751">location</a></td></tr>
+<tr class="c-table__row memitem:a56775557c44392d81639399093d08751" id="r_a56775557c44392d81639399093d08751"><td class="c-table__cell">pub&#160;const&#160;which&#160;resolves&#160;<a class="el" href="live__cloud_8rs.html#a4124bc0a9335c27f086f24ba207a4912">a</a>&#160;limited&#160;set&#160;of&#160;network&#160;and&#160;location&#160;<a class="el" href="examples-shared_2src_2lib_8rs.html#a3299cecbddd2fc69d121f1e70c6fb7c9">properties</a>&#160;A&#160;paid&#160;<a class="el" href="data__paths_8rs.html#adec5bd66711aa1a0e8023b8eb8076c9e">Enterprise</a>&#160;data&#160;file&#160;adds&#160;far&#160;more&#160;detailed&#160;and&#160;accurate&#160;</td><td class="c-table__cell"><a class="el" href="#a56775557c44392d81639399093d08751">location</a></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Function Documentation</h2>
 <a id="a10b7c1491913f69da6ff0af0057790b3" name="a10b7c1491913f69da6ff0af0057790b3"></a>
@@ -122,7 +122,7 @@ Variables</h2></td></tr>
               <td class="c-table__cell">pub fn coordinates </td>
           <td>(</td>
           <td class="c-table__cell">ip:&amp;dyn</td>          <td class="c-table__cell"><span class="paramname"><em>IpIntelligenceData</em></span></td><td>)</td>
-          <td> -&gt; Option&lt;(String, String)&gt;</td>
+          <td> -&gt; Option&lt;(<a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>, <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>)&gt;</td>
         </tr>
           </table>
         </div>
@@ -180,7 +180,7 @@ Variables</h2></td></tr>
         <tr class="c-table__row">
           <td class="c-table__cell"></td>
           <td></td>
-          <td class="c-table__cell">value:&amp;AspectPropertyValue&lt; Vec&lt; WeightedValue&lt; String &gt; &gt; &gt;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>&#160;) -&gt; <a class="el" href="struct_display_value.html">DisplayValue</a></td>
+          <td class="c-table__cell">value:&amp;AspectPropertyValue&lt; Vec&lt; WeightedValue&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt; &gt; &gt;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>&#160;) -&gt; <a class="el" href="struct_display_value.html">DisplayValue</a></td>
         </tr>
           </table>
         </div>
@@ -205,7 +205,7 @@ Variables</h2></td></tr>
               <td class="c-table__cell">pub fn enterprise_message_html </td>
           <td>(</td>
           <td class="c-table__cell">missing:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>[&amp;str]</td><td>)</td>
-          <td> -&gt; String</td>
+          <td> -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a></td>
         </tr>
           </table>
         </div>
@@ -229,7 +229,7 @@ Variables</h2></td></tr>
               <td class="c-table__cell">pub fn find_out_more_html </td>
           <td>(</td>
           <td class="c-table__cell">repositories:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>[&amp;str]</td><td>)</td>
-          <td> -&gt; String</td>
+          <td> -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a></td>
         </tr>
           </table>
         </div>
@@ -252,8 +252,8 @@ Variables</h2></td></tr>
             <tr class="c-table__row">
               <td class="c-table__cell">pub fn map_init_script </td>
           <td>(</td>
-          <td class="c-table__cell">coordinates:&amp;Option&lt;(String, String)&gt;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> -&gt; String</td>
+          <td class="c-table__cell">coordinates:&amp;Option&lt;(<a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>, <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>)&gt;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a></td>
         </tr>
           </table>
         </div>
@@ -305,7 +305,7 @@ Variables</h2></td></tr>
               <td class="c-table__cell">pub fn results_table </td>
           <td>(</td>
           <td class="c-table__cell">values:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>[DisplayValue]</td><td>)</td>
-          <td> -&gt; String</td>
+          <td> -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a></td>
         </tr>
           </table>
         </div>
@@ -424,7 +424,7 @@ Variables</h2></td></tr>
         <div class="g-table g-table--overflow">
           <table class="c-table c-table--article">
             <tr class="c-table__row">
-              <td class="c-table__cell">pub const which resolves a limited set of network and location <a class="el" href="examples-shared_2src_2lib_8rs.html#a3299cecbddd2fc69d121f1e70c6fb7c9">properties</a> A paid <a class="el" href="data__paths_8rs.html#adec5bd66711aa1a0e8023b8eb8076c9e">Enterprise</a> data file adds far more detailed and accurate location</td>
+              <td class="c-table__cell">pub const which resolves <a class="el" href="live__cloud_8rs.html#a4124bc0a9335c27f086f24ba207a4912">a</a> limited set of network and location <a class="el" href="examples-shared_2src_2lib_8rs.html#a3299cecbddd2fc69d121f1e70c6fb7c9">properties</a> A paid <a class="el" href="data__paths_8rs.html#adec5bd66711aa1a0e8023b8eb8076c9e">Enterprise</a> data file adds far more detailed and accurate location</td>
             </tr>
           </table>
         </div>

@@ -66,13 +66,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dd-cloud-confi
 <h1 class="g-docs__page-title">Configurator (Device Detection, Cloud) </h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
-<div class="textblock"><p>Cloud configurator console example. See the descriptive block at the bottom of this file for the full write-up.</p>
+<div class="textblock"><p><a class="el" href="struct_cloud.html" title="What the fake cloud was sent, and how it answers a json call that carries a sealed value.">Cloud</a> configurator console example. See the descriptive block at the bottom of this file for the full write-up.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">pub fn <a class="code hl_function" href="dd-cloud-configurator_8rs.html#ac7e55d94d4b0d30224a9605be73e557f">run</a>(options: <a class="code hl_struct" href="struct_example_options.html">ExampleOptions</a>) -&gt; Result&lt;()&gt; {</div>
-<div class="c-code__line">    let pipeline = <a class="code hl_function" href="dd__onprem__throughput_8rs.html#a22d7c8693c7ac6179e3837c098a64906">build_pipeline</a>(&amp;options)?;</div>
+<div class="c-code__line">    let <a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a> = <a class="code hl_function" href="dd__onprem__throughput_8rs.html#a22d7c8693c7ac6179e3837c098a64906">build_pipeline</a>(&amp;options)?;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment">// Evidence from a Windows 11 device using a browser that supports User-Agent</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// Client Hints. The shared helper supplies a representative UACH header set.</span></div>
-<div class="c-code__line">    let <a class="code hl_variable" href="star__sign_8rs.html#a4dfb142d47a422e580aa3795ccce5db6">mut</a> data = pipeline.create_flow_data_with(</div>
+<div class="c-code__line">    let <a class="code hl_variable" href="star__sign_8rs.html#a4dfb142d47a422e580aa3795ccce5db6">mut</a> data = <a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>.create_flow_data_with(</div>
 <div class="c-code__line">        Evidence::builder()</div>
 <div class="c-code__line">            .add_all(examples_shared::evidence::uach_header_evidence())</div>
 <div class="c-code__line">            .build(),</div>

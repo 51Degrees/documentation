@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dd-cloud-get-a
 <h1 class="g-docs__page-title">Get All Properties (Device Detection, Cloud) </h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
-<div class="textblock"><p>Cloud get-all-properties console example. See the descriptive block at the bottom of this file for the full write-up.</p>
+<div class="textblock"><p><a class="el" href="struct_cloud.html" title="What the fake cloud was sent, and how it answers a json call that carries a sealed value.">Cloud</a> get-all-properties console example. See the descriptive block at the bottom of this file for the full write-up.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">pub fn <a class="code hl_function" href="dd-cloud-configurator_8rs.html#ac7e55d94d4b0d30224a9605be73e557f">run</a>(options: <a class="code hl_struct" href="struct_example_options.html">ExampleOptions</a>) -&gt; Result&lt;()&gt; {</div>
 <div class="c-code__line">    let <a class="code hl_variable" href="star__sign_8rs.html#a4dfb142d47a422e580aa3795ccce5db6">mut</a> builder = DeviceDetectionPipelineBuilder::cloud(options.resource_key);</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">if</span> let <a class="code hl_function" href="data__file__check_8rs.html#af237e159d58cb9c57a1bd88cfd455988">Some</a>(<a class="code hl_variable" href="dd-cloud-configurator_8rs.html#ae83ce8e91df378a7e5b2f394db2631ad">endpoint</a>) = options.endpoint {</div>
@@ -73,12 +73,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dd-cloud-get-a
 <div class="c-code__line">    <span class="c-code__comment">// Usage sharing is off because this is a console example, whose evidence</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// 51Degrees already holds. In normal operation leave it on, which is the</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// builder&#39;s default.</span></div>
-<div class="c-code__line">    let pipeline = builder</div>
+<div class="c-code__line">    let <a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a> = builder</div>
 <div class="c-code__line">        .share_usage(<span class="c-code__keyword">false</span>)</div>
 <div class="c-code__line">        .build()</div>
 <div class="c-code__line">        .context(<span class="c-code__stringliteral">&quot;failed to build the cloud device-detection pipeline&quot;</span>)?;</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    let <a class="code hl_variable" href="star__sign_8rs.html#a4dfb142d47a422e580aa3795ccce5db6">mut</a> data = pipeline.create_flow_data_with(</div>
+<div class="c-code__line">    let <a class="code hl_variable" href="star__sign_8rs.html#a4dfb142d47a422e580aa3795ccce5db6">mut</a> data = <a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>.create_flow_data_with(</div>
 <div class="c-code__line">        Evidence::builder()</div>
 <div class="c-code__line">            .add(<span class="c-code__stringliteral">&quot;header.user-agent&quot;</span>, options.user_agent.clone())</div>
 <div class="c-code__line">            .build(),</div>

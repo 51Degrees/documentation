@@ -75,7 +75,7 @@ Classes</h2></td></tr>
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-func-members" class="g-docs__section-heading"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="c-table__row memitem:a6f46caea8ef2116e6868901462d62778" id="r_a6f46caea8ef2116e6868901462d62778"><td class="c-table__cell">pub&#160;struct&#160;<a class="el" href="struct_example_options.html">ExampleOptions</a>&#160;</td><td class="c-table__cell"><a class="el" href="#a6f46caea8ef2116e6868901462d62778">from_env</a> () -&gt; Option&lt; Self &gt;</td></tr>
-<tr class="c-table__row memdesc:a6f46caea8ef2116e6868901462d62778"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Default options, reading the Enterprise file when its share is reachable and otherwise the free Lite file.  <br /></td></tr>
+<tr class="c-table__row memdesc:a6f46caea8ef2116e6868901462d62778"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Default options, reading the file <code>_51DEGREES_IPI_PATH</code> names when it is set and otherwise the free Lite file.  <br /></td></tr>
 <tr class="c-table__row memitem:a8ec87ce59a7730398990e6de32fb8cb4" id="r_a8ec87ce59a7730398990e6de32fb8cb4"><td class="c-table__cell">pub&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#a8ec87ce59a7730398990e6de32fb8cb4">for_tier</a> (<a class="el" href="data__paths_8rs.html#a29e87adf1760ab44a6a8d86c736658f8">tier:examples_shared::IpiTier</a>) -&gt; Option&lt; Self &gt;</td></tr>
 <tr class="c-table__row memdesc:a8ec87ce59a7730398990e6de32fb8cb4"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="struct_options.html" title="Options that drive [run].">Options</a> pinned to a specific data-file tier.  <br /></td></tr>
 <tr class="c-table__row memitem:a72a494311da1d889b016fd2f0e734e7e" id="r_a72a494311da1d889b016fd2f0e734e7e"><td class="c-table__cell">pub&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#a72a494311da1d889b016fd2f0e734e7e">run</a> (options:&amp;ExampleOptions, out:&amp;<a class="el" href="star__sign_8rs.html#a4dfb142d47a422e580aa3795ccce5db6">mut</a> dyn Write) -&gt; anyhow::Result&lt;()&gt;</td></tr>
@@ -86,7 +86,7 @@ Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a513ae2dbc3b6b45e703239cba1bd3839"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Print each component with its properties, then any property the engine lists in no component.  <br /></td></tr>
 <tr class="c-table__row memitem:a42d5ffab8508dfa3a5b85f4f8462c09f" id="r_a42d5ffab8508dfa3a5b85f4f8462c09f"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a42d5ffab8508dfa3a5b85f4f8462c09f">output_property</a> (engine:&amp;IpIntelligenceOnPremiseEngine, property:&amp;FiftyOneAspectPropertyMetaData, out:&amp;<a class="el" href="star__sign_8rs.html#a4dfb142d47a422e580aa3795ccce5db6">mut</a> dyn Write,) -&gt; anyhow::Result&lt;()&gt;</td></tr>
 <tr class="c-table__row memdesc:a42d5ffab8508dfa3a5b85f4f8462c09f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Print a property's category, value type, description and data tiers, and the first few of its values with how many there are.  <br /></td></tr>
-<tr class="c-table__row memitem:a6d95cb1f1fa10952a2ffde8a3e356a33" id="r_a6d95cb1f1fa10952a2ffde8a3e356a33"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a6d95cb1f1fa10952a2ffde8a3e356a33">shorten</a> (value:&amp;str) -&gt; String</td></tr>
+<tr class="c-table__row memitem:a6d95cb1f1fa10952a2ffde8a3e356a33" id="r_a6d95cb1f1fa10952a2ffde8a3e356a33"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a6d95cb1f1fa10952a2ffde8a3e356a33">shorten</a> (value:&amp;str) -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a></td></tr>
 <tr class="c-table__row memdesc:a6d95cb1f1fa10952a2ffde8a3e356a33"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The first line of <code><a class="el" href="ip-intelligence-examples_2src_2web__support_2mod_8rs.html#a451961dd347700d7bb5d36beec33eb80" title="The resolved value, or the no-value message.">value</a></code>, cut to [<code><a class="el" href="#a217067ef0ae41e8f5a0d28afb156ef92" title="The number of characters of a value the example prints, because an area&#39;s value is the whole boundary...">SHOWN_VALUE_CHARACTERS</a></code>] characters, with " ..." added when anything was left out.  <br /></td></tr>
 <tr class="c-table__row memitem:ad236848828eaffee1157be9bfcb3f675" id="r_ad236848828eaffee1157be9bfcb3f675"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#ad236848828eaffee1157be9bfcb3f675">value_type_name</a> (value_type:PropertyValueType) -&gt; Cow&lt; 'static, <a class="el" href="#a59c09f4d2e77fa42c030902215658830">str</a> &gt;</td></tr>
 <tr class="c-table__row memdesc:ad236848828eaffee1157be9bfcb3f675"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A short display name for a property value type.  <br /></td></tr>
@@ -157,7 +157,7 @@ Variables</h2></td></tr>
       </div>
 </div><div class="c-member__body">
 
-<p>Default options, reading the Enterprise file when its share is reachable and otherwise the free Lite file. </p>
+<p>Default options, reading the file <code>_51DEGREES_IPI_PATH</code> names when it is set and otherwise the free Lite file. </p>
 
 </div>
 </div>
@@ -413,7 +413,7 @@ Variables</h2></td></tr>
               <td class="c-table__cell">fn shorten </td>
           <td>(</td>
           <td class="c-table__cell">value:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span></td><td>)</td>
-          <td> -&gt; String</td>
+          <td> -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a></td>
         </tr>
           </table>
         </div>

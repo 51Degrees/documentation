@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dd-cloud-nativ
 <h1 class="g-docs__page-title">Native Model (Device Detection, Cloud) </h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
-<div class="textblock"><p>Cloud native-model lookup console example. See the descriptive block at the bottom of this file for the full write-up.</p>
+<div class="textblock"><p><a class="el" href="struct_cloud.html" title="What the fake cloud was sent, and how it answers a json call that carries a sealed value.">Cloud</a> native-model lookup console example. See the descriptive block at the bottom of this file for the full write-up.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">pub fn <a class="code hl_function" href="dd-cloud-configurator_8rs.html#ac7e55d94d4b0d30224a9605be73e557f">run</a>(options: <a class="code hl_struct" href="struct_example_options.html">ExampleOptions</a>) -&gt; Result&lt;()&gt; {</div>
 <div class="c-code__line">    println!(</div>
 <div class="c-code__line">        <span class="c-code__stringliteral">&quot;This example shows the details of devices associated with a given \</span></div>
@@ -87,37 +87,45 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dd-cloud-nativ
 <div class="c-code__line">    <span class="c-code__comment">// The native-model lookup uses the same dedicated hardware-profile cloud</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// engine as the TAC lookup. Usage sharing is off because this is a console</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// example. In normal operation leave it on, which is the builder&#39;s default.</span></div>
-<div class="c-code__line">    let <a class="code hl_variable" href="star__sign_8rs.html#a4dfb142d47a422e580aa3795ccce5db6">mut</a> builder =</div>
-<div class="c-code__line">        DeviceDetectionPipelineBuilder::cloud(options.resource_key).hardware_profile();</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">if</span> let <a class="code hl_function" href="data__file__check_8rs.html#af237e159d58cb9c57a1bd88cfd455988">Some</a>(<a class="code hl_variable" href="dd-cloud-configurator_8rs.html#ae83ce8e91df378a7e5b2f394db2631ad">endpoint</a>) = options.endpoint {</div>
-<div class="c-code__line">        builder = builder.endpoint(<a class="code hl_variable" href="dd-cloud-configurator_8rs.html#ae83ce8e91df378a7e5b2f394db2631ad">endpoint</a>);</div>
+<div class="c-code__line">    <span class="c-code__comment">// The pipeline is built once more if the cloud&#39;s list of the properties</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// the key includes could not be read.</span></div>
+<div class="c-code__line">    let <a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a> = <a class="code hl_function" href="device-detection-examples_2src_2lib_8rs.html#a5ea62c60392e7354d5f7c73f329b1a9e">build_hardware_pipeline</a>(|| {</div>
+<div class="c-code__line">        let <a class="code hl_variable" href="star__sign_8rs.html#a4dfb142d47a422e580aa3795ccce5db6">mut</a> builder =</div>
+<div class="c-code__line">            DeviceDetectionPipelineBuilder::cloud(options.resource_key.clone()).hardware_profile();</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> let <a class="code hl_function" href="data__file__check_8rs.html#af237e159d58cb9c57a1bd88cfd455988">Some</a>(<a class="code hl_variable" href="dd-cloud-configurator_8rs.html#ae83ce8e91df378a7e5b2f394db2631ad">endpoint</a>) = &amp;options.endpoint {</div>
+<div class="c-code__line">            builder = builder.endpoint(<a class="code hl_variable" href="dd-cloud-configurator_8rs.html#ae83ce8e91df378a7e5b2f394db2631ad">endpoint</a>.clone());</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        builder</div>
+<div class="c-code__line">            .share_usage(<span class="c-code__keyword">false</span>)</div>
+<div class="c-code__line">            .build()</div>
+<div class="c-code__line">            .context(<span class="c-code__stringliteral">&quot;failed to build the cloud hardware-profile pipeline&quot;</span>)</div>
+<div class="c-code__line">    })?;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__comment">// The hardware engine&#39;s properties are the ones the cloud lists for the</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// resource key. Without HardwarePlatform.Profiles no lookup can return a</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// device, so say what the key lacks and where to get one that has it.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> !<a class="code hl_function" href="device-detection-examples_2src_2lib_8rs.html#afe985a46fd567a34a2d45829ac9c8b83">has_hardware_lookup</a>(&amp;<a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>)? {</div>
+<div class="c-code__line">        println!(<span class="c-code__stringliteral">&quot;{NO_HARDWARE_LOOKUP}&quot;</span>);</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> Ok(());</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line">    let pipeline = builder</div>
-<div class="c-code__line">        .share_usage(<span class="c-code__keyword">false</span>)</div>
-<div class="c-code__line">        .build()</div>
-<div class="c-code__line">        .context(<span class="c-code__stringliteral">&quot;failed to build the cloud hardware-profile pipeline&quot;</span>)?;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keywordflow">for</span> native_model in &amp;options.native_models {</div>
-<div class="c-code__line">        let <a class="code hl_variable" href="star__sign_8rs.html#a4dfb142d47a422e580aa3795ccce5db6">mut</a> data = pipeline.create_flow_data_with(</div>
+<div class="c-code__line">        let <a class="code hl_variable" href="star__sign_8rs.html#a4dfb142d47a422e580aa3795ccce5db6">mut</a> data = <a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>.create_flow_data_with(</div>
 <div class="c-code__line">            Evidence::builder()</div>
 <div class="c-code__line">                .add(<a class="code hl_variable" href="dd-cloud-native-model_8rs.html#aa5fe9481611ff3299caf2740e2310be3">EVIDENCE_QUERY_NATIVE_MODEL_KEY</a>, native_model.clone())</div>
 <div class="c-code__line">                .build(),</div>
 <div class="c-code__line">        );</div>
 <div class="c-code__line">        data.process().context(<span class="c-code__stringliteral">&quot;cloud pipeline processing failed&quot;</span>)?;</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        let hardware = data.get(HARDWARE_DATA_KEY).context(</div>
+<div class="c-code__line">        let <a class="code hl_variable" href="hardware__lookup_8rs.html#af6518046280d0346d8ffdee05cd9429a">hardware</a> = data.get(HARDWARE_DATA_KEY).context(</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;no hardware-profile data was produced; the cloud request engine did not run&quot;</span>,</div>
 <div class="c-code__line">        )?;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        println!(<span class="c-code__stringliteral">&quot;Which devices are associated with the native model name &#39;{native_model}&#39;?&quot;</span>);</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">if</span> hardware.profiles().is_empty() {</div>
-<div class="c-code__line">            println!(</div>
-<div class="c-code__line">                <span class="c-code__stringliteral">&quot;\tNo matching device profiles were returned for this native model. \</span></div>
-<div class="c-code__line"><span class="c-code__stringliteral">                 Native model lookup requires a resource key with the \</span></div>
-<div class="c-code__line"><span class="c-code__stringliteral">                 hardware-profile-lookup product.&quot;</span></div>
-<div class="c-code__line">            );</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> <a class="code hl_variable" href="hardware__lookup_8rs.html#af6518046280d0346d8ffdee05cd9429a">hardware</a>.profiles().is_empty() {</div>
+<div class="c-code__line">            println!(<span class="c-code__stringliteral">&quot;\tNo devices are associated with this native model name.&quot;</span>);</div>
 <div class="c-code__line">        } <span class="c-code__keywordflow">else</span> {</div>
-<div class="c-code__line">            <span class="c-code__keywordflow">for</span> <a class="code hl_variable" href="dd-onprem-getting-started_8rs.html#ae5bcdc5c590f007269dd7601cd69c63c">profile</a> in hardware.profiles() {</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">for</span> <a class="code hl_variable" href="dd-onprem-getting-started_8rs.html#ae5bcdc5c590f007269dd7601cd69c63c">profile</a> in <a class="code hl_variable" href="hardware__lookup_8rs.html#af6518046280d0346d8ffdee05cd9429a">hardware</a>.profiles() {</div>
 <div class="c-code__line">                println!(<span class="c-code__stringliteral">&quot;\t{}&quot;</span>, <a class="code hl_function" href="device-detection-examples_2src_2lib_8rs.html#ad5f029c4454e6fd70f6271ab92bd8947">profile_line</a>(<a class="code hl_variable" href="dd-onprem-getting-started_8rs.html#ae5bcdc5c590f007269dd7601cd69c63c">profile</a>));</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line">        }</div>
