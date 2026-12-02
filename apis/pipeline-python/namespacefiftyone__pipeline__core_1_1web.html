@@ -66,11 +66,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacefifty
 <h1 class="g-docs__page-title">fiftyone_pipeline_core.web Namespace Reference</h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
-<table class="c-table c-table--directory">
+<a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
+<div class="textblock"><p>Helpers that use a Pipeline in a Flask web application. </p>
+<p>webevidence takes the evidence from a request, set_response_header sets the response headers the results ask for, and javascript_response and json_response answer the requests of the client-side JavaScript.</p>
+<p>A Flow Data cannot be used by two threads at once. Create one for each request, use it only in the code that handles that request, and close it when the request ends, as javascript_response and json_response do. To hand work to another thread or task, read the values it needs from the Flow Data first and pass those values, not the Flow Data. </p>
+</div><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-func-members" class="g-docs__section-heading"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="c-table__row memitem:a2921958ed0a510d676c87d01fd7c68c9" id="r_a2921958ed0a510d676c87d01fd7c68c9"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a2921958ed0a510d676c87d01fd7c68c9">request_line_path</a> (request)</td></tr>
 <tr class="c-table__row memdesc:a2921958ed0a510d676c87d01fd7c68c9"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The path of the request line as the server received it, when the server says what that was, and otherwise the path Flask decoded.  <br /></td></tr>
+<tr class="c-table__row memitem:ad228f4c7b1ee715656957fb8f2b7add9" id="r_ad228f4c7b1ee715656957fb8f2b7add9"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ad228f4c7b1ee715656957fb8f2b7add9">request_line_query</a> (request)</td></tr>
+<tr class="c-table__row memdesc:ad228f4c7b1ee715656957fb8f2b7add9"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The query string of the request line, whole and undecoded, or empty when it has none.  <br /></td></tr>
 <tr class="c-table__row memitem:a439e55aaa772b47745c514ded42fc1c3" id="r_a439e55aaa772b47745c514ded42fc1c3"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a439e55aaa772b47745c514ded42fc1c3">webevidence</a> (request)</td></tr>
 <tr class="c-table__row memdesc:a439e55aaa772b47745c514ded42fc1c3"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get evidence from a web request (gets headers, cookies, session values, query parameters and the fields of a posted form, and the request itself as server.http-request).  <br /></td></tr>
 <tr class="c-table__row memitem:aa2aebd04f101460b511f7cb290fc19ce" id="r_aa2aebd04f101460b511f7cb290fc19ce"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#aa2aebd04f101460b511f7cb290fc19ce">set_response_header</a> (flowData, response)</td></tr>
@@ -408,6 +414,30 @@ Variables</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The path of the request line as the server received it, when the server says what that was, and otherwise the path Flask decoded. </p>
+
+</div>
+</div>
+<a id="ad228f4c7b1ee715656957fb8f2b7add9" name="ad228f4c7b1ee715656957fb8f2b7add9"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ad228f4c7b1ee715656957fb8f2b7add9">&#9670;&#160;</a></span>request_line_query()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">request_line_query </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>request</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The query string of the request line, whole and undecoded, or empty when it has none. </p>
+<p>Taken from the request line when the server says what that was, and otherwise from the query string WSGI gives, which it leaves undecoded. </p>
 
 </div>
 </div>

@@ -142,6 +142,18 @@ The Enterprise data file has every property.
 <div class="c-code__line">    <span class="c-code__stringliteral">&quot;nativename&quot;</span>,</div>
 <div class="c-code__line">    <span class="c-code__stringliteral">&quot;nativemodel&quot;</span>]</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># Where to go next, printed when the example ends.</span></div>
+<div class="c-code__line">FIND_OUT_MORE = [</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Device detection&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://51degrees.com/device-detection?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-onpremise-offlineprocessing.py&amp;utm_term=find-out-more-device-detection&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Enterprise data file&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-onpremise-offlineprocessing.py&amp;utm_term=find-out-more-enterprise-data-file&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Device detection for Python&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://github.com/51Degrees/51degrees-python/tree/main/device-detection&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Device detection engine&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://github.com/51Degrees/51degrees-cxx&quot;</span>),</div>
+<div class="c-code__line">]</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">class </span>OfflineProcessing():</div>
 <div class="c-code__line">    <span class="c-code__keyword">def </span>run(self, data_file, evidence_yaml, logger, output):</div>
 <div class="c-code__line">        <span class="c-code__stringliteral">&quot;&quot;&quot;!</span></div>
@@ -318,6 +330,10 @@ The Enterprise data file has every property.
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;data submodule is there, by running &quot;</span> +</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;`git submodule update --init --recursive`, and run this &quot;</span> +</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;example again to download the file.&quot;</span>)</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__comment"># The results are in the output file, so the links are printed to the</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># console.</span></div>
+<div class="c-code__line">    ExampleUtils.print_find_out_more(FIND_OUT_MORE)</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keywordflow">if</span> __name__ == <span class="c-code__stringliteral">&quot;__main__&quot;</span>:</div>
 <div class="c-code__line">    main(sys.argv[1:])</div>

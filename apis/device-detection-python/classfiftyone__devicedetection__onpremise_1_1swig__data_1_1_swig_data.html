@@ -68,6 +68,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classfiftyone_
 <div class="g-docs__primary" id="primary">
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
 <div class="textblock"><p>Extention of <a class="elRef" href="../pipeline-python/classfiftyone__pipeline__engines_1_1aspectdata_1_1_aspect_data.html">AspectData</a> made for retrieving results created by the SWIG wrapper of the On Premise Device Detection engine. </p>
+<p>An instance reads its values from a results instance, the object the native code fills for one request, which references unmanaged memory. Multi-threaded access to a results instance is not supported, for performance reasons. Reading a value from it writes into it, so it is not safe to use from several threads at once, and neither is this instance. The engine, its results instances and this instance take no lock to make those reads safe for several threads. The caller is responsible for thread-safe access, and either gives each thread its own Flow Data, and so its own results instance, or coordinates its own access, for example with a lock of its own around every read and around <a class="el" href="#aa5cfa67ebffa7fa7031b6f72ec81bd1b" title="Release the native results, which keep the engine&#39;s data in memory while they are held,...">close()</a>.</p>
+<p>The package is tested on the free-threaded builds of Python 3.13 and 3.14 on Linux, and of Python 3.14 on Windows. The native module does not declare that it can run without the GIL, so Python turns the GIL back on for the whole process when it loads the module, with a RuntimeWarning. Every thread in the program then runs with the GIL, the native code included, as on the standard build of Python, so nothing gains from free-threading. Set PYTHON_GIL=1, or run Python with -X gil=1, to start with the GIL on and so without the warning. A results instance is still not safe to use from several threads at once. </p>
 </div><h2 class="g-docs__section-heading">
 Inheritance diagram for fiftyone_devicedetection_onpremise.swig_data.SwigData:</h2>
 <div class="dyncontent">
@@ -96,8 +98,14 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-attribs" class="g-docs__section-heading"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="c-table__row memitem:a090229ace8f314ed80c382acbfe0972e" id="r_a090229ace8f314ed80c382acbfe0972e"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a090229ace8f314ed80c382acbfe0972e">swig_results</a> = swig_results</td></tr>
+<tr class="c-table__row memitem:a6617a34467082dd3ae64b2c44c1b090a" id="r_a6617a34467082dd3ae64b2c44c1b090a"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a6617a34467082dd3ae64b2c44c1b090a">flow_element</a></td></tr>
 <tr class="c-table__row inherit_header pub_attribs_classfiftyone__pipeline__engines_1_1aspectdata_1_1_aspect_data"><td class="c-table__cell c-table__cell--parent" colspan="2"><h3 class="c-table__heading">Public Attributes inherited from <a class="el"  href="../pipeline-python/classfiftyone__pipeline__engines_1_1aspectdata_1_1_aspect_data.html">fiftyone_pipeline_engines::aspectdata::AspectData</a></h3></td></tr>
 <tr class="c-table__row memitem:ae4800f485585c7a277cc0f0949ca9baa pub_attribs_classfiftyone__pipeline__engines_1_1aspectdata_1_1_aspect_data" id="r_ae4800f485585c7a277cc0f0949ca9baa"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="elRef" href="../pipeline-python/classfiftyone__pipeline__engines_1_1aspectdata_1_1_aspect_data.html#ae4800f485585c7a277cc0f0949ca9baa">missing_property_service</a></td></tr>
+</table><table class="c-table c-table--directory">
+<tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pro-methods" class="g-docs__section-heading"><a id="pro-methods" name="pro-methods"></a>
+Protected Member Functions</h2></td></tr>
+<tr class="c-table__row memitem:a580e57a9b6bef06ca95bf15df526f3bb" id="r_a580e57a9b6bef06ca95bf15df526f3bb"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a580e57a9b6bef06ca95bf15df526f3bb">_clear</a> (self)</td></tr>
+<tr class="c-table__row memdesc:a580e57a9b6bef06ca95bf15df526f3bb"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Drop the results, ready for a new request.  <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="g-docs__section-heading">Constructor &amp; Destructor Documentation</h2>
 <a id="a8c0c9056ce612833728a12c476f54585" name="a8c0c9056ce612833728a12c476f54585"></a>
@@ -140,6 +148,38 @@ Public Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
+<a id="a580e57a9b6bef06ca95bf15df526f3bb" name="a580e57a9b6bef06ca95bf15df526f3bb"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a580e57a9b6bef06ca95bf15df526f3bb">&#9670;&#160;</a></span>_clear()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone_devicedetection_onpremise.swig_data.SwigData._clear </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Drop the results, ready for a new request. </p>
+<p>See ElementData._clear. </p>
+
+</div>
+</div>
 <a id="aa5cfa67ebffa7fa7031b6f72ec81bd1b" name="aa5cfa67ebffa7fa7031b6f72ec81bd1b"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#aa5cfa67ebffa7fa7031b6f72ec81bd1b">&#9670;&#160;</a></span>close()</h2>
 
@@ -233,6 +273,24 @@ Public Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="g-docs__section-heading">Member Data Documentation</h2>
+<a id="a6617a34467082dd3ae64b2c44c1b090a" name="a6617a34467082dd3ae64b2c44c1b090a"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a6617a34467082dd3ae64b2c44c1b090a">&#9670;&#160;</a></span>flow_element</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone_devicedetection_onpremise.swig_data.SwigData.flow_element</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
 <a id="a090229ace8f314ed80c382acbfe0972e" name="a090229ace8f314ed80c382acbfe0972e"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a090229ace8f314ed80c382acbfe0972e">&#9670;&#160;</a></span>swig_results</h2>
 

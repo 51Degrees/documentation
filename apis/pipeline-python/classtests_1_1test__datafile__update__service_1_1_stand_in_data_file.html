@@ -68,7 +68,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtests_1_1
 <div class="g-docs__primary" id="primary">
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
 <div class="textblock"><pre class="fragment">Stands in for the data file of an engine that keeps the data it has
-when a refresh fails.</pre> </div><table class="c-table c-table--directory">
+when a refresh fails. It counts the refreshes asked for, and fails the
+number of them given by failures_left before reading the file.</pre> </div><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-methods" class="g-docs__section-heading"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a52a8336694fd33a3b3d815544f92b6a9" id="r_a52a8336694fd33a3b3d815544f92b6a9"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a52a8336694fd33a3b3d815544f92b6a9">__init__</a> (self, path)</td></tr>
@@ -82,6 +83,8 @@ Public Attributes</h2></td></tr>
 <tr class="c-table__row memitem:afdbe6d03fc431b02a9c0ad0347fc7fa7" id="r_afdbe6d03fc431b02a9c0ad0347fc7fa7"><td class="c-table__cell">bool&#160;</td><td class="c-table__cell"><a class="el" href="#afdbe6d03fc431b02a9c0ad0347fc7fa7">file_system_watcher</a> = True</td></tr>
 <tr class="c-table__row memitem:a448e289231c3d18fb3b50fcaf4127620" id="r_a448e289231c3d18fb3b50fcaf4127620"><td class="c-table__cell">bool&#160;</td><td class="c-table__cell"><a class="el" href="#a448e289231c3d18fb3b50fcaf4127620">updating</a> = False</td></tr>
 <tr class="c-table__row memitem:a6365d22c84e9dd7330265f8cd8f7ee22" id="r_a6365d22c84e9dd7330265f8cd8f7ee22"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a6365d22c84e9dd7330265f8cd8f7ee22">data</a> = <a class="el" href="namespacetests_1_1test__datafile__update__service.html#aea2bc03c92a1ff7bd3db416cc6e78f72">read</a>(<a class="el" href="#a4f4b16500f66cb60d225478c418a8d11">path</a>)</td></tr>
+<tr class="c-table__row memitem:a761219f530d66811f6389d551628a5ef" id="r_a761219f530d66811f6389d551628a5ef"><td class="c-table__cell">int&#160;</td><td class="c-table__cell"><a class="el" href="#a761219f530d66811f6389d551628a5ef">refreshes</a> = 0</td></tr>
+<tr class="c-table__row memitem:afeca1ed1086fde191bea81f3ec89f37c" id="r_afeca1ed1086fde191bea81f3ec89f37c"><td class="c-table__cell">int&#160;</td><td class="c-table__cell"><a class="el" href="#afeca1ed1086fde191bea81f3ec89f37c">failures_left</a> = 0</td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="g-docs__section-heading">Constructor &amp; Destructor Documentation</h2>
 <a id="a52a8336694fd33a3b3d815544f92b6a9" name="a52a8336694fd33a3b3d815544f92b6a9"></a>
@@ -168,6 +171,24 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="afeca1ed1086fde191bea81f3ec89f37c" name="afeca1ed1086fde191bea81f3ec89f37c"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#afeca1ed1086fde191bea81f3ec89f37c">&#9670;&#160;</a></span>failures_left</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">int tests.test_datafile_update_service.StandInDataFile.failures_left = 0</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
 <a id="afdbe6d03fc431b02a9c0ad0347fc7fa7" name="afdbe6d03fc431b02a9c0ad0347fc7fa7"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#afdbe6d03fc431b02a9c0ad0347fc7fa7">&#9670;&#160;</a></span>file_system_watcher</h2>
 
@@ -196,6 +217,24 @@ Public Attributes</h2></td></tr>
           <table class="c-table c-table--article">
             <tr class="c-table__row">
               <td class="c-table__cell">tests.test_datafile_update_service.StandInDataFile.path = path</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
+<a id="a761219f530d66811f6389d551628a5ef" name="a761219f530d66811f6389d551628a5ef"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a761219f530d66811f6389d551628a5ef">&#9670;&#160;</a></span>refreshes</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">int tests.test_datafile_update_service.StandInDataFile.refreshes = 0</td>
             </tr>
           </table>
         </div>

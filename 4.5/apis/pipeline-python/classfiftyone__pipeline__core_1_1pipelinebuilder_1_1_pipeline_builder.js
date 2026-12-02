@@ -1,6 +1,7 @@
 var classfiftyone__pipeline__core_1_1pipelinebuilder_1_1_pipeline_builder =
 [
     [ "__init__", "classfiftyone__pipeline__core_1_1pipelinebuilder_1_1_pipeline_builder.html#a5c26d46da177d7835afc36329f919c04", null ],
+    [ "_add_web_elements", "classfiftyone__pipeline__core_1_1pipelinebuilder_1_1_pipeline_builder.html#a9e04ad4e1dce4bed5fedf143ee2c6604", null ],
     [ "_get_suppress_process_exceptions", "classfiftyone__pipeline__core_1_1pipelinebuilder_1_1_pipeline_builder.html#a03b5e1580afa30e2ddd321cb274f6df5", null ],
     [ "_map_properties_names", "classfiftyone__pipeline__core_1_1pipelinebuilder_1_1_pipeline_builder.html#a0c27880ec256456be084a4b35bdf4f78", null ],
     [ "add", "classfiftyone__pipeline__core_1_1pipelinebuilder_1_1_pipeline_builder.html#aae8f68cc3ff751bc63457ae0ee5df653", null ],

@@ -129,13 +129,6 @@ The Enterprise data file has every property.
 <div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__devicedetection__shared_1_1example__constants.html">fiftyone_devicedetection_shared.example_constants</a> <span class="c-code__keyword">import</span> EVIDENCE_FILE_NAME</div>
 <div class="c-code__line"><span class="c-code__keyword">from</span> ruamel.yaml <span class="c-code__keyword">import</span> YAML</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__comment"># Disable SSL verification for testing</span></div>
-<div class="c-code__line"><span class="c-code__keyword">import</span> urllib3</div>
-<div class="c-code__line">urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)</div>
-<div class="c-code__line"><span class="c-code__keyword">import</span> requests</div>
-<div class="c-code__line">_original_post = requests.post</div>
-<div class="c-code__line">requests.post = <span class="c-code__keyword">lambda</span> *args, **kwargs: _original_post(*args, **{**kwargs, <span class="c-code__stringliteral">&#39;verify&#39;</span>: <span class="c-code__keyword">False</span>})</div>
-<div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment"># Configurable settings</span></div>
 <div class="c-code__line">REQUESTED_PACKAGE_SIZE = 10    <span class="c-code__comment"># Send after 10 entries (default is 10)</span></div>
 <div class="c-code__line">SHARE_PERCENTAGE = 1           <span class="c-code__comment"># Share 100% of data (1 = 100%)</span></div>
@@ -150,6 +143,18 @@ The Enterprise data file has every property.
 <div class="c-code__line"><span class="c-code__comment"># Replace &quot;YourCompanyName&quot; with your actual company or application identifier.</span></div>
 <div class="c-code__line">EVIDENCE_USAGE_FROM_KEY = <span class="c-code__stringliteral">&quot;header.usage-from&quot;</span></div>
 <div class="c-code__line">USAGE_FROM_VALUE = <span class="c-code__stringliteral">&quot;YourCompanyName&quot;</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># Where to go next, printed when the example ends.</span></div>
+<div class="c-code__line">FIND_OUT_MORE = [</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Usage sharing&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://51degrees.com/documentation/_pipeline_api__features__usage_sharing.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-onpremise-shareusage.py&amp;utm_term=find-out-more-usage-sharing&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Device detection&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://51degrees.com/device-detection?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-onpremise-shareusage.py&amp;utm_term=find-out-more-device-detection&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Device detection for Python&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://github.com/51Degrees/51degrees-python/tree/main/device-detection&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Pipeline API for Python&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://github.com/51Degrees/51degrees-python/tree/main/pipeline&quot;</span>),</div>
+<div class="c-code__line">]</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">def </span>generate_random_ip():</div>
@@ -256,6 +261,8 @@ The Enterprise data file has every property.
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;data submodule is there, by running &quot;</span></div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;`git submodule update --init --recursive`, and run this &quot;</span></div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;example again to download the file.&quot;</span>)</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    ExampleUtils.print_find_out_more(FIND_OUT_MORE)</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keywordflow">if</span> __name__ == <span class="c-code__stringliteral">&quot;__main__&quot;</span>:</div>

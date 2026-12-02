@@ -18,6 +18,7 @@ var classtests_1_1test__automatic__data__file__updates_1_1_device_detection_test
     [ "test_on_premise_data_update_verify_md5", "classtests_1_1test__automatic__data__file__updates_1_1_device_detection_tests.html#a5b0bfd4cfadd9942f012666d1d070ec4", null ],
     [ "test_on_premise_data_update_verify_md5_config", "classtests_1_1test__automatic__data__file__updates_1_1_device_detection_tests.html#aab5ee7591738dfa8727ef661db289e79", null ],
     [ "test_on_premise_data_update_verify_md5_config_old_property", "classtests_1_1test__automatic__data__file__updates_1_1_device_detection_tests.html#ad6764d9318c39be94a1e921747e48155", null ],
+    [ "test_on_premise_data_update_verify_md5_config_old_property_off", "classtests_1_1test__automatic__data__file__updates_1_1_device_detection_tests.html#aff6aff8fbeafe826c85fe622a2f4a300", null ],
     [ "test_on_premise_data_update_verify_md5_old_property", "classtests_1_1test__automatic__data__file__updates_1_1_device_detection_tests.html#a7d92de8bbb3bd5ad6ef68921b4fd5eb3", null ],
     [ "port", "classtests_1_1test__automatic__data__file__updates_1_1_device_detection_tests.html#ad48cef3ed12ca9af5b159532da1aa49a", null ]
 ];

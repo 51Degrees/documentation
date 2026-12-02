@@ -78,7 +78,7 @@ Collaboration diagram for tests.test_cloudrequestengine_cache.TestCloudRequestEn
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-methods" class="g-docs__section-heading"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:ad67218a0e1500d53c84309af15ce4f4c" id="r_ad67218a0e1500d53c84309af15ce4f4c"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ad67218a0e1500d53c84309af15ce4f4c">pipeline_for</a> (self, client, cache)</td></tr>
-<tr class="c-table__row memitem:a71a1e98a819f0b0415132c5f09c601fd" id="r_a71a1e98a819f0b0415132c5f09c601fd"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a71a1e98a819f0b0415132c5f09c601fd">answer_for</a> (self, pipeline)</td></tr>
+<tr class="c-table__row memitem:a494f21492da1db9f06c8a0627e85bb5b" id="r_a494f21492da1db9f06c8a0627e85bb5b"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a494f21492da1db9f06c8a0627e85bb5b">answer_for</a> (self, pipeline, extra=())</td></tr>
 <tr class="c-table__row memitem:af1af7535c67590b7a6722d9de9747742" id="r_af1af7535c67590b7a6722d9de9747742"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#af1af7535c67590b7a6722d9de9747742">requests_for</a> (self, answer)</td></tr>
 <tr class="c-table__row memitem:a9983a5d043e8388f2a665d731aa38203" id="r_a9983a5d043e8388f2a665d731aa38203"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a9983a5d043e8388f2a665d731aa38203">found_in_cache</a> (self, entry_text)</td></tr>
 <tr class="c-table__row memitem:a217b4a3d01dc81361388ebb75e9f6deb" id="r_a217b4a3d01dc81361388ebb75e9f6deb"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a217b4a3d01dc81361388ebb75e9f6deb">test_an_ordinary_response_is_cached</a> (self)</td></tr>
@@ -86,10 +86,28 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a0660cba2289dcba8e5e7251fc5fb993a" id="r_a0660cba2289dcba8e5e7251fc5fb993a"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a0660cba2289dcba8e5e7251fc5fb993a">test_a_fodid_below_the_top_level_does_not_count</a> (self)</td></tr>
 <tr class="c-table__row memitem:a52ce768a4bb2d545676084754c23282b" id="r_a52ce768a4bb2d545676084754c23282b"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a52ce768a4bb2d545676084754c23282b">test_an_entry_without_a_fodid_is_served</a> (self)</td></tr>
 <tr class="c-table__row memitem:a34e002b15716008e711d2ec9eb975757" id="r_a34e002b15716008e711d2ec9eb975757"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a34e002b15716008e711d2ec9eb975757">test_an_entry_holding_a_fodid_is_not_served</a> (self)</td></tr>
+<tr class="c-table__row memitem:ab8cc52e93e97fba2362fd84f35cdc410" id="r_ab8cc52e93e97fba2362fd84f35cdc410"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ab8cc52e93e97fba2362fd84f35cdc410">test_a_sealed_passive_result_is_neither_stored_nor_served</a> (self)</td></tr>
+<tr class="c-table__row memitem:ad9668bbf80be434e89937de5de34f75f" id="r_ad9668bbf80be434e89937de5de34f75f"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ad9668bbf80be434e89937de5de34f75f">test_a_sealed_result_is_kept_out_whatever_its_source</a> (self)</td></tr>
+<tr class="c-table__row memitem:af6c5e879519f2b0dd40b328f97812c35" id="r_af6c5e879519f2b0dd40b328f97812c35"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#af6c5e879519f2b0dd40b328f97812c35">test_a_sealed_result_is_found_in_any_case</a> (self)</td></tr>
+<tr class="c-table__row memitem:a8ee709172cdf2a15b9448dd578e093ee" id="r_a8ee709172cdf2a15b9448dd578e093ee"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a8ee709172cdf2a15b9448dd578e093ee">test_an_unsealed_active_value_is_cached</a> (self)</td></tr>
+<tr class="c-table__row memitem:a72a6f7e7ea1c899af0baeb9f732d5e22" id="r_a72a6f7e7ea1c899af0baeb9f732d5e22"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a72a6f7e7ea1c899af0baeb9f732d5e22">test_a_value_in_any_case_is_cached</a> (self)</td></tr>
+<tr class="c-table__row memitem:ab739b756bc6d54fa63b2d71811386d7b" id="r_ab739b756bc6d54fa63b2d71811386d7b"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ab739b756bc6d54fa63b2d71811386d7b">test_unknown_is_neither_stored_nor_served</a> (self)</td></tr>
+<tr class="c-table__row memitem:acefefcc1784506166161eb2587f4dbb5" id="r_acefefcc1784506166161eb2587f4dbb5"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#acefefcc1784506166161eb2587f4dbb5">test_a_null_human_confidence_is_cached</a> (self)</td></tr>
+<tr class="c-table__row memitem:a11feb2b6bb363c1bb0fb5811ba8cc531" id="r_a11feb2b6bb363c1bb0fb5811ba8cc531"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a11feb2b6bb363c1bb0fb5811ba8cc531">test_a_blank_human_confidence_is_cached</a> (self)</td></tr>
+<tr class="c-table__row memitem:a16cf858baf308cf8e28268698103d7e3" id="r_a16cf858baf308cf8e28268698103d7e3"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a16cf858baf308cf8e28268698103d7e3">test_a_sealed_result_under_another_data_key_does_not_count</a> (self)</td></tr>
+<tr class="c-table__row memitem:a8d0c13e35f4d7e794a14153b52eb15f8" id="r_a8d0c13e35f4d7e794a14153b52eb15f8"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a8d0c13e35f4d7e794a14153b52eb15f8">test_a_response_with_the_browser_tests_is_neither_stored_nor_served</a> (self)</td></tr>
+<tr class="c-table__row memitem:aaa0eb605e0c17af81b648a7c58a71e85" id="r_aaa0eb605e0c17af81b648a7c58a71e85"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#aaa0eb605e0c17af81b648a7c58a71e85">test_a_response_without_the_browser_tests_script_is_cached</a> (self)</td></tr>
+<tr class="c-table__row memitem:ae22c212e2aabb8fcb035b65141b4adb5" id="r_ae22c212e2aabb8fcb035b65141b4adb5"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ae22c212e2aabb8fcb035b65141b4adb5">assert_sent_and_never_cached</a> (self, name, keys)</td></tr>
+<tr class="c-table__row memitem:ae88036a2967f00fcf92f10c104c0d65a" id="r_ae88036a2967f00fcf92f10c104c0d65a"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ae88036a2967f00fcf92f10c104c0d65a">test_a_session_id_alone_is_sent_and_never_cached</a> (self)</td></tr>
+<tr class="c-table__row memitem:ae42e1fab82643fa98d7ebd35b1f6c215" id="r_ae42e1fab82643fa98d7ebd35b1f6c215"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ae42e1fab82643fa98d7ebd35b1f6c215">test_a_sequence_alone_is_sent_and_never_cached</a> (self)</td></tr>
+<tr class="c-table__row memitem:aea637f6dbc4028d886731d235dc8e0af" id="r_aea637f6dbc4028d886731d235dc8e0af"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#aea637f6dbc4028d886731d235dc8e0af">test_a_ja4_alone_is_sent_and_never_cached</a> (self)</td></tr>
+<tr class="c-table__row memitem:a15383133126a7422525587225c0dff1f" id="r_a15383133126a7422525587225c0dff1f"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a15383133126a7422525587225c0dff1f">test_http2_settings_alone_are_sent_and_never_cached</a> (self)</td></tr>
+<tr class="c-table__row memitem:aeacc46281050885c2dadff9f65b2f259" id="r_aeacc46281050885c2dadff9f65b2f259"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#aeacc46281050885c2dadff9f65b2f259">test_a_51d_query_or_cookie_value_is_part_of_the_cache_key</a> (self)</td></tr>
+<tr class="c-table__row memitem:a3128105eceb31bfe36c828d9f5ed7b79" id="r_a3128105eceb31bfe36c828d9f5ed7b79"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a3128105eceb31bfe36c828d9f5ed7b79">test_the_engine_accepts_every_51d_query_and_cookie_value</a> (self)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
-<a id="a71a1e98a819f0b0415132c5f09c601fd" name="a71a1e98a819f0b0415132c5f09c601fd"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a71a1e98a819f0b0415132c5f09c601fd">&#9670;&#160;</a></span>answer_for()</h2>
+<a id="a494f21492da1db9f06c8a0627e85bb5b" name="a494f21492da1db9f06c8a0627e85bb5b"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a494f21492da1db9f06c8a0627e85bb5b">&#9670;&#160;</a></span>answer_for()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -104,14 +122,55 @@ Public Member Functions</h2></td></tr>
         <tr class="c-table__row">
           <td class="c-table__cell"></td>
           <td></td>
-          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>pipeline</em></span>&#160;)</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>pipeline</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>extra</em></span><span class="paramdefsep"> = </span><span class="paramdefval">()</span>&#160;)</td>
         </tr>
           </table>
         </div>
       </div>
 </div><div class="c-member__body">
-<pre class="fragment">One request through the pipeline. Gives the response text the
-request ended with.</pre> 
+<pre class="fragment">One request through the pipeline, with the evidence in extra
+beside the User-Agent. Gives the response text the request ended
+with.</pre> 
+</div>
+</div>
+<a id="ae22c212e2aabb8fcb035b65141b4adb5" name="ae22c212e2aabb8fcb035b65141b4adb5"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ae22c212e2aabb8fcb035b65141b4adb5">&#9670;&#160;</a></span>assert_sent_and_never_cached()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_cloudrequestengine_cache.TestCloudRequestEngineCache.assert_sent_and_never_cached </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>keys</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+<pre class="fragment">A request carrying the value PER_VISITOR_VALUES gives for name,
+under each of the keys in turn and with no other value made for one
+visitor, goes to the cloud service carrying it. The request is not
+answered from a cache that holds an entry for its evidence, and its
+answer is not stored, so the same request again goes to the cloud
+service too.</pre> 
 </div>
 </div>
 <a id="a9983a5d043e8388f2a665d731aa38203" name="a9983a5d043e8388f2a665d731aa38203"></a>
@@ -199,6 +258,52 @@ Gives the engine and the pipeline.</pre>
 many reached the cloud service.</pre> 
 </div>
 </div>
+<a id="aeacc46281050885c2dadff9f65b2f259" name="aeacc46281050885c2dadff9f65b2f259"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aeacc46281050885c2dadff9f65b2f259">&#9670;&#160;</a></span>test_a_51d_query_or_cookie_value_is_part_of_the_cache_key()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_cloudrequestengine_cache.TestCloudRequestEngineCache.test_a_51d_query_or_cookie_value_is_part_of_the_cache_key </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+<pre class="fragment">A page's scripts send their answers under a name that starts
+51D_ and changes with each script, so the cloud service lists none
+of them among its evidence keys. Two requests that differ only in
+such a value each reach the cloud service and get their own answer,
+and the same value again is answered from the cache.</pre> 
+</div>
+</div>
+<a id="a11feb2b6bb363c1bb0fb5811ba8cc531" name="a11feb2b6bb363c1bb0fb5811ba8cc531"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a11feb2b6bb363c1bb0fb5811ba8cc531">&#9670;&#160;</a></span>test_a_blank_human_confidence_is_cached()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_cloudrequestengine_cache.TestCloudRequestEngineCache.test_a_blank_human_confidence_is_cached </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
 <a id="a0660cba2289dcba8e5e7251fc5fb993a" name="a0660cba2289dcba8e5e7251fc5fb993a"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a0660cba2289dcba8e5e7251fc5fb993a">&#9670;&#160;</a></span>test_a_fodid_below_the_top_level_does_not_count()</h2>
 
@@ -209,6 +314,48 @@ many reached the cloud service.</pre>
           <table class="c-table c-table--article">
             <tr class="c-table__row">
               <td class="c-table__cell">tests.test_cloudrequestengine_cache.TestCloudRequestEngineCache.test_a_fodid_below_the_top_level_does_not_count </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
+<a id="aea637f6dbc4028d886731d235dc8e0af" name="aea637f6dbc4028d886731d235dc8e0af"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aea637f6dbc4028d886731d235dc8e0af">&#9670;&#160;</a></span>test_a_ja4_alone_is_sent_and_never_cached()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_cloudrequestengine_cache.TestCloudRequestEngineCache.test_a_ja4_alone_is_sent_and_never_cached </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
+<a id="acefefcc1784506166161eb2587f4dbb5" name="acefefcc1784506166161eb2587f4dbb5"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#acefefcc1784506166161eb2587f4dbb5">&#9670;&#160;</a></span>test_a_null_human_confidence_is_cached()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_cloudrequestengine_cache.TestCloudRequestEngineCache.test_a_null_human_confidence_is_cached </td>
           <td>(</td>
           <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
           <td></td>
@@ -239,6 +386,198 @@ many reached the cloud service.</pre>
       </div>
 </div><div class="c-member__body">
 
+</div>
+</div>
+<a id="a8d0c13e35f4d7e794a14153b52eb15f8" name="a8d0c13e35f4d7e794a14153b52eb15f8"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a8d0c13e35f4d7e794a14153b52eb15f8">&#9670;&#160;</a></span>test_a_response_with_the_browser_tests_is_neither_stored_nor_served()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_cloudrequestengine_cache.TestCloudRequestEngineCache.test_a_response_with_the_browser_tests_is_neither_stored_nor_served </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
+<a id="aaa0eb605e0c17af81b648a7c58a71e85" name="aaa0eb605e0c17af81b648a7c58a71e85"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aaa0eb605e0c17af81b648a7c58a71e85">&#9670;&#160;</a></span>test_a_response_without_the_browser_tests_script_is_cached()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_cloudrequestengine_cache.TestCloudRequestEngineCache.test_a_response_without_the_browser_tests_script_is_cached </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+<pre class="fragment">The property comes back with no value where the keys in use do
+not cover it.</pre> 
+</div>
+</div>
+<a id="ab8cc52e93e97fba2362fd84f35cdc410" name="ab8cc52e93e97fba2362fd84f35cdc410"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ab8cc52e93e97fba2362fd84f35cdc410">&#9670;&#160;</a></span>test_a_sealed_passive_result_is_neither_stored_nor_served()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_cloudrequestengine_cache.TestCloudRequestEngineCache.test_a_sealed_passive_result_is_neither_stored_nor_served </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+<pre class="fragment">A sealed result is told from the HumanConfidence value, so one
+whose source is Passive is kept out of the cache as well.</pre> 
+</div>
+</div>
+<a id="af6c5e879519f2b0dd40b328f97812c35" name="af6c5e879519f2b0dd40b328f97812c35"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#af6c5e879519f2b0dd40b328f97812c35">&#9670;&#160;</a></span>test_a_sealed_result_is_found_in_any_case()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_cloudrequestengine_cache.TestCloudRequestEngineCache.test_a_sealed_result_is_found_in_any_case </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
+<a id="ad9668bbf80be434e89937de5de34f75f" name="ad9668bbf80be434e89937de5de34f75f"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ad9668bbf80be434e89937de5de34f75f">&#9670;&#160;</a></span>test_a_sealed_result_is_kept_out_whatever_its_source()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_cloudrequestengine_cache.TestCloudRequestEngineCache.test_a_sealed_result_is_kept_out_whatever_its_source </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
+<a id="a16cf858baf308cf8e28268698103d7e3" name="a16cf858baf308cf8e28268698103d7e3"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a16cf858baf308cf8e28268698103d7e3">&#9670;&#160;</a></span>test_a_sealed_result_under_another_data_key_does_not_count()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_cloudrequestengine_cache.TestCloudRequestEngineCache.test_a_sealed_result_under_another_data_key_does_not_count </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
+<a id="ae42e1fab82643fa98d7ebd35b1f6c215" name="ae42e1fab82643fa98d7ebd35b1f6c215"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ae42e1fab82643fa98d7ebd35b1f6c215">&#9670;&#160;</a></span>test_a_sequence_alone_is_sent_and_never_cached()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_cloudrequestengine_cache.TestCloudRequestEngineCache.test_a_sequence_alone_is_sent_and_never_cached </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
+<a id="ae88036a2967f00fcf92f10c104c0d65a" name="ae88036a2967f00fcf92f10c104c0d65a"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ae88036a2967f00fcf92f10c104c0d65a">&#9670;&#160;</a></span>test_a_session_id_alone_is_sent_and_never_cached()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_cloudrequestengine_cache.TestCloudRequestEngineCache.test_a_session_id_alone_is_sent_and_never_cached </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
+<a id="a72a6f7e7ea1c899af0baeb9f732d5e22" name="a72a6f7e7ea1c899af0baeb9f732d5e22"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a72a6f7e7ea1c899af0baeb9f732d5e22">&#9670;&#160;</a></span>test_a_value_in_any_case_is_cached()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_cloudrequestengine_cache.TestCloudRequestEngineCache.test_a_value_in_any_case_is_cached </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+<pre class="fragment">A value HumanConfidence has, in another letter case, is not a
+sealed result.</pre> 
 </div>
 </div>
 <a id="a34e002b15716008e711d2ec9eb975757" name="a34e002b15716008e711d2ec9eb975757"></a>
@@ -302,6 +641,96 @@ many reached the cloud service.</pre>
       </div>
 </div><div class="c-member__body">
 
+</div>
+</div>
+<a id="a8ee709172cdf2a15b9448dd578e093ee" name="a8ee709172cdf2a15b9448dd578e093ee"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a8ee709172cdf2a15b9448dd578e093ee">&#9670;&#160;</a></span>test_an_unsealed_active_value_is_cached()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_cloudrequestengine_cache.TestCloudRequestEngineCache.test_an_unsealed_active_value_is_cached </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+<pre class="fragment">Active does not mean sealed. A server's call with a License Key
+gets the level itself, and nothing else in the response makes it
+one made for one visitor.</pre> 
+</div>
+</div>
+<a id="a15383133126a7422525587225c0dff1f" name="a15383133126a7422525587225c0dff1f"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a15383133126a7422525587225c0dff1f">&#9670;&#160;</a></span>test_http2_settings_alone_are_sent_and_never_cached()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_cloudrequestengine_cache.TestCloudRequestEngineCache.test_http2_settings_alone_are_sent_and_never_cached </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
+<a id="a3128105eceb31bfe36c828d9f5ed7b79" name="a3128105eceb31bfe36c828d9f5ed7b79"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a3128105eceb31bfe36c828d9f5ed7b79">&#9670;&#160;</a></span>test_the_engine_accepts_every_51d_query_and_cookie_value()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_cloudrequestengine_cache.TestCloudRequestEngineCache.test_the_engine_accepts_every_51d_query_and_cookie_value </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+<pre class="fragment">The engine accepts a query or cookie value whose name starts
+51D_, in any letter case, the bare name 51D_ included, beside the
+evidence keys the cloud service lists. The answers have no names to
+list, so the filter's list holds the listed keys alone.</pre> 
+</div>
+</div>
+<a id="ab739b756bc6d54fa63b2d71811386d7b" name="ab739b756bc6d54fa63b2d71811386d7b"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ab739b756bc6d54fa63b2d71811386d7b">&#9670;&#160;</a></span>test_unknown_is_neither_stored_nor_served()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_cloudrequestengine_cache.TestCloudRequestEngineCache.test_unknown_is_neither_stored_nor_served </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+<pre class="fragment">Unknown is not a value HumanConfidence has, so it is text other
+than High, Medium or Low and counts as a sealed result.</pre> 
 </div>
 </div>
 </div><!-- primary -->

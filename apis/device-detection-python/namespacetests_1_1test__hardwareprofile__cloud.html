@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacetests
 <div class="g-docs__primary" id="primary">
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
 <div class="textblock"><p>These tests run against fixed cloud responses, so they need no network connection and no resource key. </p>
-<p>They cover the case that used to stop the TAC and native model examples with an AttributeError, which is a resource key that returns the hardware profiles but is not entitled to the hardware properties themselves. </p>
+<p>They cover a resource key that returns the hardware profiles but is not entitled to the hardware properties themselves, and how a profile is read, both as Aspect Data in the way the device data is read and as a dict. </p>
 </div><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-nested-classes" class="g-docs__section-heading"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
@@ -76,12 +76,22 @@ Classes</h2></td></tr>
 <tr class="c-table__row memdesc:"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Stands in for the element data the cloud request engine publishes.  <a href="classtests_1_1test__hardwareprofile__cloud_1_1___fake_cloud_element_data.html#details">More...</a><br /></td></tr>
 <tr class="c-table__row memitem:_5FFakeFlowData" id="r__5FFakeFlowData"><td class="c-table__cell">class &#160;</td><td class="c-table__cell"><a class="el" href="classtests_1_1test__hardwareprofile__cloud_1_1___fake_flow_data.html">_FakeFlowData</a></td></tr>
 <tr class="c-table__row memdesc:"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Stands in for a FlowData carrying a fixed cloud response, so the engine can be tested with no network connection and no resource key.  <a href="classtests_1_1test__hardwareprofile__cloud_1_1___fake_flow_data.html#details">More...</a><br /></td></tr>
+<tr class="c-table__row memitem:_5FKeyedFlowData" id="r__5FKeyedFlowData"><td class="c-table__cell">class &#160;</td><td class="c-table__cell"><a class="el" href="classtests_1_1test__hardwareprofile__cloud_1_1___keyed_flow_data.html">_KeyedFlowData</a></td></tr>
+<tr class="c-table__row memdesc:"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Stands in for a FlowData holding a cloud response under each key given.  <a href="classtests_1_1test__hardwareprofile__cloud_1_1___keyed_flow_data.html#details">More...</a><br /></td></tr>
 <tr class="c-table__row memitem:HardwareProfileCloudTests" id="r_HardwareProfileCloudTests"><td class="c-table__cell">class &#160;</td><td class="c-table__cell"><a class="el" href="classtests_1_1test__hardwareprofile__cloud_1_1_hardware_profile_cloud_tests.html">HardwareProfileCloudTests</a></td></tr>
+<tr class="c-table__row memitem:HardwareProfileAspectDataTests" id="r_HardwareProfileAspectDataTests"><td class="c-table__cell">class &#160;</td><td class="c-table__cell"><a class="el" href="classtests_1_1test__hardwareprofile__cloud_1_1_hardware_profile_aspect_data_tests.html">HardwareProfileAspectDataTests</a></td></tr>
+<tr class="c-table__row memdesc:"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A profile is read in the way the device data is read, because each device detection engine returns Aspect Data that is interface compatible with the others.  <a href="classtests_1_1test__hardwareprofile__cloud_1_1_hardware_profile_aspect_data_tests.html#details">More...</a><br /></td></tr>
+<tr class="c-table__row memitem:HardwareProfileDictTests" id="r_HardwareProfileDictTests"><td class="c-table__cell">class &#160;</td><td class="c-table__cell"><a class="el" href="classtests_1_1test__hardwareprofile__cloud_1_1_hardware_profile_dict_tests.html">HardwareProfileDictTests</a></td></tr>
+<tr class="c-table__row memdesc:"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A profile is also a dict of property name to AspectPropertyValue, and behaves as one.  <a href="classtests_1_1test__hardwareprofile__cloud_1_1_hardware_profile_dict_tests.html#details">More...</a><br /></td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-func-members" class="g-docs__section-heading"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="c-table__row memitem:a6f419d4b2b8f339a446f4fc14a806167" id="r_a6f419d4b2b8f339a446f4fc14a806167"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a6f419d4b2b8f339a446f4fc14a806167">_process</a> (response)</td></tr>
 <tr class="c-table__row memdesc:a6f419d4b2b8f339a446f4fc14a806167"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Run a fixed cloud response through the hardware profile engine and return the resulting element data.  <br /></td></tr>
+<tr class="c-table__row memitem:a0f906c0fad86860e46e9b5d7551f38fe" id="r_a0f906c0fad86860e46e9b5d7551f38fe"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a0f906c0fad86860e46e9b5d7551f38fe">_process_flowdata</a> (flowdata)</td></tr>
+<tr class="c-table__row memdesc:a0f906c0fad86860e46e9b5d7551f38fe"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Run the hardware profile engine on a stand-in FlowData and return the resulting element data.  <br /></td></tr>
+<tr class="c-table__row memitem:af63513aa591d388924ae1ac5d423d929" id="r_af63513aa591d388924ae1ac5d423d929"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#af63513aa591d388924ae1ac5d423d929">_first_profile</a> (response)</td></tr>
+<tr class="c-table__row memdesc:af63513aa591d388924ae1ac5d423d929"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The first hardware profile the engine made from a fixed cloud response.  <br /></td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-var-members" class="g-docs__section-heading"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -90,6 +100,37 @@ Variables</h2></td></tr>
 <tr class="c-table__row memitem:ac5b487962dae044d6bd80011f142c87f" id="r_ac5b487962dae044d6bd80011f142c87f"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ac5b487962dae044d6bd80011f142c87f">NO_HARDWARE_RESPONSE</a> = json.dumps({&quot;device&quot;: {&quot;ismobile&quot;: True}})</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Function Documentation</h2>
+<a id="af63513aa591d388924ae1ac5d423d929" name="af63513aa591d388924ae1ac5d423d929"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#af63513aa591d388924ae1ac5d423d929">&#9670;&#160;</a></span>_first_profile()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">_first_profile </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>response</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The first hardware profile the engine made from a fixed cloud response. </p>
+
+</div>
+</div>
 <a id="a6f419d4b2b8f339a446f4fc14a806167" name="a6f419d4b2b8f339a446f4fc14a806167"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a6f419d4b2b8f339a446f4fc14a806167">&#9670;&#160;</a></span>_process()</h2>
 
@@ -118,6 +159,37 @@ Variables</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Run a fixed cloud response through the hardware profile engine and return the resulting element data. </p>
+
+</div>
+</div>
+<a id="a0f906c0fad86860e46e9b5d7551f38fe" name="a0f906c0fad86860e46e9b5d7551f38fe"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a0f906c0fad86860e46e9b5d7551f38fe">&#9670;&#160;</a></span>_process_flowdata()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">_process_flowdata </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>flowdata</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Run the hardware profile engine on a stand-in FlowData and return the resulting element data. </p>
 
 </div>
 </div>

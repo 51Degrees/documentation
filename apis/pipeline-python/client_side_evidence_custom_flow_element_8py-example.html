@@ -68,6 +68,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('client_side_ev
 <div class="g-docs__primary" id="primary">
 <p>This example demonstrates the creation of a custom flow element.</p>
 <p>This example demonstrates the creation of a custom flow element. In this case the flowElement takes the results of a client side form collecting date of birth, setting this as evidence on a flowdata object to calculate a person's starsign. The flowElement also serves additional JavaScript which gets a user's geolocation and saves the latitude as a cookie. This latitude is also then passed in to the flowdata to calculate if a person is in the northern or southern hemispheres.</p>
+<h2>Flow Data and threads</h2>
+<p>A Flow Data cannot be used by two threads at once. This example creates one for each request, uses it only in the code that handles that request, and closes it before the request ends. To hand work to another thread or task, read the values it needs from the Flow Data first and pass those values, not the Flow Data.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment"># *********************************************************************</span></div>
 <div class="c-code__line"><span class="c-code__comment"># This Original Work is copyright of 51 Degrees Mobile Experts Limited.</span></div>
 <div class="c-code__line"><span class="c-code__comment"># Copyright 2026 51 Degrees Mobile Experts Limited, Davidson House,</span></div>
@@ -93,11 +95,37 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('client_side_ev
 <div class="c-code__line"> </div>
 <div class="c-code__line"></div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> html</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__pipeline__core_1_1pipelinebuilder.html">fiftyone_pipeline_core.pipelinebuilder</a> <span class="c-code__keyword">import</span> PipelineBuilder</div>
 <div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__pipeline__core_1_1web.html">fiftyone_pipeline_core.web</a> <span class="c-code__keyword">import</span> json_response, webevidence</div>
 <div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__pipeline__core_1_1basiclist__evidence__keyfilter.html">fiftyone_pipeline_core.basiclist_evidence_keyfilter</a> <span class="c-code__keyword">import</span> BasicListEvidenceKeyFilter</div>
 <div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__pipeline__core_1_1flowelement.html">fiftyone_pipeline_core.flowelement</a> <span class="c-code__keyword">import</span> FlowElement</div>
 <div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__pipeline__core_1_1elementdata__dictionary.html">fiftyone_pipeline_core.elementdata_dictionary</a> <span class="c-code__keyword">import</span> ElementDataDictionary</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># Where to go next, shown at the end of the page.</span></div>
+<div class="c-code__line">FIND_OUT_MORE = [</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Build your own&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://51degrees.com/build-your-own?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_pipeline_core-examples-client_side_evidence_custom_flow_element.py&amp;utm_term=find-out-more-build-your-own&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Pipeline API documentation&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://51degrees.com/documentation/_pipeline_api__concepts__pipeline_basics.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_pipeline_core-examples-client_side_evidence_custom_flow_element.py&amp;utm_term=find-out-more-documentation&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Pipeline API for Python&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://github.com/51Degrees/51degrees-python/tree/main/pipeline&quot;</span>),</div>
+<div class="c-code__line">]</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>find_out_more_html():</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;The Find out more section for the end of the page. A repository is</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    shown by its address, and any other link by its label.&quot;&quot;&quot;</span></div>
+<div class="c-code__line">    items = <span class="c-code__stringliteral">&quot;&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">for</span> label, url <span class="c-code__keywordflow">in</span> FIND_OUT_MORE:</div>
+<div class="c-code__line">        href = html.escape(url)</div>
+<div class="c-code__line">        label = html.escape(label)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> url.startswith(<span class="c-code__stringliteral">&quot;https://github.com/&quot;</span>):</div>
+<div class="c-code__line">            items += f<span class="c-code__stringliteral">&quot;&lt;li&gt;{label}: &lt;a href=\&quot;{href}\&quot;&gt;{href}&lt;/a&gt;&lt;/li&gt;&quot;</span></div>
+<div class="c-code__line">        <span class="c-code__keywordflow">else</span>:</div>
+<div class="c-code__line">            items += f<span class="c-code__stringliteral">&quot;&lt;li&gt;&lt;a href=\&quot;{href}\&quot;&gt;{label}&lt;/a&gt;&lt;/li&gt;&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> f<span class="c-code__stringliteral">&quot;&lt;h3&gt;Find out more&lt;/h3&gt;&lt;ul&gt;{items}&lt;/ul&gt;&quot;</span></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment"># Function to get star sign from month and day</span></div>
@@ -242,17 +270,25 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('client_side_ev
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__preprocessor">@app.route(&#39;/&#39;)</span></div>
 <div class="c-code__line"><span class="c-code__keyword">def </span>server():</div>
-<div class="c-code__line">    </div>
-<div class="c-code__line">    flowdata = myPipeline.create_flowdata()</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__comment"># Add any information from the request (headers, cookies and additional </span></div>
-<div class="c-code__line">    <span class="c-code__comment"># client side provided information)</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># A Flow Data cannot be used by two threads at once, so this one is made</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># for this request, used only here, and closed once the page&#39;s values</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># have been read from it.</span></div>
+<div class="c-code__line">    <span class="c-code__keyword">with</span> myPipeline.create_flowdata() <span class="c-code__keyword">as</span> flowdata:</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    flowdata.evidence.add_from_dict(webevidence(request))</div>
+<div class="c-code__line">        <span class="c-code__comment"># Add any information from the request (headers, cookies and</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># additional client side provided information)</span></div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__comment"># Process the flowdata</span></div>
+<div class="c-code__line">        flowdata.evidence.add_from_dict(webevidence(request))</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    flowdata.process()</div>
+<div class="c-code__line">        <span class="c-code__comment"># Process the flowdata</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        flowdata.process()</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        <span class="c-code__comment"># The values the page shows</span></div>
+<div class="c-code__line">        star_sign = flowdata.astrology.starSign</div>
+<div class="c-code__line">        hemisphere = flowdata.astrology.hemisphere</div>
+<div class="c-code__line">        javascript = flowdata.javascriptbuilder.javascript</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment"># Generate the HTML for the form that gets a user&#39;s starsign </span></div>
 <div class="c-code__line"> </div>
@@ -264,13 +300,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('client_side_ev
 <div class="c-code__line"> </div>
 <div class="c-code__line">    </div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (flowdata.astrology.starSign):</div>
-<div class="c-code__line">        output += <span class="c-code__stringliteral">&quot;&lt;p&gt;Your starsign is &quot;</span> + flowdata.astrology.starSign + <span class="c-code__stringliteral">&quot;&lt;/p&gt;&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (star_sign):</div>
+<div class="c-code__line">        output += <span class="c-code__stringliteral">&quot;&lt;p&gt;Your starsign is &quot;</span> + star_sign + <span class="c-code__stringliteral">&quot;&lt;/p&gt;&quot;</span></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    output += <span class="c-code__stringliteral">&quot;&lt;div id=&#39;hemispheretext&#39;&gt;&quot;</span></div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (flowdata.astrology.hemisphere):</div>
-<div class="c-code__line">        output += <span class="c-code__stringliteral">&quot;&lt;p&gt;Look at the &quot;</span> + flowdata.astrology.hemisphere + <span class="c-code__stringliteral">&quot; hemisphere stars tonight!&lt;/p&gt;&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (hemisphere):</div>
+<div class="c-code__line">        output += <span class="c-code__stringliteral">&quot;&lt;p&gt;Look at the &quot;</span> + hemisphere + <span class="c-code__stringliteral">&quot; hemisphere stars tonight!&lt;/p&gt;&quot;</span></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    output += <span class="c-code__stringliteral">&quot;&lt;/div&gt;&quot;</span></div>
 <div class="c-code__line"> </div>
@@ -278,7 +314,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('client_side_ev
 <div class="c-code__line"> </div>
 <div class="c-code__line">    </div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    output += flowdata.javascriptbuilder.javascript</div>
+<div class="c-code__line">    output += javascript</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    output += <span class="c-code__stringliteral">&quot;&quot;&quot;</span></div>
 <div class="c-code__line"><span class="c-code__stringliteral">        const loadHemisphere = function() {</span></div>
@@ -304,6 +340,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('client_side_ev
 <div class="c-code__line"> </div>
 <div class="c-code__line">    output += <span class="c-code__stringliteral">&quot;&lt;/script&gt;&quot;</span></div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__comment"># Where to go next.</span></div>
+<div class="c-code__line">    output += find_out_more_html()</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment"># Return the full output to the page</span></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keywordflow">return</span> output</div>
@@ -311,7 +350,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('client_side_ev
 <div class="ttc" id="anamespacefiftyone__pipeline__core_1_1elementdata__dictionary_html"><div class="ttname"><a href="namespacefiftyone__pipeline__core_1_1elementdata__dictionary.html">fiftyone_pipeline_core.elementdata_dictionary</a></div><div class="ttdef"><b>Definition</b> elementdata_dictionary.py:1</div></div>
 <div class="ttc" id="anamespacefiftyone__pipeline__core_1_1flowelement_html"><div class="ttname"><a href="namespacefiftyone__pipeline__core_1_1flowelement.html">fiftyone_pipeline_core.flowelement</a></div><div class="ttdef"><b>Definition</b> flowelement.py:1</div></div>
 <div class="ttc" id="anamespacefiftyone__pipeline__core_1_1pipelinebuilder_html"><div class="ttname"><a href="namespacefiftyone__pipeline__core_1_1pipelinebuilder.html">fiftyone_pipeline_core.pipelinebuilder</a></div><div class="ttdef"><b>Definition</b> pipelinebuilder.py:1</div></div>
-<div class="ttc" id="anamespacefiftyone__pipeline__core_1_1web_html"><div class="ttname"><a href="namespacefiftyone__pipeline__core_1_1web.html">fiftyone_pipeline_core.web</a></div><div class="ttdef"><b>Definition</b> web.py:1</div></div>
+<div class="ttc" id="anamespacefiftyone__pipeline__core_1_1web_html"><div class="ttname"><a href="namespacefiftyone__pipeline__core_1_1web.html">fiftyone_pipeline_core.web</a></div><div class="ttdoc">Helpers that use a Pipeline in a Flask web application.</div><div class="ttdef"><b>Definition</b> web.py:1</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

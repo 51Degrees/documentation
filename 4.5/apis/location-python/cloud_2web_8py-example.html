@@ -67,6 +67,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2web_8py
 <p>This example is designed to output location data using the client-side evidence feature of the pipeline.</p>
 <p>This example is designed to output location data using the client-side evidence feature of the pipeline.This example uses the client-side evidence feature of the Pipeline to get location information from the client. This information is used to populate properties containing JavaScript snippets, which are then bundled together into a single JavaScript block by the 'JsonBundler' and 'JavaScriptBuilder' elements. This JavaScript is then used to obtain the additional evidence from the client and pass it back to the server. The Pipeline running on the server then processes this evidence to populate a new JSON result object that is returned to the client.</p>
 <p>This example is available in full on <a href="https://github.com/51Degrees/51degrees-python/blob/main/location/examples/cloud/web.py">GitHub</a></p>
+<h2>Flow Data and threads</h2>
+<p>A Flow Data cannot be used by two threads at once. This example creates one for each request, uses it only in the code that handles that request, and closes it before the request ends. To hand work to another thread or task, read the values it needs from the Flow Data first and pass those values, not the Flow Data.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment"># *********************************************************************</span></div>
 <div class="c-code__line"><span class="c-code__comment"># This Original Work is copyright of 51 Degrees Mobile Experts Limited.</span></div>
 <div class="c-code__line"><span class="c-code__comment"># Copyright 2026 51 Degrees Mobile Experts Limited, Davidson House,</span></div>
@@ -96,44 +98,62 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2web_8py
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment"># First create the location pipeline with the desired settings.</span></div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__comment"># You need to create a resource key at https://configure.51degrees.com?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=examples-cloud-web.py&amp;utm_term=top</span></div>
+<div class="c-code__line"><span class="c-code__comment"># You need to create a resource key at https://51degrees.com/configure?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=examples-cloud-web.py&amp;utm_term=top</span></div>
 <div class="c-code__line"><span class="c-code__comment"># and paste it into the code, replacing !!YOUR_RESOURCE_KEY!! below.</span></div>
 <div class="c-code__line"><span class="c-code__comment"># Alternatively, add a _51DEGREES_RESOURCE_KEY environment variable.</span></div>
-<div class="c-code__line"><span class="c-code__comment"># resource_key is the old name of that variable. It is deprecated, and is</span></div>
-<div class="c-code__line"><span class="c-code__comment"># read only when _51DEGREES_RESOURCE_KEY is not set.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> html</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> os</div>
-<div class="c-code__line"><span class="c-code__keyword">import</span> sys</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># Where to go next, shown at the end of the page, and printed when there is</span></div>
+<div class="c-code__line"><span class="c-code__comment"># no resource key.</span></div>
+<div class="c-code__line">FIND_OUT_MORE = [</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Geolocation&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://51degrees.com/geolocation?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=examples-cloud-web.py&amp;utm_term=find-out-more-geolocation&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Resource keys&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://51degrees.com/documentation/_services__cloud__resource_keys.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=examples-cloud-web.py&amp;utm_term=find-out-more-resource-keys&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Pricing&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://51degrees.com/pricing?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=examples-cloud-web.py&amp;utm_term=find-out-more-pricing&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Location for Python&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://github.com/51Degrees/51degrees-python/tree/main/location&quot;</span>),</div>
+<div class="c-code__line">]</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__keyword">def </span>read_environment(name, old_name):</div>
-<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;The value of the environment variable name, or None when it has</span></div>
-<div class="c-code__line"><span class="c-code__stringliteral">    none. When name is unset or empty the name the variable had before is</span></div>
-<div class="c-code__line"><span class="c-code__stringliteral">    read, and using it prints that the old name is deprecated.&quot;&quot;&quot;</span></div>
-<div class="c-code__line">    value = os.environ.get(name)</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">if</span> value:</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">return</span> value</div>
-<div class="c-code__line">    value = os.environ.get(old_name)</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">if</span> <span class="c-code__keywordflow">not</span> value:</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__keywordtype">None</span></div>
-<div class="c-code__line">    print(</div>
-<div class="c-code__line">        f<span class="c-code__stringliteral">&quot;The {old_name} environment variable is deprecated and {name} &quot;</span></div>
-<div class="c-code__line">        f<span class="c-code__stringliteral">&quot;replaces it. The value was read from {old_name} because {name} &quot;</span></div>
-<div class="c-code__line">        f<span class="c-code__stringliteral">&quot;is not set, so set {name} to the same value.&quot;</span>,</div>
-<div class="c-code__line">        file=sys.stderr)</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">return</span> value</div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>print_find_out_more():</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;Print the Find out more section, a line of &quot;=&quot; and then each label</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    with its link.&quot;&quot;&quot;</span></div>
+<div class="c-code__line">    print(<span class="c-code__stringliteral">&quot;=&quot;</span> * 79)</div>
+<div class="c-code__line">    print(<span class="c-code__stringliteral">&quot;Find out more:&quot;</span>)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">for</span> label, url <span class="c-code__keywordflow">in</span> FIND_OUT_MORE:</div>
+<div class="c-code__line">        print(f<span class="c-code__stringliteral">&quot;\t{label}: {url}&quot;</span>)</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">resource_key = read_environment(<span class="c-code__stringliteral">&quot;_51DEGREES_RESOURCE_KEY&quot;</span>, <span class="c-code__stringliteral">&quot;resource_key&quot;</span>)</div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>find_out_more_html():</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;The Find out more section for the end of the page. A repository is</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    shown by its address, and any other link by its label.&quot;&quot;&quot;</span></div>
+<div class="c-code__line">    items = <span class="c-code__stringliteral">&quot;&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">for</span> label, url <span class="c-code__keywordflow">in</span> FIND_OUT_MORE:</div>
+<div class="c-code__line">        href = html.escape(url)</div>
+<div class="c-code__line">        label = html.escape(label)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> url.startswith(<span class="c-code__stringliteral">&quot;https://github.com/&quot;</span>):</div>
+<div class="c-code__line">            items += f<span class="c-code__stringliteral">&quot;&lt;li&gt;{label}: &lt;a href=\&quot;{href}\&quot;&gt;{href}&lt;/a&gt;&lt;/li&gt;&quot;</span></div>
+<div class="c-code__line">        <span class="c-code__keywordflow">else</span>:</div>
+<div class="c-code__line">            items += f<span class="c-code__stringliteral">&quot;&lt;li&gt;&lt;a href=\&quot;{href}\&quot;&gt;{label}&lt;/a&gt;&lt;/li&gt;&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> f<span class="c-code__stringliteral">&quot;&lt;h3&gt;Find out more&lt;/h3&gt;&lt;ul&gt;{items}&lt;/ul&gt;&quot;</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">resource_key = os.environ.get(<span class="c-code__stringliteral">&quot;_51DEGREES_RESOURCE_KEY&quot;</span>)</div>
 <div class="c-code__line"><span class="c-code__keywordflow">if</span> <span class="c-code__keywordflow">not</span> resource_key:</div>
 <div class="c-code__line">    resource_key = <span class="c-code__stringliteral">&quot;!!YOUR_RESOURCE_KEY!!&quot;</span></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keywordflow">if</span> resource_key == <span class="c-code__stringliteral">&quot;!!YOUR_RESOURCE_KEY!!&quot;</span>:</div>
 <div class="c-code__line">    print(<span class="c-code__stringliteral">&quot;&quot;&quot;</span></div>
 <div class="c-code__line"><span class="c-code__stringliteral">    You need to create a resource key at</span></div>
-<div class="c-code__line"><span class="c-code__stringliteral">    https://configure.51degrees.com?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=examples-cloud-web.py&amp;utm_term=resource-key-required and paste it into the code,</span></div>
-<div class="c-code__line"><span class="c-code__stringliteral">    &#39;replacing !!YOUR_RESOURCE_KEY!!</span></div>
-<div class="c-code__line"><span class="c-code__stringliteral">    To get a resourcekey with the properties used in this example go to https://configure.51degrees.com/GCrtGh1L?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=examples-cloud-web.py&amp;utm_term=resource-key-required</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    https://51degrees.com/configure?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=examples-cloud-web.py&amp;utm_term=resource-key-required and set the</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    _51DEGREES_RESOURCE_KEY environment variable to it, or paste it into the</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    code in place of !!YOUR_RESOURCE_KEY!!.</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    To get a resource key with the properties used in this example go to https://51degrees.com/configure/GCrtGh1L?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=examples-cloud-web.py&amp;utm_term=resource-key-required</span></div>
 <div class="c-code__line"><span class="c-code__stringliteral">    &quot;&quot;&quot;</span>)</div>
+<div class="c-code__line">    print_find_out_more()</div>
 <div class="c-code__line"><span class="c-code__keywordflow">else</span>:</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment"># Here we add some callback settings for the page to make a request with extra evidence from the client side, in this case the Flask /json route we will make below</span></div>
@@ -177,24 +197,29 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2web_8py
 <div class="c-code__line">    <span class="c-code__preprocessor">@app.route(&#39;/&#39;)</span></div>
 <div class="c-code__line">    <span class="c-code__keyword">def </span>server():</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        <span class="c-code__comment"># Create the flowData object for the JSON route</span></div>
-<div class="c-code__line">        flowData = pipeline.create_flowdata()</div>
+<div class="c-code__line">        <span class="c-code__comment"># A Flow Data cannot be used by two threads at once, so this one is</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># made for this request, used only here, and closed once the page&#39;s</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># script has been read from it.</span></div>
+<div class="c-code__line">        <span class="c-code__keyword">with</span> pipeline.create_flowdata() <span class="c-code__keyword">as</span> flowData:</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        <span class="c-code__comment"># Add any information from the request (headers, cookies and additional</span></div>
-<div class="c-code__line">        <span class="c-code__comment"># client side provided information)</span></div>
+<div class="c-code__line">            <span class="c-code__comment"># Add any information from the request (headers, cookies and</span></div>
+<div class="c-code__line">            <span class="c-code__comment"># additional client side provided information)</span></div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        flowData.evidence.add_from_dict(webevidence(request))</div>
+<div class="c-code__line">            flowData.evidence.add_from_dict(webevidence(request))</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        <span class="c-code__comment"># Process the flowData</span></div>
+<div class="c-code__line">            <span class="c-code__comment"># Process the flowData</span></div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        flowData.process()</div>
+<div class="c-code__line">            flowData.process()</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">            <span class="c-code__comment"># The JavaScript created by the pipeline</span></div>
+<div class="c-code__line">            javascript = flowData.javascriptbuilder.javascript</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__comment"># Generate the HTML</span></div>
 <div class="c-code__line">        output = <span class="c-code__stringliteral">&quot;&quot;</span></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__comment"># Add the JavaScript created by the pipeline</span></div>
 <div class="c-code__line">        output += <span class="c-code__stringliteral">&quot;&lt;script&gt;&quot;</span></div>
-<div class="c-code__line">        output += flowData.javascriptbuilder.javascript</div>
+<div class="c-code__line">        output += javascript</div>
 <div class="c-code__line">        output += <span class="c-code__stringliteral">&quot;&lt;/script&gt;&quot;</span></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
@@ -225,6 +250,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2web_8py
 <div class="c-code__line"><span class="c-code__stringliteral"></span> </div>
 <div class="c-code__line"><span class="c-code__stringliteral"></span> </div>
 <div class="c-code__line"><span class="c-code__stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        <span class="c-code__comment"># Where to go next.</span></div>
+<div class="c-code__line">        output += find_out_more_html()</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> output</div>
 <div class="ttc" id="anamespacefiftyone__location_1_1location__pipelinebuilder_html"><div class="ttname"><a href="namespacefiftyone__location_1_1location__pipelinebuilder.html">fiftyone_location.location_pipelinebuilder</a></div><div class="ttdef"><b>Definition</b> location_pipelinebuilder.py:1</div></div>

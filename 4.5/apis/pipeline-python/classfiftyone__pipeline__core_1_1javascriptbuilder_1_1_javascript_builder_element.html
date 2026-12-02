@@ -95,6 +95,8 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a3d4d12d7d066ed2fac26b52589678c08 pub_methods_classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Function called when an element is added to the pipeline.  <br /></td></tr>
 <tr class="c-table__row memitem:a3e32dc5178e89744636384dc2e34bc67 pub_methods_classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element" id="r_a3e32dc5178e89744636384dc2e34bc67"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element.html#a3e32dc5178e89744636384dc2e34bc67">close</a> (self)</td></tr>
 <tr class="c-table__row memdesc:a3e32dc5178e89744636384dc2e34bc67 pub_methods_classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Release the resources the element holds.  <br /></td></tr>
+<tr class="c-table__row memitem:ae9a1b57c68c0e1ab661a25a01c105902 pub_methods_classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element" id="r_ae9a1b57c68c0e1ab661a25a01c105902"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element.html#ae9a1b57c68c0e1ab661a25a01c105902">get_element_data_pool</a> (self)</td></tr>
+<tr class="c-table__row memdesc:ae9a1b57c68c0e1ab661a25a01c105902 pub_methods_classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The <a class="el" href="classfiftyone__pipeline__core_1_1elementdata__pool_1_1_element_data_pool.html" title="A bounded pool of the ElementData one FlowElement makes, so that a request reuses an instance an earl...">ElementDataPool</a> this element takes its ElementData from, which FlowData.close() gives each instance back to.  <br /></td></tr>
 <tr class="c-table__row memitem:ad870f1ebf5441d563b950d22f739d66e pub_methods_classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element" id="r_ad870f1ebf5441d563b950d22f739d66e"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element.html#ad870f1ebf5441d563b950d22f739d66e">filter_evidence</a> (self, flowdata)</td></tr>
 <tr class="c-table__row memdesc:ad870f1ebf5441d563b950d22f739d66e pub_methods_classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Filter FlowData evidence using the <a class="el" href="classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element.html" title="A FlowElement is placed inside a Pipeline It receives Evidence via a FlowData object It uses this to ...">FlowElement</a>'s EvidenceKeyFilter.  <br /></td></tr>
 <tr class="c-table__row memitem:abd27d7810ba73ae7f460e41f60a838a2 pub_methods_classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element" id="r_abd27d7810ba73ae7f460e41f60a838a2"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element.html#abd27d7810ba73ae7f460e41f60a838a2">filter_evidence_key</a> (self, key)</td></tr>
@@ -115,6 +117,7 @@ Public Attributes</h2></td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pro-attribs" class="g-docs__section-heading"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
+<tr class="c-table__row memitem:a7043babff06319ceebaf890e985492ef" id="r_a7043babff06319ceebaf890e985492ef"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a7043babff06319ceebaf890e985492ef">_element_data_pool</a> = <a class="el" href="classfiftyone__pipeline__core_1_1elementdata__pool_1_1_element_data_pool.html">ElementDataPool</a>()</td></tr>
 <tr class="c-table__row memitem:a2e11809aeb541748c49905c67f7ad652" id="r_a2e11809aeb541748c49905c67f7ad652"><td class="c-table__cell">bool&#160;</td><td class="c-table__cell"><a class="el" href="#a2e11809aeb541748c49905c67f7ad652">_invalid_url_logged</a> = False</td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-inherited" class="g-docs__section-heading"><a id="inherited" name="inherited"></a>
@@ -280,6 +283,32 @@ Additional Inherited Members</h2></td></tr>
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="g-docs__section-heading">Member Data Documentation</h2>
+<a id="a7043babff06319ceebaf890e985492ef" name="a7043babff06319ceebaf890e985492ef"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a7043babff06319ceebaf890e985492ef">&#9670;&#160;</a></span>_element_data_pool</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone_pipeline_core.javascriptbuilder.JavascriptBuilderElement._element_data_pool = <a class="el" href="classfiftyone__pipeline__core_1_1elementdata__pool_1_1_element_data_pool.html">ElementDataPool</a>()</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+</div>
+</div>
 <a id="a2e11809aeb541748c49905c67f7ad652" name="a2e11809aeb541748c49905c67f7ad652"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a2e11809aeb541748c49905c67f7ad652">&#9670;&#160;</a></span>_invalid_url_logged</h2>
 

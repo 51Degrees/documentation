@@ -13,11 +13,7 @@ var classfiftyone__pipeline__examples_1_1example__utils_1_1_example_utils =
     [ "name_values", "classfiftyone__pipeline__examples_1_1example__utils_1_1_example_utils.html#a1a5f71b20936989b10c27678cc7446f8", null ],
     [ "CLOUD_ENDPOINT_ENV_VAR", "classfiftyone__pipeline__examples_1_1example__utils_1_1_example_utils.html#a5489afb794f852a8f36d5dfad9270b0d", null ],
     [ "CLOUD_REQUEST_ORIGIN_ENV_VAR", "classfiftyone__pipeline__examples_1_1example__utils_1_1_example_utils.html#a76fdfb2dd003b0db84a071236c3c6a96", null ],
-    [ "ENDPOINT_ENV_VAR", "classfiftyone__pipeline__examples_1_1example__utils_1_1_example_utils.html#ae87c5adc714a661fd7565b7837401e1c", null ],
-    [ "LEGACY_LICENSE_KEY_ENV_VAR", "classfiftyone__pipeline__examples_1_1example__utils_1_1_example_utils.html#a5a0441f0a1d2f8cfbd6a9b9141a3ee11", null ],
-    [ "LEGACY_RESOURCE_KEY_ENV_VAR", "classfiftyone__pipeline__examples_1_1example__utils_1_1_example_utils.html#a5c4f8a3c7935b506cb52bdd36f7fa0ca", null ],
     [ "LICENSE_KEY_ENV_VAR", "classfiftyone__pipeline__examples_1_1example__utils_1_1_example_utils.html#afe2499c0c751e67e38b3e505e672c95d", null ],
-    [ "ORIGIN_ENV_VAR", "classfiftyone__pipeline__examples_1_1example__utils_1_1_example_utils.html#aa83981da1bf25004cbced539d2e08ed2", null ],
     [ "RESOURCE_KEY_ENV_VAR", "classfiftyone__pipeline__examples_1_1example__utils_1_1_example_utils.html#a961711afbdff220f79d4468570ee0873", null ],
     [ "UNKNOWN", "classfiftyone__pipeline__examples_1_1example__utils_1_1_example_utils.html#a9aebae76c3218f05df36f6a91f0f94b1", null ]
 ];

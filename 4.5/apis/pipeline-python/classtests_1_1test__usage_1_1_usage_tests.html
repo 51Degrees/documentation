@@ -111,6 +111,12 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a5772530eef0a559f4dad0a001096d97c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A message holds the requested package size or more entries, up to twice the package size, so a queue that filled during a pause drains in fewer messages.  <br /></td></tr>
 <tr class="c-table__row memitem:a9b866054d70ee1427e059eeeb5f94d42" id="r_a9b866054d70ee1427e059eeeb5f94d42"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a9b866054d70ee1427e059eeeb5f94d42">test_close_sends_fewer_entries_than_the_package_size</a> (self)</td></tr>
 <tr class="c-table__row memdesc:a9b866054d70ee1427e059eeeb5f94d42"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Closing sends the entries still queued, even when there are fewer than the requested package size.  <br /></td></tr>
+<tr class="c-table__row memitem:a94ea7f0e1f3784133a7340a394afc461" id="r_a94ea7f0e1f3784133a7340a394afc461"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a94ea7f0e1f3784133a7340a394afc461">closing_pipeline</a> (self, **settings)</td></tr>
+<tr class="c-table__row memdesc:a94ea7f0e1f3784133a7340a394afc461"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A pipeline whose usage sharing element sends nothing until it is closed, as the tests queue fewer than ten entries, then sends two entries in each message, so that closing sends the entries queued in more than one message.  <br /></td></tr>
+<tr class="c-table__row memitem:a50ca45ec497685fb90641e3722fd45d3" id="r_a50ca45ec497685fb90641e3722fd45d3"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a50ca45ec497685fb90641e3722fd45d3">test_close_keeps_sending_after_a_failed_send</a> (self)</td></tr>
+<tr class="c-table__row memdesc:a50ca45ec497685fb90641e3722fd45d3"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A failed send while closing does not stop closing from sending the rest of the queue, as only a pause after failed sends does.  <br /></td></tr>
+<tr class="c-table__row memitem:a731645c002bdc7982df207ff8ea4c6b2" id="r_a731645c002bdc7982df207ff8ea4c6b2"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a731645c002bdc7982df207ff8ea4c6b2">test_close_stops_sending_when_failed_sends_start_a_pause</a> (self)</td></tr>
+<tr class="c-table__row memdesc:a731645c002bdc7982df207ff8ea4c6b2"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Failed sends while closing count towards the back-off, and once they start a pause closing sends nothing more and logs how many entries were left.  <br /></td></tr>
 <tr class="c-table__row memitem:a798fcb91f3aaa6f7ad46a5ca19239f60" id="r_a798fcb91f3aaa6f7ad46a5ca19239f60"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a798fcb91f3aaa6f7ad46a5ca19239f60">test_close_stops_sending_after_the_cleanup_bound</a> (self)</td></tr>
 <tr class="c-table__row memdesc:a798fcb91f3aaa6f7ad46a5ca19239f60"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Closing stops after the five seconds the specification allows, rather than waiting for a service that does not answer, and logs a warning counting the entries it discarded.  <br /></td></tr>
 <tr class="c-table__row memitem:a575ff8a1e74896b46dd51b1ac9ce26d9" id="r_a575ff8a1e74896b46dd51b1ac9ce26d9"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a575ff8a1e74896b46dd51b1ac9ce26d9">test_minimum_entries_per_message_default</a> (self)</td></tr>
@@ -142,18 +148,18 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a469d86cb53ccea73c80a78d34f415be6"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Check that the queue of data is correctly reset, and used for the next set of requests.  <br /></td></tr>
 <tr class="c-table__row memitem:a01b274ced17975f62a69ad328c1b3078" id="r_a01b274ced17975f62a69ad328c1b3078"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a01b274ced17975f62a69ad328c1b3078">test_low_percentage</a> (self)</td></tr>
 <tr class="c-table__row memdesc:a01b274ced17975f62a69ad328c1b3078"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Check that small portion sharing is done correctly.  <br /></td></tr>
-<tr class="c-table__row memitem:ab9b1f6e9de13b34d414866c7ee8c23d6" id="r_ab9b1f6e9de13b34d414866c7ee8c23d6"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ab9b1f6e9de13b34d414866c7ee8c23d6">test_includes_header</a> (self)</td></tr>
-<tr class="c-table__row memdesc:ab9b1f6e9de13b34d414866c7ee8c23d6"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Check that XML characters are escaped correctly.  <br /></td></tr>
+<tr class="c-table__row memitem:abf601f1a7ca4d0bed060d51387cffe5c" id="r_abf601f1a7ca4d0bed060d51387cffe5c"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#abf601f1a7ca4d0bed060d51387cffe5c">test_escapes_xml_characters</a> (self)</td></tr>
+<tr class="c-table__row memdesc:abf601f1a7ca4d0bed060d51387cffe5c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Check that XML characters are escaped correctly.  <br /></td></tr>
 <tr class="c-table__row memitem:a82f7ba3361a6eb8b6eeb6117a686bf60" id="r_a82f7ba3361a6eb8b6eeb6117a686bf60"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a82f7ba3361a6eb8b6eeb6117a686bf60">test_default_shares_only_accepted_evidence</a> (self)</td></tr>
 <tr class="c-table__row memdesc:a82f7ba3361a6eb8b6eeb6117a686bf60"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Check that with no options the element shares headers and the 51Degrees cookies and parameters, and leaves out other cookies, the Cookie header, and other query string and form parameters.  <br /></td></tr>
 <tr class="c-table__row memitem:aaea8f5be567cfffef045ddc9a2cca9a9" id="r_aaea8f5be567cfffef045ddc9a2cca9a9"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#aaea8f5be567cfffef045ddc9a2cca9a9">test_never_shared_evidence</a> (self)</td></tr>
 <tr class="c-table__row memdesc:aaea8f5be567cfffef045ddc9a2cca9a9"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Check that the email address, the salt for hashed email identifiers, the query string and the path are not shared, though the rules for their prefixes would share them.  <br /></td></tr>
 <tr class="c-table__row memitem:a6de59752d6fdb2b806656e53f7faec1a" id="r_a6de59752d6fdb2b806656e53f7faec1a"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a6de59752d6fdb2b806656e53f7faec1a">test_share_all</a> (self)</td></tr>
-<tr class="c-table__row memdesc:a6de59752d6fdb2b806656e53f7faec1a"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Check that sharing all evidence shares what the other rules leave out, but not the evidence that is never shared.  <br /></td></tr>
+<tr class="c-table__row memdesc:a6de59752d6fdb2b806656e53f7faec1a"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Check that sharing all evidence shares what the other rules leave out, but not the evidence that is never shared, a cookie that does not start 51D_, or a parameter that neither starts 51D_ nor is used by the Pipeline.  <br /></td></tr>
 <tr class="c-table__row memitem:a7e7cab128b2e0f2bd75c1ddb5a8bdaa5" id="r_a7e7cab128b2e0f2bd75c1ddb5a8bdaa5"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a7e7cab128b2e0f2bd75c1ddb5a8bdaa5">test_parameter_names_with_dots</a> (self)</td></tr>
-<tr class="c-table__row memdesc:a7e7cab128b2e0f2bd75c1ddb5a8bdaa5"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Check that a query string parameter whose name contains a dot is matched by its whole name against the parameters to share.  <br /></td></tr>
+<tr class="c-table__row memdesc:a7e7cab128b2e0f2bd75c1ddb5a8bdaa5"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Check that a query string parameter whose name contains a dot is matched by its whole name against the evidence the Pipeline uses.  <br /></td></tr>
 <tr class="c-table__row memitem:a5caf9e0f7da49ffc03f285fe3535fd41" id="r_a5caf9e0f7da49ffc03f285fe3535fd41"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a5caf9e0f7da49ffc03f285fe3535fd41">test_empty_query_whitelist</a> (self)</td></tr>
-<tr class="c-table__row memdesc:a5caf9e0f7da49ffc03f285fe3535fd41"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Check that an empty list of parameters to share shares only those starting 51D_, and that None shares every parameter.  <br /></td></tr>
+<tr class="c-table__row memdesc:a5caf9e0f7da49ffc03f285fe3535fd41"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Check that, with sharing every parameter turned off, an empty list of parameters to share and None both share only those starting 51D_.  <br /></td></tr>
 <tr class="c-table__row memitem:ac54f6defeb263e3482b2264158d822d6" id="r_ac54f6defeb263e3482b2264158d822d6"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ac54f6defeb263e3482b2264158d822d6">test_session_cookie</a> (self)</td></tr>
 <tr class="c-table__row memdesc:ac54f6defeb263e3482b2264158d822d6"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Check that with session tracking on the tracker reads the session cookie, which the element does not accept as evidence, and that neither it nor any other ordinary cookie is shared.  <br /></td></tr>
 <tr class="c-table__row memitem:a339d5064cce9f1a4f0198c6e91a18840" id="r_a339d5064cce9f1a4f0198c6e91a18840"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a339d5064cce9f1a4f0198c6e91a18840">test_session_cookie_without_session_tracking</a> (self)</td></tr>
@@ -200,6 +206,33 @@ Public Attributes</h2></td></tr>
 
 <p>A pipeline whose usage sharing element sends each entry on its own. </p>
 <p>The element is closed when the test ends. </p>
+
+</div>
+</div>
+<a id="a94ea7f0e1f3784133a7340a394afc461" name="a94ea7f0e1f3784133a7340a394afc461"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a94ea7f0e1f3784133a7340a394afc461">&#9670;&#160;</a></span>closing_pipeline()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_usage.UsageTests.closing_pipeline </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">**</td>          <td class="c-table__cell"><span class="paramname"><em>settings</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>A pipeline whose usage sharing element sends nothing until it is closed, as the tests queue fewer than ten entries, then sends two entries in each message, so that closing sends the entries queued in more than one message. </p>
 
 </div>
 </div>
@@ -506,6 +539,29 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a50ca45ec497685fb90641e3722fd45d3" name="a50ca45ec497685fb90641e3722fd45d3"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a50ca45ec497685fb90641e3722fd45d3">&#9670;&#160;</a></span>test_close_keeps_sending_after_a_failed_send()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_usage.UsageTests.test_close_keeps_sending_after_a_failed_send </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>A failed send while closing does not stop closing from sending the rest of the queue, as only a pause after failed sends does. </p>
+
+</div>
+</div>
 <a id="a9b866054d70ee1427e059eeeb5f94d42" name="a9b866054d70ee1427e059eeeb5f94d42"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a9b866054d70ee1427e059eeeb5f94d42">&#9670;&#160;</a></span>test_close_sends_fewer_entries_than_the_package_size()</h2>
 
@@ -549,6 +605,29 @@ Public Attributes</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Closing stops after the five seconds the specification allows, rather than waiting for a service that does not answer, and logs a warning counting the entries it discarded. </p>
+
+</div>
+</div>
+<a id="a731645c002bdc7982df207ff8ea4c6b2" name="a731645c002bdc7982df207ff8ea4c6b2"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a731645c002bdc7982df207ff8ea4c6b2">&#9670;&#160;</a></span>test_close_stops_sending_when_failed_sends_start_a_pause()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_usage.UsageTests.test_close_stops_sending_when_failed_sends_start_a_pause </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Failed sends while closing count towards the back-off, and once they start a pause closing sends nothing more and logs how many entries were left. </p>
 
 </div>
 </div>
@@ -640,7 +719,30 @@ Public Attributes</h2></td></tr>
       </div>
 </div><div class="c-member__body">
 
-<p>Check that an empty list of parameters to share shares only those starting 51D_, and that None shares every parameter. </p>
+<p>Check that, with sharing every parameter turned off, an empty list of parameters to share and None both share only those starting 51D_. </p>
+
+</div>
+</div>
+<a id="abf601f1a7ca4d0bed060d51387cffe5c" name="abf601f1a7ca4d0bed060d51387cffe5c"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#abf601f1a7ca4d0bed060d51387cffe5c">&#9670;&#160;</a></span>test_escapes_xml_characters()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_usage.UsageTests.test_escapes_xml_characters </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Check that XML characters are escaped correctly. </p>
 
 </div>
 </div>
@@ -761,30 +863,7 @@ Public Attributes</h2></td></tr>
 </div>
 </div>
 <a id="ab9b1f6e9de13b34d414866c7ee8c23d6" name="ab9b1f6e9de13b34d414866c7ee8c23d6"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ab9b1f6e9de13b34d414866c7ee8c23d6">&#9670;&#160;</a></span>test_includes_header() <span class="c-member__count">[1/2]</span></h2>
-
-<div class="c-member__main">
-<div class="c-member__head">
-      <div class="c-member__split">
-        <div class="g-table g-table--overflow">
-          <table class="c-table c-table--article">
-            <tr class="c-table__row">
-              <td class="c-table__cell">tests.test_usage.UsageTests.test_includes_header </td>
-          <td>(</td>
-          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-          </table>
-        </div>
-      </div>
-</div><div class="c-member__body">
-
-<p>Check that XML characters are escaped correctly. </p>
-
-</div>
-</div>
-<a id="ab9b1f6e9de13b34d414866c7ee8c23d6" name="ab9b1f6e9de13b34d414866c7ee8c23d6"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ab9b1f6e9de13b34d414866c7ee8c23d6">&#9670;&#160;</a></span>test_includes_header() <span class="c-member__count">[2/2]</span></h2>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ab9b1f6e9de13b34d414866c7ee8c23d6">&#9670;&#160;</a></span>test_includes_header()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -963,7 +1042,7 @@ Public Attributes</h2></td></tr>
       </div>
 </div><div class="c-member__body">
 
-<p>Check that a query string parameter whose name contains a dot is matched by its whole name against the parameters to share. </p>
+<p>Check that a query string parameter whose name contains a dot is matched by its whole name against the evidence the Pipeline uses. </p>
 
 </div>
 </div>
@@ -1146,7 +1225,7 @@ Public Attributes</h2></td></tr>
       </div>
 </div><div class="c-member__body">
 
-<p>Check that sharing all evidence shares what the other rules leave out, but not the evidence that is never shared. </p>
+<p>Check that sharing all evidence shares what the other rules leave out, but not the evidence that is never shared, a cookie that does not start 51D_, or a parameter that neither starts 51D_ nor is used by the Pipeline. </p>
 
 </div>
 </div>

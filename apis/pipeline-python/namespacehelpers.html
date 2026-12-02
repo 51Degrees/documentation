@@ -77,6 +77,8 @@ Functions</h2></td></tr>
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-var-members" class="g-docs__section-heading"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="c-table__row memitem:a25b781c4747df7cf606fc9dcc857ab1c" id="r_a25b781c4747df7cf606fc9dcc857ab1c"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a25b781c4747df7cf606fc9dcc857ab1c">NO_KEY</a></td></tr>
+<tr class="c-table__row memitem:abf3a74d78117a5623fb0d5243e5c920a" id="r_abf3a74d78117a5623fb0d5243e5c920a"><td class="c-table__cell">str&#160;</td><td class="c-table__cell"><a class="el" href="#abf3a74d78117a5623fb0d5243e5c920a">LICENSE_KEY_NAME</a> = &quot;_51DEGREES_LICENSE_KEY_BESPOKE&quot;</td></tr>
+<tr class="c-table__row memitem:abd2066353a83b46db9a58db164341a10" id="r_abd2066353a83b46db9a58db164341a10"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#abd2066353a83b46db9a58db164341a10">LICENSE_KEY</a> = read_environment(<a class="el" href="#abf3a74d78117a5623fb0d5243e5c920a">LICENSE_KEY_NAME</a>)</td></tr>
 <tr class="c-table__row memitem:a4a01af2b857b550b1809ac19ff89581d" id="r_a4a01af2b857b550b1809ac19ff89581d"><td class="c-table__cell">list&#160;</td><td class="c-table__cell"><a class="el" href="#a4a01af2b857b550b1809ac19ff89581d">KEYS</a></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Function Documentation</h2>
@@ -146,7 +148,7 @@ or None when the page has no such row.
         </div>
       </div>
 </div><div class="c-member__body">
-<pre class="fragment">The keyword arguments from KEYS, failing the test when they hold a
+<pre class="fragment">The keyword arguments from KEYS, skipping the test when they hold a
 resource key that is not set.</pre> 
 </div>
 </div>
@@ -171,16 +173,52 @@ resource key that is not set.</pre>
 <div class="c-code__line">        {<span class="c-code__stringliteral">&quot;resource_key&quot;</span>: find_resource_key()},</div>
 <div class="c-code__line">        id=<span class="c-code__stringliteral">&quot;resource key&quot;</span>),</div>
 <div class="c-code__line">    pytest.param(</div>
-<div class="c-code__line">        {<span class="c-code__stringliteral">&quot;license_key&quot;</span>: ExampleUtils.get_license_key()},</div>
+<div class="c-code__line">        {<span class="c-code__stringliteral">&quot;license_key&quot;</span>: LICENSE_KEY},</div>
 <div class="c-code__line">        id=<span class="c-code__stringliteral">&quot;licence key&quot;</span>,</div>
 <div class="c-code__line">        marks=pytest.mark.skipif(</div>
-<div class="c-code__line">            <span class="c-code__keywordflow">not</span> ExampleUtils.get_license_key(),</div>
-<div class="c-code__line">            reason=f<span class="c-code__stringliteral">&quot;Set {ExampleUtils.LICENSE_KEY_ENV_VAR} to a licence &quot;</span></div>
-<div class="c-code__line">                   <span class="c-code__stringliteral">&quot;key entitled to device detection and IP intelligence &quot;</span></div>
-<div class="c-code__line">                   <span class="c-code__stringliteral">&quot;properties to run the cloud tests with a licence &quot;</span></div>
-<div class="c-code__line">                   <span class="c-code__stringliteral">&quot;key.&quot;</span>)),</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">not</span> LICENSE_KEY,</div>
+<div class="c-code__line">            reason=f<span class="c-code__stringliteral">&quot;{LICENSE_KEY_NAME} is not set. Set it to a cloud &quot;</span></div>
+<div class="c-code__line">                   <span class="c-code__stringliteral">&quot;license key entitled to device detection and IP &quot;</span></div>
+<div class="c-code__line">                   <span class="c-code__stringliteral">&quot;intelligence properties to run the cloud tests with a &quot;</span></div>
+<div class="c-code__line">                   <span class="c-code__stringliteral">&quot;license key.&quot;</span>)),</div>
 <div class="c-code__line">]</div>
 </div><!-- fragment -->
+</div>
+</div>
+<a id="abd2066353a83b46db9a58db164341a10" name="abd2066353a83b46db9a58db164341a10"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#abd2066353a83b46db9a58db164341a10">&#9670;&#160;</a></span>LICENSE_KEY</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">helpers.LICENSE_KEY = read_environment(<a class="el" href="#abf3a74d78117a5623fb0d5243e5c920a">LICENSE_KEY_NAME</a>)</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
+<a id="abf3a74d78117a5623fb0d5243e5c920a" name="abf3a74d78117a5623fb0d5243e5c920a"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#abf3a74d78117a5623fb0d5243e5c920a">&#9670;&#160;</a></span>LICENSE_KEY_NAME</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">str helpers.LICENSE_KEY_NAME = &quot;_51DEGREES_LICENSE_KEY_BESPOKE&quot;</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
 </div>
 </div>
 <a id="a25b781c4747df7cf606fc9dcc857ab1c" name="a25b781c4747df7cf606fc9dcc857ab1c"></a>

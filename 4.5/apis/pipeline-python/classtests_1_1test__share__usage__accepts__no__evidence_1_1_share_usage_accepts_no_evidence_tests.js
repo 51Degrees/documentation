@@ -1,6 +1,8 @@
 var classtests_1_1test__share__usage__accepts__no__evidence_1_1_share_usage_accepts_no_evidence_tests =
 [
+    [ "test_a_header_no_element_reads_is_in_the_message_sent", "classtests_1_1test__share__usage__accepts__no__evidence_1_1_share_usage_accepts_no_evidence_tests.html#a4653a9729c330e8c23a5d9319814d100", null ],
     [ "test_a_key_in_both_places_is_shared_once_with_the_evidence_value", "classtests_1_1test__share__usage__accepts__no__evidence_1_1_share_usage_accepts_no_evidence_tests.html#a54bf75159dd7fff29db6735b57375e22", null ],
+    [ "test_a_key_in_both_places_whose_letters_differ_is_shared_once", "classtests_1_1test__share__usage__accepts__no__evidence_1_1_share_usage_accepts_no_evidence_tests.html#a7ab2af6464ccfb844efdf851a144067c", null ],
     [ "test_a_repeat_is_told_apart_by_what_would_be_shared", "classtests_1_1test__share__usage__accepts__no__evidence_1_1_share_usage_accepts_no_evidence_tests.html#a4ad70e8f4489f3821c73658c17f32e24", null ],
     [ "test_a_revalidation_has_the_same_accepted_evidence", "classtests_1_1test__share__usage__accepts__no__evidence_1_1_share_usage_accepts_no_evidence_tests.html#a4465f72531ec8c7eae0ccedfcd324b08", null ],
     [ "test_evidence_added_by_hand_is_shared_as_before", "classtests_1_1test__share__usage__accepts__no__evidence_1_1_share_usage_accepts_no_evidence_tests.html#a6fd95c855ddfa1321aebf95305db5fb9", null ],

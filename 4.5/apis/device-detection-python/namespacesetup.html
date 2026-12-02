@@ -69,6 +69,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacesetup
 </div><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-nested-classes" class="g-docs__section-heading"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
+<tr class="c-table__row memitem:LibraryBuilder" id="r_LibraryBuilder"><td class="c-table__cell">class &#160;</td><td class="c-table__cell"><a class="el" href="classsetup_1_1_library_builder.html">LibraryBuilder</a></td></tr>
 <tr class="c-table__row memitem:NoSuffixBuilder" id="r_NoSuffixBuilder"><td class="c-table__cell">class &#160;</td><td class="c-table__cell"><a class="el" href="classsetup_1_1_no_suffix_builder.html">NoSuffixBuilder</a></td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-func-members" class="g-docs__section-heading"><a id="func-members" name="func-members"></a>
@@ -77,6 +78,10 @@ Functions</h2></td></tr>
 <tr class="c-table__row memitem:ab89899767f5ede7f7a347e73b30514ba" id="r_ab89899767f5ede7f7a347e73b30514ba"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ab89899767f5ede7f7a347e73b30514ba">read</a> (file_name)</td></tr>
 <tr class="c-table__row memdesc:ab89899767f5ede7f7a347e73b30514ba"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Read a text file and return the content as a string.  <br /></td></tr>
 <tr class="c-table__row memitem:a5724f2c1a8d9303e139195c3354af02a" id="r_a5724f2c1a8d9303e139195c3354af02a"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a5724f2c1a8d9303e139195c3354af02a">get_version</a> ()</td></tr>
+<tr class="c-table__row memitem:ad3f69d0b871168f47dca7dd3302eb7c3" id="r_ad3f69d0b871168f47dca7dd3302eb7c3"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ad3f69d0b871168f47dca7dd3302eb7c3">remove_inherited_warning_options</a> (compiler)</td></tr>
+<tr class="c-table__row memdesc:ad3f69d0b871168f47dca7dd3302eb7c3"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Take the warning options the compiler is given before ours out of its command lines, so the warning options below are the only ones.  <br /></td></tr>
+<tr class="c-table__row memitem:acb98f042458d7469ab0e1a83b59bb7c9" id="r_acb98f042458d7469ab0e1a83b59bb7c9"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#acb98f042458d7469ab0e1a83b59bb7c9">warnings_are_errors</a> ()</td></tr>
+<tr class="c-table__row memdesc:acb98f042458d7469ab0e1a83b59bb7c9"><td class="c-table__cell">&#160;</td><td class="c-table__cell">True when the environment variable _51DEGREES_WARNINGS_AS_ERRORS is "true", ignoring case, as the builds 51Degrees runs set it.  <br /></td></tr>
 <tr class="c-table__row memitem:a662c8d263d602de18a19631ee08223c6" id="r_a662c8d263d602de18a19631ee08223c6"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a662c8d263d602de18a19631ee08223c6">stage_native_source</a> ()</td></tr>
 <tr class="c-table__row memdesc:a662c8d263d602de18a19631ee08223c6"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Copy the native source this engine is built from into the package.  <br /></td></tr>
 </table><table class="c-table c-table--directory">
@@ -172,6 +177,30 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="ad3f69d0b871168f47dca7dd3302eb7c3" name="ad3f69d0b871168f47dca7dd3302eb7c3"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ad3f69d0b871168f47dca7dd3302eb7c3">&#9670;&#160;</a></span>remove_inherited_warning_options()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">remove_inherited_warning_options </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>compiler</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Take the warning options the compiler is given before ours out of its command lines, so the warning options below are the only ones. </p>
+<p>setuptools gives MSVC /W3, and cl warns (D9025) when /W4 overrides it, which /WX does not make an error. Python's own build flags can give GCC and Clang a -Wno-&lt;name&gt; that turns a warning off, such as -Wno-unused-result. </p>
+
+</div>
+</div>
 <a id="a662c8d263d602de18a19631ee08223c6" name="a662c8d263d602de18a19631ee08223c6"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a662c8d263d602de18a19631ee08223c6">&#9670;&#160;</a></span>stage_native_source()</h2>
 
@@ -193,6 +222,30 @@ Variables</h2></td></tr>
 
 <p>Copy the native source this engine is built from into the package. </p>
 <p>The source is kept once, in the cxx submodule at the root of 51degrees-python (51degrees-cxx), and a package can only build and ship files inside its own folder, so the parts it needs are copied here and the source distribution carries them. Building from a source distribution has the copy already and no cxx folder above it, so nothing is copied then. </p>
+
+</div>
+</div>
+<a id="acb98f042458d7469ab0e1a83b59bb7c9" name="acb98f042458d7469ab0e1a83b59bb7c9"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#acb98f042458d7469ab0e1a83b59bb7c9">&#9670;&#160;</a></span>warnings_are_errors()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">warnings_are_errors </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>True when the environment variable _51DEGREES_WARNINGS_AS_ERRORS is "true", ignoring case, as the builds 51Degrees runs set it. </p>
+<p>Every compiler warning then stops the build. An install from source elsewhere leaves it unset, so a new warning is shown and the install goes on. </p>
 
 </div>
 </div>

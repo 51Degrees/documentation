@@ -87,6 +87,8 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:aaa91b9a36b5b068fa6f1eed6e14ef7b4"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Tests whether the on premise evidence key filter works.  <br /></td></tr>
 <tr class="c-table__row memitem:a62cbd9e610c0617cfd712c5c9f4d6261" id="r_a62cbd9e610c0617cfd712c5c9f4d6261"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a62cbd9e610c0617cfd712c5c9f4d6261">test_basic_get_onpremise</a> (self)</td></tr>
 <tr class="c-table__row memdesc:a62cbd9e610c0617cfd712c5c9f4d6261"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Check property lookup works.  <br /></td></tr>
+<tr class="c-table__row memitem:af8560d47182dbc18bd47b3eb9d55af79" id="r_af8560d47182dbc18bd47b3eb9d55af79"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#af8560d47182dbc18bd47b3eb9d55af79">test_method_is_the_match_method_name</a> (self)</td></tr>
+<tr class="c-table__row memdesc:af8560d47182dbc18bd47b3eb9d55af79"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Method is the name of the method the match used, being one of the C library's NONE, PERFORMANCE, COMBINED and PREDICTIVE, as device-detection-on-premise.md's match metric table says (a string, read with getMethod).  <br /></td></tr>
 <tr class="c-table__row memitem:afaf4a2517d9df6267e0ee7fdb8285f5d" id="r_afaf4a2517d9df6267e0ee7fdb8285f5d"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#afaf4a2517d9df6267e0ee7fdb8285f5d">test_process_with_no_evidence</a> (self)</td></tr>
 <tr class="c-table__row memdesc:afaf4a2517d9df6267e0ee7fdb8285f5d"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Process a FlowData which does not have any evidence.  <br /></td></tr>
 <tr class="c-table__row memitem:ae1ba4f7c4a4881657f742ed5b1f5c81f" id="r_ae1ba4f7c4a4881657f742ed5b1f5c81f"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ae1ba4f7c4a4881657f742ed5b1f5c81f">test_process_with_empty_user_agent</a> (self)</td></tr>
@@ -146,34 +148,8 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a0e028e5f34ad413e94d956b67da144aa"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Closing the pipeline releases the native engine, and processing afterwards raises an exception.  <br /></td></tr>
 <tr class="c-table__row memitem:a9dc9cce6349e7c621df46944cb7f3a77" id="r_a9dc9cce6349e7c621df46944cb7f3a77"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a9dc9cce6349e7c621df46944cb7f3a77">test_pipeline_close_stops_updates</a> (self)</td></tr>
 <tr class="c-table__row memdesc:a9dc9cce6349e7c621df46944cb7f3a77"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Closing the pipeline cancels the engine's next automatic update, whose timer would otherwise keep the engine alive.  <br /></td></tr>
-<tr class="c-table__row memitem:a2e100864e5902573e599d339989f67c7" id="r_a2e100864e5902573e599d339989f67c7"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a2e100864e5902573e599d339989f67c7">process_user_agent_list</a> (self, pipeline)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
-<a id="a2e100864e5902573e599d339989f67c7" name="a2e100864e5902573e599d339989f67c7"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a2e100864e5902573e599d339989f67c7">&#9670;&#160;</a></span>process_user_agent_list()</h2>
-
-<div class="c-member__main">
-<div class="c-member__head">
-      <div class="c-member__split">
-        <div class="g-table g-table--overflow">
-          <table class="c-table c-table--article">
-            <tr class="c-table__row">
-              <td class="c-table__cell">tests.test_devicedetection.DeviceDetectionTests.process_user_agent_list </td>
-          <td>(</td>
-          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span>, </td>
-        </tr>
-        <tr class="c-table__row">
-          <td class="c-table__cell"></td>
-          <td></td>
-          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>pipeline</em></span>&#160;)</td>
-        </tr>
-          </table>
-        </div>
-      </div>
-</div><div class="c-member__body">
-
-</div>
-</div>
 <a id="ae6a86b5f54a0665a73beaf8e7fa4d8df" name="ae6a86b5f54a0665a73beaf8e7fa4d8df"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#ae6a86b5f54a0665a73beaf8e7fa4d8df">&#9670;&#160;</a></span>test_available_properties()</h2>
 
@@ -560,6 +536,29 @@ Public Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Test aspect property value returns false for has value. </p>
+
+</div>
+</div>
+<a id="af8560d47182dbc18bd47b3eb9d55af79" name="af8560d47182dbc18bd47b3eb9d55af79"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#af8560d47182dbc18bd47b3eb9d55af79">&#9670;&#160;</a></span>test_method_is_the_match_method_name()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_devicedetection.DeviceDetectionTests.test_method_is_the_match_method_name </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Method is the name of the method the match used, being one of the C library's NONE, PERFORMANCE, COMBINED and PREDICTIVE, as device-detection-on-premise.md's match metric table says (a string, read with getMethod). </p>
 
 </div>
 </div>

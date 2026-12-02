@@ -122,7 +122,7 @@ consider using it, see the
 <div class="c-code__line">}</div>
 </div><!-- fragment --><p>For details of what each setting does, see the <a href="/documentation/4.5/_pipeline_api__features__usage_sharing.html">Share Usage reference</a></p>
 <p>This example is available in full on <a href="https://github.com/51Degrees/51degrees-python/blob/main/pipeline/fiftyone_pipeline_engines_fiftyone/examples/usagesharing/usagesharing.py">GitHub</a>.</p>
-<p>Expected output: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">Constructing pipeline <span class="c-code__keyword">from</span> configuration file.</div>
+<p>Expected output, before the Find out more section: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">Constructing pipeline <span class="c-code__keyword">from</span> configuration file.</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">Pipeline created <span class="c-code__keyword">with</span> share usage element. Evidence processed </div>
 <div class="c-code__line"><span class="c-code__keyword">with</span> this pipeline will now be shared <span class="c-code__keyword">with</span> 51Degrees using the </div>
@@ -156,6 +156,16 @@ consider using it, see the
 <div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__pipeline__core_1_1pipelinebuilder.html">fiftyone_pipeline_core.pipelinebuilder</a> <span class="c-code__keyword">import</span> PipelineBuilder</div>
 <div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__pipeline__engines__fiftyone_1_1share__usage.html">fiftyone_pipeline_engines_fiftyone.share_usage</a> <span class="c-code__keyword">import</span> ShareUsage</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># Where to go next, printed when the example ends.</span></div>
+<div class="c-code__line">FIND_OUT_MORE = [</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Usage sharing&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://51degrees.com/documentation/_pipeline_api__features__usage_sharing.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_pipeline_engines_fiftyone-examples-usagesharing-usagesharing.py&amp;utm_term=find-out-more-usage-sharing&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Pipeline API documentation&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://51degrees.com/documentation/_pipeline_api__concepts__pipeline_basics.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_pipeline_engines_fiftyone-examples-usagesharing-usagesharing.py&amp;utm_term=find-out-more-documentation&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Pipeline API for Python&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://github.com/51Degrees/51degrees-python/tree/main/pipeline&quot;</span>),</div>
+<div class="c-code__line">]</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">print(<span class="c-code__stringliteral">&quot;Constructing pipeline from configuration file.&quot;</span>)</div>
 <div class="c-code__line">print()</div>
 <div class="c-code__line"> </div>
@@ -176,6 +186,11 @@ consider using it, see the
 <div class="c-code__line">print(<span class="c-code__stringliteral">&quot;&quot;&quot;Pipeline created with share usage element. Evidence processed </span></div>
 <div class="c-code__line"><span class="c-code__stringliteral">with this pipeline will now be periodically shared with 51Degrees using </span></div>
 <div class="c-code__line"><span class="c-code__stringliteral">the specified configuration.&quot;&quot;&quot;</span>)</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">print(<span class="c-code__stringliteral">&quot;=&quot;</span> * 79)</div>
+<div class="c-code__line">print(<span class="c-code__stringliteral">&quot;Find out more:&quot;</span>)</div>
+<div class="c-code__line"><span class="c-code__keywordflow">for</span> label, url <span class="c-code__keywordflow">in</span> FIND_OUT_MORE:</div>
+<div class="c-code__line">    print(f<span class="c-code__stringliteral">&quot;\t{label}: {url}&quot;</span>)</div>
 <div class="ttc" id="anamespacefiftyone__pipeline__core_1_1pipelinebuilder_html"><div class="ttname"><a href="namespacefiftyone__pipeline__core_1_1pipelinebuilder.html">fiftyone_pipeline_core.pipelinebuilder</a></div><div class="ttdef"><b>Definition</b> pipelinebuilder.py:1</div></div>
 <div class="ttc" id="anamespacefiftyone__pipeline__engines__fiftyone_1_1share__usage_html"><div class="ttname"><a href="namespacefiftyone__pipeline__engines__fiftyone_1_1share__usage.html">fiftyone_pipeline_engines_fiftyone.share_usage</a></div><div class="ttdef"><b>Definition</b> share_usage.py:1</div></div>
 </div><!-- fragment --> </div><!-- primary -->

@@ -5,6 +5,7 @@ var classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element =
     [ "close", "classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element.html#a3e32dc5178e89744636384dc2e34bc67", null ],
     [ "filter_evidence", "classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element.html#ad870f1ebf5441d563b950d22f739d66e", null ],
     [ "filter_evidence_key", "classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element.html#abd27d7810ba73ae7f460e41f60a838a2", null ],
+    [ "get_element_data_pool", "classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element.html#ae9a1b57c68c0e1ab661a25a01c105902", null ],
     [ "get_evidence_key_filter", "classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element.html#a9f6d0d676d9e46c751a330b758bf005a", null ],
     [ "get_properties", "classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element.html#a7a8ee50d64418ed21fba58d137071ac7", null ],
     [ "on_registration", "classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element.html#a3d4d12d7d066ed2fac26b52589678c08", null ],

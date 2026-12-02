@@ -74,6 +74,7 @@ Directories</h2></td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-files" class="g-docs__section-heading"><a id="files" name="files"></a>
 Files</h2></td></tr>
+<tr class="c-table__row memitem:conftest_2Epy" id="r_conftest_2Epy"><td class="c-table__cell"><span class="icondoc"><div class="doc-icon"></div></span>&#160;</td><td class="c-table__cell"><a class="el" href="fiftyone__devicedetection__examples_2conftest_8py.html">conftest.py</a></td></tr>
 <tr class="c-table__row memitem:setup_2Epy" id="r_setup_2Epy"><td class="c-table__cell"><span class="icondoc"><div class="doc-icon"></div></span>&#160;</td><td class="c-table__cell"><a class="el" href="fiftyone__devicedetection__examples_2setup_8py.html">setup.py</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
@@ -86,13 +87,15 @@ Files</h2></td></tr>
 <p><code>python -m <a class="el" href="namespacefiftyone__devicedetection__examples_1_1cloud_1_1gettingstarted__console.html">fiftyone_devicedetection_examples.cloud.gettingstarted_console</a></code></p>
 <p>The on-premise examples use the free Lite data file by default. The data repository, at <code>cxx/data</code>, links to it, and an example downloads it the first time it is missing, so the examples run from a fresh clone with no settings. Where an example shows a property that only the Enterprise data file has, such as HardwareVendor, HardwareName or DeviceType, it shows the property as needing the Enterprise data file and gives a link to <a href="https://51degrees.com/contact-us?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-readme.md&amp;utm_term=enterprise-data-file">contact us</a> about a copy. Supply the path to an Enterprise data file as the first command line argument to see every property.</p>
 <p>The data file update example needs a licence key, and the hardware profile examples need the TAC data file or its CSV export, so without them each one says what it needs and where to ask for it, and stops.</p>
+<h1>Web examples</h1>
+<p>The <code>gettingstarted_web</code> and <code>useragentclienthints_web</code> examples, under <code>cloud</code> and <code>onpremise</code>, are Flask web applications. A Flow Data cannot be used by two threads at once, so each of them creates a Flow Data for each request, uses it only in the code that handles that request, and closes it when the request ends. To hand work to another thread or task, read the values it needs from the Flow Data first and pass those values, not the Flow Data.</p>
 <h1>Tests</h1>
 <p>To run the tests use:</p>
 <p><code>python -m unittest discover -s <a class="elRef" href="../pipeline-python/namespacetests.html">tests</a> -p test*.py -b</code></p>
 <p>The tests in <code><a class="el" href="test__examples__without__settings_8py.html">tests/test_examples_without_settings.py</a></code> run the on-premise examples as they run from a fresh clone, with no licence key, and check that each one finishes on the free Lite data file and gives the link to ask for the Enterprise data file.</p>
-<p>The cloud tests need a valid 51Degrees resource key (see above), and fail without one. They read it from the environment variable <code>_51DEGREES_RESOURCE_KEY</code>, then <code>_51DEGREES_RESOURCE_KEY_BESPOKE</code>.</p>
-<p>For example, use following command to set the resource key on Linux: <code>export _51DEGREES_RESOURCE_KEY=MY-RESOURCE-KEY</code></p>
-<p>On Microsoft Windows use: <code>$env:_51DEGREES_RESOURCE_KEY = "MY-RESOURCE-KEY"</code></p>
+<p>The cloud tests need a valid 51Degrees resource key (see above), and skip without one. They read it from the environment variable <code>_51DEGREES_RESOURCE_KEY_BESPOKE</code>, and give it to each example under <code>_51DEGREES_RESOURCE_KEY</code>, the name the examples read. They are marked <code>live</code>, so <code>python -m pytest -m "not live"</code> runs every other test, which is what CI does when no resource key is passed.</p>
+<p>For example, use following command to set the resource key for the tests on Linux: <code>export _51DEGREES_RESOURCE_KEY_BESPOKE=MY-RESOURCE-KEY</code></p>
+<p>On Microsoft Windows use: <code>$env:_51DEGREES_RESOURCE_KEY_BESPOKE = "MY-RESOURCE-KEY"</code></p>
 <p>As the performance and offline processing tests take longer than the others, there is another environment variable flag to run those:</p>
 <p>Linux: <code>export _51DEGREES_RUN_PERFORMANCE_TESTS=true</code></p>
 <p>Microsoft Windows: <code>$env:_51DEGREES_RUN_PERFORMANCE_TESTS = "true"</code> </p>

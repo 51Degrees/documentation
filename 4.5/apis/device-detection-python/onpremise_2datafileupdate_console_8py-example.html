@@ -65,10 +65,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2dat
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
 <p>This example illustrates various parameters that can be adjusted when using the on-premise device detection engine, and controls when a new data file is sought and when it is loaded by the device detection software.</p>
-<p>This example illustrates various parameters that can be adjusted when using the on-premise device detection engine, and controls when a new data file is sought and when it is loaded by the device detection software.Three main aspects are demonstrated:</p><ul>
+<p>This example illustrates various parameters that can be adjusted when using the on-premise device detection engine, and controls when a new data file is sought and when it is loaded by the device detection software.Four main aspects are demonstrated:</p><ul>
 <li>Update on Start-Up</li>
 <li>Filesystem Watcher</li>
 <li>Daily auto-update</li>
+<li>Programmatic update, which the application asks for itself</li>
 </ul>
 <h2>License Key</h2>
 <p>Updating the data file needs a 51Degrees licence key for the Enterprise data file. Without one, the example shows the free Lite data file and says where to ask for a key. Contact us for a key at <a href="https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-onpremise-datafileupdate_console.py&amp;utm_term=top">https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-onpremise-datafileupdate_console.py&amp;utm_term=top</a></p>
@@ -102,7 +103,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2dat
 </div><!-- fragment --></li>
 </ul>
 <h1>File System Watcher</h1>
-<p>You can configure the pipeline builder to watch for changes to the currently loaded device detection data file, and to replace the file currently in use with the new one. This is useful, for example, if you wish to download and update the device detection file "manually" - i.e. you would download it then drop it into place with the same path as the currently loaded file. That location is checked periodically (by default every 30 mins) and this frequency can be configured.</p>
+<p>You can configure the pipeline builder to watch for changes to the currently loaded device detection data file, and to replace the data currently in use with the new file when the new file was published later. This is useful, for example, if you wish to download and update the device detection file "manually" - i.e. you would download it then drop it into place with the same path as the currently loaded file. That location is checked periodically (by default every 30 mins) and this frequency can be configured.</p>
 <h2>Pre-Requisites</h2>
 <ul>
 <li>a license key</li>
@@ -143,6 +144,24 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2dat
 <li>Set the max amount of time in seconds that should be added to the polling interval. This is useful in datacenter applications where multiple instances may be polling for updates at the same time. A recommended ammount in production environments is 600 seconds. <div class="c-code__block c-code__block--outline"><div class="c-code__line">update_time_maximum_randomisation = (10*60),</div>
 </div><!-- fragment --></li>
 </ul>
+<h2>Programmatic update</h2>
+<p>An application that gets a new data file itself, rather than letting the pipeline download one, hands the new data to the data file update service, which writes it where the engine reads its data and refreshes the engine from it. No licence key is needed, as nothing is downloaded. </p><h2>Pre-Requisites</h2>
+<ul>
+<li>the new data, as bytes <h2>Configuration</h2>
+</li>
+</ul>
+<ul>
+<li>update polling, the update on start-up and the file system watcher are all off, so that only the application's own call updates the engine <div class="c-code__block c-code__block--outline"><div class="c-code__line">auto_update = <span class="c-code__keyword">False</span>,</div>
+<div class="c-code__line">update_on_start = <span class="c-code__keyword">False</span>,</div>
+<div class="c-code__line">file_system_watcher = <span class="c-code__keyword">False</span>,</div>
+</div><!-- fragment --></li>
+<li>a DataFileUpdateService must be supplied, and the application keeps it to ask for the update <div class="c-code__block c-code__block--outline"><div class="c-code__line">    update_service = DataFileUpdateService()</div>
+<div class="c-code__line">...</div>
+<div class="c-code__line">    data_file_update_service = update_service,</div>
+</div><!-- fragment --></li>
+<li>the application asks for the update with the engine's data file <div class="c-code__block c-code__block--outline"><div class="c-code__line">update_service.update_from_memory(engine.data_file, data)</div>
+</div><!-- fragment --></li>
+</ul>
 <h1>Location</h1>
 <p>This example is available in full on <a href="https://github.com/51Degrees/51degrees-python/blob/main/device-detection/fiftyone_devicedetection_examples/src/fiftyone_devicedetection_examples/onpremise/datafileupdate_console.py">GitHub</a>.</p>
 <p> 
@@ -180,12 +199,12 @@ from the 51Degrees <a href="https://51degrees.com/pricing">pricing page</a>.</p>
 <div class="c-code__line"><span class="c-code__keyword">import</span> os</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> shutil</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> sys</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> tempfile</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> threading</div>
 <div class="c-code__line"><span class="c-code__keyword">from</span> datetime <span class="c-code__keyword">import</span> datetime</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__devicedetection_1_1devicedetection__pipelinebuilder.html">fiftyone_devicedetection.devicedetection_pipelinebuilder</a> <span class="c-code__keyword">import</span> DeviceDetectionPipelineBuilder</div>
 <div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__devicedetection__examples_1_1example__utils.html">fiftyone_devicedetection_examples.example_utils</a> <span class="c-code__keyword">import</span> ExampleUtils</div>
-<div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__devicedetection__shared_1_1key__utils.html">fiftyone_devicedetection_shared.key_utils</a> <span class="c-code__keyword">import</span> KeyUtils</div>
 <div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespaceRef" href="../pipeline-python/namespacefiftyone__pipeline__core_1_1logger.html">fiftyone_pipeline_core.logger</a> <span class="c-code__keyword">import</span> Logger</div>
 <div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__devicedetection__shared_1_1example__constants.html">fiftyone_devicedetection_shared.example_constants</a> <span class="c-code__keyword">import</span> ENTERPRISE_DATAFILE_NAME</div>
 <div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__devicedetection__shared_1_1example__constants.html">fiftyone_devicedetection_shared.example_constants</a> <span class="c-code__keyword">import</span> LITE_DATAFILE_NAME</div>
@@ -195,13 +214,28 @@ from the 51Degrees <a href="https://51degrees.com/pricing">pricing page</a>.</p>
 <div class="c-code__line"><span class="c-code__comment"># The environment variable checked for the licence key when none is given</span></div>
 <div class="c-code__line"><span class="c-code__comment"># on the command line.</span></div>
 <div class="c-code__line">UPDATE_EXAMPLE_LICENSE_KEY_VARIABLE = ExampleUtils.LICENSE_KEY_ENV_VAR</div>
-<div class="c-code__line"><span class="c-code__comment"># Deprecated. Use UPDATE_EXAMPLE_LICENSE_KEY_VARIABLE. The name that</span></div>
-<div class="c-code__line"><span class="c-code__comment"># variable had before, read when the new one is not set.</span></div>
-<div class="c-code__line">UPDATE_EXAMPLE_LICENSE_KEY_NAME = ExampleUtils.LEGACY_LICENSE_KEY_ENV_VAR</div>
 <div class="c-code__line"><span class="c-code__comment"># Where to ask for a licence key and a copy of the Enterprise data file, tagged with this</span></div>
 <div class="c-code__line"><span class="c-code__comment"># example.</span></div>
 <div class="c-code__line">CONTACT_US = <span class="c-code__stringliteral">&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-onpremise-datafileupdate_console.py&amp;utm_term=licence-key&quot;</span></div>
 <div class="c-code__line">DEFAULT_DATA_FILENAME = os.path.expanduser(<span class="c-code__stringliteral">&quot;~&quot;</span>) + os.path.sep +  ENTERPRISE_DATAFILE_NAME</div>
+<div class="c-code__line"><span class="c-code__comment"># The product asked of the 51Degrees distributor when none is given as the</span></div>
+<div class="c-code__line"><span class="c-code__comment"># third command line argument. It is None, so no product is named and the</span></div>
+<div class="c-code__line"><span class="c-code__comment"># distributor serves the product the license key holds. A license key that</span></div>
+<div class="c-code__line"><span class="c-code__comment"># holds several products needs the one wanted to be given, such as</span></div>
+<div class="c-code__line"><span class="c-code__comment"># V4Enterprise for the Enterprise data file or V4TAC for the TAC data file.</span></div>
+<div class="c-code__line">DATA_UPDATE_PRODUCT_TYPE = <span class="c-code__keywordtype">None</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># Where to go next, printed when the example ends.</span></div>
+<div class="c-code__line">FIND_OUT_MORE = [</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Device detection&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://51degrees.com/device-detection?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-onpremise-datafileupdate_console.py&amp;utm_term=find-out-more-device-detection&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Enterprise data file&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-onpremise-datafileupdate_console.py&amp;utm_term=find-out-more-enterprise-data-file&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Device detection for Python&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://github.com/51Degrees/51degrees-python/tree/main/device-detection&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Device detection engine&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://github.com/51Degrees/51degrees-cxx&quot;</span>),</div>
+<div class="c-code__line">]</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">class </span>UpdateEvent(threading.Event):</div>
@@ -244,7 +278,57 @@ from the 51Degrees <a href="https://51degrees.com/pricing">pricing page</a>.</p>
 <div class="c-code__line">            f<span class="c-code__stringliteral">&quot;&#39;{UPDATE_EXAMPLE_LICENSE_KEY_VARIABLE}&#39;. Contact us for a key and a &quot;</span></div>
 <div class="c-code__line">            f<span class="c-code__stringliteral">&quot;copy at {CONTACT_US}&quot;</span>)</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__keyword">def </span>run(self, data_file, license_key, interactive, logger, output):</div>
+<div class="c-code__line">    <span class="c-code__keyword">def </span>update_programmatically(self, data_file, output):</div>
+<div class="c-code__line">        <span class="c-code__comment"># An update the application asks for itself, which needs no licence</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># key because the application already has the new data. The data</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># file update service writes that data where the engine reads its</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># own, then refreshes the engine from it.</span></div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> <span class="c-code__keywordflow">not</span> data_file:</div>
+<div class="c-code__line">            data_file = ExampleUtils.find_file(LITE_DATAFILE_NAME)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> <span class="c-code__keywordflow">not</span> data_file <span class="c-code__keywordflow">or</span> <span class="c-code__keywordflow">not</span> os.path.isfile(data_file):</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># The engine is built from a copy, so the update replaces the copy</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># and leaves the file this example was given as it was.</span></div>
+<div class="c-code__line">        directory = tempfile.mkdtemp(prefix=<span class="c-code__stringliteral">&quot;51Degrees-DataFileUpdate-&quot;</span>)</div>
+<div class="c-code__line">        location = os.path.join(directory, os.path.basename(data_file))</div>
+<div class="c-code__line">        shutil.copy(data_file, location)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">try</span>:</div>
+<div class="c-code__line">            update_service = DataFileUpdateService()</div>
+<div class="c-code__line">            pipeline = DeviceDetectionPipelineBuilder(</div>
+<div class="c-code__line">                data_file_path = location,</div>
+<div class="c-code__line">                performance_profile = <span class="c-code__stringliteral">&quot;LowMemory&quot;</span>,</div>
+<div class="c-code__line">                usage_sharing = <span class="c-code__keyword">False</span>,</div>
+<div class="c-code__line">                <span class="c-code__comment"># The application asks for each update itself, so update</span></div>
+<div class="c-code__line">                <span class="c-code__comment"># polling, the update on start-up and the file system</span></div>
+<div class="c-code__line">                <span class="c-code__comment"># watcher are all off.</span></div>
+<div class="c-code__line">                data_file_update_service = update_service,</div>
+<div class="c-code__line">                auto_update = <span class="c-code__keyword">False</span>,</div>
+<div class="c-code__line">                update_on_start = <span class="c-code__keyword">False</span>,</div>
+<div class="c-code__line">                file_system_watcher = <span class="c-code__keyword">False</span>,</div>
+<div class="c-code__line">                licence_keys = <span class="c-code__stringliteral">&quot;&quot;</span>).<a class="code hl_namespace" href="namespacebuild.html">build</a>()</div>
+<div class="c-code__line">            <span class="c-code__comment"># The pipeline is closed at the end of the with block, which</span></div>
+<div class="c-code__line">            <span class="c-code__comment"># releases the native data it holds.</span></div>
+<div class="c-code__line">            <span class="c-code__keyword">with</span> pipeline:</div>
+<div class="c-code__line">                engine = pipeline.get_element(<span class="c-code__stringliteral">&quot;device&quot;</span>)</div>
+<div class="c-code__line">                output(<span class="c-code__stringliteral">&quot;&quot;</span>)</div>
+<div class="c-code__line">                output(<span class="c-code__stringliteral">&quot;A programmatic update needs no licence key when the &quot;</span></div>
+<div class="c-code__line">                    <span class="c-code__stringliteral">&quot;application has the new data itself. The engine reads &quot;</span></div>
+<div class="c-code__line">                    f<span class="c-code__stringliteral">&quot;its data from &#39;{location}&#39;.&quot;</span>)</div>
+<div class="c-code__line">                <span class="c-code__comment"># The new data the application has. Here it is the same</span></div>
+<div class="c-code__line">                <span class="c-code__comment"># file again, read now.</span></div>
+<div class="c-code__line">                <span class="c-code__keyword">with</span> open(data_file, <span class="c-code__stringliteral">&quot;rb&quot;</span>) <span class="c-code__keyword">as</span> new_data:</div>
+<div class="c-code__line">                    data = new_data.read()</div>
+<div class="c-code__line">                status = update_service.update_from_memory(</div>
+<div class="c-code__line">                    engine.data_file, data)</div>
+<div class="c-code__line">                output(<span class="c-code__stringliteral">&quot;The update this example asked for gave the status &quot;</span></div>
+<div class="c-code__line">                    f<span class="c-code__stringliteral">&quot;{status}, and the data file in use is now the &quot;</span></div>
+<div class="c-code__line">                    f<span class="c-code__stringliteral">&quot;&#39;{ExampleUtils.get_data_file_tier(engine)}&#39; file &quot;</span></div>
+<div class="c-code__line">                    <span class="c-code__stringliteral">&quot;published on &quot;</span></div>
+<div class="c-code__line">                    f<span class="c-code__stringliteral">&quot;{ExampleUtils.get_data_file_date(engine):%Y-%m-%d}.&quot;</span>)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">finally</span>:</div>
+<div class="c-code__line">            shutil.rmtree(directory, ignore_errors=<span class="c-code__keyword">True</span>)</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__keyword">def </span>run(self, data_file, license_key, interactive, logger, output, product = None):</div>
 <div class="c-code__line">        logger.log(<span class="c-code__stringliteral">&quot;info&quot;</span>, <span class="c-code__stringliteral">&quot;Starting example&quot;</span>)</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__comment"># try to find a license key</span></div>
@@ -253,6 +337,7 @@ from the 51Degrees <a href="https://51degrees.com/pricing">pricing page</a>.</p>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__keywordflow">if</span> <span class="c-code__keywordflow">not</span> license_key:</div>
 <div class="c-code__line">            self.explain_license_key(data_file, output)</div>
+<div class="c-code__line">            self.update_programmatically(data_file, output)</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">return</span></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__comment"># work out where the downloaded file will be put, directory must exist</span></div>
@@ -326,7 +411,8 @@ from the 51Degrees <a href="https://51degrees.com/pricing">pricing page</a>.</p>
 <div class="c-code__line">        pipeline = DeviceDetectionPipelineBuilder(</div>
 <div class="c-code__line">            <span class="c-code__comment"># specify the filename for the data file. When using update on start-up</span></div>
 <div class="c-code__line">            <span class="c-code__comment"># the file need not exist, but the directory it is in must exist.</span></div>
-<div class="c-code__line">            <span class="c-code__comment"># Any file that is present is overwritten. Because the file will be</span></div>
+<div class="c-code__line">            <span class="c-code__comment"># A file that is present is overwritten by a download published</span></div>
+<div class="c-code__line">            <span class="c-code__comment"># later. Because the file may be</span></div>
 <div class="c-code__line">            <span class="c-code__comment"># overwritten the pipeline must be configured to copy the supplied</span></div>
 <div class="c-code__line">            <span class="c-code__comment"># file to a temporary file (create_temp_copy parameter == True).</span></div>
 <div class="c-code__line">            data_file_path = data_file,</div>
@@ -344,10 +430,14 @@ from the 51Degrees <a href="https://51degrees.com/pricing">pricing page</a>.</p>
 <div class="c-code__line">            update_on_start = <span class="c-code__keyword">True</span>,</div>
 <div class="c-code__line">            <span class="c-code__comment"># Enable automatic updates once the pipeline has started</span></div>
 <div class="c-code__line">            auto_update = <span class="c-code__keyword">True</span>,</div>
-<div class="c-code__line">            <span class="c-code__comment"># Watch the data file on disk and refresh the engine</span></div>
-<div class="c-code__line">            <span class="c-code__comment"># as soon as that file is updated.</span></div>
+<div class="c-code__line">            <span class="c-code__comment"># Watch the data file on disk and refresh the engine as</span></div>
+<div class="c-code__line">            <span class="c-code__comment"># soon as a file published later is put in its place.</span></div>
 <div class="c-code__line">            file_system_watcher=<span class="c-code__keyword">True</span>,</div>
-<div class="c-code__line">            data_update_product_type=<span class="c-code__stringliteral">&quot;V4Enterprise&quot;</span>,</div>
+<div class="c-code__line">            <span class="c-code__comment"># The product the 51Degrees distributor is asked for, which</span></div>
+<div class="c-code__line">            <span class="c-code__comment"># is named only when this example is given one. With none</span></div>
+<div class="c-code__line">            <span class="c-code__comment"># given no product is named, and the distributor serves the</span></div>
+<div class="c-code__line">            <span class="c-code__comment"># product the license key holds.</span></div>
+<div class="c-code__line">            data_update_product_type = product <span class="c-code__keywordflow">if</span> product <span class="c-code__keywordflow">else</span> DATA_UPDATE_PRODUCT_TYPE,</div>
 <div class="c-code__line">            ).add_logger(logger).<a class="code hl_namespace" href="namespacebuild.html">build</a>()</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__comment"># The pipeline is closed at the end of the with block, which stops</span></div>
@@ -361,15 +451,15 @@ from the 51Degrees <a href="https://51degrees.com/pricing">pricing page</a>.</p>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> update_event.status == UpdateStatus.AUTO_UPDATE_SUCCESS:</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">                output(<span class="c-code__stringliteral">&quot;Modifying downloaded file to trigger reload - please wait for that&quot;</span></div>
+<div class="c-code__line">                output(<span class="c-code__stringliteral">&quot;Modifying downloaded file to trigger a check - please wait for that&quot;</span></div>
 <div class="c-code__line">                    <span class="c-code__stringliteral">&quot; to complete&quot;</span>)</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">                <span class="c-code__comment"># wait for the dataUpdateService to notify us that it has updated</span></div>
 <div class="c-code__line">                update_event.clear()</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">                <span class="c-code__comment"># it&#39;s the same file but changing the file metadata will trigger reload,</span></div>
-<div class="c-code__line">                <span class="c-code__comment"># demonstrating that if you download a new file and replace the</span></div>
-<div class="c-code__line">                <span class="c-code__comment"># existing one, then it will be loaded</span></div>
+<div class="c-code__line">                <span class="c-code__comment"># it&#39;s the same file, so changing its time triggers a check that</span></div>
+<div class="c-code__line">                <span class="c-code__comment"># reports AUTO_UPDATE_NOT_NEEDED. A file put in place of the</span></div>
+<div class="c-code__line">                <span class="c-code__comment"># existing one is loaded only when it was published later.</span></div>
 <div class="c-code__line">                now = datetime.now().timestamp()</div>
 <div class="c-code__line">                <span class="c-code__keywordflow">try</span>:</div>
 <div class="c-code__line">                    os.utime(data_file, (now, now))</div>
@@ -400,11 +490,18 @@ from the 51Degrees <a href="https://51degrees.com/pricing">pricing page</a>.</p>
 <div class="c-code__line">    <span class="c-code__comment"># file that is included in the repository.</span></div>
 <div class="c-code__line">    license_key = argv[0] <span class="c-code__keywordflow">if</span> len(argv) &gt; 0 <span class="c-code__keywordflow">else</span> <span class="c-code__keywordtype">None</span></div>
 <div class="c-code__line">    data_file = argv[1] <span class="c-code__keywordflow">if</span> len(argv) &gt; 1 <span class="c-code__keywordflow">else</span> <span class="c-code__keywordtype">None</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># The product to ask for, which a license key that holds several</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># products needs. With none given, no product is named.</span></div>
+<div class="c-code__line">    product = argv[2] <span class="c-code__keywordflow">if</span> len(argv) &gt; 2 <span class="c-code__keywordflow">else</span> <span class="c-code__keywordtype">None</span></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment"># Configure a logger to output to the console.</span></div>
 <div class="c-code__line">    logger = Logger(min_level=<span class="c-code__stringliteral">&quot;info&quot;</span>)</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    DataFileUpdateConsole().run(data_file, license_key, <span class="c-code__keyword">True</span>, logger, <span class="c-code__keywordflow">print</span>)</div>
+<div class="c-code__line">    DataFileUpdateConsole().run(data_file, license_key, <span class="c-code__keyword">True</span>, logger, <span class="c-code__keywordflow">print</span>, product)</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__comment"># Printed however the example ended, whether it updated the data file,</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># had no licence key, or was stopped before the download.</span></div>
+<div class="c-code__line">    ExampleUtils.print_find_out_more(FIND_OUT_MORE)</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keywordflow">if</span> __name__ == <span class="c-code__stringliteral">&quot;__main__&quot;</span>:</div>
 <div class="c-code__line">    main(sys.argv[1:])</div>
@@ -412,7 +509,6 @@ from the 51Degrees <a href="https://51degrees.com/pricing">pricing page</a>.</p>
 <div class="ttc" id="anamespacefiftyone__devicedetection_1_1devicedetection__pipelinebuilder_html"><div class="ttname"><a href="namespacefiftyone__devicedetection_1_1devicedetection__pipelinebuilder.html">fiftyone_devicedetection.devicedetection_pipelinebuilder</a></div><div class="ttdef"><b>Definition</b> devicedetection_pipelinebuilder.py:1</div></div>
 <div class="ttc" id="anamespacefiftyone__devicedetection__examples_1_1example__utils_html"><div class="ttname"><a href="namespacefiftyone__devicedetection__examples_1_1example__utils.html">fiftyone_devicedetection_examples.example_utils</a></div><div class="ttdef"><b>Definition</b> example_utils.py:1</div></div>
 <div class="ttc" id="anamespacefiftyone__devicedetection__shared_1_1example__constants_html"><div class="ttname"><a href="namespacefiftyone__devicedetection__shared_1_1example__constants.html">fiftyone_devicedetection_shared.example_constants</a></div><div class="ttdef"><b>Definition</b> example_constants.py:1</div></div>
-<div class="ttc" id="anamespacefiftyone__devicedetection__shared_1_1key__utils_html"><div class="ttname"><a href="namespacefiftyone__devicedetection__shared_1_1key__utils.html">fiftyone_devicedetection_shared.key_utils</a></div><div class="ttdef"><b>Definition</b> key_utils.py:1</div></div>
 <div class="ttc" id="anamespacefiftyone__pipeline__core_1_1logger_html"><div class="ttname"><a href="../pipeline-python/namespacefiftyone__pipeline__core_1_1logger.html">fiftyone_pipeline_core::logger</a></div></div>
 <div class="ttc" id="anamespacefiftyone__pipeline__engines_1_1datafile__update__service_html"><div class="ttname"><a href="../pipeline-python/namespacefiftyone__pipeline__engines_1_1datafile__update__service.html">fiftyone_pipeline_engines::datafile_update_service</a></div></div>
 </div><!-- fragment --> </div><!-- primary -->

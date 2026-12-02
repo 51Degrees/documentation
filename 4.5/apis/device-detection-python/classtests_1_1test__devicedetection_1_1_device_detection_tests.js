@@ -1,6 +1,5 @@
 var classtests_1_1test__devicedetection_1_1_device_detection_tests =
 [
-    [ "process_user_agent_list", "classtests_1_1test__devicedetection_1_1_device_detection_tests.html#a2e100864e5902573e599d339989f67c7", null ],
     [ "test_available_properties", "classtests_1_1test__devicedetection_1_1_device_detection_tests.html#ae6a86b5f54a0665a73beaf8e7fa4d8df", null ],
     [ "test_basic_get_onpremise", "classtests_1_1test__devicedetection_1_1_device_detection_tests.html#a62cbd9e610c0617cfd712c5c9f4d6261", null ],
     [ "test_build_from_config", "classtests_1_1test__devicedetection_1_1_device_detection_tests.html#a18005d4a09954815f1bd16b9cb482887", null ],
@@ -18,6 +17,7 @@ var classtests_1_1test__devicedetection_1_1_device_detection_tests =
     [ "test_flowdata_close_releases_results", "classtests_1_1test__devicedetection_1_1_device_detection_tests.html#aeef347ac6cde69b4503101c86b03b52c", null ],
     [ "test_has_value_false", "classtests_1_1test__devicedetection_1_1_device_detection_tests.html#a8e7006be17a7996115718089f693ddad", null ],
     [ "test_matched_user_agents", "classtests_1_1test__devicedetection_1_1_device_detection_tests.html#a34b51f71ae0ef52d444291bff46c9fcb", null ],
+    [ "test_method_is_the_match_method_name", "classtests_1_1test__devicedetection_1_1_device_detection_tests.html#af8560d47182dbc18bd47b3eb9d55af79", null ],
     [ "test_missing_property_service_not_found_anywhere", "classtests_1_1test__devicedetection_1_1_device_detection_tests.html#a6e73d7fe359e8b7947af3c3cd3dac39c", null ],
     [ "test_missing_property_service_not_found_in_current", "classtests_1_1test__devicedetection_1_1_device_detection_tests.html#a9fc397cfa2db591db576c187524686d0", null ],
     [ "test_no_element_exists", "classtests_1_1test__devicedetection_1_1_device_detection_tests.html#ae456fbabb8b2a5b4f0aa2ae68ca6b25e", null ],

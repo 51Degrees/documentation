@@ -64,19 +64,63 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classfiftyone_
 <h1 class="g-docs__page-title">fiftyone_pipeline_cloudrequestengine.requestclient.RequestClient Class Reference</h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
-<h2 class="g-docs__section-heading">
+<a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
+<div class="textblock"><p>Sends the cloud request engine's requests with the requests library. </p>
+<p>A request waits at most its timeout to connect, and at most that long again for each part of the answer, so a cloud service that takes the connection and never answers cannot hold the caller. A redirect is never followed, whatever credential the request carries. Its answer is given back as it is, and the engine reads it as a failure. </p>
+</div><h2 class="g-docs__section-heading">
 Inheritance diagram for fiftyone_pipeline_cloudrequestengine.requestclient.RequestClient:</h2>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfiftyone__pipeline__cloudrequestengine_1_1requestclient_1_1_request_client__inherit__graph.svg" width="368" height="148"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfiftyone__pipeline__cloudrequestengine_1_1requestclient_1_1_request_client__inherit__graph.svg" width="456" height="148"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-methods" class="g-docs__section-heading"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="c-table__row memitem:a23caa3d847af361b299fa192c0f43f75" id="r_a23caa3d847af361b299fa192c0f43f75"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a23caa3d847af361b299fa192c0f43f75">request</a> (self, type, url, content, originHeader)</td></tr>
+<tr class="c-table__row memitem:a984fc7798d621303e6c96ceb627dd7d1" id="r_a984fc7798d621303e6c96ceb627dd7d1"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a984fc7798d621303e6c96ceb627dd7d1">__init__</a> (self, timeout_seconds=<a class="el" href="classfiftyone__pipeline__cloudrequestengine_1_1constants_1_1_constants.html#aeaf88feb91ca83c5da54e1b662665682">Constants.TIMEOUT_SECONDS_DEFAULT</a>)</td></tr>
+<tr class="c-table__row memdesc:a984fc7798d621303e6c96ceb627dd7d1"><td class="c-table__cell">&#160;</td><td class="c-table__cell">@type timeout_seconds: number  <br /></td></tr>
+<tr class="c-table__row memitem:ac17b29f6888ee1762231e366c803ed08" id="r_ac17b29f6888ee1762231e366c803ed08"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ac17b29f6888ee1762231e366c803ed08">request</a> (self, type, url, content, originHeader, timeout_seconds=None)</td></tr>
+<tr class="c-table__row memdesc:ac17b29f6888ee1762231e366c803ed08"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Send one request to the cloud service and give its response.  <br /></td></tr>
+</table><table class="c-table c-table--directory">
+<tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-static-attribs" class="g-docs__section-heading"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="c-table__row memitem:aa97b415ded4da44a0879af8581d85e3a" id="r_aa97b415ded4da44a0879af8581d85e3a"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#aa97b415ded4da44a0879af8581d85e3a">timeout_seconds</a> = <a class="el" href="classfiftyone__pipeline__cloudrequestengine_1_1constants_1_1_constants.html#aeaf88feb91ca83c5da54e1b662665682">Constants.TIMEOUT_SECONDS_DEFAULT</a></td></tr>
 </table>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="g-docs__section-heading">Constructor &amp; Destructor Documentation</h2>
+<a id="a984fc7798d621303e6c96ceb627dd7d1" name="a984fc7798d621303e6c96ceb627dd7d1"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a984fc7798d621303e6c96ceb627dd7d1">&#9670;&#160;</a></span>__init__()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone_pipeline_cloudrequestengine.requestclient.RequestClient.__init__ </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>timeout_seconds</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="classfiftyone__pipeline__cloudrequestengine_1_1constants_1_1_constants.html#aeaf88feb91ca83c5da54e1b662665682">Constants.TIMEOUT_SECONDS_DEFAULT</a></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>@type timeout_seconds: number </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">timeout_seconds</td><td>how long a request waits, in seconds, when it is not given a timeout of its own </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
-<a id="a23caa3d847af361b299fa192c0f43f75" name="a23caa3d847af361b299fa192c0f43f75"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a23caa3d847af361b299fa192c0f43f75">&#9670;&#160;</a></span>request()</h2>
+<a id="ac17b29f6888ee1762231e366c803ed08" name="ac17b29f6888ee1762231e366c803ed08"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ac17b29f6888ee1762231e366c803ed08">&#9670;&#160;</a></span>request()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -106,14 +150,54 @@ Public Member Functions</h2></td></tr>
         <tr class="c-table__row">
           <td class="c-table__cell"></td>
           <td></td>
-          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>originHeader</em></span>&#160;)</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>originHeader</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>timeout_seconds</em></span><span class="paramdefsep"> = </span><span class="paramdefval">None</span>&#160;)</td>
         </tr>
           </table>
         </div>
       </div>
 </div><div class="c-member__body">
 
-<p>Reimplemented in <a class="el" href="classmockrequestclient_1_1_mock_request_client.html#a5b660a01d5f4575c41b4726dbca4eeb3">mockrequestclient.MockRequestClient</a>.</p>
+<p>Send one request to the cloud service and give its response. </p>
+<p>@type timeout_seconds: number </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">timeout_seconds</td><td>how long the request waits, in seconds, or None for the timeout the client was built with </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Reimplemented in <a class="el" href="classmockrequestclient_1_1_mock_request_client.html#a5b660a01d5f4575c41b4726dbca4eeb3">mockrequestclient.MockRequestClient</a>, and <a class="el" href="classtests_1_1test__discovery__at__build_1_1_discovery_client.html#aa3d94e57ea8e726d5f81bab69d2cce28">tests.test_discovery_at_build.DiscoveryClient</a>.</p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="g-docs__section-heading">Member Data Documentation</h2>
+<a id="aa97b415ded4da44a0879af8581d85e3a" name="aa97b415ded4da44a0879af8581d85e3a"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aa97b415ded4da44a0879af8581d85e3a">&#9670;&#160;</a></span>timeout_seconds</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone_pipeline_cloudrequestengine.requestclient.RequestClient.timeout_seconds = <a class="el" href="classfiftyone__pipeline__cloudrequestengine_1_1constants_1_1_constants.html#aeaf88feb91ca83c5da54e1b662665682">Constants.TIMEOUT_SECONDS_DEFAULT</a></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
 
 </div>
 </div>

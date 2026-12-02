@@ -66,8 +66,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2per
 <h1 class="g-docs__page-title">onpremise/performance.py</h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
-<p>Provides an example of processing a CSV file containing evidence for device detection.</p>
-<p>Provides an example of processing a CSV file containing evidence for device detection.There are 20,000 examples in the supplied file of evidence representing HTTP Headers. For example:</p>
+<p>Provides an example of processing a YAML file containing evidence for device detection.</p>
+<p>Provides an example of processing a YAML file containing evidence for device detection.There are 20,000 examples in the supplied file of evidence representing HTTP Headers, and the User-Agent of each is used.</p>
 <p>We create a device detection pipeline to read the data and output the time taken and information about about the detection.</p>
 <p>Requesting properties from a single component reduces detection time compared with requesting properties from multiple components. If you don't specify any properties to detect, then all properties are detected.</p>
 <p>Please review <a href="/documentation/4.5/_device_detection__features__performance_options.html">performance options</a> and <a href="/documentation/4.5/_device_detection__hash.html#DeviceDetection_Hash_DataSetProduction_Performance">hash dataset options</a> for more information about adjusting performance.</p>
@@ -114,19 +114,30 @@ The Enterprise data file has every property.
 <div class="c-code__line"></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> argparse</div>
-<div class="c-code__line"><span class="c-code__keyword">import</span> csv</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> json</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> time</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> multiprocessing <span class="c-code__keyword">as</span> mp</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__devicedetection__examples_1_1example__utils.html">fiftyone_devicedetection_examples.example_utils</a> <span class="c-code__keyword">import</span> ExampleUtils</div>
-<div class="c-code__line"><span class="c-code__comment"># This example goes through a CSV of 20000 user agents and processes them, returning the time and information about the matches</span></div>
+<div class="c-code__line"><span class="c-code__comment"># This example goes through the user agents of 20000 evidence records and processes them, returning the time and information about the matches</span></div>
 <div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__devicedetection__onpremise_1_1devicedetection__onpremise__pipelinebuilder.html">fiftyone_devicedetection_onpremise.devicedetection_onpremise_pipelinebuilder</a> <span class="c-code__keyword">import</span> DeviceDetectionOnPremisePipelineBuilder</div>
-<div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__devicedetection__shared_1_1example__constants.html">fiftyone_devicedetection_shared.example_constants</a> <span class="c-code__keyword">import</span> UA_FILE_NAME</div>
+<div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__devicedetection__shared_1_1example__constants.html">fiftyone_devicedetection_shared.example_constants</a> <span class="c-code__keyword">import</span> EVIDENCE_FILE_NAME</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment"># Where to ask for a copy of the Enterprise data file, tagged with this</span></div>
 <div class="c-code__line"><span class="c-code__comment"># example.</span></div>
 <div class="c-code__line">CONTACT_US = <span class="c-code__stringliteral">&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-onpremise-performance.py&amp;utm_term=enterprise-data-file&quot;</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># Where to go next, printed when the example ends.</span></div>
+<div class="c-code__line">FIND_OUT_MORE = [</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Device detection&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://51degrees.com/device-detection?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-onpremise-performance.py&amp;utm_term=find-out-more-device-detection&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Enterprise data file&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-onpremise-performance.py&amp;utm_term=find-out-more-enterprise-data-file&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Device detection for Python&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://github.com/51Degrees/51degrees-python/tree/main/device-detection&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Device detection engine&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://github.com/51Degrees/51degrees-cxx&quot;</span>),</div>
+<div class="c-code__line">]</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment"># Here we make a function that processes a user agent</span></div>
 <div class="c-code__line"><span class="c-code__comment"># And returns if it is a mobile device</span></div>
@@ -181,7 +192,7 @@ The Enterprise data file has every property.
 <div class="c-code__line">        <span class="c-code__keywordflow">for</span> user_agent <span class="c-code__keywordflow">in</span> user_agent_list:</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> skip:</div>
 <div class="c-code__line">                <span class="c-code__keywordflow">break</span></div>
-<div class="c-code__line">            result = process_user_agent(user_agent[0])</div>
+<div class="c-code__line">            result = process_user_agent(user_agent)</div>
 <div class="c-code__line">            if(result == <span class="c-code__keywordtype">None</span>):</div>
 <div class="c-code__line">                results[<span class="c-code__stringliteral">&quot;unknown&quot;</span>] += 1</div>
 <div class="c-code__line">            if(result == <span class="c-code__keyword">True</span>):</div>
@@ -226,18 +237,16 @@ The Enterprise data file has every property.
 <div class="c-code__line"><span class="c-code__keywordflow">if</span> __name__ == <span class="c-code__stringliteral">&quot;__main__&quot;</span>:</div>
 <div class="c-code__line">    ap = argparse.ArgumentParser(description=<span class="c-code__stringliteral">&#39;Run detection benchmark.&#39;</span>)</div>
 <div class="c-code__line">    ap.add_argument(<span class="c-code__stringliteral">&#39;-d&#39;</span>, <span class="c-code__stringliteral">&#39;--data_file&#39;</span>, default=<span class="c-code__stringliteral">&#39;&#39;</span>, help=<span class="c-code__stringliteral">&#39;Path to data file&#39;</span>)</div>
-<div class="c-code__line">    ap.add_argument(<span class="c-code__stringliteral">&#39;-u&#39;</span>, <span class="c-code__stringliteral">&#39;--user_agents_file&#39;</span>, default=<span class="c-code__stringliteral">&#39;&#39;</span>, help=<span class="c-code__stringliteral">&#39;Path to user agents evidence file&#39;</span>)</div>
+<div class="c-code__line">    ap.add_argument(<span class="c-code__stringliteral">&#39;-e&#39;</span>, <span class="c-code__stringliteral">&#39;--evidence_file&#39;</span>, default=<span class="c-code__stringliteral">&#39;&#39;</span>, help=<span class="c-code__stringliteral">&#39;Path to the YAML evidence file&#39;</span>)</div>
 <div class="c-code__line">    ap.add_argument(<span class="c-code__stringliteral">&#39;-j&#39;</span>, <span class="c-code__stringliteral">&#39;--json_output&#39;</span>, default=<span class="c-code__stringliteral">&#39;&#39;</span>, help=<span class="c-code__stringliteral">&#39;Output results in JSON format&#39;</span>)</div>
 <div class="c-code__line">    args = ap.parse_args()</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">if</span> args.data_file == <span class="c-code__stringliteral">&quot;&quot;</span>:</div>
 <div class="c-code__line">        args.data_file = ExampleUtils.find_file(<span class="c-code__stringliteral">&quot;51Degrees-LiteV4.1.hash&quot;</span>)</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">if</span> args.user_agents_file == <span class="c-code__stringliteral">&quot;&quot;</span>:</div>
-<div class="c-code__line">        args.user_agents_file = ExampleUtils.find_file(UA_FILE_NAME)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> args.evidence_file == <span class="c-code__stringliteral">&quot;&quot;</span>:</div>
+<div class="c-code__line">        args.evidence_file = ExampleUtils.find_file(EVIDENCE_FILE_NAME)</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__comment"># First we read the contents of the 20000 user agents file as a list</span></div>
-<div class="c-code__line">    <span class="c-code__keyword">with</span> open(args.user_agents_file, newline=<span class="c-code__stringliteral">&#39;&#39;</span>) <span class="c-code__keyword">as</span> file:</div>
-<div class="c-code__line">        reader = csv.reader(file)</div>
-<div class="c-code__line">        user_agents = list(reader)</div>
+<div class="c-code__line">    <span class="c-code__comment"># First we read the user agent of each of the 20000 evidence records as a list</span></div>
+<div class="c-code__line">    user_agents = ExampleUtils.read_user_agents(args.evidence_file)</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    number_of_user_agents = len(user_agents)</div>
 <div class="c-code__line"> </div>
@@ -245,15 +254,15 @@ The Enterprise data file has every property.
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment"># Now we make a function that returns results of the user agent matching</span></div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    threads = mp.cpu_count()</div>
+<div class="c-code__line">    <span class="c-code__comment"># One process for each processor, but never more processes than</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># User-Agents.</span></div>
+<div class="c-code__line">    threads = max(1, min(mp.cpu_count(), number_of_user_agents))</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    print(<span class="c-code__stringliteral">&quot;Using &quot;</span> + str(threads) + <span class="c-code__stringliteral">&quot; threads&quot;</span>)</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    chunk_size = int(number_of_user_agents / threads)</div>
-<div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__comment"># Split lists by number of threads</span></div>
-<div class="c-code__line">    split_lists = [user_agents[x:x+chunk_size]</div>
-<div class="c-code__line">                <span class="c-code__keywordflow">for</span> x <span class="c-code__keywordflow">in</span> range(0, len(user_agents), chunk_size)]</div>
+<div class="c-code__line">    <span class="c-code__comment"># Give each process every threads-th User-Agent, so that every one is</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># processed whether or not the count divides by the number of processes.</span></div>
+<div class="c-code__line">    split_lists = [user_agents[x::threads] <span class="c-code__keywordflow">for</span> x <span class="c-code__keywordflow">in</span> range(threads)]</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    calibration = run(args.data_file, skip=<span class="c-code__keyword">True</span>)</div>
 <div class="c-code__line"> </div>
@@ -297,6 +306,8 @@ The Enterprise data file has every property.
 <div class="c-code__line">            auto_update=<span class="c-code__keyword">False</span>).<a class="code hl_namespace" href="namespacebuild.html">build</a>() <span class="c-code__keyword">as</span> check:</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">if</span> ExampleUtils.is_lite_data_file(check.get_element(<span class="c-code__stringliteral">&quot;device&quot;</span>)):</div>
 <div class="c-code__line">            print(ExampleUtils.get_enterprise_offer(CONTACT_US))</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    ExampleUtils.print_find_out_more(FIND_OUT_MORE)</div>
 <div class="ttc" id="anamespacebuild_html"><div class="ttname"><a href="namespacebuild.html">build</a></div><div class="ttdef"><b>Definition</b> onpremise/build/__init__.py:1</div></div>
 <div class="ttc" id="anamespacefiftyone__devicedetection__examples_1_1example__utils_html"><div class="ttname"><a href="namespacefiftyone__devicedetection__examples_1_1example__utils.html">fiftyone_devicedetection_examples.example_utils</a></div><div class="ttdef"><b>Definition</b> example_utils.py:1</div></div>
 <div class="ttc" id="anamespacefiftyone__devicedetection__onpremise_1_1devicedetection__onpremise__pipelinebuilder_html"><div class="ttname"><a href="namespacefiftyone__devicedetection__onpremise_1_1devicedetection__onpremise__pipelinebuilder.html">fiftyone_devicedetection_onpremise.devicedetection_onpremise_pipelinebuilder</a></div><div class="ttdef"><b>Definition</b> devicedetection_onpremise_pipelinebuilder.py:1</div></div>

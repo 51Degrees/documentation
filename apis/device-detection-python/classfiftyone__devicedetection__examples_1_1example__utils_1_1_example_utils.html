@@ -75,10 +75,6 @@ Static Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a82c006d33afc7610303763fbb9dc84a5" id="r_a82c006d33afc7610303763fbb9dc84a5"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a82c006d33afc7610303763fbb9dc84a5">set_data_file_in_config</a> (config, file)</td></tr>
 <tr class="c-table__row memitem:a30c81bf9bb3ad202d42ab1f0812f10d8" id="r_a30c81bf9bb3ad202d42ab1f0812f10d8"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a30c81bf9bb3ad202d42ab1f0812f10d8">get_human_readable</a> (device, property)</td></tr>
 <tr class="c-table__row memdesc:a30c81bf9bb3ad202d42ab1f0812f10d8"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Format a property value for display.  <br /></td></tr>
-<tr class="c-table__row memitem:a42c159df7df5abc0dde030acc4c62d31" id="r_a42c159df7df5abc0dde030acc4c62d31"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a42c159df7df5abc0dde030acc4c62d31">get_profiles</a> (hardware)</td></tr>
-<tr class="c-table__row memdesc:a42c159df7df5abc0dde030acc4c62d31"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Read the list of hardware profiles from the "hardware" element data.  <br /></td></tr>
-<tr class="c-table__row memitem:a22afc3b91762d4352fe09fadbbdf4614" id="r_a22afc3b91762d4352fe09fadbbdf4614"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a22afc3b91762d4352fe09fadbbdf4614">get_no_profiles_message</a> ()</td></tr>
-<tr class="c-table__row memdesc:a22afc3b91762d4352fe09fadbbdf4614"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The line printed when a lookup returned no device profiles at all.  <br /></td></tr>
 <tr class="c-table__row memitem:a7e4f03ae295425ac814254c70eb707a9" id="r_a7e4f03ae295425ac814254c70eb707a9"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a7e4f03ae295425ac814254c70eb707a9">get_resource_key</a> ()</td></tr>
 <tr class="c-table__row memitem:ad603fb2168650d3a17c430a82353d6de" id="r_ad603fb2168650d3a17c430a82353d6de"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ad603fb2168650d3a17c430a82353d6de">get_license_key</a> ()</td></tr>
 <tr class="c-table__row memdesc:ad603fb2168650d3a17c430a82353d6de"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The licence key from the environment, or an empty string.  <br /></td></tr>
@@ -86,6 +82,8 @@ Static Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:ab624067f966c330094a3f46518ffe231"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The message shown when no resource key is set, naming the variable that was wanted rather than leaving the reader to guess.  <br /></td></tr>
 <tr class="c-table__row memitem:ae523a7f870bae19cedcf076b12e58a27" id="r_ae523a7f870bae19cedcf076b12e58a27"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ae523a7f870bae19cedcf076b12e58a27">get_data_file_path</a> ()</td></tr>
 <tr class="c-table__row memitem:ad50453966c7d0b7bac9536a8e73f9e5d" id="r_ad50453966c7d0b7bac9536a8e73f9e5d"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ad50453966c7d0b7bac9536a8e73f9e5d">get_cloud_endpoint</a> ()</td></tr>
+<tr class="c-table__row memitem:a46e69ba5f665bf0dae6cfafad358c3f0" id="r_a46e69ba5f665bf0dae6cfafad358c3f0"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a46e69ba5f665bf0dae6cfafad358c3f0">read_user_agents</a> (evidence_file)</td></tr>
+<tr class="c-table__row memdesc:a46e69ba5f665bf0dae6cfafad358c3f0"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The User-Agent of each record of a YAML evidence file that has one, in the order of the file.  <br /></td></tr>
 <tr class="c-table__row memitem:a04600f57e83dd95cf735fb954470cbea" id="r_a04600f57e83dd95cf735fb954470cbea"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a04600f57e83dd95cf735fb954470cbea">find_file</a> (file_name)</td></tr>
 <tr class="c-table__row memitem:a87e613b755d409576cb748b8d2b64444" id="r_a87e613b755d409576cb748b8d2b64444"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a87e613b755d409576cb748b8d2b64444">get_data_file_date</a> (engine)</td></tr>
 <tr class="c-table__row memitem:ad71766942b17c4a14408e6a997e6656a" id="r_ad71766942b17c4a14408e6a997e6656a"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ad71766942b17c4a14408e6a997e6656a">data_file_is_old</a> (engine)</td></tr>
@@ -100,6 +98,8 @@ Static Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a9e3123a9726f2fea7195e74dff07b522"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Where to ask for a copy of the Enterprise data file, written after an example has shown properties that the data file in use does not have.  <br /></td></tr>
 <tr class="c-table__row memitem:ab15c6b3db039df966ffee9446de8b349" id="r_ab15c6b3db039df966ffee9446de8b349"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ab15c6b3db039df966ffee9446de8b349">get_enterprise_offer</a> (contact_us)</td></tr>
 <tr class="c-table__row memdesc:ab15c6b3db039df966ffee9446de8b349"><td class="c-table__cell">&#160;</td><td class="c-table__cell">What the Enterprise data file adds and where to ask for a copy, written after an example that shows no properties has run on the free Lite data file.  <br /></td></tr>
+<tr class="c-table__row memitem:a33540569501187763802c2bc777e5a29" id="r_a33540569501187763802c2bc777e5a29"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a33540569501187763802c2bc777e5a29">print_find_out_more</a> (links, output=print)</td></tr>
+<tr class="c-table__row memdesc:a33540569501187763802c2bc777e5a29"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Write the "Find out more" section that an example ends with, a line of "=" and then each label with its link.  <br /></td></tr>
 <tr class="c-table__row memitem:a581c9595b1843b89ac561f8405a85d10" id="r_a581c9595b1843b89ac561f8405a85d10"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a581c9595b1843b89ac561f8405a85d10">check_data_file</a> (pipeline, logger)</td></tr>
 <tr class="c-table__row memdesc:a581c9595b1843b89ac561f8405a85d10"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Log the data file in use, and a warning if it is old.  <br /></td></tr>
 </table><table class="c-table c-table--directory">
@@ -108,16 +108,13 @@ Static Public Attributes</h2></td></tr>
 <tr class="c-table__row memitem:aa409cfd626d64aaf5e6f68affcf985d5" id="r_aa409cfd626d64aaf5e6f68affcf985d5"><td class="c-table__cell">int&#160;</td><td class="c-table__cell"><a class="el" href="#aa409cfd626d64aaf5e6f68affcf985d5">FIND_FILES_TIMEOUT_S</a> = 5</td></tr>
 <tr class="c-table__row memitem:a6ee88046cddd830a21bea29583db4dbd" id="r_a6ee88046cddd830a21bea29583db4dbd"><td class="c-table__cell">int&#160;</td><td class="c-table__cell"><a class="el" href="#a6ee88046cddd830a21bea29583db4dbd">DATA_FILE_AGE_WARNING</a> = 30</td></tr>
 <tr class="c-table__row memitem:a2a034f0316ef9771e1c368416bee33e7" id="r_a2a034f0316ef9771e1c368416bee33e7"><td class="c-table__cell">str&#160;</td><td class="c-table__cell"><a class="el" href="#a2a034f0316ef9771e1c368416bee33e7">RESOURCE_KEY_ENV_VAR</a> = &quot;_51DEGREES_RESOURCE_KEY&quot;</td></tr>
-<tr class="c-table__row memitem:ae77e98e744abca31aa19ca99497a5e6f" id="r_ae77e98e744abca31aa19ca99497a5e6f"><td class="c-table__cell">str&#160;</td><td class="c-table__cell"><a class="el" href="#ae77e98e744abca31aa19ca99497a5e6f">LEGACY_RESOURCE_KEY_ENV_VAR</a> = &quot;resource_key&quot;</td></tr>
 <tr class="c-table__row memitem:a8c30f3400fba254638c429b4f17e3761" id="r_a8c30f3400fba254638c429b4f17e3761"><td class="c-table__cell">str&#160;</td><td class="c-table__cell"><a class="el" href="#a8c30f3400fba254638c429b4f17e3761">LICENSE_KEY_ENV_VAR</a> = &quot;_51DEGREES_LICENSE_KEY&quot;</td></tr>
-<tr class="c-table__row memitem:a2e1ba29bee0835621203f05ec3ef07ab" id="r_a2e1ba29bee0835621203f05ec3ef07ab"><td class="c-table__cell">str&#160;</td><td class="c-table__cell"><a class="el" href="#a2e1ba29bee0835621203f05ec3ef07ab">LEGACY_LICENSE_KEY_ENV_VAR</a> = &quot;license_key&quot;</td></tr>
 <tr class="c-table__row memitem:aa9b18089da05cd34697296d431a6e9e1" id="r_aa9b18089da05cd34697296d431a6e9e1"><td class="c-table__cell">str&#160;</td><td class="c-table__cell"><a class="el" href="#aa9b18089da05cd34697296d431a6e9e1">CLOUD_ENDPOINT_ENV_VAR</a> = &quot;_51DEGREES_CLOUD_ENDPOINT&quot;</td></tr>
-<tr class="c-table__row memitem:af919b8b681fe43c574cbeeb7b35815d7" id="r_af919b8b681fe43c574cbeeb7b35815d7"><td class="c-table__cell">str&#160;</td><td class="c-table__cell"><a class="el" href="#af919b8b681fe43c574cbeeb7b35815d7">ENDPOINT_ENV_VAR</a> = &quot;cloud_endpoint&quot;</td></tr>
 <tr class="c-table__row memitem:a5e676a5750d18391b4ed6489bde4da82" id="r_a5e676a5750d18391b4ed6489bde4da82"><td class="c-table__cell">str&#160;</td><td class="c-table__cell"><a class="el" href="#a5e676a5750d18391b4ed6489bde4da82">DD_PATH_ENV_VAR</a> = &quot;_51DEGREES_DD_PATH&quot;</td></tr>
-<tr class="c-table__row memitem:a5611baa235d7ab24a65923d032a8bd55" id="r_a5611baa235d7ab24a65923d032a8bd55"><td class="c-table__cell">str&#160;</td><td class="c-table__cell"><a class="el" href="#a5611baa235d7ab24a65923d032a8bd55">DATA_FILE_ENV_VAR</a> = &quot;51DEGREES_DD_PATH&quot;</td></tr>
 <tr class="c-table__row memitem:a93ef113934a3e3857411e5b468659276" id="r_a93ef113934a3e3857411e5b468659276"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a93ef113934a3e3857411e5b468659276">DATA_FOLDER</a> = os.path.join(&quot;cxx&quot;, &quot;data&quot;, &quot;device-detection&quot;)</td></tr>
 <tr class="c-table__row memitem:a2244cc292663420bd94b123b61256728" id="r_a2244cc292663420bd94b123b61256728"><td class="c-table__cell">str&#160;</td><td class="c-table__cell"><a class="el" href="#a2244cc292663420bd94b123b61256728">DOWNLOAD_SOURCE</a> = &quot;examples-51degrees-python&quot;</td></tr>
 <tr class="c-table__row memitem:ae7651482f880ff8b06b6f6aa5d3df9e9" id="r_ae7651482f880ff8b06b6f6aa5d3df9e9"><td class="c-table__cell">str&#160;</td><td class="c-table__cell"><a class="el" href="#ae7651482f880ff8b06b6f6aa5d3df9e9">NEEDS_ENTERPRISE</a> = &quot;needs the Enterprise data file&quot;</td></tr>
+<tr class="c-table__row memitem:a5720131230c049be42c258a82acdd73c" id="r_a5720131230c049be42c258a82acdd73c"><td class="c-table__cell">str&#160;</td><td class="c-table__cell"><a class="el" href="#a5720131230c049be42c258a82acdd73c">USER_AGENT_KEY</a> = &quot;header.user-agent:&quot;</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
 <a id="a581c9595b1843b89ac561f8405a85d10" name="a581c9595b1843b89ac561f8405a85d10"></a>
@@ -527,7 +524,6 @@ Static Public Attributes</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The licence key from the environment, or an empty string. </p>
-<p>The old name is also read in upper case, as it was before. </p>
 
 </div>
 </div>
@@ -559,69 +555,6 @@ Static Public Attributes</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The message shown when no resource key is set, naming the variable that was wanted rather than leaving the reader to guess. </p>
-
-</div>
-</div>
-<a id="a22afc3b91762d4352fe09fadbbdf4614" name="a22afc3b91762d4352fe09fadbbdf4614"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a22afc3b91762d4352fe09fadbbdf4614">&#9670;&#160;</a></span>get_no_profiles_message()</h2>
-
-<div class="c-member__main">
-<div class="c-member__head">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <div class="c-member__split">
-        <div class="g-table g-table--overflow">
-          <table class="c-table c-table--article">
-            <tr class="c-table__row">
-              <td class="c-table__cell">fiftyone_devicedetection_examples.example_utils.ExampleUtils.get_no_profiles_message </td>
-          <td>(</td>
-          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-          </table>
-        </div>
-      </div>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="c-member__body">
-
-<p>The line printed when a lookup returned no device profiles at all. </p>
-
-</div>
-</div>
-<a id="a42c159df7df5abc0dde030acc4c62d31" name="a42c159df7df5abc0dde030acc4c62d31"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a42c159df7df5abc0dde030acc4c62d31">&#9670;&#160;</a></span>get_profiles()</h2>
-
-<div class="c-member__main">
-<div class="c-member__head">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <div class="c-member__split">
-        <div class="g-table g-table--overflow">
-          <table class="c-table c-table--article">
-            <tr class="c-table__row">
-              <td class="c-table__cell">fiftyone_devicedetection_examples.example_utils.ExampleUtils.get_profiles </td>
-          <td>(</td>
-          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>hardware</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-          </table>
-        </div>
-      </div>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="c-member__body">
-
-<p>Read the list of hardware profiles from the "hardware" element data. </p>
-<p>An empty list is returned when the resource key has no access to the hardware aspect at all, because reading a property that is not there raises rather than returning an empty list. </p>
 
 </div>
 </div>
@@ -750,6 +683,74 @@ Static Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a33540569501187763802c2bc777e5a29" name="a33540569501187763802c2bc777e5a29"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a33540569501187763802c2bc777e5a29">&#9670;&#160;</a></span>print_find_out_more()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone_devicedetection_examples.example_utils.ExampleUtils.print_find_out_more </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>links</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>output</em></span><span class="paramdefsep"> = </span><span class="paramdefval">print</span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Write the "Find out more" section that an example ends with, a line of "=" and then each label with its link. </p>
+<p>links is a list of label and link pairs, and output takes one string, as print does. </p>
+
+</div>
+</div>
+<a id="a46e69ba5f665bf0dae6cfafad358c3f0" name="a46e69ba5f665bf0dae6cfafad358c3f0"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a46e69ba5f665bf0dae6cfafad358c3f0">&#9670;&#160;</a></span>read_user_agents()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone_devicedetection_examples.example_utils.ExampleUtils.read_user_agents </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>evidence_file</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The User-Agent of each record of a YAML evidence file that has one, in the order of the file. </p>
+<p>A record gives its User-Agent on a line of its own, and quotes around the whole value are taken off. </p>
+
+</div>
+</div>
 <a id="a82c006d33afc7610303763fbb9dc84a5" name="a82c006d33afc7610303763fbb9dc84a5"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a82c006d33afc7610303763fbb9dc84a5">&#9670;&#160;</a></span>set_data_file_in_config()</h2>
 
@@ -869,32 +870,6 @@ Static Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a5611baa235d7ab24a65923d032a8bd55" name="a5611baa235d7ab24a65923d032a8bd55"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a5611baa235d7ab24a65923d032a8bd55">&#9670;&#160;</a></span>DATA_FILE_ENV_VAR</h2>
-
-<div class="c-member__main">
-<div class="c-member__head">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <div class="c-member__split">
-        <div class="g-table g-table--overflow">
-          <table class="c-table c-table--article">
-            <tr class="c-table__row">
-              <td class="c-table__cell">str fiftyone_devicedetection_examples.example_utils.ExampleUtils.DATA_FILE_ENV_VAR = &quot;51DEGREES_DD_PATH&quot;</td>
-            </tr>
-          </table>
-        </div>
-      </div>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="c-member__body">
-
-</div>
-</div>
 <a id="a93ef113934a3e3857411e5b468659276" name="a93ef113934a3e3857411e5b468659276"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a93ef113934a3e3857411e5b468659276">&#9670;&#160;</a></span>DATA_FOLDER</h2>
 
@@ -973,32 +948,6 @@ Static Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="af919b8b681fe43c574cbeeb7b35815d7" name="af919b8b681fe43c574cbeeb7b35815d7"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#af919b8b681fe43c574cbeeb7b35815d7">&#9670;&#160;</a></span>ENDPOINT_ENV_VAR</h2>
-
-<div class="c-member__main">
-<div class="c-member__head">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <div class="c-member__split">
-        <div class="g-table g-table--overflow">
-          <table class="c-table c-table--article">
-            <tr class="c-table__row">
-              <td class="c-table__cell">str fiftyone_devicedetection_examples.example_utils.ExampleUtils.ENDPOINT_ENV_VAR = &quot;cloud_endpoint&quot;</td>
-            </tr>
-          </table>
-        </div>
-      </div>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="c-member__body">
-
-</div>
-</div>
 <a id="aa409cfd626d64aaf5e6f68affcf985d5" name="aa409cfd626d64aaf5e6f68affcf985d5"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#aa409cfd626d64aaf5e6f68affcf985d5">&#9670;&#160;</a></span>FIND_FILES_TIMEOUT_S</h2>
 
@@ -1012,58 +961,6 @@ Static Public Attributes</h2></td></tr>
           <table class="c-table c-table--article">
             <tr class="c-table__row">
               <td class="c-table__cell">int fiftyone_devicedetection_examples.example_utils.ExampleUtils.FIND_FILES_TIMEOUT_S = 5</td>
-            </tr>
-          </table>
-        </div>
-      </div>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="c-member__body">
-
-</div>
-</div>
-<a id="a2e1ba29bee0835621203f05ec3ef07ab" name="a2e1ba29bee0835621203f05ec3ef07ab"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a2e1ba29bee0835621203f05ec3ef07ab">&#9670;&#160;</a></span>LEGACY_LICENSE_KEY_ENV_VAR</h2>
-
-<div class="c-member__main">
-<div class="c-member__head">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <div class="c-member__split">
-        <div class="g-table g-table--overflow">
-          <table class="c-table c-table--article">
-            <tr class="c-table__row">
-              <td class="c-table__cell">str fiftyone_devicedetection_examples.example_utils.ExampleUtils.LEGACY_LICENSE_KEY_ENV_VAR = &quot;license_key&quot;</td>
-            </tr>
-          </table>
-        </div>
-      </div>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="c-member__body">
-
-</div>
-</div>
-<a id="ae77e98e744abca31aa19ca99497a5e6f" name="ae77e98e744abca31aa19ca99497a5e6f"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ae77e98e744abca31aa19ca99497a5e6f">&#9670;&#160;</a></span>LEGACY_RESOURCE_KEY_ENV_VAR</h2>
-
-<div class="c-member__main">
-<div class="c-member__head">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <div class="c-member__split">
-        <div class="g-table g-table--overflow">
-          <table class="c-table c-table--article">
-            <tr class="c-table__row">
-              <td class="c-table__cell">str fiftyone_devicedetection_examples.example_utils.ExampleUtils.LEGACY_RESOURCE_KEY_ENV_VAR = &quot;resource_key&quot;</td>
             </tr>
           </table>
         </div>
@@ -1142,6 +1039,32 @@ Static Public Attributes</h2></td></tr>
           <table class="c-table c-table--article">
             <tr class="c-table__row">
               <td class="c-table__cell">str fiftyone_devicedetection_examples.example_utils.ExampleUtils.RESOURCE_KEY_ENV_VAR = &quot;_51DEGREES_RESOURCE_KEY&quot;</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+</div>
+</div>
+<a id="a5720131230c049be42c258a82acdd73c" name="a5720131230c049be42c258a82acdd73c"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a5720131230c049be42c258a82acdd73c">&#9670;&#160;</a></span>USER_AGENT_KEY</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">str fiftyone_devicedetection_examples.example_utils.ExampleUtils.USER_AGENT_KEY = &quot;header.user-agent:&quot;</td>
             </tr>
           </table>
         </div>

@@ -93,7 +93,9 @@ You can create a Resource Key at
 <div class="c-code__line">        alert(hardwareName.join(&quot;, &quot;));</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
-</div><!-- fragment --><h2>View</h2>
+</div><!-- fragment --><h2>Flow Data and threads</h2>
+<p>A Flow Data cannot be used by two threads at once. This example creates one for each request, uses it only in the code that handles that request, and closes it when the request ends. To hand work to another thread or task, read the values it needs from the Flow Data first and pass those values, not the Flow Data.</p>
+<h2>View</h2>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">{#</div>
 <div class="c-code__line">    *********************************************************************</div>
 <div class="c-code__line">    * This Original Work is copyright of 51 Degrees Mobile Experts Limited.</div>
@@ -249,6 +251,14 @@ You can create a Resource Key at
 <div class="c-code__line">      &lt;p class=&quot;c-eg-message__text&quot;&gt;Want to try on-premise? &lt;a href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-cloud-gettingstarted_web-templates-index.html&amp;utm_term=try-on-premise&quot;&gt;Contact us&lt;/a&gt; to discuss requirements.&lt;/p&gt;</div>
 <div class="c-code__line">      &lt;a class=&quot;b-btn c-eg-message__cta&quot; href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-cloud-gettingstarted_web-templates-index.html&amp;utm_term=try-on-premise&quot;&gt;Contact us&lt;/a&gt;</div>
 <div class="c-code__line">    &lt;/div&gt;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    &lt;h3 class=&quot;c-eg-page__heading&quot;&gt;Find out more&lt;/h3&gt;</div>
+<div class="c-code__line">    &lt;ul&gt;</div>
+<div class="c-code__line">        &lt;li&gt;&lt;a href=&quot;https://51degrees.com/device-detection?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-python&amp;amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-cloud-gettingstarted_web-templates-index.html&amp;amp;utm_term=find-out-more-device-detection&quot;&gt;Device detection&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">        &lt;li&gt;&lt;a href=&quot;https://51degrees.com/documentation/_services__cloud__resource_keys.html?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-python&amp;amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-cloud-gettingstarted_web-templates-index.html&amp;amp;utm_term=find-out-more-resource-keys&quot;&gt;Resource keys&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">        &lt;li&gt;&lt;a href=&quot;https://51degrees.com/pricing?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-python&amp;amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-cloud-gettingstarted_web-templates-index.html&amp;amp;utm_term=find-out-more-pricing&quot;&gt;Pricing&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">        &lt;li&gt;Device detection for Python: &lt;a href=&quot;https://github.com/51Degrees/51degrees-python/tree/main/device-detection&quot;&gt;https://github.com/51Degrees/51degrees-python/tree/main/device-detection&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">    &lt;/ul&gt;</div>
 <div class="c-code__line">&lt;/div&gt;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">{#</div>
@@ -302,6 +312,19 @@ You can create a Resource Key at
 <div class="c-code__line"><span class="c-code__keyword">import</span> os</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> sys</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># Where to go next, printed when the example ends. The page ends with the</span></div>
+<div class="c-code__line"><span class="c-code__comment"># same links, in templates/index.html.</span></div>
+<div class="c-code__line">FIND_OUT_MORE = [</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Device detection&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://51degrees.com/device-detection?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-cloud-gettingstarted_web-app.py&amp;utm_term=find-out-more-device-detection&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Resource keys&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://51degrees.com/documentation/_services__cloud__resource_keys.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-cloud-gettingstarted_web-app.py&amp;utm_term=find-out-more-resource-keys&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Pricing&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://51degrees.com/pricing?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-cloud-gettingstarted_web-app.py&amp;utm_term=find-out-more-pricing&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Device detection for Python&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://github.com/51Degrees/51degrees-python/tree/main/device-detection&quot;</span>),</div>
+<div class="c-code__line">]</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">class </span>GettingStartedWeb():</div>
 <div class="c-code__line">    app = Flask(__name__)</div>
 <div class="c-code__line"> </div>
@@ -338,7 +361,7 @@ You can create a Resource Key at
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keyword">def </span>run(self):</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        GettingStartedWeb.app.run(port=int(os.environ.get(<span class="c-code__stringliteral">&quot;PORT&quot;</span>, 5000)))</div>
+<div class="c-code__line">        GettingStartedWeb.app.run(port=int(os.environ.get(<span class="c-code__stringliteral">&quot;_51DEGREES_EXAMPLE_HTTP_PORTS&quot;</span>, 5151)))</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment"># First we make a JSON route that will be called from the client side and will return</span></div>
 <div class="c-code__line">    <span class="c-code__comment"># a JSON encoded property database using any additional evidence provided by the client.</span></div>
@@ -371,36 +394,38 @@ You can create a Resource Key at
 <div class="c-code__line">    <span class="c-code__preprocessor">@app.route(&#39;/&#39;)</span></div>
 <div class="c-code__line">    <span class="c-code__keyword">def </span>server():</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        <span class="c-code__comment"># Create the flowdata object for the JSON route</span></div>
-<div class="c-code__line">        flowdata = GettingStartedWeb.pipeline.create_flowdata()</div>
+<div class="c-code__line">        <span class="c-code__comment"># A Flow Data cannot be used by two threads at once, so this one is</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># made for this request, used only here, and closed when the route</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># returns.</span></div>
+<div class="c-code__line">        <span class="c-code__keyword">with</span> GettingStartedWeb.pipeline.create_flowdata() <span class="c-code__keyword">as</span> flowdata:</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        <span class="c-code__comment"># Add any information from the request (headers, cookies and additional </span></div>
-<div class="c-code__line">        <span class="c-code__comment"># client side provided information)</span></div>
+<div class="c-code__line">            <span class="c-code__comment"># Add any information from the request (headers, cookies and additional</span></div>
+<div class="c-code__line">            <span class="c-code__comment"># client side provided information)</span></div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        flowdata.evidence.add_from_dict(webevidence(request))</div>
+<div class="c-code__line">            flowdata.evidence.add_from_dict(webevidence(request))</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        <span class="c-code__comment"># Process the flowdata</span></div>
+<div class="c-code__line">            <span class="c-code__comment"># Process the flowdata</span></div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        flowdata.process()</div>
+<div class="c-code__line">            flowdata.process()</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        response = make_response()</div>
+<div class="c-code__line">            response = make_response()</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        <span class="c-code__comment"># Some browsers require that extra HTTP headers are explicitly</span></div>
-<div class="c-code__line">        <span class="c-code__comment"># requested. So set whatever headers are required by the browser in</span></div>
-<div class="c-code__line">        <span class="c-code__comment"># order to return the evidence needed by the pipeline.</span></div>
-<div class="c-code__line">        <span class="c-code__comment"># More info on this can be found at</span></div>
-<div class="c-code__line">        <span class="c-code__comment"># https://51degrees.com/blog/user-agent-client-hints?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-cloud-gettingstarted_web-app.py&amp;utm_term=server</span></div>
+<div class="c-code__line">            <span class="c-code__comment"># Some browsers require that extra HTTP headers are explicitly</span></div>
+<div class="c-code__line">            <span class="c-code__comment"># requested. So set whatever headers are required by the browser in</span></div>
+<div class="c-code__line">            <span class="c-code__comment"># order to return the evidence needed by the pipeline.</span></div>
+<div class="c-code__line">            <span class="c-code__comment"># More info on this can be found at</span></div>
+<div class="c-code__line">            <span class="c-code__comment"># https://51degrees.com/blog/user-agent-client-hints?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-cloud-gettingstarted_web-app.py&amp;utm_term=server</span></div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        set_response_header(flowdata, response)</div>
+<div class="c-code__line">            set_response_header(flowdata, response)</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        <span class="c-code__comment"># Generate the HTML</span></div>
-<div class="c-code__line">        response.set_data(render_template(</div>
-<div class="c-code__line">            <span class="c-code__stringliteral">&#39;index.html&#39;</span>,</div>
-<div class="c-code__line">            data=flowdata,</div>
-<div class="c-code__line">            utils=ExampleUtils,</div>
-<div class="c-code__line">            response=response))</div>
+<div class="c-code__line">            <span class="c-code__comment"># Generate the HTML</span></div>
+<div class="c-code__line">            response.set_data(render_template(</div>
+<div class="c-code__line">                <span class="c-code__stringliteral">&#39;index.html&#39;</span>,</div>
+<div class="c-code__line">                data=flowdata,</div>
+<div class="c-code__line">                utils=ExampleUtils,</div>
+<div class="c-code__line">                response=response))</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        <span class="c-code__keywordflow">return</span> response</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span> response</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">def </span>main(argv):</div>
 <div class="c-code__line">    <span class="c-code__comment"># Use the command line args to get the resource key if present.</span></div>
@@ -422,9 +447,12 @@ You can create a Resource Key at
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;https://51degrees.com/documentation/_services__cloud__resource_keys.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-cloud-gettingstarted_web-app.py&amp;utm_term=resource-key-required. &quot;</span> +</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;A resource key with the properties required by this &quot;</span> +</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;example can be created for free at &quot;</span> +</div>
-<div class="c-code__line">            <span class="c-code__stringliteral">&quot;https://configure.51degrees.com/g3gMZdPY?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-cloud-gettingstarted_web-app.py&amp;utm_term=resource-key-required. &quot;</span> +</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;https://51degrees.com/configure/g3gMZdPY?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-cloud-gettingstarted_web-app.py&amp;utm_term=resource-key-required. &quot;</span> +</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;Once complete, populated the environment variable &quot;</span> +</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;mentioned at the start of this message with the key.&quot;</span>)</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__comment"># Printed once the server stops, or straight away when there is no key.</span></div>
+<div class="c-code__line">    ExampleUtils.print_find_out_more(FIND_OUT_MORE)</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keywordflow">if</span> __name__ == <span class="c-code__stringliteral">&quot;__main__&quot;</span>:</div>
 <div class="c-code__line">    main(sys.argv[1:])</div>

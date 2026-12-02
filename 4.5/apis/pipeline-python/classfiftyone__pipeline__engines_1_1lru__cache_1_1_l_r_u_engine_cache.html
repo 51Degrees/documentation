@@ -66,10 +66,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classfiftyone_
 <div class="g-docs__primary" id="primary">
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
 <div class="textblock"><p>An instance of DataKeyed cache using a least recently used (LRU) method. </p>
+<p>A read changes the order of the entries and a write may remove one, so one thread at a time reads or writes the cache, which lets requests processed on several threads share it. </p>
 </div><h2 class="g-docs__section-heading">
 Inheritance diagram for fiftyone_pipeline_engines.lru_cache.LRUEngineCache:</h2>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfiftyone__pipeline__engines_1_1lru__cache_1_1_l_r_u_engine_cache__inherit__graph.svg" width="271" height="224"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfiftyone__pipeline__engines_1_1lru__cache_1_1_l_r_u_engine_cache__inherit__graph.svg" width="271" height="316"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <h2 class="g-docs__section-heading">
 Collaboration diagram for fiftyone_pipeline_engines.lru_cache.LRUEngineCache:</h2>
@@ -89,6 +90,18 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-attribs" class="g-docs__section-heading"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="c-table__row memitem:a5060d94511668e5a56d6f98fbef33af5" id="r_a5060d94511668e5a56d6f98fbef33af5"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a5060d94511668e5a56d6f98fbef33af5">cache</a> = LRUCache(maxsize=size)</td></tr>
+</table><table class="c-table c-table--directory">
+<tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pro-methods" class="g-docs__section-heading"><a id="pro-methods" name="pro-methods"></a>
+Protected Member Functions</h2></td></tr>
+<tr class="c-table__row memitem:a45529b6d80dfe863b023d2ae3989c455" id="r_a45529b6d80dfe863b023d2ae3989c455"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a45529b6d80dfe863b023d2ae3989c455">_get_lock</a> (self)</td></tr>
+</table><table class="c-table c-table--directory">
+<tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pro-attribs" class="g-docs__section-heading"><a id="pro-attribs" name="pro-attribs"></a>
+Protected Attributes</h2></td></tr>
+<tr class="c-table__row memitem:a6bb86e6833733a9fc9b1e15a0dd86dfb" id="r_a6bb86e6833733a9fc9b1e15a0dd86dfb"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a6bb86e6833733a9fc9b1e15a0dd86dfb">_lock</a> = threading.Lock()</td></tr>
+</table><table class="c-table c-table--directory">
+<tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pro-static-attribs" class="g-docs__section-heading"><a id="pro-static-attribs" name="pro-static-attribs"></a>
+Static Protected Attributes</h2></td></tr>
+<tr class="c-table__row memitem:a6f203be0f5a4b9881d03e0ab4c7851b1" id="r_a6f203be0f5a4b9881d03e0ab4c7851b1"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a6f203be0f5a4b9881d03e0ab4c7851b1">_making_lock</a> = threading.Lock()</td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="g-docs__section-heading">Constructor &amp; Destructor Documentation</h2>
 <a id="ac905ce39a92942b270e7c5be743aed3d" name="ac905ce39a92942b270e7c5be743aed3d"></a>
@@ -125,6 +138,35 @@ Public Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
+<a id="a45529b6d80dfe863b023d2ae3989c455" name="a45529b6d80dfe863b023d2ae3989c455"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a45529b6d80dfe863b023d2ae3989c455">&#9670;&#160;</a></span>_get_lock()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone_pipeline_engines.lru_cache.LRUEngineCache._get_lock </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+</div>
+</div>
 <a id="a4d8d2daa065dce57e6344091a64f272c" name="a4d8d2daa065dce57e6344091a64f272c"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a4d8d2daa065dce57e6344091a64f272c">&#9670;&#160;</a></span>get_cache_value()</h2>
 
@@ -203,6 +245,58 @@ Public Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="g-docs__section-heading">Member Data Documentation</h2>
+<a id="a6bb86e6833733a9fc9b1e15a0dd86dfb" name="a6bb86e6833733a9fc9b1e15a0dd86dfb"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a6bb86e6833733a9fc9b1e15a0dd86dfb">&#9670;&#160;</a></span>_lock</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone_pipeline_engines.lru_cache.LRUEngineCache._lock = threading.Lock()</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+</div>
+</div>
+<a id="a6f203be0f5a4b9881d03e0ab4c7851b1" name="a6f203be0f5a4b9881d03e0ab4c7851b1"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a6f203be0f5a4b9881d03e0ab4c7851b1">&#9670;&#160;</a></span>_making_lock</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone_pipeline_engines.lru_cache.LRUEngineCache._making_lock = threading.Lock()</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+</div>
+</div>
 <a id="a5060d94511668e5a56d6f98fbef33af5" name="a5060d94511668e5a56d6f98fbef33af5"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a5060d94511668e5a56d6f98fbef33af5">&#9670;&#160;</a></span>cache</h2>
 

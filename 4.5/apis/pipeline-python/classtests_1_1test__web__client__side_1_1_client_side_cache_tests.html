@@ -88,6 +88,8 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a2e33cd88b1bd109077e5f67ffc91d5af" id="r_a2e33cd88b1bd109077e5f67ffc91d5af"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a2e33cd88b1bd109077e5f67ffc91d5af">test_the_etag_is_the_same_from_two_pipelines</a> (self)</td></tr>
 <tr class="c-table__row memitem:a6d9a384f63c5dd373613a2bd01f28f6f" id="r_a6d9a384f63c5dd373613a2bd01f28f6f"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a6d9a384f63c5dd373613a2bd01f28f6f">test_the_session_id_the_sequence_element_adds_is_not_in_the_etag</a> (self)</td></tr>
 <tr class="c-table__row memitem:a1955e4ce480a6ef74585882e0b70be59" id="r_a1955e4ce480a6ef74585882e0b70be59"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a1955e4ce480a6ef74585882e0b70be59">test_revalidation_with_the_etag_is_answered_not_modified</a> (self)</td></tr>
+<tr class="c-table__row memitem:ad5222b76621ecba4e94108c3f73f44a1" id="r_ad5222b76621ecba4e94108c3f73f44a1"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ad5222b76621ecba4e94108c3f73f44a1">test_a_matching_request_is_not_processed</a> (self)</td></tr>
+<tr class="c-table__row memitem:a0ae103cb4ae19e54d5964d750fa5b2e4" id="r_a0ae103cb4ae19e54d5964d750fa5b2e4"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a0ae103cb4ae19e54d5964d750fa5b2e4">test_the_json_served_is_the_json_builders_json</a> (self)</td></tr>
 <tr class="c-table__row memitem:a391ccefb3fbb36a3cf4f968dd6ebb265" id="r_a391ccefb3fbb36a3cf4f968dd6ebb265"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a391ccefb3fbb36a3cf4f968dd6ebb265">test_a_post_with_a_matching_etag_is_refused</a> (self)</td></tr>
 <tr class="c-table__row memitem:acec2d047b43d158c610c173c71b54344" id="r_acec2d047b43d158c610c173c71b54344"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#acec2d047b43d158c610c173c71b54344">test_the_web_request_value_is_not_in_the_etag</a> (self)</td></tr>
 <tr class="c-table__row memitem:a659845119bc50da872820e43682e7372" id="r_a659845119bc50da872820e43682e7372"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a659845119bc50da872820e43682e7372">test_if_none_match_on_a_get_is_compared_weakly</a> (self)</td></tr>
@@ -270,6 +272,30 @@ nothing to revalidate with and asks again in full.</pre>
       </div>
 </div><div class="c-member__body">
 
+</div>
+</div>
+<a id="ad5222b76621ecba4e94108c3f73f44a1" name="ad5222b76621ecba4e94108c3f73f44a1"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ad5222b76621ecba4e94108c3f73f44a1">&#9670;&#160;</a></span>test_a_matching_request_is_not_processed()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_web_client_side.ClientSideCacheTests.test_a_matching_request_is_not_processed </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+<pre class="fragment">The endpoints compare If-None-Match with the ETag before the
+pipeline processes the request, and do not process a request that
+matches, as the cache header detail of the web integration
+specification asks.</pre> 
 </div>
 </div>
 <a id="a391ccefb3fbb36a3cf4f968dd6ebb265" name="a391ccefb3fbb36a3cf4f968dd6ebb265"></a>
@@ -504,6 +530,32 @@ asks for 412 Precondition Failed for any other method.</pre>
 </div><div class="c-member__body">
 <pre class="fragment">Python seeds the hash of a string afresh in each process, so the
 two processes are given different seeds.</pre> 
+</div>
+</div>
+<a id="a0ae103cb4ae19e54d5964d750fa5b2e4" name="a0ae103cb4ae19e54d5964d750fa5b2e4"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a0ae103cb4ae19e54d5964d750fa5b2e4">&#9670;&#160;</a></span>test_the_json_served_is_the_json_builders_json()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_web_client_side.ClientSideCacheTests.test_the_json_served_is_the_json_builders_json </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+<pre class="fragment">The JavaScript Builder specification says the endpoint the
+script calls back MUST return JSON in the same form as the JSON
+within the script, which is the JSON Builder's. The flow data the
+endpoint processes keeps its JSON as it closes, because its
+ElementData can't be read once it has closed, so the body can be
+compared with that JSON.</pre> 
 </div>
 </div>
 <a id="a916f4188f38abb4b42a061e442a411af" name="a916f4188f38abb4b42a061e442a411af"></a>

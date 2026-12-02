@@ -1,11 +1,12 @@
 var classfiftyone__pipeline__engines_1_1datafile_1_1_data_file =
 [
     [ "__init__", "classfiftyone__pipeline__engines_1_1datafile_1_1_data_file.html#abe56a83a30fa5fcb3e01dc960c00eea9", null ],
+    [ "get_data_update_product", "classfiftyone__pipeline__engines_1_1datafile_1_1_data_file.html#a9f05dae40c48ffe7a74cc9e0311f975a", null ],
     [ "get_date_published", "classfiftyone__pipeline__engines_1_1datafile_1_1_data_file.html#aee624f514878aa9716b5da1ed7d664e8", null ],
     [ "get_next_update", "classfiftyone__pipeline__engines_1_1datafile_1_1_data_file.html#ad17b91ce60ee15c23b8f0c5294d6f59d", null ],
     [ "get_update_url", "classfiftyone__pipeline__engines_1_1datafile_1_1_data_file.html#a1e69c920d7bbcc7802c5adba1fdf473b", null ],
     [ "get_url_formatter", "classfiftyone__pipeline__engines_1_1datafile_1_1_data_file.html#a9323bf3324fa3189092cd88eeccaf297", null ],
-    [ "refresh", "classfiftyone__pipeline__engines_1_1datafile_1_1_data_file.html#a8b3fbf4aeaef9a99ed43dc8e68e3bcae", null ],
+    [ "refresh", "classfiftyone__pipeline__engines_1_1datafile_1_1_data_file.html#ae00ade54e7293a791b76915a7c9f218c", null ],
     [ "auto_update", "classfiftyone__pipeline__engines_1_1datafile_1_1_data_file.html#a019be0e6c9c23dae5e5a2b9a2f8536ff", null ],
     [ "create_temp_copy", "classfiftyone__pipeline__engines_1_1datafile_1_1_data_file.html#aba1d356b3ba6894f2e41a63edc2e0530", null ],
     [ "data", "classfiftyone__pipeline__engines_1_1datafile_1_1_data_file.html#af655cbf64cf9d72f649d292ed9d0ca8e", null ],

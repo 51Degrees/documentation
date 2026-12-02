@@ -1,6 +1,7 @@
 var classfiftyone__pipeline__core_1_1evidence_1_1_evidence =
 [
     [ "__init__", "classfiftyone__pipeline__core_1_1evidence_1_1_evidence.html#a88d5dd1192f0b9e96c50061705876f14", null ],
+    [ "__setattr__", "classfiftyone__pipeline__core_1_1evidence_1_1_evidence.html#a97c611adc1e062cfef1b6ff8b0aec392", null ],
     [ "add", "classfiftyone__pipeline__core_1_1evidence_1_1_evidence.html#a2a201fa0c86d85d438066eb6d195d919", null ],
     [ "add_from_dict", "classfiftyone__pipeline__core_1_1evidence_1_1_evidence.html#aa0cce26292e75e702218470716ef941f", null ],
     [ "filter", "classfiftyone__pipeline__core_1_1evidence_1_1_evidence.html#a2d116bcae042e7c8ab970403e0c07332", null ],

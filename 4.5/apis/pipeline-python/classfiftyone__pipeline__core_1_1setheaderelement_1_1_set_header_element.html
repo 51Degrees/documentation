@@ -92,7 +92,7 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a4298d61d1735a4add0b7c0d703cfc7b0" id="r_a4298d61d1735a4add0b7c0d703cfc7b0"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a4298d61d1735a4add0b7c0d703cfc7b0">get_property_value</a> (self, flowData, element_key, property_key)</td></tr>
 <tr class="c-table__row memdesc:a4298d61d1735a4add0b7c0d703cfc7b0"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Try to get the value for the given element and property.  <br /></td></tr>
 <tr class="c-table__row memitem:afb4358bcdd90e4fbb03454024a4be5d5" id="r_afb4358bcdd90e4fbb03454024a4be5d5"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#afb4358bcdd90e4fbb03454024a4be5d5">get_response_header_name</a> (self, property_key)</td></tr>
-<tr class="c-table__row memdesc:afb4358bcdd90e4fbb03454024a4be5d5"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Determines which response header the property value will be appended to by stripping the 'SetHeader' string and the 'Component Name' from the property name.  <br /></td></tr>
+<tr class="c-table__row memdesc:afb4358bcdd90e4fbb03454024a4be5d5"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The response header a SetHeader property's value is for.  <br /></td></tr>
 <tr class="c-table__row inherit_header pub_methods_classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element"><td class="c-table__cell c-table__cell--parent" colspan="2"><h3 class="c-table__heading">Public Member Functions inherited from <a class="el" href="classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element.html">fiftyone_pipeline_core.flowelement.FlowElement</a></h3></td></tr>
 <tr class="c-table__row memitem:a44bb0edd021c4c590564ab9213200bdb pub_methods_classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element" id="r_a44bb0edd021c4c590564ab9213200bdb"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element.html#a44bb0edd021c4c590564ab9213200bdb">__init__</a> (self)</td></tr>
 <tr class="c-table__row memdesc:a44bb0edd021c4c590564ab9213200bdb pub_methods_classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element"><td class="c-table__cell">&#160;</td><td class="c-table__cell">List of Pipelines the <a class="el" href="classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element.html" title="A FlowElement is placed inside a Pipeline It receives Evidence via a FlowData object It uses this to ...">FlowElement</a> has been added to.  <br /></td></tr>
@@ -102,6 +102,8 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a3d4d12d7d066ed2fac26b52589678c08 pub_methods_classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Function called when an element is added to the pipeline.  <br /></td></tr>
 <tr class="c-table__row memitem:a3e32dc5178e89744636384dc2e34bc67 pub_methods_classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element" id="r_a3e32dc5178e89744636384dc2e34bc67"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element.html#a3e32dc5178e89744636384dc2e34bc67">close</a> (self)</td></tr>
 <tr class="c-table__row memdesc:a3e32dc5178e89744636384dc2e34bc67 pub_methods_classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Release the resources the element holds.  <br /></td></tr>
+<tr class="c-table__row memitem:ae9a1b57c68c0e1ab661a25a01c105902 pub_methods_classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element" id="r_ae9a1b57c68c0e1ab661a25a01c105902"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element.html#ae9a1b57c68c0e1ab661a25a01c105902">get_element_data_pool</a> (self)</td></tr>
+<tr class="c-table__row memdesc:ae9a1b57c68c0e1ab661a25a01c105902 pub_methods_classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The <a class="el" href="classfiftyone__pipeline__core_1_1elementdata__pool_1_1_element_data_pool.html" title="A bounded pool of the ElementData one FlowElement makes, so that a request reuses an instance an earl...">ElementDataPool</a> this element takes its ElementData from, which FlowData.close() gives each instance back to.  <br /></td></tr>
 <tr class="c-table__row memitem:ad870f1ebf5441d563b950d22f739d66e pub_methods_classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element" id="r_ad870f1ebf5441d563b950d22f739d66e"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element.html#ad870f1ebf5441d563b950d22f739d66e">filter_evidence</a> (self, flowdata)</td></tr>
 <tr class="c-table__row memdesc:ad870f1ebf5441d563b950d22f739d66e pub_methods_classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Filter FlowData evidence using the <a class="el" href="classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element.html" title="A FlowElement is placed inside a Pipeline It receives Evidence via a FlowData object It uses this to ...">FlowElement</a>'s EvidenceKeyFilter.  <br /></td></tr>
 <tr class="c-table__row memitem:abd27d7810ba73ae7f460e41f60a838a2 pub_methods_classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element" id="r_abd27d7810ba73ae7f460e41f60a838a2"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element.html#abd27d7810ba73ae7f460e41f60a838a2">filter_evidence_key</a> (self, key)</td></tr>
@@ -117,6 +119,11 @@ Public Attributes</h2></td></tr>
 <tr class="c-table__row memitem:aab48c05219b1384dd62c6698c15d12d1 pub_attribs_classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element" id="r_aab48c05219b1384dd62c6698c15d12d1"><td class="c-table__cell">dict&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element.html#aab48c05219b1384dd62c6698c15d12d1">properties</a> = {}</td></tr>
 <tr class="c-table__row memitem:acbf86d9bb9d182d5836cbd6306b2993b pub_attribs_classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element" id="r_acbf86d9bb9d182d5836cbd6306b2993b"><td class="c-table__cell">str&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element.html#acbf86d9bb9d182d5836cbd6306b2993b">datakey</a> = &quot;&quot;</td></tr>
 <tr class="c-table__row memitem:aea6bda5777172fea996ec1c59fdb3247 pub_attribs_classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element" id="r_aea6bda5777172fea996ec1c59fdb3247"><td class="c-table__cell">bool&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone__pipeline__core_1_1flowelement_1_1_flow_element.html#aea6bda5777172fea996ec1c59fdb3247">exclude_from_messages</a> = False</td></tr>
+</table><table class="c-table c-table--directory">
+<tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pro-attribs" class="g-docs__section-heading"><a id="pro-attribs" name="pro-attribs"></a>
+Protected Attributes</h2></td></tr>
+<tr class="c-table__row memitem:a79599beaf78942906788c4eb1b680383" id="r_a79599beaf78942906788c4eb1b680383"><td class="c-table__cell">dict&#160;</td><td class="c-table__cell"><a class="el" href="#a79599beaf78942906788c4eb1b680383">_setheader_properties_by_pipeline</a> = {}</td></tr>
+<tr class="c-table__row memitem:ae90a77fbfb0a42bd5f669e342f166218" id="r_ae90a77fbfb0a42bd5f669e342f166218"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ae90a77fbfb0a42bd5f669e342f166218">_element_data_pool</a> = <a class="el" href="classfiftyone__pipeline__core_1_1elementdata__pool_1_1_element_data_pool.html">ElementDataPool</a>()</td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-inherited" class="g-docs__section-heading"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
@@ -241,14 +248,15 @@ Additional Inherited Members</h2></td></tr>
       </div>
 </div><div class="c-member__body">
 
-<p>Determines which response header the property value will be appended to by stripping the 'SetHeader' string and the 'Component Name' from the property name. </p>
+<p>The response header a SetHeader property's value is for. </p>
+<p>The property name is SetHeader[Identifier][HeaderName]. The identifier may start with either case and has no upper-case letters after its first character, so the header name starts at the first upper-case letter after that character.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">property_key</td><td>Key for SetHeaderAcceptCH property @rtype String </td></tr>
+    <tr><td class="paramname">property_key</td><td>A property name, such as SetHeaderBrowserAccept-CH @rtype String </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">Response Header name </dd></dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">The response header name, such as Accept-CH </dd></dl>
 
 </div>
 </div>
@@ -362,6 +370,58 @@ Additional Inherited Members</h2></td></tr>
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="g-docs__section-heading">Member Data Documentation</h2>
+<a id="ae90a77fbfb0a42bd5f669e342f166218" name="ae90a77fbfb0a42bd5f669e342f166218"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ae90a77fbfb0a42bd5f669e342f166218">&#9670;&#160;</a></span>_element_data_pool</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone_pipeline_core.setheaderelement.SetHeaderElement._element_data_pool = <a class="el" href="classfiftyone__pipeline__core_1_1elementdata__pool_1_1_element_data_pool.html">ElementDataPool</a>()</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+</div>
+</div>
+<a id="a79599beaf78942906788c4eb1b680383" name="a79599beaf78942906788c4eb1b680383"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a79599beaf78942906788c4eb1b680383">&#9670;&#160;</a></span>_setheader_properties_by_pipeline</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">dict fiftyone_pipeline_core.setheaderelement.SetHeaderElement._setheader_properties_by_pipeline = {}</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+</div>
+</div>
 <a id="adf1bba5c0badd20f356cb80b69846249" name="adf1bba5c0badd20f356cb80b69846249"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#adf1bba5c0badd20f356cb80b69846249">&#9670;&#160;</a></span>setheader_properties</h2>
 

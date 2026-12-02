@@ -82,6 +82,7 @@ Variables</h2></td></tr>
 <tr class="c-table__row memitem:a3ea193ebb650e524476a8674653e2a47" id="r_a3ea193ebb650e524476a8674653e2a47"><td class="c-table__cell">list&#160;</td><td class="c-table__cell"><a class="el" href="#a3ea193ebb650e524476a8674653e2a47">exclude_properties</a> = [&quot;setheaderbrowseraccept-ch&quot;, &quot;setheaderplatformaccept-ch&quot;, &quot;setheaderhardwareaccept-ch&quot;]</td></tr>
 <tr class="c-table__row memitem:a6b208ee439fe34d9895857d9c7d37c92" id="r_a6b208ee439fe34d9895857d9c7d37c92"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a6b208ee439fe34d9895857d9c7d37c92">NO_KEY</a></td></tr>
 <tr class="c-table__row memitem:ac5d0982fbb5268e9f5b8894d95cf4066" id="r_ac5d0982fbb5268e9f5b8894d95cf4066"><td class="c-table__cell">str&#160;</td><td class="c-table__cell"><a class="el" href="#ac5d0982fbb5268e9f5b8894d95cf4066">data_file</a> = &quot;../../cxx/data/device-detection/51Degrees-LiteV4.1.hash&quot;</td></tr>
+<tr class="c-table__row memitem:abb4215f2b2b8186e2f8cc2040f3d3ab0" id="r_abb4215f2b2b8186e2f8cc2040f3d3ab0"><td class="c-table__cell">list&#160;</td><td class="c-table__cell"><a class="el" href="#abb4215f2b2b8186e2f8cc2040f3d3ab0">MATCH_METRICS</a></td></tr>
 <tr class="c-table__row memitem:add413f444f6906e5b6623d9ed6fd36d6" id="r_add413f444f6906e5b6623d9ed6fd36d6"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#add413f444f6906e5b6623d9ed6fd36d6">deviceDetectionOnPremiseEngine</a></td></tr>
 <tr class="c-table__row memitem:a36dd4ab545fd07833f5bebc4827b6554" id="r_a36dd4ab545fd07833f5bebc4827b6554"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a36dd4ab545fd07833f5bebc4827b6554">pipeline</a></td></tr>
 </table>
@@ -202,6 +203,49 @@ Variables</h2></td></tr>
       </div>
 </div><div class="c-member__body">
 
+</div>
+</div>
+<a id="abb4215f2b2b8186e2f8cc2040f3d3ab0" name="abb4215f2b2b8186e2f8cc2040f3d3ab0"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#abb4215f2b2b8186e2f8cc2040f3d3ab0">&#9670;&#160;</a></span>MATCH_METRICS</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">list tests.test_properties.MATCH_METRICS</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">=  [</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;MatchedNodes&quot;</span>, <span class="c-code__stringliteral">&quot;int&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;Indicates the number of hash nodes matched within the Evidence.&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Difference&quot;</span>, <span class="c-code__stringliteral">&quot;int&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;Used when detection method is not Exact or None. The larger the &quot;</span></div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;value the less confident the detector is in this result.&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Drift&quot;</span>, <span class="c-code__stringliteral">&quot;int&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;The drift of every component&#39;s result added together, each &quot;</span></div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;result&#39;s drift being how far, in character positions, the &quot;</span></div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;substring&#39;s hashes were found from where they were expected. Never &quot;</span></div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;the largest or smallest result alone.&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;DeviceId&quot;</span>, <span class="c-code__stringliteral">&quot;string&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;Contains the profile ids of the matching profiles, separated by a &quot;</span></div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;hyphen symbol. For example &quot;</span></div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;[HardwareId]-[PlatformId]-[BrowserId]-[CrawlerId]. By convention, &quot;</span></div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;these will be in component Id order. There will often be 4 ids &quot;</span></div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;present, but this is not guaranteed.&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;UserAgents&quot;</span>, <span class="c-code__stringliteral">&quot;string[]&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;The User-Agent values that were matched, each listed once across &quot;</span></div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;every result. Populated when the Update Matched User Agent &quot;</span></div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;configuration option is on, which it is by default.&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Iterations&quot;</span>, <span class="c-code__stringliteral">&quot;int&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;The number of iterations carried out in order to find a match. This &quot;</span></div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;is the number of nodes in the graph which have been visited.&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Method&quot;</span>, <span class="c-code__stringliteral">&quot;string&quot;</span>, <span class="c-code__stringliteral">&quot;The method used to determine the match result.&quot;</span>)]</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="a5d2ede326db6feca3bb1472694a49d41" name="a5d2ede326db6feca3bb1472694a49d41"></a>

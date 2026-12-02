@@ -68,10 +68,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classfiftyone_
 <div class="g-docs__primary" id="primary">
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
 <div class="textblock"><p>An instance of <a class="el" href="classfiftyone__pipeline__core_1_1evidence__keyfilter_1_1_evidence_key_filter.html" title="An EvidenceKeyFilter is attached to a FlowElement and is used to check if a specific evidence key is ...">EvidenceKeyFilter</a> that uses a simple array of keys Evidence not using these keys is filtered out. </p>
+<p>A key is looked up in a set made from list at the first lookup, and made again whenever list is set to another list. To change the keys once the filter has been used, set list to a new list rather than changing the list in place. </p>
 </div><h2 class="g-docs__section-heading">
 Inheritance diagram for fiftyone_pipeline_core.basiclist_evidence_keyfilter.BasicListEvidenceKeyFilter:</h2>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfiftyone__pipeline__core_1_1basiclist__evidence__keyfilter_1_1_basic_list_evidence_key_filter__inherit__graph.svg" width="1220" height="72"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfiftyone__pipeline__core_1_1basiclist__evidence__keyfilter_1_1_basic_list_evidence_key_filter__inherit__graph.svg" width="1335" height="227"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <h2 class="g-docs__section-heading">
 Collaboration diagram for fiftyone_pipeline_core.basiclist_evidence_keyfilter.BasicListEvidenceKeyFilter:</h2>
@@ -92,6 +93,10 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-attribs" class="g-docs__section-heading"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="c-table__row memitem:a467770d42372e87ec85be649e9cf8c32" id="r_a467770d42372e87ec85be649e9cf8c32"><td class="c-table__cell">list&#160;</td><td class="c-table__cell"><a class="el" href="#a467770d42372e87ec85be649e9cf8c32">list</a> = [item.lower() for item in keys_list]</td></tr>
+</table><table class="c-table c-table--directory">
+<tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pro-attribs" class="g-docs__section-heading"><a id="pro-attribs" name="pro-attribs"></a>
+Protected Attributes</h2></td></tr>
+<tr class="c-table__row memitem:ae344fb59122cab03b2f1fb7666cdbd73" id="r_ae344fb59122cab03b2f1fb7666cdbd73"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ae344fb59122cab03b2f1fb7666cdbd73">_list_as_set</a> = made</td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="g-docs__section-heading">Constructor &amp; Destructor Documentation</h2>
 <a id="aa2b1f6ac47f2342e4157dc0b41593137" name="aa2b1f6ac47f2342e4157dc0b41593137"></a>
@@ -162,11 +167,37 @@ Public Attributes</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classfiftyone__pipeline__core_1_1evidence__keyfilter_1_1_evidence_key_filter.html#a8afc2a20b3626edf33367831df6b0595">fiftyone_pipeline_core.evidence_keyfilter.EvidenceKeyFilter</a>.</p>
 
-<p>Reimplemented in <a class="el" href="classfiftyone__pipeline__engines__fiftyone_1_1share__usage__evidencekeyfilter_1_1_share_usage_evidence_key_filter.html#a5a6cc0d6b5127cf25d861bfd8ef5fedc">fiftyone_pipeline_engines_fiftyone.share_usage_evidencekeyfilter.ShareUsageEvidenceKeyFilter</a>, and <a class="el" href="classfiftyone__pipeline__engines__fiftyone_1_1share__usage__evidencekeyfilter_1_1_share_usage_tracker_evidence_key_filter.html#a23a6cb118f7ed0c0de5df2647d1ee375">fiftyone_pipeline_engines_fiftyone.share_usage_evidencekeyfilter.ShareUsageTrackerEvidenceKeyFilter</a>.</p>
+<p>Reimplemented in <a class="el" href="classfiftyone__pipeline__cloudrequestengine_1_1cloudrequestengine_1_1_cloud_evidence_key_filter.html#a2908d84ab119857bd73e072a919c8295">fiftyone_pipeline_cloudrequestengine.cloudrequestengine.CloudEvidenceKeyFilter</a>, <a class="el" href="classfiftyone__pipeline__engines__fiftyone_1_1share__usage__evidencekeyfilter_1_1_share_usage_evidence_key_filter.html#abb10cee1608f298f0a8a28ae406fb1de">fiftyone_pipeline_engines_fiftyone.share_usage_evidencekeyfilter.ShareUsageEvidenceKeyFilter</a>, and <a class="el" href="classfiftyone__pipeline__engines__fiftyone_1_1share__usage__evidencekeyfilter_1_1_share_usage_tracker_evidence_key_filter.html#a9d9620b9d5f5814675da218c4ff995b8">fiftyone_pipeline_engines_fiftyone.share_usage_evidencekeyfilter.ShareUsageTrackerEvidenceKeyFilter</a>.</p>
 
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="g-docs__section-heading">Member Data Documentation</h2>
+<a id="ae344fb59122cab03b2f1fb7666cdbd73" name="ae344fb59122cab03b2f1fb7666cdbd73"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ae344fb59122cab03b2f1fb7666cdbd73">&#9670;&#160;</a></span>_list_as_set</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone_pipeline_core.basiclist_evidence_keyfilter.BasicListEvidenceKeyFilter._list_as_set = made</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+</div>
+</div>
 <a id="a467770d42372e87ec85be649e9cf8c32" name="a467770d42372e87ec85be649e9cf8c32"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a467770d42372e87ec85be649e9cf8c32">&#9670;&#160;</a></span>list</h2>
 

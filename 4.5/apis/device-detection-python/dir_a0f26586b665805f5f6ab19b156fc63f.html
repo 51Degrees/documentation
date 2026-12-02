@@ -74,6 +74,7 @@ Directories</h2></td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-files" class="g-docs__section-heading"><a id="files" name="files"></a>
 Files</h2></td></tr>
+<tr class="c-table__row memitem:conftest_2Epy" id="r_conftest_2Epy"><td class="c-table__cell"><span class="icondoc"><div class="doc-icon"></div></span>&#160;</td><td class="c-table__cell"><a class="el" href="fiftyone__devicedetection__onpremise_2conftest_8py.html">conftest.py</a></td></tr>
 <tr class="c-table__row memitem:setup_2Epy" id="r_setup_2Epy"><td class="c-table__cell"><span class="icondoc"><div class="doc-icon"></div></span>&#160;</td><td class="c-table__cell"><a class="el" href="fiftyone__devicedetection__onpremise_2setup_8py.html">setup.py</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
@@ -136,6 +137,11 @@ Files</h2></td></tr>
 <h1>Tests</h1>
 <p>To run the tests use:</p>
 <p><code>python -m unittest discover -s <a class="elRef" href="../pipeline-python/namespacetests.html">tests</a> -p test*.py -b</code></p>
+<h1>Free-threaded Python</h1>
+<p>The package is tested on the free-threaded builds of Python 3.13 and 3.14 on Linux, and of Python 3.14 on Windows. It is published as source, so installing it on a free-threaded build needs a C and C++ compiler that builds for that Python. Its native module does not declare that it can run without the global interpreter lock (GIL), so Python turns the GIL back on for the whole process when it loads the module, and prints this warning.</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">RuntimeWarning: The global interpreter lock (GIL) has been enabled to load module &#39;fiftyone_devicedetection_onpremise._DeviceDetectionHashEngineModule&#39;, which has not declared that it can run safely without the GIL. To override this behavior and keep the GIL disabled (at your own risk), run with PYTHON_GIL=0 or -Xgil=0.</div>
+</div><!-- fragment --><p>From then on every thread in the program runs with the GIL, the package's native code included, as on the standard build of Python, so neither the package nor the rest of the program gains anything from free-threading. To start with the GIL on, and so without the warning, set the environment variable <code>PYTHON_GIL=1</code> or run Python with <code>-X gil=1</code>. The package has not been tested with the GIL kept off by <code>PYTHON_GIL=0</code>.</p>
+<p>Whichever build of Python runs it, the results of one request are not safe to use from several threads at once. Give each thread its own Flow Data, or coordinate access with a lock of your own.</p>
 <h1>Find out more</h1>
 <ul>
 <li><a href="https://51degrees.com/device-detection?utm_source=pypi&amp;utm_medium=package&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_onpremise&amp;utm_term=find-out-more-device-detection">Device Detection</a></li>

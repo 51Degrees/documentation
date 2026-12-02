@@ -109,6 +109,8 @@ Public Attributes</h2></td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pro-methods" class="g-docs__section-heading"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
+<tr class="c-table__row memitem:a9e04ad4e1dce4bed5fedf143ee2c6604" id="r_a9e04ad4e1dce4bed5fedf143ee2c6604"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a9e04ad4e1dce4bed5fedf143ee2c6604">_add_web_elements</a> (self, flow_elements)</td></tr>
+<tr class="c-table__row memdesc:a9e04ad4e1dce4bed5fedf143ee2c6604"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The caller's elements with each web integration element the settings ask for, unless the caller added one with the same data key.  <br /></td></tr>
 <tr class="c-table__row memitem:a03b5e1580afa30e2ddd321cb274f6df5" id="r_a03b5e1580afa30e2ddd321cb274f6df5"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a03b5e1580afa30e2ddd321cb274f6df5">_get_suppress_process_exceptions</a> (self, config)</td></tr>
 <tr class="c-table__row memitem:a0c27880ec256456be084a4b35bdf4f78" id="r_a0c27880ec256456be084a4b35bdf4f78"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a0c27880ec256456be084a4b35bdf4f78">_map_properties_names</a> (self, mappings, arguments)</td></tr>
 </table>
@@ -136,6 +138,9 @@ Protected Member Functions</h2></td></tr>
       </div>
 </div><div class="c-member__body">
 <pre class="fragment">Pipeline Builder constructor.
+The SequenceElement, JSONBundler, JavaScriptBuilder and
+SetHeaderElement switches below each add their element only when the
+caller has not added one with the same data key.
 @type settings: dictionary
 @param settings : settings for the pipeline builder including:
 `add_javascript_builder (Bool)` - Whether to add the JavaScriptBuilder, with the
@@ -167,6 +172,49 @@ and close each element once every pipeline using it is finished with.
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
+<a id="a9e04ad4e1dce4bed5fedf143ee2c6604" name="a9e04ad4e1dce4bed5fedf143ee2c6604"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a9e04ad4e1dce4bed5fedf143ee2c6604">&#9670;&#160;</a></span>_add_web_elements()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone_pipeline_core.pipelinebuilder.PipelineBuilder._add_web_elements </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>flow_elements</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The caller's elements with each web integration element the settings ask for, unless the caller added one with the same data key. </p>
+<p>The <a class="el" href="classfiftyone__pipeline__core_1_1sequenceelement_1_1_sequence_element.html" title="The SequenceElement stores session data regarding requests for client side JavaScript from the JavaSc...">SequenceElement</a> goes first and the others after every other element, except that a JSONBundler goes immediately before a JavaScriptBuilder the caller added, because the JavaScriptBuilder reads the JSONBundler's results, and a usage sharing element that ends the caller's list stays last, because it runs after every other element.</p>
+<p>@type flow_elements: list </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">flow_elements</td><td>The FlowElements the caller added @rtype: list </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">: Returns a new list of FlowElements </dd></dl>
+
+</div>
+</div>
 <a id="a03b5e1580afa30e2ddd321cb274f6df5" name="a03b5e1580afa30e2ddd321cb274f6df5"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a03b5e1580afa30e2ddd321cb274f6df5">&#9670;&#160;</a></span>_get_suppress_process_exceptions()</h2>
 
@@ -333,9 +381,13 @@ finally falls back to the value supplied to the builder constructor
 </div><div class="c-member__body">
 <pre class="fragment">Construct an immutable Pipeline using the list of flowElements, (Engines) and (Logger) currently in this Pipeline Builder.
 Call build after all items to be included in the pipeline have been added.
+A usage sharing element added last stays last, after the web
+integration elements.
 
 @rtype: Pipeline
 @return: Returns a Pipeline
+@raise ValueError: if a usage sharing element was added anywhere
+but last
 </pre> 
 </div>
 </div>
@@ -370,7 +422,8 @@ Call build after all items to be included in the pipeline have been added.
 @return: Returns built pipeline
 
 If an element fails to build, the elements already built are closed
-and the error is raised.
+and the error is raised. The same happens, with a ValueError, when
+the configuration lists a usage sharing element anywhere but last.
 </pre> 
 </div>
 </div>

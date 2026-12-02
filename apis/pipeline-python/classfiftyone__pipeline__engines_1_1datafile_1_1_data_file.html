@@ -77,8 +77,10 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:aee624f514878aa9716b5da1ed7d664e8"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Function called to get the date the datafile was published.  <br /></td></tr>
 <tr class="c-table__row memitem:ad17b91ce60ee15c23b8f0c5294d6f59d" id="r_ad17b91ce60ee15c23b8f0c5294d6f59d"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ad17b91ce60ee15c23b8f0c5294d6f59d">get_next_update</a> (self)</td></tr>
 <tr class="c-table__row memdesc:ad17b91ce60ee15c23b8f0c5294d6f59d"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Function called to get the date of the next datafile version.  <br /></td></tr>
-<tr class="c-table__row memitem:a8b3fbf4aeaef9a99ed43dc8e68e3bcae" id="r_a8b3fbf4aeaef9a99ed43dc8e68e3bcae"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a8b3fbf4aeaef9a99ed43dc8e68e3bcae">refresh</a> (self, identifier)</td></tr>
-<tr class="c-table__row memdesc:a8b3fbf4aeaef9a99ed43dc8e68e3bcae"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Function called when datafile has been updated.  <br /></td></tr>
+<tr class="c-table__row memitem:a9f05dae40c48ffe7a74cc9e0311f975a" id="r_a9f05dae40c48ffe7a74cc9e0311f975a"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a9f05dae40c48ffe7a74cc9e0311f975a">get_data_update_product</a> (self)</td></tr>
+<tr class="c-table__row memdesc:a9f05dae40c48ffe7a74cc9e0311f975a"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Function called to get the product the data file in use is of, as the data update service names it.  <br /></td></tr>
+<tr class="c-table__row memitem:ae00ade54e7293a791b76915a7c9f218c" id="r_ae00ade54e7293a791b76915a7c9f218c"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ae00ade54e7293a791b76915a7c9f218c">refresh</a> (self, identifier=None)</td></tr>
+<tr class="c-table__row memdesc:ae00ade54e7293a791b76915a7c9f218c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Function called when datafile has been updated.  <br /></td></tr>
 <tr class="c-table__row memitem:a1e69c920d7bbcc7802c5adba1fdf473b" id="r_a1e69c920d7bbcc7802c5adba1fdf473b"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a1e69c920d7bbcc7802c5adba1fdf473b">get_update_url</a> (self)</td></tr>
 <tr class="c-table__row memdesc:a1e69c920d7bbcc7802c5adba1fdf473b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Internal function that constructs the url for the datafile update service to use from the result of get_url_formatter.  <br /></td></tr>
 <tr class="c-table__row memitem:a9323bf3324fa3189092cd88eeccaf297" id="r_a9323bf3324fa3189092cd88eeccaf297"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a9323bf3324fa3189092cd88eeccaf297">get_url_formatter</a> (self)</td></tr>
@@ -215,7 +217,7 @@ Public Attributes</h2></td></tr>
     <tr><td class="paramname">temp_directory</td><td>temporary file location (defaults to the operating system defualt) @type create_temp_copy: bool </td></tr>
     <tr><td class="paramname">create_temp_copy</td><td>whether to copy datafile to temporary location when updating @type auto_update: bool </td></tr>
     <tr><td class="paramname"></td><td>auto_update: whether to automatically update the datafile when required @type file_system_watcher: bool </td></tr>
-    <tr><td class="paramname">file_system_watcher</td><td>whether to check the datafile's path for changes and update the connected FlowElement's data automatically when the file is changed in the operating system @type polling_interval: int </td></tr>
+    <tr><td class="paramname">file_system_watcher</td><td>whether to check the datafile's path for changes and update the connected FlowElement's data automatically when the file is changed in the operating system. When the FlowElement has a get_date_published_from_file method, a changed or downloaded file is loaded only when the date it gives for the file is later than get_date_published gives for the data in use @type polling_interval: int </td></tr>
     <tr><td class="paramname">polling_interval</td><td>How often to poll for updates to the datafile (minutes) @type update_time_maximum_randomisation : int </td></tr>
     <tr><td class="paramname">update_time_maximum_randomisation</td><td>: Maximum randomisation offset in seconds to polling time interval @type verify_md5 : bool </td></tr>
     <tr><td class="paramname">verify_md5</td><td>: whether to check a 'content-md5' header in the data file update service against the datafile to verify its contents @type decompress: bool </td></tr>
@@ -230,6 +232,30 @@ Public Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
+<a id="a9f05dae40c48ffe7a74cc9e0311f975a" name="a9f05dae40c48ffe7a74cc9e0311f975a"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a9f05dae40c48ffe7a74cc9e0311f975a">&#9670;&#160;</a></span>get_data_update_product()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone_pipeline_engines.datafile.DataFile.get_data_update_product </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Function called to get the product the data file in use is of, as the data update service names it. </p>
+<p>A license key can hold several products, and the data update service then asks which one is wanted by answering with the products it offers. The data file update service then makes its request again with the one this function returns named in it. </p><dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">string: Name of the product, or None when the data file names none, which is the default </dd></dl>
+
+</div>
+</div>
 <a id="aee624f514878aa9716b5da1ed7d664e8" name="aee624f514878aa9716b5da1ed7d664e8"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#aee624f514878aa9716b5da1ed7d664e8">&#9670;&#160;</a></span>get_date_published()</h2>
 
@@ -324,8 +350,8 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a8b3fbf4aeaef9a99ed43dc8e68e3bcae" name="a8b3fbf4aeaef9a99ed43dc8e68e3bcae"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a8b3fbf4aeaef9a99ed43dc8e68e3bcae">&#9670;&#160;</a></span>refresh()</h2>
+<a id="ae00ade54e7293a791b76915a7c9f218c" name="ae00ade54e7293a791b76915a7c9f218c"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ae00ade54e7293a791b76915a7c9f218c">&#9670;&#160;</a></span>refresh()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -340,7 +366,7 @@ Public Attributes</h2></td></tr>
         <tr class="c-table__row">
           <td class="c-table__cell"></td>
           <td></td>
-          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>identifier</em></span>&#160;)</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>identifier</em></span><span class="paramdefsep"> = </span><span class="paramdefval">None</span>&#160;)</td>
         </tr>
           </table>
         </div>
@@ -350,7 +376,7 @@ Public Attributes</h2></td></tr>
 <p>Function called when datafile has been updated. </p>
 <p>Defaults to a refresh method on the attached FlowElement @type identifier : string </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">identifier</td><td>: identifier of the datafile </td></tr>
+    <tr><td class="paramname">identifier</td><td>: identifier of the datafile, this data file's own when none is given, as the data update service gives none </td></tr>
   </table>
   </dd>
 </dl>

@@ -79,18 +79,21 @@ Collaboration diagram for fiftyone_pipeline_cloudrequestengine.cloudrequestexcep
 <table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-methods" class="g-docs__section-heading"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="c-table__row memitem:a639cf4bf9b8cf082adc97bcbba944cce" id="r_a639cf4bf9b8cf082adc97bcbba944cce"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a639cf4bf9b8cf082adc97bcbba944cce">__init__</a> (self, message, httpStatusCode=0, responseHeaders={})</td></tr>
-<tr class="c-table__row memdesc:a639cf4bf9b8cf082adc97bcbba944cce"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Constructor for <a class="el" href="classfiftyone__pipeline__cloudrequestengine_1_1cloudrequestexception_1_1_cloud_request_exception.html" title="Exception that can be thrown when the available data does not match that which is expected.">CloudRequestException</a> @type message: string.  <br /></td></tr>
+<tr class="c-table__row memitem:acc2338be8835a7460d23c9b74f35dd63" id="r_acc2338be8835a7460d23c9b74f35dd63"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#acc2338be8835a7460d23c9b74f35dd63">__init__</a> (self, message, httpStatusCode=0, responseHeaders={}, exceptions=())</td></tr>
+<tr class="c-table__row memdesc:acc2338be8835a7460d23c9b74f35dd63"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Constructor for <a class="el" href="classfiftyone__pipeline__cloudrequestengine_1_1cloudrequestexception_1_1_cloud_request_exception.html" title="Exception that can be thrown when the available data does not match that which is expected.">CloudRequestException</a> @type message: string.  <br /></td></tr>
+<tr class="c-table__row memitem:a2633026167b6bda409311ccebaab4372" id="r_a2633026167b6bda409311ccebaab4372"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a2633026167b6bda409311ccebaab4372">__str__</a> (self)</td></tr>
+<tr class="c-table__row memdesc:a2633026167b6bda409311ccebaab4372"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The message, followed by the text of each exception held, so a log or a traceback gives every error the cloud service answered with.  <br /></td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-attribs" class="g-docs__section-heading"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="c-table__row memitem:af4f39d2d87077981e3c94c3274aa7cfb" id="r_af4f39d2d87077981e3c94c3274aa7cfb"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#af4f39d2d87077981e3c94c3274aa7cfb">message</a> = message</td></tr>
 <tr class="c-table__row memitem:a37c623221d04ad1db35177aaf2c7133d" id="r_a37c623221d04ad1db35177aaf2c7133d"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a37c623221d04ad1db35177aaf2c7133d">httpStatusCode</a> = httpStatusCode</td></tr>
 <tr class="c-table__row memitem:a285e2afd321d556b082a0fe956d4b307" id="r_a285e2afd321d556b082a0fe956d4b307"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a285e2afd321d556b082a0fe956d4b307">responseHeaders</a> = responseHeaders</td></tr>
+<tr class="c-table__row memitem:ad4a19f60a9ce64f3241932909ee7793c" id="r_ad4a19f60a9ce64f3241932909ee7793c"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ad4a19f60a9ce64f3241932909ee7793c">exceptions</a> = tuple(exceptions)</td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="g-docs__section-heading">Constructor &amp; Destructor Documentation</h2>
-<a id="a639cf4bf9b8cf082adc97bcbba944cce" name="a639cf4bf9b8cf082adc97bcbba944cce"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a639cf4bf9b8cf082adc97bcbba944cce">&#9670;&#160;</a></span>__init__()</h2>
+<a id="acc2338be8835a7460d23c9b74f35dd63" name="acc2338be8835a7460d23c9b74f35dd63"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#acc2338be8835a7460d23c9b74f35dd63">&#9670;&#160;</a></span>__init__()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -115,7 +118,12 @@ Public Attributes</h2></td></tr>
         <tr class="c-table__row">
           <td class="c-table__cell"></td>
           <td></td>
-          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>responseHeaders</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>responseHeaders</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>exceptions</em></span><span class="paramdefsep"> = </span><span class="paramdefval">()</span>&#160;)</td>
         </tr>
           </table>
         </div>
@@ -127,14 +135,57 @@ Public Attributes</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">message</td><td>Exception message string @type httpStatusCode: int </td></tr>
     <tr><td class="paramname">httpStatusCode</td><td>the status code returned in the HTTP response @type responseHeaders: dict </td></tr>
-    <tr><td class="paramname">responseHeaders</td><td>the HTTP headers returned in the response </td></tr>
+    <tr><td class="paramname">responseHeaders</td><td>the HTTP headers returned in the response @type exceptions: tuple </td></tr>
+    <tr><td class="paramname">exceptions</td><td>where the cloud service answered with several errors, one <a class="el" href="classfiftyone__pipeline__cloudrequestengine_1_1cloudrequestexception_1_1_cloud_request_exception.html" title="Exception that can be thrown when the available data does not match that which is expected.">CloudRequestException</a> for each, as ExceptionGroup holds them in its exceptions. Empty otherwise. </td></tr>
   </table>
   </dd>
 </dl>
 
 </div>
 </div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
+<a id="a2633026167b6bda409311ccebaab4372" name="a2633026167b6bda409311ccebaab4372"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a2633026167b6bda409311ccebaab4372">&#9670;&#160;</a></span>__str__()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone_pipeline_cloudrequestengine.cloudrequestexception.CloudRequestException.__str__ </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The message, followed by the text of each exception held, so a log or a traceback gives every error the cloud service answered with. </p>
+
+</div>
+</div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="g-docs__section-heading">Member Data Documentation</h2>
+<a id="ad4a19f60a9ce64f3241932909ee7793c" name="ad4a19f60a9ce64f3241932909ee7793c"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ad4a19f60a9ce64f3241932909ee7793c">&#9670;&#160;</a></span>exceptions</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone_pipeline_cloudrequestengine.cloudrequestexception.CloudRequestException.exceptions = tuple(exceptions)</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
 <a id="a37c623221d04ad1db35177aaf2c7133d" name="a37c623221d04ad1db35177aaf2c7133d"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a37c623221d04ad1db35177aaf2c7133d">&#9670;&#160;</a></span>httpStatusCode</h2>
 

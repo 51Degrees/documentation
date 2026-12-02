@@ -94,6 +94,25 @@ Files</h2></td></tr>
 <li><a href="https://pypi.org/project/fiftyone-devicedetection/"><b>fiftyone_devicedetection</b></a> - Get details about the devices accessing your web page</li>
 <li><a href="https://pypi.org/project/fiftyone-location/"><b>fiftyone_location</b></a> - Get postal address details from the location of devices accessing your web page</li>
 </ul>
+<h1>Web integration</h1>
+<p>The <code><a class="el" href="namespacefiftyone__pipeline__core_1_1web.html" title="Helpers that use a Pipeline in a Flask web application.">fiftyone_pipeline_core.web</a></code> module helps use a Pipeline in a Flask web application. <code>webevidence</code> takes the evidence from a request, <code>set_response_header</code> sets the response headers the results ask for, and <code>javascript_response</code> and <code>json_response</code> answer the requests of the client-side JavaScript.</p>
+<p>A Flow Data cannot be used by two threads at once. Create one for each request, use it only in the code that handles that request, and close it when the request ends, which a <code>with</code> statement does. To hand work to another thread or task, read the values it needs from the Flow Data first and pass those values, not the Flow Data. The example below does both, with a Pipeline that holds a device detection engine and a <code>concurrent.futures</code> executor.</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__preprocessor">@app.route(&quot;/&quot;)</span></div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>index():</div>
+<div class="c-code__line">    <span class="c-code__keyword">with</span> pipeline.create_flowdata() <span class="c-code__keyword">as</span> flowdata:</div>
+<div class="c-code__line">        flowdata.evidence.add_from_dict(webevidence(request))</div>
+<div class="c-code__line">        flowdata.process()</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        <span class="c-code__comment"># The other thread gets the browser name, not the Flow Data.</span></div>
+<div class="c-code__line">        browser = flowdata.device.browsername</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> browser.has_value():</div>
+<div class="c-code__line">            executor.submit(record_browser, browser.value())</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        response = make_response(render_template(<span class="c-code__stringliteral">&quot;index.html&quot;</span>, data=flowdata))</div>
+<div class="c-code__line">        set_response_header(flowdata, response)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> response</div>
+</div><!-- fragment --><h1>Element data is reused</h1>
+<p>Some flow elements reuse their element data from one request to the next. When a flow data is closed, by calling <code>close()</code> or at the end of a <code>with</code> block, its element data goes back to a pool, and a later request gets a copy of it. So read the values you need before the flow data is closed. A reference to element data, such as <code>flowdata.device</code>, that you keep after that raises an exception when you read a property from it, and never gives you another request's values. A value you've already read is unchanged.</p>
 <h1>Requirements</h1>
 <ul>
 <li>Python 3.8+</li>

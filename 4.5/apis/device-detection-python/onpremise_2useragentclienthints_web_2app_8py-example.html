@@ -88,6 +88,8 @@ The Enterprise data file has every property.
 <li><a href="https://pypi.org/project/fiftyone-devicedetection-onpremise/">fiftyone_devicedetection_onpremise</a></li>
 <li><a href="https://pypi.org/project/flask/">flask</a></li>
 </ul>
+<h2>Flow Data and threads</h2>
+<p>A Flow Data cannot be used by two threads at once. This example creates one for each request, uses it only in the code that handles that request, and closes it when the request ends. To hand work to another thread or task, read the values it needs from the Flow Data first and pass those values, not the Flow Data.</p>
 <h2>View</h2>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">{#</div>
 <div class="c-code__line">    *********************************************************************</div>
@@ -192,6 +194,14 @@ The Enterprise data file has every property.
 <div class="c-code__line">    {% if utils.get_data_file_tier(data.pipeline.get_element(&quot;device&quot;)) == &quot;Lite&quot; %}</div>
 <div class="c-code__line">        &lt;div class=&quot;c-eg-message&quot;&gt;&lt;p class=&quot;c-eg-message__text&quot;&gt;The paid data file adds daily automatic updates, non-human identification and IP intelligence. &lt;a href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-onpremise-useragentclienthints_web-templates-index.html&amp;utm_term=paid-data-file&quot;&gt;Contact us&lt;/a&gt; to explore the options.&lt;/p&gt;&lt;a class=&quot;b-btn c-eg-message__cta&quot; href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-onpremise-useragentclienthints_web-templates-index.html&amp;utm_term=paid-data-file&quot;&gt;Contact us&lt;/a&gt;&lt;/div&gt;</div>
 <div class="c-code__line">    {% endif %}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    &lt;h3 class=&quot;c-eg-page__heading&quot;&gt;Find out more&lt;/h3&gt;</div>
+<div class="c-code__line">    &lt;ul&gt;</div>
+<div class="c-code__line">        &lt;li&gt;&lt;a href=&quot;https://51degrees.com/device-detection?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-python&amp;amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-onpremise-useragentclienthints_web-templates-index.html&amp;amp;utm_term=find-out-more-device-detection&quot;&gt;Device detection&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">        &lt;li&gt;&lt;a href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-python&amp;amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-onpremise-useragentclienthints_web-templates-index.html&amp;amp;utm_term=find-out-more-enterprise-data-file&quot;&gt;Enterprise data file&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">        &lt;li&gt;Device detection for Python: &lt;a href=&quot;https://github.com/51Degrees/51degrees-python/tree/main/device-detection&quot;&gt;https://github.com/51Degrees/51degrees-python/tree/main/device-detection&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">        &lt;li&gt;Device detection engine: &lt;a href=&quot;https://github.com/51Degrees/51degrees-cxx&quot;&gt;https://github.com/51Degrees/51degrees-cxx&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">    &lt;/ul&gt;</div>
 <div class="c-code__line">&lt;/div&gt;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">&lt;script&gt;</div>
@@ -263,6 +273,19 @@ The Enterprise data file has every property.
 <div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespaceRef" href="../pipeline-python/namespacefiftyone__pipeline__core_1_1web.html">fiftyone_pipeline_core.web</a> <span class="c-code__keyword">import</span> webevidence, set_response_header</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> json</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># Where to go next, printed when the server stops. The page ends with the</span></div>
+<div class="c-code__line"><span class="c-code__comment"># same links, in templates/index.html.</span></div>
+<div class="c-code__line">FIND_OUT_MORE = [</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Device detection&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://51degrees.com/device-detection?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-onpremise-useragentclienthints_web-app.py&amp;utm_term=find-out-more-device-detection&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Enterprise data file&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-onpremise-useragentclienthints_web-app.py&amp;utm_term=find-out-more-enterprise-data-file&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Device detection for Python&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://github.com/51Degrees/51degrees-python/tree/main/device-detection&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Device detection engine&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://github.com/51Degrees/51degrees-cxx&quot;</span>),</div>
+<div class="c-code__line">]</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">class </span>UserAgentClientHintsWeb():</div>
 <div class="c-code__line">    app = Flask(__name__)</div>
@@ -279,7 +302,7 @@ The Enterprise data file has every property.
 <div class="c-code__line">        <span class="c-code__comment"># The pipeline lives as long as the app, and is closed when the server</span></div>
 <div class="c-code__line">        <span class="c-code__comment"># stops, which releases the native data it holds.</span></div>
 <div class="c-code__line">        <span class="c-code__keyword">with</span> UserAgentClientHintsWeb.pipeline:</div>
-<div class="c-code__line">            UserAgentClientHintsWeb.app.run(port=5001)</div>
+<div class="c-code__line">            UserAgentClientHintsWeb.app.run(port=5151)</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment"># The main route performs device detection and renders the results. On the</span></div>
 <div class="c-code__line">    <span class="c-code__comment"># second request, any additional client hints headers requested via the</span></div>
@@ -289,9 +312,9 @@ The Enterprise data file has every property.
 <div class="c-code__line">    <span class="c-code__preprocessor">@app.route(&#39;/&#39;)</span></div>
 <div class="c-code__line">    <span class="c-code__keyword">def </span>server():</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        <span class="c-code__comment"># Create the flowdata object for the device detection. It is closed</span></div>
-<div class="c-code__line">        <span class="c-code__comment"># when the route returns, once the page has been rendered from it,</span></div>
-<div class="c-code__line">        <span class="c-code__comment"># which releases the results of the detection straight away.</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># A Flow Data cannot be used by two threads at once, so this one is</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># made for this request, used only here, and closed when the route</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># returns, which also releases the results of the detection.</span></div>
 <div class="c-code__line">        <span class="c-code__keyword">with</span> UserAgentClientHintsWeb.pipeline.create_flowdata() <span class="c-code__keyword">as</span> flowdata:</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__comment"># Add any information from the request (headers, cookies and any other</span></div>
@@ -371,6 +394,8 @@ The Enterprise data file has every property.
 <div class="c-code__line">    config = UserAgentClientHintsWeb.build_config()</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    UserAgentClientHintsWeb().<a class="code hl_namespace" href="namespacebuild.html">build</a>(config, logger).run()</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    ExampleUtils.print_find_out_more(FIND_OUT_MORE)</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keywordflow">if</span> __name__ == <span class="c-code__stringliteral">&quot;__main__&quot;</span>:</div>

@@ -74,6 +74,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2pro
 <li>How to handle multi-value properties (TAC, HardwareName)</li>
 <li>How to output the results as JSON</li>
 </ol>
+<p>It uses the free Lite data file unless it is given one. The Lite file has none of these properties, so the example then says which ones need the Enterprise data file and where to ask for a copy.</p>
 <p>Required PyPi Dependencies:</p><ul>
 <li><a class="el" href="namespacefiftyone__devicedetection__onpremise.html">fiftyone_devicedetection_onpremise</a></li>
 </ul>
@@ -127,6 +128,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2pro
 <div class="c-code__line"><span class="c-code__comment"># example.</span></div>
 <div class="c-code__line">CONTACT_US = <span class="c-code__stringliteral">&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-onpremise-profile_metadata_console.py&amp;utm_term=enterprise-data-file&quot;</span></div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># The free data file the example uses when it is given none.</span></div>
+<div class="c-code__line">LITE_DATA_FILE = <span class="c-code__stringliteral">&quot;51Degrees-LiteV4.1.hash&quot;</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># Where to go next, printed when the example ends.</span></div>
+<div class="c-code__line">FIND_OUT_MORE = [</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Device detection&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://51degrees.com/device-detection?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-onpremise-profile_metadata_console.py&amp;utm_term=find-out-more-device-detection&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Enterprise data file&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-onpremise-profile_metadata_console.py&amp;utm_term=find-out-more-enterprise-data-file&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Device detection for Python&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://github.com/51Degrees/51degrees-python/tree/main/device-detection&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Device detection engine&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://github.com/51Degrees/51degrees-cxx&quot;</span>),</div>
+<div class="c-code__line">]</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">class </span>ProfileMetadataConsole():</div>
 <div class="c-code__line">    <span class="c-code__comment"># Properties we want to extract from each hardware profile</span></div>
@@ -136,7 +152,33 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2pro
 <div class="c-code__line">    <span class="c-code__comment"># Properties that can have multiple values</span></div>
 <div class="c-code__line">    MULTI_VALUE_PROPERTIES = [<span class="c-code__stringliteral">&quot;tac&quot;</span>, <span class="c-code__stringliteral">&quot;hardwarename&quot;</span>, <span class="c-code__stringliteral">&quot;nativename&quot;</span>, <span class="c-code__stringliteral">&quot;nativemodel&quot;</span>]</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__keyword">def </span>run(self, data_file, output_file, logger, output, limit=None):</div>
+<div class="c-code__line">    <span class="c-code__comment"># The names of the target properties as the data file gives them.</span></div>
+<div class="c-code__line">    PROPERTY_NAMES = {</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&quot;tac&quot;</span>: <span class="c-code__stringliteral">&quot;TAC&quot;</span>,</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&quot;hardwarevendor&quot;</span>: <span class="c-code__stringliteral">&quot;HardwareVendor&quot;</span>,</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&quot;hardwarename&quot;</span>: <span class="c-code__stringliteral">&quot;HardwareName&quot;</span>,</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&quot;hardwaremodel&quot;</span>: <span class="c-code__stringliteral">&quot;HardwareModel&quot;</span>,</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&quot;nativemodel&quot;</span>: <span class="c-code__stringliteral">&quot;NativeModel&quot;</span>,</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&quot;nativename&quot;</span>: <span class="c-code__stringliteral">&quot;NativeName&quot;</span>,</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__keyword">def </span>missing_properties(self, metadata):</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&quot;&quot;&quot;</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">        The names of the target properties the data file does not have. The</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">        free Lite data file has none of them.</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="c-code__line">        properties = metadata.getProperties()</div>
+<div class="c-code__line">        available = {</div>
+<div class="c-code__line">            properties.getByIndex(index).getName().lower()</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">for</span> index <span class="c-code__keywordflow">in</span> range(properties.getSize())}</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> [self.PROPERTY_NAMES[name] <span class="c-code__keywordflow">for</span> name <span class="c-code__keywordflow">in</span> self.TARGET_PROPERTIES</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">if</span> name <span class="c-code__keywordflow">not</span> <span class="c-code__keywordflow">in</span> available]</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__keyword">def </span>run(self, data_file, output_file, logger, output, limit=None,</div>
+<div class="c-code__line">            contact_us=CONTACT_US):</div>
+<div class="c-code__line">        <span class="c-code__comment"># contact_us is the link written when the data file lacks a target</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># property, tagged with the example that runs this, or None when</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># that example has given its own.</span></div>
 <div class="c-code__line">        output(f<span class="c-code__stringliteral">&quot;Loading data file: {data_file}&quot;</span>)</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__comment"># Configure the engine with all properties (empty list = all available)</span></div>
@@ -247,10 +289,24 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2pro
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> output_file <span class="c-code__keywordflow">and</span> out_stream:</div>
 <div class="c-code__line">                out_stream.close()</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">        <span class="c-code__comment"># Say which of the properties listed the data file lacks, and where</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># to ask for the Enterprise data file, which has them all.</span></div>
+<div class="c-code__line">        missing = self.missing_properties(metadata)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> missing:</div>
+<div class="c-code__line">            names = <span class="c-code__stringliteral">&quot;, &quot;</span>.join(missing[:-1]) + <span class="c-code__stringliteral">&quot; or &quot;</span> + missing[-1] \</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">if</span> len(missing) &gt; 1 <span class="c-code__keywordflow">else</span> missing[0]</div>
+<div class="c-code__line">            note = (f<span class="c-code__stringliteral">&quot;The data file in use does not have {names}, which &quot;</span></div>
+<div class="c-code__line">                    <span class="c-code__stringliteral">&quot;only the Enterprise data file has.&quot;</span>)</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">if</span> contact_us:</div>
+<div class="c-code__line">                note += f<span class="c-code__stringliteral">&quot; Contact us for a copy at {contact_us}&quot;</span></div>
+<div class="c-code__line">            output(note)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> missing</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">def </span>main(argv):</div>
-<div class="c-code__line">    <span class="c-code__comment"># Default data file path - use TAC data file for enterprise features</span></div>
-<div class="c-code__line">    data_file = argv[0] <span class="c-code__keywordflow">if</span> len(argv) &gt; 0 <span class="c-code__keywordflow">else</span> ExampleUtils.find_file(<span class="c-code__stringliteral">&quot;TAC-HashV41.hash&quot;</span>)</div>
+<div class="c-code__line">    <span class="c-code__comment"># The free Lite data file unless a data file is given. Give an</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># Enterprise data file to see the hardware properties.</span></div>
+<div class="c-code__line">    data_file = argv[0] <span class="c-code__keywordflow">if</span> len(argv) &gt; 0 <span class="c-code__keywordflow">else</span> ExampleUtils.find_file(LITE_DATA_FILE)</div>
 <div class="c-code__line">    <span class="c-code__comment"># Output file - use &quot;-&quot; for stdout</span></div>
 <div class="c-code__line">    output_arg = argv[1] <span class="c-code__keywordflow">if</span> len(argv) &gt; 1 <span class="c-code__keywordflow">else</span> <span class="c-code__stringliteral">&quot;-&quot;</span></div>
 <div class="c-code__line">    output_file = <span class="c-code__keywordtype">None</span> <span class="c-code__keywordflow">if</span> output_arg == <span class="c-code__stringliteral">&quot;-&quot;</span> <span class="c-code__keywordflow">else</span> output_arg</div>
@@ -265,14 +321,20 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2pro
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keywordflow">if</span> data_file <span class="c-code__keywordflow">is</span> <span class="c-code__keywordflow">not</span> <span class="c-code__keywordtype">None</span>:</div>
 <div class="c-code__line">        ProfileMetadataConsole().run(data_file, output_file, logger, output_func, limit)</div>
+<div class="c-code__line">        <span class="c-code__comment"># The links go where the progress messages went, so that JSON</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># written to standard output stays valid.</span></div>
+<div class="c-code__line">        ExampleUtils.print_find_out_more(FIND_OUT_MORE, output_func)</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">else</span>:</div>
-<div class="c-code__line">        <span class="c-code__comment"># Only the Enterprise data file has the properties the example lists,</span></div>
-<div class="c-code__line">        <span class="c-code__comment"># so without one it says so and where to ask for one, and stops.</span></div>
-<div class="c-code__line">        print(<span class="c-code__stringliteral">&quot;Listing the hardware profiles needs the TAC, HardwareVendor &quot;</span></div>
-<div class="c-code__line">              <span class="c-code__stringliteral">&quot;and HardwareName properties, which only the Enterprise data &quot;</span></div>
-<div class="c-code__line">              <span class="c-code__stringliteral">&quot;file has. Give the path to an Enterprise data file as the &quot;</span></div>
-<div class="c-code__line">              <span class="c-code__stringliteral">&quot;first command line argument, or contact us for a copy at &quot;</span></div>
-<div class="c-code__line">              f<span class="c-code__stringliteral">&quot;{CONTACT_US}&quot;</span>)</div>
+<div class="c-code__line">        <span class="c-code__comment"># The free data file could not be found or downloaded, so the</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># example says what to give it and where to ask for the Enterprise</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># data file, and stops.</span></div>
+<div class="c-code__line">        print(f<span class="c-code__stringliteral">&quot;The free {LITE_DATA_FILE} data file was not found and could &quot;</span></div>
+<div class="c-code__line">              <span class="c-code__stringliteral">&quot;not be downloaded. Give the path to a data file as the first &quot;</span></div>
+<div class="c-code__line">              <span class="c-code__stringliteral">&quot;command line argument. Listing the hardware profiles in full &quot;</span></div>
+<div class="c-code__line">              <span class="c-code__stringliteral">&quot;needs the TAC, HardwareVendor and HardwareName properties, &quot;</span></div>
+<div class="c-code__line">              <span class="c-code__stringliteral">&quot;which only the Enterprise data file has. Contact us for a copy &quot;</span></div>
+<div class="c-code__line">              f<span class="c-code__stringliteral">&quot;at {CONTACT_US}&quot;</span>)</div>
+<div class="c-code__line">        ExampleUtils.print_find_out_more(FIND_OUT_MORE)</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keywordflow">if</span> __name__ == <span class="c-code__stringliteral">&quot;__main__&quot;</span>:</div>

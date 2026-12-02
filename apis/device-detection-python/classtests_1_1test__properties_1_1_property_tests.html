@@ -89,6 +89,14 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:ac04e1664f2b3ed24afa27d49b87fa2ad"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Tests whether the all the properties present in the engine when initialised with a resource key are accessible.  <br /></td></tr>
 <tr class="c-table__row memitem:a4ba2851466466df4b7c6f5768e05b33c" id="r_a4ba2851466466df4b7c6f5768e05b33c"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a4ba2851466466df4b7c6f5768e05b33c">test_match_metrics_description</a> (self)</td></tr>
 <tr class="c-table__row memdesc:a4ba2851466466df4b7c6f5768e05b33c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Tests whether the descriptions of all match metric properties are returned correctly.  <br /></td></tr>
+<tr class="c-table__row memitem:ac00cbb7a4ba9a0858c241c697a5f7b0d" id="r_ac00cbb7a4ba9a0858c241c697a5f7b0d"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ac00cbb7a4ba9a0858c241c697a5f7b0d">test_match_metrics_metadata</a> (self)</td></tr>
+<tr class="c-table__row memdesc:ac00cbb7a4ba9a0858c241c697a5f7b0d"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Tests that each match metric property has the metadata the specification gives it, with the "Device Metrics" category, the "Metrics" component and every data file.  <br /></td></tr>
+<tr class="c-table__row memitem:aaf51e599463f90c2d8e9d1b787c9a218" id="r_aaf51e599463f90c2d8e9d1b787c9a218"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#aaf51e599463f90c2d8e9d1b787c9a218">test_components_include_metrics</a> (self)</td></tr>
+<tr class="c-table__row memdesc:aaf51e599463f90c2d8e9d1b787c9a218"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Tests that the components the engine returns are those of the data file followed by "Metrics", the component of the match metric properties, as the specification says it MUST also be added to the list of components returned by the Engine.  <br /></td></tr>
+<tr class="c-table__row memitem:a985aae842cce960801a7c56b1c9d5f41" id="r_a985aae842cce960801a7c56b1c9d5f41"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a985aae842cce960801a7c56b1c9d5f41">test_every_property_component_is_listed</a> (self)</td></tr>
+<tr class="c-table__row memdesc:a985aae842cce960801a7c56b1c9d5f41"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Tests that the component of every property the engine lists, the match metric properties included, is in the list of components the engine returns.  <br /></td></tr>
+<tr class="c-table__row memitem:a2f858017686a9c747f5dfb4e24a78b48" id="r_a2f858017686a9c747f5dfb4e24a78b48"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a2f858017686a9c747f5dfb4e24a78b48">test_match_metrics_follow_the_data_file_properties</a> (self)</td></tr>
+<tr class="c-table__row memdesc:a2f858017686a9c747f5dfb4e24a78b48"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Tests that the match metric properties are listed after the properties from the data file, in the order of the specification's table.  <br /></td></tr>
 <tr class="c-table__row memitem:ae553fd7b42acf59b09e541edf55ef054" id="r_ae553fd7b42acf59b09e541edf55ef054"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ae553fd7b42acf59b09e541edf55ef054">test_value_types</a> (self)</td></tr>
 <tr class="c-table__row memdesc:ae553fd7b42acf59b09e541edf55ef054"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Tests value types of the properties present present in the engine.  <br /></td></tr>
 </table><table class="c-table c-table--directory">
@@ -188,6 +196,52 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="aaf51e599463f90c2d8e9d1b787c9a218" name="aaf51e599463f90c2d8e9d1b787c9a218"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aaf51e599463f90c2d8e9d1b787c9a218">&#9670;&#160;</a></span>test_components_include_metrics()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_properties.PropertyTests.test_components_include_metrics </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Tests that the components the engine returns are those of the data file followed by "Metrics", the component of the match metric properties, as the specification says it MUST also be added to the list of components returned by the Engine. </p>
+
+</div>
+</div>
+<a id="a985aae842cce960801a7c56b1c9d5f41" name="a985aae842cce960801a7c56b1c9d5f41"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a985aae842cce960801a7c56b1c9d5f41">&#9670;&#160;</a></span>test_every_property_component_is_listed()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_properties.PropertyTests.test_every_property_component_is_listed </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Tests that the component of every property the engine lists, the match metric properties included, is in the list of components the engine returns. </p>
+
+</div>
+</div>
 <a id="a4ba2851466466df4b7c6f5768e05b33c" name="a4ba2851466466df4b7c6f5768e05b33c"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a4ba2851466466df4b7c6f5768e05b33c">&#9670;&#160;</a></span>test_match_metrics_description()</h2>
 
@@ -208,6 +262,52 @@ Public Attributes</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Tests whether the descriptions of all match metric properties are returned correctly. </p>
+
+</div>
+</div>
+<a id="a2f858017686a9c747f5dfb4e24a78b48" name="a2f858017686a9c747f5dfb4e24a78b48"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a2f858017686a9c747f5dfb4e24a78b48">&#9670;&#160;</a></span>test_match_metrics_follow_the_data_file_properties()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_properties.PropertyTests.test_match_metrics_follow_the_data_file_properties </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Tests that the match metric properties are listed after the properties from the data file, in the order of the specification's table. </p>
+
+</div>
+</div>
+<a id="ac00cbb7a4ba9a0858c241c697a5f7b0d" name="ac00cbb7a4ba9a0858c241c697a5f7b0d"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ac00cbb7a4ba9a0858c241c697a5f7b0d">&#9670;&#160;</a></span>test_match_metrics_metadata()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">tests.test_properties.PropertyTests.test_match_metrics_metadata </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Tests that each match metric property has the metadata the specification gives it, with the "Device Metrics" category, the "Metrics" component and every data file. </p>
 
 </div>
 </div>

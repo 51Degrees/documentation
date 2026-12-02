@@ -71,6 +71,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2csv
 <p>Multi-value properties (TAC, HardwareName, etc.) are pipe-delimited in the CSV and are split into JSON arrays in the output.</p>
 <p>Required PyPi Dependencies:</p><ul>
 <li><a class="el" href="namespacefiftyone__devicedetection__examples.html">fiftyone_devicedetection_examples</a> (for ExampleUtils)</li>
+<li><a class="el" href="namespacefiftyone__devicedetection__onpremise.html">fiftyone_devicedetection_onpremise</a>, for the list made from the Lite data file when the export is missing</li>
 </ul>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment"># *********************************************************************</span></div>
 <div class="c-code__line"><span class="c-code__comment"># This Original Work is copyright of 51 Degrees Mobile Experts Limited.</span></div>
@@ -101,6 +102,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2csv
 <div class="c-code__line"><span class="c-code__keyword">import</span> sys</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__devicedetection__examples_1_1example__utils.html">fiftyone_devicedetection_examples.example_utils</a> <span class="c-code__keyword">import</span> ExampleUtils</div>
+<div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__devicedetection__examples_1_1onpremise_1_1profile__metadata__console.html">fiftyone_devicedetection_examples.onpremise.profile_metadata_console</a> <span class="c-code__keyword">import</span> (</div>
+<div class="c-code__line">    LITE_DATA_FILE, ProfileMetadataConsole)</div>
+<div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespaceRef" href="../pipeline-python/namespacefiftyone__pipeline__core_1_1logger.html">fiftyone_pipeline_core.logger</a> <span class="c-code__keyword">import</span> Logger</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment"># CSV file name to search for</span></div>
 <div class="c-code__line">CSV_FILE_NAME = <span class="c-code__stringliteral">&quot;51Degrees-Tac-HardwarePlatform.csv&quot;</span></div>
@@ -115,6 +119,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2csv
 <div class="c-code__line"><span class="c-code__comment"># Where to ask for a copy of the hardware profile export, tagged with this</span></div>
 <div class="c-code__line"><span class="c-code__comment"># example.</span></div>
 <div class="c-code__line">CONTACT_US = <span class="c-code__stringliteral">&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-onpremise-csv_profile_metadata.py&amp;utm_term=enterprise-data-file&quot;</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># Where to go next, printed when the example ends.</span></div>
+<div class="c-code__line">FIND_OUT_MORE = [</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Device detection&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://51degrees.com/device-detection?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-onpremise-csv_profile_metadata.py&amp;utm_term=find-out-more-device-detection&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Enterprise data file&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-onpremise-csv_profile_metadata.py&amp;utm_term=find-out-more-enterprise-data-file&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Device detection for Python&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://github.com/51Degrees/51degrees-python/tree/main/device-detection&quot;</span>),</div>
+<div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Device detection engine&quot;</span>,</div>
+<div class="c-code__line">     <span class="c-code__stringliteral">&quot;https://github.com/51Degrees/51degrees-cxx&quot;</span>),</div>
+<div class="c-code__line">]</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">def </span>flush_print(*args, **kwargs):</div>
@@ -178,18 +194,40 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2csv
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keywordflow">if</span> csv_file <span class="c-code__keywordflow">is</span> <span class="c-code__keywordflow">not</span> <span class="c-code__keywordtype">None</span>:</div>
 <div class="c-code__line">        run(csv_file, output_file, output_func, limit)</div>
+<div class="c-code__line">        <span class="c-code__comment"># The links go where the progress messages went, so that JSON</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># written to standard output stays valid.</span></div>
+<div class="c-code__line">        ExampleUtils.print_find_out_more(FIND_OUT_MORE, output_func)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__comment"># The export is not one of the free data files. The same list, with the</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># same names, is made from the profiles of the free Lite data file</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># instead, which has none of the hardware properties.</span></div>
+<div class="c-code__line">    data_file = ExampleUtils.find_file(LITE_DATA_FILE)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> data_file <span class="c-code__keywordflow">is</span> <span class="c-code__keywordflow">not</span> <span class="c-code__keywordtype">None</span>:</div>
+<div class="c-code__line">        output_func(f<span class="c-code__stringliteral">&quot;The {CSV_FILE_NAME} export is not one of the free data &quot;</span></div>
+<div class="c-code__line">                    <span class="c-code__stringliteral">&quot;files, so this lists the hardware profiles of the free &quot;</span></div>
+<div class="c-code__line">                    f<span class="c-code__stringliteral">&quot;{LITE_DATA_FILE} data file instead. Give the export&#39;s &quot;</span></div>
+<div class="c-code__line">                    <span class="c-code__stringliteral">&quot;path as the first command line argument, or contact us &quot;</span></div>
+<div class="c-code__line">                    f<span class="c-code__stringliteral">&quot;for a copy at {CONTACT_US}&quot;</span>)</div>
+<div class="c-code__line">        <span class="c-code__comment"># The message above gives the contact link, tagged with this</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># example, so the list adds no link of its own.</span></div>
+<div class="c-code__line">        ProfileMetadataConsole().run(</div>
+<div class="c-code__line">            data_file, output_file, Logger(min_level=<span class="c-code__stringliteral">&quot;info&quot;</span>), output_func,</div>
+<div class="c-code__line">            limit, contact_us=<span class="c-code__keywordtype">None</span>)</div>
+<div class="c-code__line">        ExampleUtils.print_find_out_more(FIND_OUT_MORE, output_func)</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">else</span>:</div>
-<div class="c-code__line">        <span class="c-code__comment"># The export is not one of the free data files, so the example says</span></div>
-<div class="c-code__line">        <span class="c-code__comment"># what it needs and where to ask for it, and stops.</span></div>
 <div class="c-code__line">        print(f<span class="c-code__stringliteral">&quot;Listing the hardware profiles needs the {CSV_FILE_NAME} &quot;</span></div>
 <div class="c-code__line">              <span class="c-code__stringliteral">&quot;export, which is not one of the free data files. Give its &quot;</span></div>
 <div class="c-code__line">              <span class="c-code__stringliteral">&quot;path as the first command line argument, or contact us for a &quot;</span></div>
 <div class="c-code__line">              f<span class="c-code__stringliteral">&quot;copy at {CONTACT_US}&quot;</span>)</div>
+<div class="c-code__line">        ExampleUtils.print_find_out_more(FIND_OUT_MORE)</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keywordflow">if</span> __name__ == <span class="c-code__stringliteral">&quot;__main__&quot;</span>:</div>
 <div class="c-code__line">    main(sys.argv[1:])</div>
 <div class="ttc" id="anamespacefiftyone__devicedetection__examples_1_1example__utils_html"><div class="ttname"><a href="namespacefiftyone__devicedetection__examples_1_1example__utils.html">fiftyone_devicedetection_examples.example_utils</a></div><div class="ttdef"><b>Definition</b> example_utils.py:1</div></div>
+<div class="ttc" id="anamespacefiftyone__devicedetection__examples_1_1onpremise_1_1profile__metadata__console_html"><div class="ttname"><a href="namespacefiftyone__devicedetection__examples_1_1onpremise_1_1profile__metadata__console.html">fiftyone_devicedetection_examples.onpremise.profile_metadata_console</a></div><div class="ttdef"><b>Definition</b> profile_metadata_console.py:1</div></div>
+<div class="ttc" id="anamespacefiftyone__pipeline__core_1_1logger_html"><div class="ttname"><a href="../pipeline-python/namespacefiftyone__pipeline__core_1_1logger.html">fiftyone_pipeline_core::logger</a></div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->
