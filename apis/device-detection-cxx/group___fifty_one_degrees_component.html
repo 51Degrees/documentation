@@ -206,7 +206,7 @@ Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Where the component's key value pairs relate to headers creates an array of pointers to the relevant headers in the same order as the key value pairs. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>Keys whose names differ only in case point to the same header, as <a class="el" href="group___fifty_one_degrees_headers.html#gad19dbbaf329d224aaadcba93b558b1d8" title="Gets a pointer to the header in the headers structure with a unique id matching the one provided.">fiftyoneDegreesHeadersGetHeaderFromUniqueId</a> finds it from either key. A key that is not the unique id of any header means the data cannot be used, so the exception is set to <a class="el" href="group___fifty_one_degrees_status.html#gga887881c8b6ec9f0c8510913831ebd19ea0fa041cc59ce178a3659feda1f2a8a9a" title="Data structure not readable.">FIFTYONE_DEGREES_STATUS_CORRUPT_DATA</a> and NULL is returned, so that no entry in the array is ever NULL. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">component</td><td>to get the headers for </td></tr>
     <tr><td class="paramname">headers</td><td>array to find the corresponding header in </td></tr>
@@ -214,6 +214,7 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the array of headers, or NULL if a key names no header or the memory could not be allocated </dd></dl>
 
 </div>
 </div>

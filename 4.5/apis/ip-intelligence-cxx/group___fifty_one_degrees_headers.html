@@ -101,9 +101,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group___fifty_
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// Free the headers structure</span></div>
 <div class="c-code__line"><a class="code hl_function" href="#ga543fc7c6ee493f25a4e98e4e4c433520">fiftyoneDegreesHeadersFree</a>(headers);</div>
-<div class="ttc" id="agroup___fifty_one_degrees_headers_html_ga543fc7c6ee493f25a4e98e4e4c433520"><div class="ttname"><a href="#ga543fc7c6ee493f25a4e98e4e4c433520">fiftyoneDegreesHeadersFree</a></div><div class="ttdeci">void fiftyoneDegreesHeadersFree(fiftyoneDegreesHeaders *headers)</div><div class="ttdoc">Frees the memory allocated by the fiftyoneDegreesHeadersCreate method.</div><div class="ttdef"><b>Definition</b> headers.c:645</div></div>
-<div class="ttc" id="agroup___fifty_one_degrees_headers_html_ga8742ecca65bb05ccfb68ae6e23afa6b0"><div class="ttname"><a href="#ga8742ecca65bb05ccfb68ae6e23afa6b0">fiftyoneDegreesHeaders</a></div><div class="ttdeci">fiftyoneDegreesHeaderArray fiftyoneDegreesHeaders</div><div class="ttdoc">Array of headers used to easily access and track the size of the array.</div><div class="ttdef"><b>Definition</b> headers.h:171</div></div>
-<div class="ttc" id="agroup___fifty_one_degrees_headers_html_ga8c00a3b6787776fa32b4ef770ad258c9"><div class="ttname"><a href="#ga8c00a3b6787776fa32b4ef770ad258c9">fiftyoneDegreesHeadersGetMethod</a></div><div class="ttdeci">long(* fiftyoneDegreesHeadersGetMethod)(void *state, uint32_t index, fiftyoneDegreesCollectionItem *nameItem)</div><div class="ttdoc">Gets the unique id and name of the header at the requested index.</div><div class="ttdef"><b>Definition</b> headers.h:182</div></div>
+<div class="ttc" id="agroup___fifty_one_degrees_headers_html_ga543fc7c6ee493f25a4e98e4e4c433520"><div class="ttname"><a href="#ga543fc7c6ee493f25a4e98e4e4c433520">fiftyoneDegreesHeadersFree</a></div><div class="ttdeci">void fiftyoneDegreesHeadersFree(fiftyoneDegreesHeaders *headers)</div><div class="ttdoc">Frees the memory allocated by the fiftyoneDegreesHeadersCreate method.</div><div class="ttdef"><b>Definition</b> headers.c:716</div></div>
+<div class="ttc" id="agroup___fifty_one_degrees_headers_html_ga8742ecca65bb05ccfb68ae6e23afa6b0"><div class="ttname"><a href="#ga8742ecca65bb05ccfb68ae6e23afa6b0">fiftyoneDegreesHeaders</a></div><div class="ttdeci">fiftyoneDegreesHeaderArray fiftyoneDegreesHeaders</div><div class="ttdoc">Array of headers used to easily access and track the size of the array.</div><div class="ttdef"><b>Definition</b> headers.h:176</div></div>
+<div class="ttc" id="agroup___fifty_one_degrees_headers_html_ga8c00a3b6787776fa32b4ef770ad258c9"><div class="ttname"><a href="#ga8c00a3b6787776fa32b4ef770ad258c9">fiftyoneDegreesHeadersGetMethod</a></div><div class="ttdeci">long(* fiftyoneDegreesHeadersGetMethod)(void *state, uint32_t index, fiftyoneDegreesCollectionItem *nameItem)</div><div class="ttdoc">Gets the unique id and name of the header at the requested index.</div><div class="ttdef"><b>Definition</b> headers.h:187</div></div>
 </div><!-- fragment --> </div><h2 class="g-docs__section-heading">
 Collaboration diagram for Headers:</h2>
 <div class="dyncontent">
@@ -149,6 +149,8 @@ Functions</h2></td></tr>
 <tr class="c-table__row memdesc:gaea092397f599134c43b9283e34df2bb0"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Provides the integer index of the HTTP header name, or -1 if there is no matching header.  <br /></td></tr>
 <tr class="c-table__row memitem:gad19dbbaf329d224aaadcba93b558b1d8" id="r_gad19dbbaf329d224aaadcba93b558b1d8"><td class="c-table__cell">fiftyoneDegreesHeader&#160;*&#160;</td><td class="c-table__cell"><a class="el" href="#gad19dbbaf329d224aaadcba93b558b1d8">fiftyoneDegreesHeadersGetHeaderFromUniqueId</a> (<a class="el" href="#ga8742ecca65bb05ccfb68ae6e23afa6b0">fiftyoneDegreesHeaders</a> *headers, <a class="el" href="#gad04ce6ea2ee64e34192c9071655e15b2">fiftyoneDegreesHeaderID</a> uniqueId)</td></tr>
 <tr class="c-table__row memdesc:gad19dbbaf329d224aaadcba93b558b1d8"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Gets a pointer to the header in the headers structure with a unique id matching the one provided.  <br /></td></tr>
+<tr class="c-table__row memitem:ga8af8a8b274fb02ed6129800f7a0735ce" id="r_ga8af8a8b274fb02ed6129800f7a0735ce"><td class="c-table__cell">bool&#160;</td><td class="c-table__cell"><a class="el" href="#ga8af8a8b274fb02ed6129800f7a0735ce">fiftyoneDegreesHeaderHasUniqueId</a> (fiftyoneDegreesHeader *header, <a class="el" href="#gad04ce6ea2ee64e34192c9071655e15b2">fiftyoneDegreesHeaderID</a> uniqueId)</td></tr>
+<tr class="c-table__row memdesc:ga8af8a8b274fb02ed6129800f7a0735ce"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Determines if the unique id is one of the header's, either its headerId or one of its otherHeaderIds.  <br /></td></tr>
 <tr class="c-table__row memitem:ga543fc7c6ee493f25a4e98e4e4c433520" id="r_ga543fc7c6ee493f25a4e98e4e4c433520"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="#ga543fc7c6ee493f25a4e98e4e4c433520">fiftyoneDegreesHeadersFree</a> (<a class="el" href="#ga8742ecca65bb05ccfb68ae6e23afa6b0">fiftyoneDegreesHeaders</a> *headers)</td></tr>
 <tr class="c-table__row memdesc:ga543fc7c6ee493f25a4e98e4e4c433520"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Frees the memory allocated by the <a class="el" href="#gab579fef40198592c010574c6bf920394" title="Creates a new headers instance configured with the unique HTTP names needed from evidence.">fiftyoneDegreesHeadersCreate</a> method.  <br /></td></tr>
 <tr class="c-table__row memitem:gaf3ac08b0ee7b1331c8fef95fca4fe076" id="r_gaf3ac08b0ee7b1331c8fef95fca4fe076"><td class="c-table__cell">bool&#160;</td><td class="c-table__cell"><a class="el" href="#gaf3ac08b0ee7b1331c8fef95fca4fe076">fiftyoneDegreesHeadersIsHttp</a> (void *state, const char *field, size_t length)</td></tr>
@@ -267,6 +269,41 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ga8af8a8b274fb02ed6129800f7a0735ce" name="ga8af8a8b274fb02ed6129800f7a0735ce"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ga8af8a8b274fb02ed6129800f7a0735ce">&#9670;&#160;</a></span>fiftyoneDegreesHeaderHasUniqueId()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">bool fiftyoneDegreesHeaderHasUniqueId </td>
+          <td>(</td>
+          <td class="c-table__cell">fiftyoneDegreesHeader *</td>          <td class="c-table__cell"><span class="paramname"><em>header</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"><a class="el" href="#gad04ce6ea2ee64e34192c9071655e15b2">fiftyoneDegreesHeaderID</a></td>          <td class="c-table__cell"><span class="paramname"><em>uniqueId</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Determines if the unique id is one of the header's, either its headerId or one of its otherHeaderIds. </p>
+<p>Only a header from the data set has unique ids. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">header</td><td>to check </td></tr>
+    <tr><td class="paramname">uniqueId</td><td>id of a string in the data set </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">true if the string holds the name of the header, otherwise false </dd></dl>
+
+</div>
+</div>
 <a id="gab579fef40198592c010574c6bf920394" name="gab579fef40198592c010574c6bf920394"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#gab579fef40198592c010574c6bf920394">&#9670;&#160;</a></span>fiftyoneDegreesHeadersCreate()</h2>
 
@@ -368,7 +405,7 @@ Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Gets a pointer to the header in the headers structure with a unique id matching the one provided. </p>
-<p>If the headers structure does not contain a header with the unique id, NULL will be returned. This method assumes that the headers in the structure are unique, if they are not, then the first matching header will be returned. </p><dl class="params"><dt>Parameters</dt><dd>
+<p><a class="el" href="group___fifty_one_degrees_synonyms.html#gaead00debc1ea5066dfb07617645860c1" title="Synonym for fiftyoneDegreesHeader type.">Header</a> names are case-insensitive, so a data set that holds the same name more than once, for example <code>X-Device-User-Agent</code> and <code>x-Device-User-Agent</code>, has one header with a unique id for each, and every one of those ids returns that header. If the headers structure does not contain a header with the unique id, NULL will be returned. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">headers</td><td>pointer to the headers structure to search </td></tr>
     <tr><td class="paramname">uniqueId</td><td>id to search for </td></tr>

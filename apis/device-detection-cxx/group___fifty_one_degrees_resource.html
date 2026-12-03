@@ -316,7 +316,7 @@ Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Frees any data associated with the manager and releases the manager. </p>
-<p>The resource, and the memory of a handle still in use, are freed when the last use is released. It must not run at the same time as <a class="el" href="#gaaa6a8fc5162663f3fb795998d593a70e" title="Increments the usage counter for the resource and returns a handle that can be used to reference it.">fiftyoneDegreesResourceHandleIncUse</a> or <a class="el" href="#ga46f0b82b957ae929d64f6dc2593ab6eb" title="Replaces the resource with the new resource.">fiftyoneDegreesResourceReplace</a> for the same manager, and neither may be called after it.</p>
+<p>The resource, and the memory of a handle still in use, are freed when the last use is released. It allocates no memory, and leaves the manager with no active handle. It must not run at the same time as <a class="el" href="#gaaa6a8fc5162663f3fb795998d593a70e" title="Increments the usage counter for the resource and returns a handle that can be used to reference it.">fiftyoneDegreesResourceHandleIncUse</a> or <a class="el" href="#ga46f0b82b957ae929d64f6dc2593ab6eb" title="Replaces the resource with the new resource.">fiftyoneDegreesResourceReplace</a> for the same manager, and neither may be called after it.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">manager</td><td>the resource manager to be freed </td></tr>
@@ -360,7 +360,7 @@ Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Initialise a preallocated resource manager structure with a resource for it to manage access to. </p>
-<p>The resourceHandle parameter must point to the handle within the resource under management so that the handle can be assigned to the resource before the resource is placed under management.</p>
+<p>The resourceHandle parameter must point to the handle within the resource under management so that the handle can be assigned to the resource before the resource is placed under management. If there is not enough memory for the handle, the handle is set to NULL, the manager has no active handle, and the resource stays with the caller.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">manager</td><td>the resource manager to initialise with the resource </td></tr>
@@ -402,7 +402,7 @@ Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Replaces the resource with the new resource. </p>
-<p>If the existing resource is not being used it will be freed. Otherwise it is left to the decrement function to free the resource when the usage count is zero. The memory of the replaced handle itself, a few tens of bytes, is kept until the manager is freed, because a thread can still be reading it. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>If the existing resource is not being used it will be freed. Otherwise it is left to the decrement function to free the resource when the usage count is zero. The memory of the replaced handle itself, a few tens of bytes, is kept until the manager is freed, because a thread can still be reading it. If there is not enough memory for the new handle, it is set to NULL and the manager is unchanged. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">manager</td><td>the resource manager to initialise with the resource </td></tr>
     <tr><td class="paramname">newResource</td><td>pointer to the resource which the manager should manage access to </td></tr>

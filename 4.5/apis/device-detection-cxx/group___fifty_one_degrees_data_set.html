@@ -540,7 +540,7 @@ Functions</h2></td></tr>
     <tr><td class="paramname">fileName</td><td>path to the new data file </td></tr>
     <tr><td class="paramname">dataSetSize</td><td>size of the data set structure to allocate for the new data set </td></tr>
     <tr><td class="paramname">initDataSet</td><td>init method used to initialise the new data set from the file provided </td></tr>
-    <tr><td class="paramname">freeDataSet</td><td>the engine's free method, called on the replacement data set if initialisation fails so a failed reload does not leak. Must be safe on a partially initialised data set, which every engine's free method is because its init method resets the pointers first </td></tr>
+    <tr><td class="paramname">freeDataSet</td><td>the engine's free method, called on the replacement data set if initialisation fails, or if there is not enough memory to make it the active data set, so a failed reload does not leak. Must be safe on a partially initialised data set, which every engine's free method is because its init method resets the pointers first </td></tr>
     <tr><td class="paramname">exception</td><td>pointer to an exception data structure to be used if an exception occurs. See <a class="el" href="exceptions_8h_source.html">exceptions.h</a>. </td></tr>
   </table>
   </dd>
@@ -606,7 +606,7 @@ Functions</h2></td></tr>
     <tr><td class="paramname">length</td><td>of the data in memory </td></tr>
     <tr><td class="paramname">dataSetSize</td><td>size of the data set structure to allocate for the new data set </td></tr>
     <tr><td class="paramname">initDataSet</td><td>init method used to initialise the new data set from the memory pointer provided </td></tr>
-    <tr><td class="paramname">freeDataSet</td><td>the engine's free method, called on the replacement data set if initialisation fails so a failed reload does not leak. Must be safe on a partially initialised data set, which every engine's free method is because its init method resets the pointers first </td></tr>
+    <tr><td class="paramname">freeDataSet</td><td>the engine's free method, called on the replacement data set if initialisation fails, or if there is not enough memory to make it the active data set, so a failed reload does not leak. Must be safe on a partially initialised data set, which every engine's free method is because its init method resets the pointers first </td></tr>
     <tr><td class="paramname">exception</td><td>pointer to an exception data structure to be used if an exception occurs. See <a class="el" href="exceptions_8h_source.html">exceptions.h</a>. </td></tr>
   </table>
   </dd>
