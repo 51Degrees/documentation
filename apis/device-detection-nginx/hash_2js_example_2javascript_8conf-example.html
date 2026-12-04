@@ -1,15 +1,15 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/device-detection-nginx/hash_2js_example_2javascript_8conf-example.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/device-detection-nginx/hash_2js_example_2javascript_8conf-example.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="hash/jsExample/javascript.conf - A device detection module for Nginx - 51Degrees documentation."/>
-<title>51Degrees Device Detection Nginx: hash/jsExample/javascript.conf</title>
+<meta name="description" content="hash/jsExample/javascript.conf - Device detection and IP intelligence for Nginx - 51Degrees documentation."/>
+<title>hash/jsExample/javascript.conf | 51Degrees Nginx</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -28,12 +28,12 @@
 <div id="titlearea" class="g-header g-header--docs">
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
-  <span class="c-tagline">51Degrees Device Detection Nginx
-   &#160;<span id="projectnumber">4.5</span>
+  <span class="c-tagline">51Degrees Nginx
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
-   <div id="projectbrief">A device detection module for Nginx</div>
+   <div id="projectbrief">Device detection and IP intelligence for Nginx</div>
   </div>
   <div id="main-nav"></div>
   <section class="g-search" hidden="hidden">
@@ -83,7 +83,7 @@ The Enterprise data file has every property.
 <a href="https://51degrees.com/contact-us">Contact us</a> about a copy.
 </p>
   </p>
-<p>Properties required for this example are not included in the free Lite file, so a data file that includes ScreenPixelsWidth and ScreenPixelsWidthJavascript need to be obtained from <a href="https://configure.51degrees.com/?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-nginx&amp;utm_content=examples-hash-jsexample-javascript.conf&amp;utm_term=top">configurator</a>.</p>
+<p>The example needs ScreenPixelsWidthJavascript, which only the Enterprise data file has. The free Lite data file has ScreenPixelsWidth, so <code>/overrides</code> gives the width the file holds for the User-Agent, but <code>/51D.js</code> returns a comment saying the Javascript is not available, so the page cannot send the browser's own width. Then <code>/overrides</code> also gives an x-enterprise header, which the page shows, linking to <a href="https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-nginx&amp;utm_content=examples-hash-jsexample-javascript.conf&amp;utm_term=enterprise-data-file">contact us</a> for a copy of the Enterprise data file. With the Enterprise data file there is no x-enterprise header.</p>
 <p>Before using the example, update the followings:</p><ul>
 <li>Remove this 'how to' guide block.</li>
 <li>Update the file path specifed in <code>51D_file_path</code> with the actual file path.</li>
@@ -95,7 +95,7 @@ The Enterprise data file has every property.
 </div><!-- fragment --><p> Then use the obtained screen pixels width to send back to the <code>/overrides</code> endpoint. The full details can be seen in the <code>index.html</code>.</p>
 <p>The Javascript can be seen by running the below command. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">$ curl localhost:8080/51D.js -A <span class="c-code__stringliteral">&quot;Mozilla/5.0 (iPhone; CPU iPhone OS 7_1 like Mac OS X) AppleWebKit/537.51.2 (KHTML, like Gecko) Version/7.0 Mobile/11D167 Safari/9537.53&quot;</span></div>
 </div><!-- fragment --><p>Expected display after open the <code>index.html</code> in the browser is: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">Screen Pixels Width: 1920</div>
-</div><!-- fragment --><p> The number should be the screen pixels width of your machine.</p>
+</div><!-- fragment --><p> The number should be the screen pixels width of your machine. On the free Lite data file the page shows the width the file holds for the browser's User-Agent, and the note with the link to ask for the Enterprise data file.</p>
 <p><code>NOTE</code>: All the lines above, this line and the end of comment block line after this line should be removed before using this example.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
 <div class="c-code__line"> </div>
@@ -111,23 +111,37 @@ The Enterprise data file has every property.
 <div class="c-code__line"><span class="c-code__preprocessor">    ## Set the data file for the 51Degrees module to use ##</span></div>
 <div class="c-code__line">    51D_file_path ./cxx/data/device-detection/51Degrees-LiteV4.1.hash;</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__preprocessor">    ## ScreenPixelsWidthJavascript is only in the Enterprise data file, ##</span></div>
+<div class="c-code__line"><span class="c-code__preprocessor">    ## and reads NoMatch on a free one. Then x-enterprise says where to ##</span></div>
+<div class="c-code__line"><span class="c-code__preprocessor">    ## ask for a copy. ##</span></div>
+<div class="c-code__line">    map $http_x_javascript $enterprise_note {</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&quot;NoMatch&quot;</span> <span class="c-code__stringliteral">&quot;ScreenPixelsWidthJavascript needs the Enterprise data file. Contact us for a copy at https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-nginx&amp;utm_content=examples-hash-jsexample-javascript.conf&amp;utm_term=enterprise-data-file&quot;</span>;</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">default</span> <span class="c-code__stringliteral">&quot;&quot;</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">    server {</div>
 <div class="c-code__line">        listen 8888;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        location /overrides {</div>
 <div class="c-code__line"><span class="c-code__preprocessor">            ## Get screen pixels width. Use matched all so override evidence can be processed ##</span></div>
 <div class="c-code__line">            51D_match_all x-screenpixelswidth ScreenPixelsWidth;</div>
+<div class="c-code__line"><span class="c-code__preprocessor">            ## Get the javascript property, for the note on a free data file ##</span></div>
+<div class="c-code__line">            51D_match_all x-javascript ScreenPixelsWidthJavascript;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__preprocessor">            ## Add to response headers for easy viewing. ##</span></div>
 <div class="c-code__line">            add_header Access-Control-Allow-Origin *;</div>
-<div class="c-code__line">            add_header Access-Control-Allow-Heaaders *;</div>
+<div class="c-code__line">            add_header Access-Control-Allow-Headers *;</div>
 <div class="c-code__line">            add_header Access-Control-Expose-Headers *;</div>
 <div class="c-code__line">            add_header x-screenpixelswidth $http_x_screenpixelswidth;</div>
+<div class="c-code__line">            add_header x-enterprise $enterprise_note;</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        location /51D.js {</div>
 <div class="c-code__line"><span class="c-code__preprocessor">            ## Get the javascript from ScreenPixelsWidthJavascript property ##</span></div>
 <div class="c-code__line">            51D_get_javascript_single ScreenPixelsWidthJavascript;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__preprocessor">            ## Serve the value as JavaScript rather than the 404 page&#39;s type ##</span></div>
+<div class="c-code__line">            default_type application/javascript;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__preprocessor">            ## Since the URL location does not actually exist, an error will be logged, ##</span></div>
 <div class="c-code__line"><span class="c-code__preprocessor">            ## disable file not found error logging ##</span></div>

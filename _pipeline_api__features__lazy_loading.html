@@ -1,15 +1,15 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/_pipeline_api__features__lazy_loading.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/_pipeline_api__features__lazy_loading.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="Lazy loading - 51Degrees API Documentation documentation."/>
-<title>51Degrees API Documentation: Lazy loading</title>
+<meta name="description" content="Lazy loading - 51Degrees documentation."/>
+<title>Lazy loading | 51Degrees</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees API Documentation
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -69,16 +69,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <h1 class="g-docs__page-title">Lazy loading </h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
-<div class="textblock"><h2 class="doxsection" id="introduction-75">Introduction<a class="headerlink" href="#introduction-75" aria-label="Permalink to this section">🔗</a></h2>
+<div class="textblock"><h2 class="doxsection" id="introduction-76">Introduction<a class="headerlink" href="#introduction-76" aria-label="Permalink to this section">🔗</a></h2>
 <p>With lazy loading, code can continue before a result is available. Loading may start when the result is requested or run in the background. Background loading can reduce the wait when the result is needed.</p>
 <p>In the context of a <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a>, lazy loading refers to the way values are populated in an <a class="el" href="_pipeline_api__concepts__data__aspect_data.html" title="Aspect data">aspect data</a>. Usually the default is to not lazily load them, so an <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a>'s processing does not finish until all values have been populated. When lazy loading is configured in an <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a>, values begin to load in another thread, and other processing can continue.</p>
 <p>See the <a href="https://github.com/51Degrees/specifications/blob/main/pipeline-specification/advanced-features/lazy-loading.md#">Specification</a> for more technical details.</p>
 <h2 class="doxsection" id="caveats">Caveats<a class="headerlink" href="#caveats" aria-label="Permalink to this section">🔗</a></h2>
 <p>Getting an <a class="el" href="_pipeline_api__concepts__meta_data__aspect_properties.html" title="Aspect properties">aspect property</a>'s value from an <a class="el" href="_pipeline_api__concepts__data__aspect_data.html" title="Aspect data">aspect data</a> which has been lazily loaded has the added complexity of the value not yet being known. Consequently, an exception that would otherwise have occurred during the <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a>'s processing stage has now been deferred until the point at which a value is fetched. When lazy loading is enabled, this extra possibility of an error should be taken into consideration.</p>
-<h2 class="doxsection" id="configuration-4">Configuration<a class="headerlink" href="#configuration-4" aria-label="Permalink to this section">🔗</a></h2>
+<h2 class="doxsection" id="configuration-5">Configuration<a class="headerlink" href="#configuration-5" aria-label="Permalink to this section">🔗</a></h2>
 <p>Lazy loading has two main configuration options.</p>
 <h2 class="doxsection" id="property-timeout">Property timeout<a class="headerlink" href="#property-timeout" aria-label="Permalink to this section">🔗</a></h2>
-<p>As it is not known at the point of fetching an <a class="el" href="_pipeline_api__concepts__meta_data__aspect_properties.html" title="Aspect properties">aspect property</a>'s value whether or not it has been populated, a timeout option is available. This is the time to wait for the value before throwing an exception.</p>
+<p>As it is not known at the point of fetching an <a class="el" href="_pipeline_api__concepts__meta_data__aspect_properties.html" title="Aspect properties">aspect property</a>'s value whether or not it has been populated, a timeout option is available. This is the time to wait for the value before throwing an exception. Where the timeout is given as a number, it is in milliseconds.</p>
 <h2 class="doxsection" id="cancellation">Cancellation<a class="headerlink" href="#cancellation" aria-label="Permalink to this section">🔗</a></h2>
 <p>In languages where it is possible, a 'cancellation token' can be provided. This is a means of canceling all processing which is still being carried out internally to the <a class="el" href="_pipeline_api__concepts__data__aspect_data.html" title="Aspect data">aspect data</a>.</p>
 <h2 class="doxsection" id="implementation-1">Implementation<a class="headerlink" href="#implementation-1" aria-label="Permalink to this section">🔗</a></h2>

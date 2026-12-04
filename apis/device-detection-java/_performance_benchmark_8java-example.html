@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/device-detection-java/_performance_benchmark_8java-example.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/device-detection-java/_performance_benchmark_8java-example.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="PerformanceBenchmark.java - Device detection services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>51Degrees Device Detection Java: PerformanceBenchmark.java</title>
+<title>PerformanceBenchmark.java | 51Degrees Device Detection Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Device Detection Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -111,6 +111,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_performance_b
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">package </span>fiftyone.devicedetection.examples.console;</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.devicedetection.examples.shared.FindOutMore;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.common.testhelpers.LogbackHelper;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.devicedetection.DeviceDetectionOnPremisePipelineBuilder;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.devicedetection.DeviceDetectionPipelineBuilder;</div>
@@ -135,10 +136,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_performance_b
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> <span class="c-code__keyword">static</span> fiftyone.devicedetection.examples.shared.DataFileHelper.getDataFileLocation;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> <span class="c-code__keyword">static</span> fiftyone.devicedetection.examples.shared.DataFileHelper.getEvidenceFile;</div>
-<div class="c-code__line"><span class="c-code__keyword">import</span> <span class="c-code__keyword">static</span> fiftyone.devicedetection.shared.testhelpers.FileUtils.LITE_HASH_DATA_FILE_PATH;</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> <span class="c-code__keyword">static</span> fiftyone.devicedetection.examples.shared.DataFileHelper.LITE_HASH_DATA_FILE_PATH;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> <span class="c-code__keyword">static</span> fiftyone.pipeline.engines.Constants.PerformanceProfiles.*;</div>
 <div class="c-code__line"></div>
 <div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>PerformanceBenchmark {</div>
+<div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> String EXAMPLE_TAG =</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;console-src-main-java-fiftyone-devicedetection-examples-console-performancebenchmark.java&quot;</span>;</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment">// the default number of threads if one is not provided.</span></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> <span class="c-code__keywordtype">int</span> DEFAULT_NUMBER_OF_THREADS = 4;</div>
 <div class="c-code__line">    <span class="c-code__comment">// the number of tests to execute.</span></div>
@@ -183,6 +187,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_performance_b
 <div class="c-code__line">                evidenceFilename,</div>
 <div class="c-code__line">                numberOfThreads,</div>
 <div class="c-code__line">                <span class="c-code__keyword">new</span> PrintWriter(System.out,<span class="c-code__keyword">true</span>));</div>
+<div class="c-code__line">        FindOutMore.write(System.out, EXAMPLE_TAG,</div>
+<div class="c-code__line">                FindOutMore.ON_PREMISE_REPOSITORIES);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">protected</span> <span class="c-code__keywordtype">void</span> <a id="a0" name="a0"></a><a class="code hl_function" href="classfiftyone_1_1devicedetection_1_1examples_1_1console_1_1_performance_benchmark.html#ae3d542b8df722282a50952e8df88ef17">runBenchmarks</a>(PerformanceConfiguration[] performanceConfigurations,</div>
@@ -360,7 +366,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_performance_b
 <div class="c-code__line"> </div>
 <div class="c-code__line">        BenchmarkRunnable(Pipeline <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>, List&lt;Map&lt;String, String&gt;&gt; evidence) {</div>
 <div class="c-code__line">            this.testList = evidence;</div>
-<div class="c-code__line">            <span class="c-code__comment">// initialise the benchmark variables</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// initialize the benchmark variables</span></div>
 <div class="c-code__line">            this.pipeline = <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>;</div>
 <div class="c-code__line">            this.result = <span class="c-code__keyword">new</span> BenchmarkResult();</div>
 <div class="c-code__line"> </div>
@@ -377,28 +383,33 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_performance_b
 <div class="c-code__line">            <span class="c-code__keywordflow">for</span> (Map&lt;String, String&gt; evidence : testList) {</div>
 <div class="c-code__line">                <span class="c-code__comment">// the benchmark is for detection time only</span></div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">                <span class="c-code__comment">// A try-with-resource block MUST be used for the</span></div>
-<div class="c-code__line">                <span class="c-code__comment">// FlowData instance. This ensures that native resources</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// The FlowData instance MUST be closed in a finally</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// block. This ensures that native resources</span></div>
 <div class="c-code__line">                <span class="c-code__comment">// created by the device detection engine are freed.</span></div>
-<div class="c-code__line">                <span class="c-code__keywordflow">try</span> (FlowData flowData = <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.createFlowData()) {</div>
-<div class="c-code__line">                    flowData</div>
-<div class="c-code__line">                            .addEvidence(evidence)</div>
-<div class="c-code__line">                            .process();</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">try</span> {</div>
+<div class="c-code__line">                    FlowData flowData = <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.createFlowData();</div>
+<div class="c-code__line">                    <span class="c-code__keywordflow">try</span> {</div>
+<div class="c-code__line">                        flowData</div>
+<div class="c-code__line">                                .addEvidence(evidence)</div>
+<div class="c-code__line">                                .process();</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">                    <span class="c-code__comment">// Calculate a checksum to compare different runs on</span></div>
-<div class="c-code__line">                    <span class="c-code__comment">// the same data.</span></div>
-<div class="c-code__line">                    DeviceData device = flowData.get(DeviceData.class);</div>
-<div class="c-code__line">                    <span class="c-code__keywordflow">if</span> (device != <span class="c-code__keyword">null</span>) {</div>
-<div class="c-code__line">                        <span class="c-code__keywordflow">if</span> (device.getIsMobile().hasValue()) {</div>
-<div class="c-code__line">                            Object value = device.getIsMobile().getValue();</div>
-<div class="c-code__line">                            <span class="c-code__keywordflow">if</span> (value != <span class="c-code__keyword">null</span>) {</div>
-<div class="c-code__line">                                result.checkSum += value.hashCode();</div>
+<div class="c-code__line">                        <span class="c-code__comment">// Calculate a checksum to compare different runs on</span></div>
+<div class="c-code__line">                        <span class="c-code__comment">// the same data.</span></div>
+<div class="c-code__line">                        DeviceData device = flowData.get(DeviceData.class);</div>
+<div class="c-code__line">                        <span class="c-code__keywordflow">if</span> (device != <span class="c-code__keyword">null</span>) {</div>
+<div class="c-code__line">                            <span class="c-code__keywordflow">if</span> (device.getIsMobile().hasValue()) {</div>
+<div class="c-code__line">                                Object value = device.getIsMobile().getValue();</div>
+<div class="c-code__line">                                <span class="c-code__keywordflow">if</span> (value != <span class="c-code__keyword">null</span>) {</div>
+<div class="c-code__line">                                    result.checkSum += value.hashCode();</div>
+<div class="c-code__line">                                }</div>
 <div class="c-code__line">                            }</div>
 <div class="c-code__line">                        }</div>
-<div class="c-code__line">                    }</div>
-<div class="c-code__line">                    result.count++;</div>
-<div class="c-code__line">                    <span class="c-code__keywordflow">if</span> (result.count &gt;= TESTS_PER_THREAD) {</div>
-<div class="c-code__line">                        <span class="c-code__keywordflow">break</span>;</div>
+<div class="c-code__line">                        result.count++;</div>
+<div class="c-code__line">                        <span class="c-code__keywordflow">if</span> (result.count &gt;= TESTS_PER_THREAD) {</div>
+<div class="c-code__line">                            <span class="c-code__keywordflow">break</span>;</div>
+<div class="c-code__line">                        }</div>
+<div class="c-code__line">                    } <span class="c-code__keywordflow">finally</span> {</div>
+<div class="c-code__line">                        flowData.close();</div>
 <div class="c-code__line">                    }</div>
 <div class="c-code__line">                } <span class="c-code__keywordflow">catch</span> (Exception e) {</div>
 <div class="c-code__line">                    logger.error(<span class="c-code__stringliteral">&quot;Exception getting flow data&quot;</span>, e);</div>
@@ -418,7 +429,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_performance_b
 <div class="c-code__line">        <span class="c-code__comment">// processing time in millis this thread</span></div>
 <div class="c-code__line">        <span class="c-code__keyword">private</span> <span class="c-code__keywordtype">long</span> elapsedMillis;</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        <span class="c-code__comment">// used to ensure compiler optimiser doesn&#39;t optimise out the very</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// used to ensure compiler optimizer doesn&#39;t optimize out the very</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// method that the benchmark is testing.</span></div>
 <div class="c-code__line">        <span class="c-code__keyword">private</span> <span class="c-code__keywordtype">int</span> checkSum;</div>
 <div class="c-code__line"> </div>
@@ -443,7 +454,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_performance_b
 <div class="c-code__line">}</div>
 <div class="c-code__line"></div>
 <div class="c-code__line"> </div>
-<div class="ttc" id="aclassfiftyone_1_1devicedetection_1_1examples_1_1console_1_1_performance_benchmark_html_ae3d542b8df722282a50952e8df88ef17"><div class="ttname"><a href="classfiftyone_1_1devicedetection_1_1examples_1_1console_1_1_performance_benchmark.html#ae3d542b8df722282a50952e8df88ef17">fiftyone.devicedetection.examples.console.PerformanceBenchmark.runBenchmarks</a></div><div class="ttdeci">void runBenchmarks(PerformanceConfiguration[] performanceConfigurations, String dataFilename, String evidenceFilename, int numberOfThreads, PrintWriter writer)</div><div class="ttdoc">Runs benchmarks for various configurations.</div><div class="ttdef"><b>Definition</b> PerformanceBenchmark.java:119</div></div>
+<div class="ttc" id="aclassfiftyone_1_1devicedetection_1_1examples_1_1console_1_1_performance_benchmark_html_ae3d542b8df722282a50952e8df88ef17"><div class="ttname"><a href="classfiftyone_1_1devicedetection_1_1examples_1_1console_1_1_performance_benchmark.html#ae3d542b8df722282a50952e8df88ef17">fiftyone.devicedetection.examples.console.PerformanceBenchmark.runBenchmarks</a></div><div class="ttdeci">void runBenchmarks(PerformanceConfiguration[] performanceConfigurations, String dataFilename, String evidenceFilename, int numberOfThreads, PrintWriter writer)</div><div class="ttdoc">Runs benchmarks for various configurations.</div><div class="ttdef"><b>Definition</b> PerformanceBenchmark.java:128</div></div>
 <div class="ttc" id="aclasspipeline_1_1developerexamples_1_1usagesharing_1_1_main_html"><div class="ttname"><a href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a></div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->

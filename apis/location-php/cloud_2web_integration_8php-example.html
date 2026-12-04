@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/location-php/cloud_2web_integration_8php-example.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/location-php/cloud_2web_integration_8php-example.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="cloud/webIntegration.php - 51Degrees Geo-Location for PHP - 51Degrees documentation."/>
-<title>51Degrees Geo-Location PHP: cloud/webIntegration.php</title>
+<title>cloud/webIntegration.php | 51Degrees Geo-Location PHP</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Geo-Location PHP
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -144,8 +144,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2web_int
 <div class="c-code__line"><span class="c-code__comment">// it if there is one. (This is used for automated testing)</span></div>
 <div class="c-code__line">$resourceKey = EnvironmentVariable::read(</div>
 <div class="c-code__line">    Constants::RESOURCE_KEY_VARIABLE,</div>
-<div class="c-code__line">    Constants::RESOURCE_KEY_ENV_VAR,</div>
-<div class="c-code__line">    <span class="c-code__stringliteral">&quot;!!YOUR_RESOURCE_KEY!!&quot;</span></div>
+<div class="c-code__line">    Constants::RESOURCE_KEY_ENV_VAR</div>
 <div class="c-code__line">);</div>
 <div class="c-code__line"><span class="c-code__keywordflow">if</span> ($resourceKey === <span class="c-code__stringliteral">&#39;&#39;</span>) {</div>
 <div class="c-code__line">    $resourceKey = <span class="c-code__stringliteral">&quot;!!YOUR_RESOURCE_KEY!!&quot;</span>;</div>
@@ -154,13 +153,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2web_int
 <div class="c-code__line"><span class="c-code__keywordflow">if</span> (substr($resourceKey, 0, 2) === <span class="c-code__stringliteral">&quot;!!&quot;</span>) {</div>
 <div class="c-code__line">    $message = <span class="c-code__stringliteral">&#39;No resource key specified in the environment variable &#39;</span>;</div>
 <div class="c-code__line">    $message .= <span class="c-code__charliteral">&#39;&quot;&#39;</span> . Constants::RESOURCE_KEY_VARIABLE . <span class="c-code__charliteral">&#39;&quot;&#39;</span> . <span class="c-code__stringliteral">&#39;&lt;br/&gt;&#39;</span>;</div>
-<div class="c-code__line">    $message .= <span class="c-code__stringliteral">&#39;Create a resource key with the properties required by this example&#39;</span>;</div>
-<div class="c-code__line">    $message .= <span class="c-code__stringliteral">&#39;at https://configure.51degrees.com/v399y42f?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-php&amp;utm_content=examples-cloud-webintegration.php&amp;utm_term=resource-key-required&#39;</span> . <span class="c-code__stringliteral">&#39;&lt;br/&gt;&#39;</span>;</div>
+<div class="c-code__line">    $message .= <span class="c-code__stringliteral">&#39;Create a resource key with the properties required by this example &#39;</span>;</div>
+<div class="c-code__line">    $message .= <span class="c-code__stringliteral">&#39;at https://51degrees.com/configure/v399y42f?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-php&amp;utm_content=examples-cloud-webintegration.php&amp;utm_term=resource-key-required&#39;</span> . <span class="c-code__stringliteral">&#39;&lt;br/&gt;&#39;</span>;</div>
 <div class="c-code__line">    $message .= <span class="c-code__stringliteral">&#39;Once complete, populate the environment variable &#39;</span>;</div>
 <div class="c-code__line">    $message .= <span class="c-code__stringliteral">&#39;mentioned at the start of this message with the key.&#39;</span> . <span class="c-code__stringliteral">&#39;&lt;br/&gt;&#39;</span>;</div>
 <div class="c-code__line">    $message .= <span class="c-code__stringliteral">&quot;Make sure to include the Country, State, County, Town and &quot;</span>;</div>
 <div class="c-code__line">    $message .= <span class="c-code__stringliteral">&quot;JavaScript properties as they are used by this example.&lt;br /&gt;&quot;</span>;</div>
 <div class="c-code__line">    echo $message;</div>
+<div class="c-code__line">    Constants::printFindOutMore(__FILE__);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keywordflow">return</span>;</div>
 <div class="c-code__line">}</div>
@@ -181,19 +181,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2web_int
 <div class="c-code__line">    <span class="c-code__stringliteral">&quot;javascriptBuilderSettings&quot;</span> =&gt; $javascriptBuilderSettings</div>
 <div class="c-code__line">));</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__comment">// To stop having to construct the pipeline</span></div>
-<div class="c-code__line"><span class="c-code__comment">// and re-make cloud API requests used during construction on every page load,</span></div>
-<div class="c-code__line"><span class="c-code__comment">// we recommend caching the serialized pipeline to a database or disk.</span></div>
-<div class="c-code__line"><span class="c-code__comment">// Below we are using PHP&#39;s serialize and writing to a file if it doesn&#39;t exist</span></div>
+<div class="c-code__line"><span class="c-code__comment">// PHP keeps nothing from one request to the next, so the pipeline is built</span></div>
+<div class="c-code__line"><span class="c-code__comment">// for each request. A pipeline saved to a file and read back would keep the</span></div>
+<div class="c-code__line"><span class="c-code__comment">// resource key it was built with.</span></div>
+<div class="c-code__line">$pipeline = $builder-&gt;build();</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">$serializedPipelineFile = __DIR__ . <span class="c-code__stringliteral">&quot;web_integration_pipeline.pipeline&quot;</span>;</div>
-<div class="c-code__line"><span class="c-code__keywordflow">if</span>(!file_exists($serializedPipelineFile)){</div>
-<div class="c-code__line">    $pipeline = $builder-&gt;build();</div>
-<div class="c-code__line">    file_put_contents($serializedPipelineFile, serialize($pipeline));</div>
-<div class="c-code__line">} <span class="c-code__keywordflow">else</span> {</div>
-<div class="c-code__line">    $pipeline = unserialize(file_get_contents($serializedPipelineFile));</div>
-<div class="c-code__line">}</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// A Flow Data is for this one request. PHP runs each request on one</span></div>
+<div class="c-code__line"><span class="c-code__comment">// thread, so nothing else uses it at the same time. A Flow Data</span></div>
+<div class="c-code__line"><span class="c-code__comment">// must not be used by two threads at once, so never keep one for</span></div>
+<div class="c-code__line"><span class="c-code__comment">// another request or hand it to another thread.</span></div>
 <div class="c-code__line"><span class="c-code__comment">// We create the flowData object that is used to add evidence to and read</span></div>
 <div class="c-code__line"><span class="c-code__comment">// data from</span></div>
 <div class="c-code__line">$flowData = $pipeline-&gt;createFlowData();</div>
@@ -223,6 +219,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2web_int
 <div class="c-code__line">  !isset($properties[<span class="c-code__stringliteral">&quot;javascript&quot;</span>])) {</div>
 <div class="c-code__line">    echo <span class="c-code__stringliteral">&quot;Make sure to include the Country, State, County, Town and &quot;</span> .</div>
 <div class="c-code__line">        <span class="c-code__stringliteral">&quot;JavaScript properties as they are used by this example.\n&lt;br /&gt;&quot;</span>;</div>
+<div class="c-code__line">    Constants::printFindOutMore(__FILE__);</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">return</span>;</div>
 <div class="c-code__line">}</div>
 <div class="c-code__line"> </div>
@@ -365,6 +362,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2web_int
 <div class="c-code__line">       }, <span class="c-code__stringliteral">&#39;location&#39;</span>);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"> &lt;/script&gt;</div>
+<div class="c-code__line">&lt;?php Constants::printFindOutMore(__FILE__); ?&gt;</div>
 <div class="ttc" id="aclassfiftyone_1_1pipeline_1_1core_1_1_utils_html"><div class="ttname"><a href="../../pipeline-php/4.5/classfiftyone_1_1pipeline_1_1core_1_1_utils.html">fiftyone\pipeline::core::Utils</a></div></div>
 <div class="ttc" id="aclassfiftyone_1_1pipeline_1_1geolocation_1_1_geo_location_pipeline_builder_html"><div class="ttname"><a href="../../pipeline-php/4.5/classfiftyone_1_1pipeline_1_1geolocation_1_1_geo_location_pipeline_builder.html">fiftyone\pipeline\geolocation::GeoLocationPipelineBuilder</a></div></div>
 <div class="ttc" id="aclassfiftyone_1_1pipeline_1_1geolocation_1_1examples_1_1cloud_1_1classes_1_1_constants_html"><div class="ttname"><a href="classfiftyone_1_1pipeline_1_1geolocation_1_1examples_1_1cloud_1_1classes_1_1_constants.html">fiftyone\pipeline\geolocation\examples\cloud\classes\Constants</a></div><div class="ttdef"><b>Definition</b> Constants.php:29</div></div>

@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/device-detection-java/_metadata_on_prem_8java-example.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/device-detection-java/_metadata_on_prem_8java-example.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="MetadataOnPrem.java - Device detection services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>51Degrees Device Detection Java: MetadataOnPrem.java</title>
+<title>MetadataOnPrem.java | 51Degrees Device Detection Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Device Detection Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -113,6 +113,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_metadata_on_p
 <div class="c-code__line"><span class="c-code__comment"> * ********************************************************************* */</span></div>
 <div class="c-code__line"><span class="c-code__keyword">package </span>fiftyone.devicedetection.examples.console;</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.devicedetection.examples.shared.FindOutMore;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.pipeline.engines.fiftyone.data.FiftyOneAspectPropertyMetaData;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.devicedetection.examples.shared.DataFileHelper;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.devicedetection.hash.engine.onpremise.flowelements.DeviceDetectionHashEngine;</div>
@@ -137,6 +138,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_metadata_on_p
 <div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>MetadataOnPrem {</div>
+<div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> String EXAMPLE_TAG =</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;console-src-main-java-fiftyone-devicedetection-examples-console-metadataonprem.java&quot;</span>;</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> Logger logger = LoggerFactory.getLogger(GettingStartedOnPrem.class);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment">/* In this example, by default, the 51degrees &quot;Lite&quot; file is used from the data repository in</span></div>
@@ -153,6 +157,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_metadata_on_p
 <div class="c-code__line">        configureLogback(getFilePath(<span class="c-code__stringliteral">&quot;logback.xml&quot;</span>));</div>
 <div class="c-code__line">        String dataFile = args.length &gt; 0 ? args[0] : LITE_V_4_1_HASH;</div>
 <div class="c-code__line">        run(dataFile, System.out);</div>
+<div class="c-code__line">        FindOutMore.write(System.out, EXAMPLE_TAG,</div>
+<div class="c-code__line">                FindOutMore.ON_PREMISE_REPOSITORIES);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
@@ -171,8 +177,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_metadata_on_p
 <div class="c-code__line">        <span class="c-code__comment">// the meta-data.</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// If you already have a pipeline and just want to get a reference to the engine </span></div>
 <div class="c-code__line">        <span class="c-code__comment">// then you can use `var engine = pipeline.GetElement&lt;DeviceDetectionHashEngine&gt;();`</span></div>
-<div class="c-code__line">        <span class="c-code__keywordflow">try</span> (DeviceDetectionHashEngine ddEngine =</div>
-<div class="c-code__line">                     <span class="c-code__keyword">new</span> DeviceDetectionHashEngineBuilder(LoggerFactory.getILoggerFactory())</div>
+<div class="c-code__line">        DeviceDetectionHashEngine ddEngine =</div>
+<div class="c-code__line">                <span class="c-code__keyword">new</span> DeviceDetectionHashEngineBuilder(LoggerFactory.getILoggerFactory())</div>
 <div class="c-code__line">                <span class="c-code__comment">// We use the low memory profile as its performance is sufficient for this</span></div>
 <div class="c-code__line">                <span class="c-code__comment">// example. See the documentation for more detail on this and other</span></div>
 <div class="c-code__line">                <span class="c-code__comment">// configuration options:</span></div>
@@ -183,7 +189,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_metadata_on_p
 <div class="c-code__line">                .setAutoUpdate(<span class="c-code__keyword">false</span>)</div>
 <div class="c-code__line">                .setDataFileSystemWatcher(<span class="c-code__keyword">false</span>)</div>
 <div class="c-code__line">                .setDataUpdateOnStartup(<span class="c-code__keyword">false</span>)</div>
-<div class="c-code__line">                .build(dataFileLocation, <span class="c-code__keyword">false</span>)){</div>
+<div class="c-code__line">                .build(dataFileLocation, <span class="c-code__keyword">false</span>);</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            PrintWriter writer = <span class="c-code__keyword">new</span> PrintWriter(output);</div>
 <div class="c-code__line">            logger.info(<span class="c-code__stringliteral">&quot;Listing Components&quot;</span>);</div>
@@ -205,6 +212,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_metadata_on_p
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> (DataFileHelper.isLiteDataFile(ddEngine)) {</div>
 <div class="c-code__line">                DataFileHelper.writeEnterpriseOffer(writer, CONTACT_US);</div>
 <div class="c-code__line">            }</div>
+<div class="c-code__line">        } <span class="c-code__keywordflow">finally</span> {</div>
+<div class="c-code__line">            ddEngine.close();</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"> </div>
@@ -237,16 +246,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_metadata_on_p
 <div class="c-code__line">        <span class="c-code__comment">// Group the profiles by component and then output the number of profiles</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// for each component.</span></div>
 <div class="c-code__line">        <span class="c-code__comment">//</span></div>
-<div class="c-code__line">        <span class="c-code__comment">// A try-with-resource block MUST be used for the collections of</span></div>
-<div class="c-code__line">        <span class="c-code__comment">// metadata returned by the engine. Each one holds a reference to the</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// The collections of metadata returned by the engine MUST be closed</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// in a finally block. Each one holds a reference to the</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// engine&#39;s data set until it is closed, so if it is left open the</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// data set cannot be freed when the engine is closed.</span></div>
 <div class="c-code__line">        Map&lt;String, Long&gt; groups;</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">try</span> (CloseableIterable&lt;ProfileMetaData&gt; profiles = ddEngine.getProfiles()) {</div>
+<div class="c-code__line">        CloseableIterable&lt;ProfileMetaData&gt; profiles = ddEngine.getProfiles();</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line">            groups = StreamSupport.stream(profiles.spliterator(), <span class="c-code__keyword">false</span>)</div>
 <div class="c-code__line">                    .collect(Collectors.groupingBy(</div>
 <div class="c-code__line">                            p -&gt; p.getComponent().getName(),</div>
 <div class="c-code__line">                            Collectors.counting()));</div>
+<div class="c-code__line">        } <span class="c-code__keywordflow">finally</span> {</div>
+<div class="c-code__line">            profiles.close();</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">        groups.forEach((k,v)-&gt;output.format(<span class="c-code__stringliteral">&quot;%s Profiles: %d\n&quot;</span>, k , v));</div>
 <div class="c-code__line">    }</div>
@@ -256,12 +268,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_metadata_on_p
 <div class="c-code__line">    <span class="c-code__comment">// more readable.</span></div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> outputComponents(DeviceDetectionHashEngine ddEngine, PrintWriter output)</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">throws</span> Exception {</div>
-<div class="c-code__line">        <span class="c-code__comment">// See outputProfileDetails for why this is a try-with-resource block.</span></div>
-<div class="c-code__line">        <span class="c-code__keywordflow">try</span> (CloseableIterable&lt;ComponentMetaData&gt; components = ddEngine.getComponents()) {</div>
+<div class="c-code__line">        <span class="c-code__comment">// See outputProfileDetails for why this is closed in a finally block.</span></div>
+<div class="c-code__line">        CloseableIterable&lt;ComponentMetaData&gt; components = ddEngine.getComponents();</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">for</span> (ComponentMetaData c : components) {</div>
 <div class="c-code__line">                output.println(<span class="c-code__stringliteral">&quot;Component - &quot;</span>+ c.getName());</div>
 <div class="c-code__line">                outputProperties(c, output);</div>
 <div class="c-code__line">            }</div>
+<div class="c-code__line">        } <span class="c-code__keywordflow">finally</span> {</div>
+<div class="c-code__line">            components.close();</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"> </div>
@@ -269,8 +284,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_metadata_on_p
 <div class="c-code__line">            <span class="c-code__keywordflow">throws</span> Exception {</div>
 <div class="c-code__line">        <span class="c-code__comment">// The properties of a component, and the values of a property, are</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// collections that are closed in the same way.</span></div>
-<div class="c-code__line">        <span class="c-code__keywordflow">try</span> (CloseableIterable&lt;FiftyOneAspectPropertyMetaData&gt; properties =</div>
-<div class="c-code__line">                     component.getProperties()) {</div>
+<div class="c-code__line">        CloseableIterable&lt;FiftyOneAspectPropertyMetaData&gt; properties =</div>
+<div class="c-code__line">                component.getProperties();</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> (properties.iterator().hasNext() == <span class="c-code__keyword">false</span>) {</div>
 <div class="c-code__line">                output.println(<span class="c-code__stringliteral">&quot;    ... no properties&quot;</span>);</div>
 <div class="c-code__line">                <span class="c-code__keywordflow">return</span>;</div>
@@ -292,8 +308,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_metadata_on_p
 <div class="c-code__line">                <span class="c-code__keywordflow">if</span> (property.getCategory().equals(<span class="c-code__stringliteral">&quot;Device Metrics&quot;</span>)==<span class="c-code__keyword">false</span>) {</div>
 <div class="c-code__line">                    StringBuilder values = <span class="c-code__keyword">new</span> StringBuilder(<span class="c-code__stringliteral">&quot;        Possible &quot;</span> +</div>
 <div class="c-code__line">                            <span class="c-code__stringliteral">&quot;values: &quot;</span>);</div>
-<div class="c-code__line">                    <span class="c-code__keywordflow">try</span> (CloseableIterable&lt;ValueMetaData&gt; propertyValues =</div>
-<div class="c-code__line">                                 property.getValues()) {</div>
+<div class="c-code__line">                    CloseableIterable&lt;ValueMetaData&gt; propertyValues =</div>
+<div class="c-code__line">                            <span class="c-code__keyword">property</span>.getValues();</div>
+<div class="c-code__line">                    <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line">                        Spliterator&lt;ValueMetaData&gt; spliterator2 =</div>
 <div class="c-code__line">                                propertyValues.spliterator();</div>
 <div class="c-code__line">                        StreamSupport.stream(spliterator2, <span class="c-code__keyword">false</span>)</div>
@@ -314,10 +331,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_metadata_on_p
 <div class="c-code__line">                        <span class="c-code__keywordflow">if</span> (spliterator2.estimateSize() &gt; 20) {</div>
 <div class="c-code__line">                            values.append(<span class="c-code__stringliteral">&quot; +  more ...&quot;</span>);</div>
 <div class="c-code__line">                        }</div>
+<div class="c-code__line">                    } <span class="c-code__keywordflow">finally</span> {</div>
+<div class="c-code__line">                        propertyValues.close();</div>
 <div class="c-code__line">                    }</div>
 <div class="c-code__line">                    output.println(values);</div>
 <div class="c-code__line">                }</div>
 <div class="c-code__line">            }</div>
+<div class="c-code__line">        } <span class="c-code__keywordflow">finally</span> {</div>
+<div class="c-code__line">            properties.close();</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"> </div>

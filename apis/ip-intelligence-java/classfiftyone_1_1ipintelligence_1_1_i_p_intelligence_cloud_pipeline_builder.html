@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/ip-intelligence-java/classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_cloud_pipeline_builder.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/ip-intelligence-java/classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_cloud_pipeline_builder.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="fiftyone.ipintelligence.IPIntelligenceCloudPipelineBuilder Class Reference - IP Intelligence services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>51Degrees IP Intelligence Java: fiftyone.ipintelligence.IPIntelligenceCloudPipelineBuilder Class Reference</title>
+<title>fiftyone.ipintelligence.IPIntelligenceCloudPipelineBuilder Class Reference | 51Degrees IP Intelligence Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees IP Intelligence Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -85,6 +85,11 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:ad4dc3fd3f12e9622f64b3e76b1317e4e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Internal Constructor.  <br /></td></tr>
 <tr class="c-table__row memitem:accabd9571ea81e740ef96b35f05657ea" id="r_accabd9571ea81e740ef96b35f05657ea"><td class="c-table__cell">Pipeline&#160;</td><td class="c-table__cell"><a class="el" href="#accabd9571ea81e740ef96b35f05657ea">build</a> ()  throws Exception </td></tr>
 <tr class="c-table__row memdesc:accabd9571ea81e740ef96b35f05657ea"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Build the pipeline using the configured values.  <br /></td></tr>
+</table><table class="c-table c-table--directory">
+<tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pro-methods" class="g-docs__section-heading"><a id="pro-methods" name="pro-methods"></a>
+Protected Member Functions</h2></td></tr>
+<tr class="c-table__row memitem:a143a55073743abeecc3f837c7a724b44" id="r_a143a55073743abeecc3f837c7a724b44"><td class="c-table__cell"><a id="a143a55073743abeecc3f837c7a724b44" name="a143a55073743abeecc3f837c7a724b44"></a>
+<a class="el" href="#ad4dc3fd3f12e9622f64b3e76b1317e4e">IPIntelligenceCloudPipelineBuilder</a>&#160;</td><td class="c-table__cell"><b>self</b> ()</td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="g-docs__section-heading">Constructor &amp; Destructor Documentation</h2>
 <a id="ad4dc3fd3f12e9622f64b3e76b1317e4e" name="ad4dc3fd3f12e9622f64b3e76b1317e4e"></a>
@@ -113,8 +118,8 @@ Public Member Functions</h2></td></tr>
 <p>Internal Constructor. </p>
 <p>This builder should only be created through the <a class="el" href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_pipeline_builder.html" title="Builder used to create a Pipeline with a IP Intelligence engine.">IPIntelligencePipelineBuilder</a> </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">loggerFactory</td><td></td></tr>
-    <tr><td class="paramname">httpClient</td><td></td></tr>
+    <tr><td class="paramname">loggerFactory</td><td>creates the loggers for the Pipeline and its elements </td></tr>
+    <tr><td class="paramname">httpClient</td><td>used to make requests to the cloud service </td></tr>
   </table>
   </dd>
 </dl>
@@ -145,7 +150,7 @@ Public Member Functions</h2></td></tr>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">A new pipeline instance that contains a cloud request engine for making requests to the 51Degrees Cloud service and a IPIntelligenceCloudEngine to interpret the IP Intelligence results. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">Exception</td><td></td></tr>
+    <tr><td class="paramname">Exception</td><td>if the Pipeline could not be built </td></tr>
   </table>
   </dd>
 </dl>

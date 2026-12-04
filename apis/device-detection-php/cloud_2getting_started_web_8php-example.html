@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/device-detection-php/cloud_2getting_started_web_8php-example.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/device-detection-php/cloud_2getting_started_web_8php-example.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="cloud/gettingStartedWeb.php - Device detection services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>51Degrees Device Detection PHP: cloud/gettingStartedWeb.php</title>
+<title>cloud/gettingStartedWeb.php | 51Degrees Device Detection PHP</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Device Detection PHP
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2getting
 </div><!-- fragment --><p>The results of detection can be accessed by through the flowdata object once processed. This can then be used to interrogate the data. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">$flowdata-&gt;process();</div>
 <div class="c-code__line">$device = $flowdata-&gt;device;</div>
 <div class="c-code__line">$hardwareVendor = $device-&gt;hardwarevendor;</div>
-</div><!-- fragment --><p>Results can also be accessed in client-side code by using the <code>fod</code> object. See the <a href="/documentation/4.5/apis/pipeline-php-core/classfiftyone_1_1pipeline_1_1core_1_1_javascript_builder_element.html">JavaScriptBuilderElement</a> for details on available settings such as changing the <code>fod</code> name. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">window.onload = function () {</div>
+</div><!-- fragment --><p>Results can also be accessed in client-side code by using the <code>fod</code> object. See the <a href="https://51degrees.com/pipeline-php/4.5/classfiftyone_1_1pipeline_1_1core_1_1_javascript_builder_element.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-php&amp;utm_content=examples-cloud-classes-gettingstartedweb.php&amp;utm_term=header">JavaScriptBuilderElement</a> for details on available settings such as changing the <code>fod</code> name. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">window.onload = function () {</div>
 <div class="c-code__line">    fod.complete(function(data) {</div>
 <div class="c-code__line">        var hardwareName = data.device.hardwarename;</div>
 <div class="c-code__line">        alert(hardwareName.join(&quot;, &quot;));</div>
@@ -228,7 +228,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2getting
 <div class="c-code__line">                &lt;?php</div>
 <div class="c-code__line">                    <span class="c-code__keywordflow">foreach</span> ($flowdata-&gt;evidence-&gt;getAll() as $key =&gt; $value)</div>
 <div class="c-code__line">                    {</div>
-<div class="c-code__line">                        <span class="c-code__keywordflow">if</span> ($flowdata-&gt;pipeline-&gt;getElement(<span class="c-code__stringliteral">&quot;cloud&quot;</span>)-&gt;getEvidenceKeyFilter()-&gt;filterEvidenceKey($key))</div>
+<div class="c-code__line">                        <span class="c-code__keywordflow">if</span> ($flowdata-&gt;pipeline-&gt;getElement(<span class="c-code__stringliteral">&quot;cloud-response&quot;</span>)-&gt;getEvidenceKeyFilter()-&gt;filterEvidenceKey($key))</div>
 <div class="c-code__line">                        {</div>
 <div class="c-code__line">                            $output(<span class="c-code__stringliteral">&quot;&lt;tr class=&#39;c-eg-table__row c-eg-table__row--used&#39;&gt;&quot;</span>);</div>
 <div class="c-code__line">                        }</div>
@@ -236,8 +236,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2getting
 <div class="c-code__line">                        {</div>
 <div class="c-code__line">                            $output(<span class="c-code__stringliteral">&quot;&lt;tr class=&#39;c-eg-table__row c-eg-table__row--present&#39;&gt;&quot;</span>);</div>
 <div class="c-code__line">                        }</div>
-<div class="c-code__line">                        $output(<span class="c-code__stringliteral">&quot;&lt;td class=&#39;c-eg-table__cell c-eg-table__cell--key&#39;&gt;&quot;</span>.$key.<span class="c-code__stringliteral">&quot;&lt;/td&gt;&quot;</span>);</div>
-<div class="c-code__line">                        $output(<span class="c-code__stringliteral">&quot;&lt;td class=&#39;c-eg-table__cell&#39;&gt;&quot;</span>.$value.<span class="c-code__stringliteral">&quot;&lt;/td&gt;&quot;</span>);</div>
+<div class="c-code__line">                        $output(<span class="c-code__stringliteral">&quot;&lt;td class=&#39;c-eg-table__cell c-eg-table__cell--key&#39;&gt;&quot;</span>.htmlspecialchars((<span class="c-code__keywordtype">string</span>) $key).<span class="c-code__stringliteral">&quot;&lt;/td&gt;&quot;</span>);</div>
+<div class="c-code__line">                        $output(<span class="c-code__stringliteral">&quot;&lt;td class=&#39;c-eg-table__cell&#39;&gt;&quot;</span>.htmlspecialchars(is_scalar($value) ? (<span class="c-code__keywordtype">string</span>) $value : (<span class="c-code__keywordtype">string</span>) json_encode($value)).<span class="c-code__stringliteral">&quot;&lt;/td&gt;&quot;</span>);</div>
 <div class="c-code__line">                        $output(<span class="c-code__stringliteral">&quot;&lt;/tr&gt;&quot;</span>);</div>
 <div class="c-code__line">                    }</div>
 <div class="c-code__line">                ?&gt;</div>
@@ -306,6 +306,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2getting
 <div class="c-code__line">    &lt;?php $output(<span class="c-code__stringliteral">&#39;  &lt;p class=&quot;c-eg-message__text&quot;&gt;Want to try on-premise? &lt;a href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-php&amp;utm_content=examples-cloud-static-page.php&amp;utm_term=try-on-premise&quot;&gt;Contact us&lt;/a&gt; to discuss requirements.&lt;/p&gt;&#39;</span>); ?&gt;</div>
 <div class="c-code__line">    &lt;?php $output(<span class="c-code__stringliteral">&#39;  &lt;a class=&quot;b-btn c-eg-message__cta&quot; href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-php&amp;utm_content=examples-cloud-static-page.php&amp;utm_term=try-on-premise&quot;&gt;Contact us&lt;/a&gt;&#39;</span>); ?&gt;</div>
 <div class="c-code__line">    &lt;?php $output(<span class="c-code__stringliteral">&#39;&lt;/div&gt;&#39;</span>); ?&gt;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    &lt;?php $output(ExampleUtils::getFindOutMoreHtml(__FILE__)); ?&gt;</div>
 <div class="c-code__line">&lt;/div&gt;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">&lt;!--</div>
@@ -343,7 +345,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2getting
 <div class="c-code__line">        fodExamples.bindDeviceCallback({ targetId: <span class="c-code__stringliteral">&quot;content&quot;</span> });</div>
 <div class="c-code__line">    };</div>
 <div class="c-code__line">&lt;/script&gt;</div>
-<div class="ttc" id="aclassfiftyone_1_1pipeline_1_1devicedetection_1_1examples_1_1cloud_1_1classes_1_1_example_utils_html"><div class="ttname"><a href="classfiftyone_1_1pipeline_1_1devicedetection_1_1examples_1_1cloud_1_1classes_1_1_example_utils.html">fiftyone\pipeline\devicedetection\examples\cloud\classes\ExampleUtils</a></div><div class="ttdef"><b>Definition</b> ExampleUtils.php:29</div></div>
+<div class="ttc" id="aclassfiftyone_1_1pipeline_1_1devicedetection_1_1examples_1_1cloud_1_1classes_1_1_example_utils_html"><div class="ttname"><a href="classfiftyone_1_1pipeline_1_1devicedetection_1_1examples_1_1cloud_1_1classes_1_1_example_utils.html">fiftyone\pipeline\devicedetection\examples\cloud\classes\ExampleUtils</a></div><div class="ttdef"><b>Definition</b> ExampleUtils.php:30</div></div>
 </div><!-- fragment --><h2>Class</h2>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">&lt;?php</div>
 <div class="c-code__line"><span class="c-code__comment">/* *********************************************************************</span></div>
@@ -390,18 +392,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2getting
 <div class="c-code__line">    }</div>
 <div class="c-code__line">    </div>
 <div class="c-code__line">    <span class="c-code__keywordflow">if</span> (empty($resourceKey)) {</div>
-<div class="c-code__line">        $message = <span class="c-code__stringliteral">&quot;No resource key specified in CLI args or environment variable &#39;&quot;</span> .</div>
-<div class="c-code__line">            ExampleUtils::RESOURCE_KEY_ENV_VAR . <span class="c-code__stringliteral">&quot;&#39;.&quot;</span> . PHP_EOL .</div>
+<div class="c-code__line">        $message = <span class="c-code__stringliteral">&quot;No resource key specified in the environment variable &#39;&quot;</span> .</div>
+<div class="c-code__line">            ExampleUtils::RESOURCE_KEY_ENV_VAR . <span class="c-code__stringliteral">&quot;&#39; or the query parameter &#39;&quot;</span> .</div>
+<div class="c-code__line">            ExampleUtils::RESOURCE_KEY_QUERY_PARAM . <span class="c-code__stringliteral">&quot;&#39;.&quot;</span> . PHP_EOL .</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;The 51Degrees cloud service is accessed using a &#39;ResourceKey&#39;. &quot;</span> .</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;For more detail see &quot;</span> .</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;https://51degrees.com/documentation/_services__cloud__resource_keys.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-php&amp;utm_content=examples-cloud-gettingstartedweb.php&amp;utm_term=resource-key-required. &quot;</span> .</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;A resource key with the properties required by this &quot;</span> .</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;example can be created for free at &quot;</span> .</div>
-<div class="c-code__line">            <span class="c-code__stringliteral">&quot;https://configure.51degrees.com/g3gMZdPY?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-php&amp;utm_content=examples-cloud-gettingstartedweb.php&amp;utm_term=resource-key-required. &quot;</span> .</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;https://51degrees.com/configure/g3gMZdPY?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-php&amp;utm_content=examples-cloud-gettingstartedweb.php&amp;utm_term=resource-key-required. &quot;</span> .</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;Once complete, populate the environment variable &quot;</span> .</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;mentioned at the start of this message with the key.&quot;</span>;</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        ExampleUtils::logErrorAndExit($logger, $message);</div>
+<div class="c-code__line">        ExampleUtils::endWithoutResourceKey($message, __FILE__);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    (<span class="c-code__keyword">new</span> GettingStartedWeb())-&gt;run($resourceKey, $logger, <span class="c-code__keyword">function</span>($message) { echo $message; });</div>

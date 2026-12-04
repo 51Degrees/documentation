@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/ip-intelligence-java/console_2_update_data_file_8java-example.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/ip-intelligence-java/console_2_update_data_file_8java-example.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="console/UpdateDataFile.java - IP Intelligence services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>51Degrees IP Intelligence Java: console/UpdateDataFile.java</title>
+<title>console/UpdateDataFile.java | 51Degrees IP Intelligence Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees IP Intelligence Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -83,8 +83,12 @@ Filesystem Watcher </li>
 Daily auto-update </li>
 </ol>
 <h2>License Key</h2>
-<p>Updating the data file downloads the Enterprise data file from the Distributor service, which needs a 51Degrees licence key. Without one, the example shows the free Asn data file and says where to ask for a key. To obtain a key and an Enterprise data file, please <a href="https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-java&amp;utm_content=console-src-main-java-fiftyone-ipintelligence-examples-console-updatedatafile.java&amp;utm_term=header">contact us</a>.</p>
-<h2>Configuration</h2>
+<p>Updating the data file downloads the Enterprise data file from the Distributor service, which needs a 51Degrees license key. Without one, the example shows the free Asn data file and says where to ask for a key. To obtain a key and an Enterprise data file, please <a href="https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-java&amp;utm_content=console-src-main-java-fiftyone-ipintelligence-examples-console-updatedatafile.java&amp;utm_term=header">contact us</a>.</p>
+<h2>Product</h2>
+<p>A license key that holds one product needs nothing more, and the example then names no product. A license key can also hold several products, for example a Device Detection data file and an IP Intelligence data file. With such a key, an update asks for the product of the data file the example starts from. Update on start-up runs before the data file is loaded, so it reads the product from the header of the file. To download another product, give its name, for example IPIV4Enterprise, as the third command line argument. The example then adds it to the URL of each request. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">.setDataUpdateUrlFormatter(productFormatter(product))</div>
+</div><!-- fragment --><h2>Update URL</h2>
+<p>The example downloads from the 51Degrees Distributor. To download from another address, such as a server of your own that holds a copy of the data file, give its URL as the fourth command line argument. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">.setDataUpdateUrl(dataUpdateUrl)</div>
+</div><!-- fragment --><h2>Configuration</h2>
 <ul>
 <li>the pipeline must be configured to use a temp file <div class="c-code__block c-code__block--outline"><div class="c-code__line">.useOnPremise(dataFilename, <span class="c-code__keyword">true</span>)</div>
 </div><!-- fragment --></li>
@@ -140,7 +144,7 @@ Daily auto-update </li>
 </li>
 </ul>
 <p>This example is available in full on <a href="https://github.com/51Degrees/51degrees-java/blob/main/examples/ip-intelligence/console/src/main/java/fiftyone/ipintelligence/examples/console/UpdateDataFile.java">GitHub</a>.</p>
-<p>To test this example you need a licence key for the Enterprise data file. To obtain one, please <a href="https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-java&amp;utm_content=console-src-main-java-fiftyone-ipintelligence-examples-console-updatedatafile.java&amp;utm_term=header-2">contact us</a>.</p>
+<p>To test this example you need a license key for the Enterprise data file. To obtain one, please <a href="https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-java&amp;utm_content=console-src-main-java-fiftyone-ipintelligence-examples-console-updatedatafile.java&amp;utm_term=header-2">contact us</a>.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment">/* *********************************************************************</span></div>
 <div class="c-code__line"><span class="c-code__comment"> * This Original Work is copyright of 51 Degrees Mobile Experts Limited.</span></div>
 <div class="c-code__line"><span class="c-code__comment"> * Copyright 2026 51 Degrees Mobile Experts Limited, Davidson House,</span></div>
@@ -165,11 +169,15 @@ Daily auto-update </li>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">package </span>fiftyone.ipintelligence.examples.console;</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.examples.shared.FindOutMore;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.IPIntelligencePipelineBuilder;</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.engine.onpremise.flowelements.IPIntelligenceOnPremiseEngine;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.examples.shared.DataFileHelper;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.shared.testhelpers.KeyUtils;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.pipeline.core.flowelements.Pipeline;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.pipeline.engines.Constants;</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.pipeline.engines.data.DataUpdateUrlFormatter;</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.pipeline.engines.fiftyone.data.FiftyOneUrlFormatter;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.pipeline.engines.services.DataUpdateService;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.pipeline.engines.services.DataUpdateServiceDefault;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.pipeline.engines.services.OnUpdateComplete;</div>
@@ -181,6 +189,7 @@ Daily auto-update </li>
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.io.PrintWriter;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.nio.file.*;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.text.SimpleDateFormat;</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> java.util.Locale;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.util.Objects;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.util.Scanner;</div>
 <div class="c-code__line"> </div>
@@ -191,8 +200,11 @@ Daily auto-update </li>
 <div class="c-code__line"></div>
 <div class="c-code__line"></div>
 <div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>UpdateDataFile {</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> String EXAMPLE_TAG =</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;console-src-main-java-fiftyone-ipintelligence-examples-console-updatedatafile.java&quot;</span>;</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> String UPDATE_EXAMPLE_LICENSE_KEY_NAME = <span class="c-code__stringliteral">&quot;LicenseKey&quot;</span>;</div>
+<div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> String UPDATE_EXAMPLE_LICENSE_KEY_NAME = <span class="c-code__stringliteral">&quot;_51DEGREES_LICENSE_KEY&quot;</span>;</div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> String DEFAULT_DATA_FILENAME =</div>
 <div class="c-code__line">            System.getProperty(<span class="c-code__stringliteral">&quot;user.dir&quot;</span>) + File.separator +  ENTERPRISE_DATA_FILE_REL_PATH;</div>
 <div class="c-code__line"> </div>
@@ -207,10 +219,24 @@ Daily auto-update </li>
 <div class="c-code__line">        configureLogback(getFilePath(<span class="c-code__stringliteral">&quot;logback.xml&quot;</span>));</div>
 <div class="c-code__line">        String licenseKey = args.length &gt; 0 ? args[0] : <span class="c-code__keyword">null</span>;</div>
 <div class="c-code__line">        String dataFilename = args.length &gt; 1 ? args[1] : <span class="c-code__keyword">null</span>;</div>
-<div class="c-code__line">        run(dataFilename, licenseKey, <span class="c-code__keyword">true</span>);</div>
+<div class="c-code__line">        String product = args.length &gt; 2 ? args[2] : <span class="c-code__keyword">null</span>;</div>
+<div class="c-code__line">        String dataUpdateUrl = args.length &gt; 3 ? args[3] : <span class="c-code__keyword">null</span>;</div>
+<div class="c-code__line">        run(dataFilename, licenseKey, product, dataUpdateUrl, <span class="c-code__keyword">true</span>);</div>
+<div class="c-code__line">        FindOutMore.write(System.out, EXAMPLE_TAG,</div>
+<div class="c-code__line">                FindOutMore.ON_PREMISE_REPOSITORIES);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> run(String dataFilename, String licenseKey, <span class="c-code__keywordtype">boolean</span> interactive) <span class="c-code__keywordflow">throws</span> Exception {</div>
+<div class="c-code__line">        run(dataFilename, licenseKey, <span class="c-code__keyword">null</span>, <span class="c-code__keyword">null</span>, interactive);</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">    <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> run(String dataFilename, String licenseKey, String product,</div>
+<div class="c-code__line">                    <span class="c-code__keywordtype">boolean</span> interactive) <span class="c-code__keywordflow">throws</span> Exception {</div>
+<div class="c-code__line">        run(dataFilename, licenseKey, product, <span class="c-code__keyword">null</span>, interactive);</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">    <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> run(String dataFilename, String licenseKey, String product,</div>
+<div class="c-code__line">                    String dataUpdateUrl, <span class="c-code__keywordtype">boolean</span> interactive) <span class="c-code__keywordflow">throws</span> Exception {</div>
 <div class="c-code__line">        logger.info(<span class="c-code__stringliteral">&quot;Starting example&quot;</span>);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__comment">// try to find a license key</span></div>
@@ -265,7 +291,7 @@ Daily auto-update </li>
 <div class="c-code__line">                    <span class="c-code__stringliteral">&quot;in your licensed allocation.&quot;</span>);</div>
 <div class="c-code__line">            System.out.print(<span class="c-code__stringliteral">&quot;Do you wish to continue with this example (y)? &quot;</span>);</div>
 <div class="c-code__line">            String input = scanner.nextLine();</div>
-<div class="c-code__line">            <span class="c-code__keywordflow">if</span> ((input.isEmpty() || input.toLowerCase().startsWith(<span class="c-code__stringliteral">&quot;y&quot;</span>)) == <span class="c-code__keyword">false</span>) {</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">if</span> ((input.isEmpty() || input.toLowerCase(Locale.ROOT).startsWith(<span class="c-code__stringliteral">&quot;y&quot;</span>)) == <span class="c-code__keyword">false</span>) {</div>
 <div class="c-code__line">                logger.info(<span class="c-code__stringliteral">&quot;Stopping example without download&quot;</span>);</div>
 <div class="c-code__line">                <span class="c-code__keywordflow">return</span>;</div>
 <div class="c-code__line">            }</div>
@@ -286,13 +312,17 @@ Daily auto-update </li>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__comment">// Build the IP Intelligence pipeline  and pass in the desired settings to configure</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// automatic updates.</span></div>
-<div class="c-code__line">            <span class="c-code__keywordflow">try</span> (Pipeline pipeline = <span class="c-code__keyword">new</span> IPIntelligencePipelineBuilder()</div>
+<div class="c-code__line">            Pipeline pipeline = <span class="c-code__keyword">new</span> IPIntelligencePipelineBuilder()</div>
 <div class="c-code__line">                    <span class="c-code__comment">// specify the filename for the data file. When using update on start-up</span></div>
 <div class="c-code__line">                    <span class="c-code__comment">// the file need not exist, but the directory it is in must exist.</span></div>
 <div class="c-code__line">                    <span class="c-code__comment">// Any file that is present is overwritten. Because the file will be</span></div>
 <div class="c-code__line">                    <span class="c-code__comment">// overwritten the pipeline must be configured to copy the supplied</span></div>
 <div class="c-code__line">                    <span class="c-code__comment">// file to a temporary file (createTempDataCopy parameter == true.</span></div>
 <div class="c-code__line">                    .useOnPremise(dataFilename, <span class="c-code__keyword">true</span>)</div>
+<div class="c-code__line">                    <span class="c-code__comment">// Usage sharing is off because this example&#39;s evidence is already</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// known to 51Degrees. In production, leave usage sharing on, which adds</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// a Usage Sharing Element to the Pipeline and helps improve the service.</span></div>
+<div class="c-code__line">                    .setShareUsage(<span class="c-code__keyword">false</span>)</div>
 <div class="c-code__line">                    <span class="c-code__comment">// Use the low memory profile, because this example</span></div>
 <div class="c-code__line">                    <span class="c-code__comment">// downloads the Enterprise data file, which is over 6 GB,</span></div>
 <div class="c-code__line">                    <span class="c-code__comment">// and MaxPerformance would load all of it into memory.</span></div>
@@ -300,9 +330,18 @@ Daily auto-update </li>
 <div class="c-code__line">                    <span class="c-code__comment">// pass in the update listener which has been configured</span></div>
 <div class="c-code__line">                    <span class="c-code__comment">// to notify when update complete</span></div>
 <div class="c-code__line">                    .setDataUpdateService(dataUpdateService)</div>
-<div class="c-code__line">                    <span class="c-code__comment">// Updates from the Distributor service need a licence key for the</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// Updates from the Distributor service need a license key for the</span></div>
 <div class="c-code__line">                    <span class="c-code__comment">// Enterprise data file. To obtain one, please contact us at https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-java&amp;utm_content=console-src-main-java-fiftyone-ipintelligence-examples-console-updatedatafile.java&amp;utm_term=run</span></div>
 <div class="c-code__line">                    .setDataUpdateLicenseKey(licenseKey)</div>
+<div class="c-code__line">                    <span class="c-code__comment">// The address to download from, when one is given. With</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// none, the engine downloads from the 51Degrees</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// Distributor.</span></div>
+<div class="c-code__line">                    .setDataUpdateUrl(dataUpdateUrl)</div>
+<div class="c-code__line">                    <span class="c-code__comment">// Name the product to download, when one is given. With</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// none, a license key that holds several products gets</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// the product of the data file, which update on start-up</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// reads from the header of the file.</span></div>
+<div class="c-code__line">                    .setDataUpdateUrlFormatter(productFormatter(product))</div>
 <div class="c-code__line">                    <span class="c-code__comment">// Enable update on startup, the auto update system</span></div>
 <div class="c-code__line">                    <span class="c-code__comment">// will be used to check for an update before the</span></div>
 <div class="c-code__line">                    <span class="c-code__comment">// IP Intelligence engine is created. This will block</span></div>
@@ -318,13 +357,21 @@ Daily auto-update </li>
 <div class="c-code__line">                    <span class="c-code__comment">// by default this is 30 mins</span></div>
 <div class="c-code__line">                    .setUpdatePollingInterval(1)</div>
 <div class="c-code__line">                    <span class="c-code__comment">// build the pipeline</span></div>
-<div class="c-code__line">                    .build()) {</div>
+<div class="c-code__line">                    .build();</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">                <span class="c-code__comment">// thread blocks till update checking is complete - or if there is an</span></div>
 <div class="c-code__line">                <span class="c-code__comment">// exception we don&#39;t get this far</span></div>
-<div class="c-code__line">                logger.info(<span class="c-code__stringliteral">&quot;Update on start-up complete - status - {}&quot;</span>, completionListener.args.getStatus());</div>
+<div class="c-code__line">                DataUpdateService.AutoUpdateStatus status =</div>
+<div class="c-code__line">                        completionListener.args.getStatus();</div>
+<div class="c-code__line">                logger.info(<span class="c-code__stringliteral">&quot;Update on start-up complete - status - {}&quot;</span>, status);</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">                <span class="c-code__keywordflow">if</span> (completionListener.args.getStatus().equals(</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">if</span> (status.equals(</div>
+<div class="c-code__line">                        DataUpdateService.AutoUpdateStatus.AUTO_UPDATE_NOT_NEEDED)) {</div>
+<div class="c-code__line">                    <span class="c-code__comment">// The data file in use is already the newest, so nothing</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// was downloaded and there is nothing to reload.</span></div>
+<div class="c-code__line">                    logger.info(<span class="c-code__stringliteral">&quot;The data file is already the newest available&quot;</span>);</div>
+<div class="c-code__line">                } <span class="c-code__keywordflow">else</span> <span class="c-code__keywordflow">if</span> (status.equals(</div>
 <div class="c-code__line">                        DataUpdateService.AutoUpdateStatus.AUTO_UPDATE_SUCCESS)) {</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">                    logger.info(<span class="c-code__stringliteral">&quot;Modifying downloaded file to trigger reload ... please wait for that&quot;</span> +</div>
@@ -347,11 +394,18 @@ Daily auto-update </li>
 <div class="c-code__line">                            completionListener.args.getStatus(), completionListener.isComplete());</div>
 <div class="c-code__line">                } <span class="c-code__keywordflow">else</span> {</div>
 <div class="c-code__line">                    logger.error(<span class="c-code__stringliteral">&quot;Auto update was not successful, abandoning example&quot;</span>);</div>
-<div class="c-code__line">                    <span class="c-code__keywordflow">throw</span> <span class="c-code__keyword">new</span> IllegalStateException(<span class="c-code__stringliteral">&quot;Auto update failed: &quot;</span> +</div>
-<div class="c-code__line">                            completionListener.args.getStatus());</div>
+<div class="c-code__line">                    <span class="c-code__keywordflow">throw</span> <span class="c-code__keyword">new</span> IllegalStateException(<span class="c-code__stringliteral">&quot;Auto update failed: &quot;</span> + status);</div>
 <div class="c-code__line">                }</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">                <span class="c-code__comment">// The engine now uses the data file the update loaded.</span></div>
+<div class="c-code__line">                IPIntelligenceOnPremiseEngine engine =</div>
+<div class="c-code__line">                        pipeline.getElement(IPIntelligenceOnPremiseEngine.class);</div>
+<div class="c-code__line">                logger.info(<span class="c-code__stringliteral">&quot;The data file in use was published {}&quot;</span>,</div>
+<div class="c-code__line">                        engine.getDataFilePublishedDate());</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">                logger.info(<span class="c-code__stringliteral">&quot;Finished Example&quot;</span>);</div>
+<div class="c-code__line">            } <span class="c-code__keywordflow">finally</span> {</div>
+<div class="c-code__line">                pipeline.close();</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
@@ -375,11 +429,20 @@ Daily auto-update </li>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">        output.println();</div>
 <div class="c-code__line">        output.println(<span class="c-code__stringliteral">&quot;Updating the data file downloads the Enterprise data &quot;</span> +</div>
-<div class="c-code__line">                <span class="c-code__stringliteral">&quot;file, which needs a licence key. Give the key as the first &quot;</span> +</div>
+<div class="c-code__line">                <span class="c-code__stringliteral">&quot;file, which needs a license key. Give the key as the first &quot;</span> +</div>
 <div class="c-code__line">                <span class="c-code__stringliteral">&quot;command line argument, or in the environment variable or &quot;</span> +</div>
 <div class="c-code__line">                <span class="c-code__stringliteral">&quot;system property &#39;&quot;</span> + UPDATE_EXAMPLE_LICENSE_KEY_NAME + <span class="c-code__stringliteral">&quot;&#39;. &quot;</span> +</div>
 <div class="c-code__line">                <span class="c-code__stringliteral">&quot;Contact us for a key and a copy at &quot;</span> + CONTACT_US);</div>
 <div class="c-code__line">        output.flush();</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">    <span class="c-code__keyword">static</span> DataUpdateUrlFormatter productFormatter(<span class="c-code__keyword">final</span> String product) {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> (Objects.isNull(product) || product.isEmpty()) {</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">null</span>;</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        <span class="c-code__keyword">final</span> DataUpdateUrlFormatter formatter = <span class="c-code__keyword">new</span> FiftyOneUrlFormatter();</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> dataFile -&gt;</div>
+<div class="c-code__line">                formatter.getFormattedDataUpdateUrl(dataFile) + <span class="c-code__stringliteral">&quot;&amp;Product=&quot;</span> + product;</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> logFileInfo(DataFileHelper.DatafileInfo metadata) {</div>

@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/ip-intelligence-java/classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/ip-intelligence-java/classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="fiftyone.ipintelligence.IPIntelligenceOnPremisePipelineBuilder Class Reference - IP Intelligence services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>51Degrees IP Intelligence Java: fiftyone.ipintelligence.IPIntelligenceOnPremisePipelineBuilder Class Reference</title>
+<title>fiftyone.ipintelligence.IPIntelligenceOnPremisePipelineBuilder Class Reference | 51Degrees IP Intelligence Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees IP Intelligence Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -118,10 +118,15 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a88caae5c89709f1b8726d8a878477e84" id="r_a88caae5c89709f1b8726d8a878477e84"><td class="c-table__cell">Pipeline&#160;</td><td class="c-table__cell"><a class="el" href="#a88caae5c89709f1b8726d8a878477e84">build</a> ()  throws Exception </td></tr>
 <tr class="c-table__row memdesc:a88caae5c89709f1b8726d8a878477e84"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Build and return a pipeline that can perform IP Intelligence.  <br /></td></tr>
 </table><table class="c-table c-table--directory">
+<tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pro-methods" class="g-docs__section-heading"><a id="pro-methods" name="pro-methods"></a>
+Protected Member Functions</h2></td></tr>
+<tr class="c-table__row memitem:a410a76024c44785e8f21efcb0ff96c86" id="r_a410a76024c44785e8f21efcb0ff96c86"><td class="c-table__cell"><a id="a410a76024c44785e8f21efcb0ff96c86" name="a410a76024c44785e8f21efcb0ff96c86"></a>
+IPIntelligenceOnPremisePipelineBuilder&#160;</td><td class="c-table__cell"><b>self</b> ()</td></tr>
+</table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pro-attribs" class="g-docs__section-heading"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
-<tr class="c-table__row memitem:a99bcfd0a226de8e60dab8f9203d2d377" id="r_a99bcfd0a226de8e60dab8f9203d2d377"><td class="c-table__cell"><a id="a99bcfd0a226de8e60dab8f9203d2d377" name="a99bcfd0a226de8e60dab8f9203d2d377"></a>
-boolean&#160;</td><td class="c-table__cell"><b>shareUsageEnabled</b> = true</td></tr>
+<tr class="c-table__row memitem:a99bcfd0a226de8e60dab8f9203d2d377" id="r_a99bcfd0a226de8e60dab8f9203d2d377"><td class="c-table__cell">boolean&#160;</td><td class="c-table__cell"><a class="el" href="#a99bcfd0a226de8e60dab8f9203d2d377">shareUsageEnabled</a></td></tr>
+<tr class="c-table__row memdesc:a99bcfd0a226de8e60dab8f9203d2d377"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Whether the Pipeline shares usage data with 51Degrees.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
 <a id="a88caae5c89709f1b8726d8a878477e84" name="a88caae5c89709f1b8726d8a878477e84"></a>
@@ -302,7 +307,7 @@ boolean&#160;</td><td class="c-table__cell"><b>shareUsageEnabled</b> = true</td>
 </div><div class="c-member__body">
 
 <p>Enable/Disable update on startup. </p>
-<p>Defaults to enabled. If enabled, the auto update system will be used to check for an update before the IP Intelligence engine is created. If an update is available, it will be downloaded and applied before the pipeline is built and returned for use so this may take some time. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Defaults to disabled. If enabled, the auto update system will be used to check for an update before the IP Intelligence engine is created. If an update is available, it will be downloaded and applied before the pipeline is built and returned for use so this may take some time. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">enabled</td><td>True to enable update on startup. False to disable. </td></tr>
   </table>
@@ -649,6 +654,38 @@ boolean&#160;</td><td class="c-table__cell"><b>shareUsageEnabled</b> = true</td>
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">This builder instance. </dd></dl>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="g-docs__section-heading">Member Data Documentation</h2>
+<a id="a99bcfd0a226de8e60dab8f9203d2d377" name="a99bcfd0a226de8e60dab8f9203d2d377"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a99bcfd0a226de8e60dab8f9203d2d377">&#9670;&#160;</a></span>shareUsageEnabled</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">boolean fiftyone.ipintelligence.IPIntelligenceOnPremisePipelineBuilder.shareUsageEnabled</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">                                =</div>
+<div class="c-code__line">fiftyone.pipeline.engines.fiftyone.flowelements.Constants</div>
+<div class="c-code__line">    .SHARE_USAGE_DEFAULT_ENABLED</div>
+</div><!-- fragment -->
+<p>Whether the Pipeline shares usage data with 51Degrees. </p>
 
 </div>
 </div>

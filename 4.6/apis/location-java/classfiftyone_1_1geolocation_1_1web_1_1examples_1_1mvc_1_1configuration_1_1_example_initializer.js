@@ -1,0 +1,4 @@
+var classfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1configuration_1_1_example_initializer =
+[
+    [ "ExampleInitializer", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1configuration_1_1_example_initializer.html#a6207627d6dfe8a75f65f4d64923b7d92", null ]
+];

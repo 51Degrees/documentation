@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/ip-intelligence-java/console_2_metrics_on_prem_8java-example.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/ip-intelligence-java/console_2_metrics_on_prem_8java-example.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="console/MetricsOnPrem.java - IP Intelligence services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>51Degrees IP Intelligence Java: console/MetricsOnPrem.java</title>
+<title>console/MetricsOnPrem.java | 51Degrees IP Intelligence Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees IP Intelligence Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -102,6 +102,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_metr
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">package </span>fiftyone.ipintelligence.examples.console;</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.examples.shared.FindOutMore;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.IPIntelligencePipelineBuilder;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.engine.onpremise.flowelements.IPIntelligenceOnPremiseEngine;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.examples.console.areas.Calculations;</div>
@@ -126,6 +127,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_metr
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.util.Arrays;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.util.HashMap;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.util.List;</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> java.util.Locale;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.util.Map;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.util.Objects;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.util.Random;</div>
@@ -145,6 +147,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_metr
 <div class="c-code__line"><span class="c-code__keyword">import</span> <span class="c-code__keyword">static</span> fiftyone.pipeline.util.FileFinder.getFilePath;</div>
 <div class="c-code__line"></div>
 <div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>MetricsOnPrem {</div>
+<div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> String EXAMPLE_TAG =</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;console-src-main-java-fiftyone-ipintelligence-examples-console-metricsonprem.java&quot;</span>;</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> Logger logger = LoggerFactory.getLogger(MetricsOnPrem.class);</div>
 <div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> <span class="c-code__keywordtype">double</span> <a id="a0" name="a0"></a><a class="code hl_variable" href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_metrics_on_prem.html#ac33f2cac0d2668f365bb878c3009a259">DEFAULT_SAMPLE_PERCENTAGE</a> = 0.1;</div>
@@ -305,6 +310,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_metr
 <div class="c-code__line">                        args[3], <span class="c-code__keyword">new</span> PrintWriter(System.out)) :</div>
 <div class="c-code__line">                <a class="code hl_variable" href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_metrics_on_prem.html#a4f6003101be4f6518da27973898dc93f">DEFAULT_PERFORMANCE_PROFILE</a>;</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">if</span> (profile == <span class="c-code__keyword">null</span>) {</div>
+<div class="c-code__line">            FindOutMore.write(System.out, EXAMPLE_TAG,</div>
+<div class="c-code__line">                    FindOutMore.ON_PREMISE_REPOSITORIES);</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">return</span>;</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line"> </div>
@@ -314,6 +321,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_metr
 <div class="c-code__line">                Arrays.asList(PROPERTIES),</div>
 <div class="c-code__line">                <span class="c-code__keyword">new</span> PrintWriter(System.out),</div>
 <div class="c-code__line">                CONTACT_US)) {</div>
+<div class="c-code__line">            FindOutMore.write(System.out, EXAMPLE_TAG,</div>
+<div class="c-code__line">                    FindOutMore.ON_PREMISE_REPOSITORIES);</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">return</span>;</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line"> </div>
@@ -325,6 +334,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_metr
 <div class="c-code__line">            <a id="a3" name="a3"></a><a class="code hl_function" href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_metrics_on_prem.html#a730d7262c3d16b2d7b4a77daa4f512d0">run</a>(dataFile, samplePercentage, 0, condition, profile, writer);</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">        logger.info(<span class="c-code__stringliteral">&quot;Output written to &#39;{}&#39;&quot;</span>, outputFile);</div>
+<div class="c-code__line">        FindOutMore.write(System.out, EXAMPLE_TAG,</div>
+<div class="c-code__line">                FindOutMore.ON_PREMISE_REPOSITORIES);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> <a class="code hl_function" href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_metrics_on_prem.html#a730d7262c3d16b2d7b4a77daa4f512d0">run</a>(String dataFile,</div>
@@ -366,7 +377,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_metr
 <div class="c-code__line">                        <span class="c-code__comment">// configuration options.</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// https://51degrees.com/documentation/_pipeline_api__features__automatic_datafile_updates.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-java&amp;utm_content=console-src-main-java-fiftyone-ipintelligence-examples-console-metricsonprem.java&amp;utm_term=automatic-datafile-updates</span></div>
 <div class="c-code__line">                        .<a id="a5" name="a5"></a><a class="code hl_function" href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html#ab30a53dd8247ec1467e5a5cfc0ab8114">setPerformanceProfile</a>(profile)</div>
-<div class="c-code__line">                        <span class="c-code__comment">// inhibit sharing usage for this example</span></div>
+<div class="c-code__line">                        <span class="c-code__comment">// Usage sharing is off because this example&#39;s evidence is already</span></div>
+<div class="c-code__line">                        <span class="c-code__comment">// known to 51Degrees. In production, leave usage sharing on, which adds</span></div>
+<div class="c-code__line">                        <span class="c-code__comment">// a Usage Sharing Element to the Pipeline and helps improve the service.</span></div>
 <div class="c-code__line">                        .<a id="a6" name="a6"></a><a class="code hl_function" href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html#aa6bf6401f31e617a21d6f801330f153a">setShareUsage</a>(<span class="c-code__keyword">false</span>)</div>
 <div class="c-code__line">                        <span class="c-code__comment">// inhibit auto-update of the data file for this example</span></div>
 <div class="c-code__line">                        .<a id="a7" name="a7"></a><a class="code hl_function" href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html#a1523d65e4732231c384fa6df953d61bc">setAutoUpdate</a>(<span class="c-code__keyword">false</span>)</div>
@@ -379,7 +392,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_metr
 <div class="c-code__line">            onPremiseBuilder.<a id="a11" name="a11"></a><a class="code hl_function" href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html#a320870cc97e93945c28825832458f5da">setProperty</a>(property);</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        <span class="c-code__keywordflow">try</span> (Pipeline pipeline = onPremiseBuilder.<a id="a12" name="a12"></a><a class="code hl_function" href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html#a88caae5c89709f1b8726d8a878477e84">build</a>()) {</div>
+<div class="c-code__line">        Pipeline pipeline = onPremiseBuilder.<a id="a12" name="a12"></a><a class="code hl_function" href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html#a88caae5c89709f1b8726d8a878477e84">build</a>();</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            IPIntelligenceOnPremiseEngine engine =</div>
 <div class="c-code__line">                    pipeline.getElement(IPIntelligenceOnPremiseEngine.class);</div>
@@ -433,6 +447,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_metr
 <div class="c-code__line"> </div>
 <div class="c-code__line">            writeCsv(output, groups);</div>
 <div class="c-code__line">            logger.info(<span class="c-code__stringliteral">&quot;All done&quot;</span>);</div>
+<div class="c-code__line">        } <span class="c-code__keywordflow">finally</span> {</div>
+<div class="c-code__line">            pipeline.close();</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"></div>
@@ -445,15 +461,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_metr
 <div class="c-code__line">        <span class="c-code__keywordtype">int</span> added = 0;</div>
 <div class="c-code__line">        <span class="c-code__comment">// Find the Network component which contains the range properties.</span></div>
 <div class="c-code__line">        <span class="c-code__comment">//</span></div>
-<div class="c-code__line">        <span class="c-code__comment">// A try-with-resource block MUST be used for the collections of</span></div>
-<div class="c-code__line">        <span class="c-code__comment">// metadata returned by the engine. Each one holds a reference to the</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// The collections of metadata returned by the engine MUST be closed</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// in a finally block. Each one holds a reference to the</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// engine&#39;s data set until it is closed. If it is left open, closing</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// the pipeline cannot free the data set, and with the max performance</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// profile that is the whole data file held in memory until the</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// garbage collector happens to finalize the collection.</span></div>
 <div class="c-code__line">        ComponentMetaData network = <span class="c-code__keyword">null</span>;</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">try</span> (CloseableIterable&lt;ComponentMetaData&gt; components =</div>
-<div class="c-code__line">                     engine.getComponents()) {</div>
+<div class="c-code__line">        CloseableIterable&lt;ComponentMetaData&gt; components =</div>
+<div class="c-code__line">                engine.getComponents();</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">for</span> (ComponentMetaData component : components) {</div>
 <div class="c-code__line">                <span class="c-code__keywordflow">if</span> (network == <span class="c-code__keyword">null</span> &amp;&amp;</div>
 <div class="c-code__line">                        <span class="c-code__stringliteral">&quot;Network&quot;</span>.equalsIgnoreCase(component.getName())) {</div>
@@ -462,6 +479,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_metr
 <div class="c-code__line">                    component.close();</div>
 <div class="c-code__line">                }</div>
 <div class="c-code__line">            }</div>
+<div class="c-code__line">        } <span class="c-code__keywordflow">finally</span> {</div>
+<div class="c-code__line">            components.close();</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">if</span> (network == <span class="c-code__keyword">null</span>) {</div>
 <div class="c-code__line">            logger.warn(<span class="c-code__stringliteral">&quot;No &#39;Network&#39; component found in the data file. &quot;</span> +</div>
@@ -470,29 +489,33 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_metr
 <div class="c-code__line">        }</div>
 <div class="c-code__line">        <span class="c-code__comment">// The Network component is kept to compare each profile against, so</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// it is closed with the collection of profiles once that is done.</span></div>
-<div class="c-code__line">        <span class="c-code__keywordflow">try</span> (ComponentMetaData networkComponent = network;</div>
-<div class="c-code__line">             CloseableIterable&lt;ProfileMetaData&gt; profiles =</div>
-<div class="c-code__line">                     engine.getProfiles()) {</div>
-<div class="c-code__line">            <span class="c-code__keywordflow">for</span> (ProfileMetaData profile : profiles) {</div>
-<div class="c-code__line">                <span class="c-code__keywordflow">try</span> (ComponentMetaData component = profile.getComponent()) {</div>
-<div class="c-code__line">                    <span class="c-code__keywordflow">if</span> (networkComponent.equals(component) &amp;&amp;</div>
-<div class="c-code__line">                            isRegisteredCountryValid(profile)) {</div>
-<div class="c-code__line">                        String start = getValue(profile, <span class="c-code__stringliteral">&quot;IpRangeStart&quot;</span>);</div>
-<div class="c-code__line">                        String end = getValue(profile, <span class="c-code__stringliteral">&quot;IpRangeEnd&quot;</span>);</div>
-<div class="c-code__line">                        <span class="c-code__keywordflow">if</span> (start != <span class="c-code__keyword">null</span> &amp;&amp; end != <span class="c-code__keyword">null</span>) {</div>
-<div class="c-code__line">                            String[] range = <span class="c-code__keyword">new</span> String[]{start, end};</div>
-<div class="c-code__line">                            <span class="c-code__keywordflow">if</span> (condition == <span class="c-code__keyword">null</span> || condition.test(range)) {</div>
-<div class="c-code__line">                                ranges.put(range);</div>
-<div class="c-code__line">                                added++;</div>
-<div class="c-code__line">                                <span class="c-code__keywordflow">if</span> (maxRanges &gt; 0 &amp;&amp; added &gt;= maxRanges) {</div>
-<div class="c-code__line">                                    <span class="c-code__keywordflow">break</span>;</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">try</span> (ComponentMetaData networkComponent = network) {</div>
+<div class="c-code__line">            CloseableIterable&lt;ProfileMetaData&gt; profiles =</div>
+<div class="c-code__line">                    engine.getProfiles();</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">try</span> {</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">for</span> (ProfileMetaData profile : profiles) {</div>
+<div class="c-code__line">                    <span class="c-code__keywordflow">try</span> (ComponentMetaData component = profile.getComponent()) {</div>
+<div class="c-code__line">                        <span class="c-code__keywordflow">if</span> (networkComponent.equals(component) &amp;&amp;</div>
+<div class="c-code__line">                                isRegisteredCountryValid(profile)) {</div>
+<div class="c-code__line">                            String start = getValue(profile, <span class="c-code__stringliteral">&quot;IpRangeStart&quot;</span>);</div>
+<div class="c-code__line">                            String end = getValue(profile, <span class="c-code__stringliteral">&quot;IpRangeEnd&quot;</span>);</div>
+<div class="c-code__line">                            <span class="c-code__keywordflow">if</span> (start != <span class="c-code__keyword">null</span> &amp;&amp; end != <span class="c-code__keyword">null</span>) {</div>
+<div class="c-code__line">                                String[] range = <span class="c-code__keyword">new</span> String[]{start, end};</div>
+<div class="c-code__line">                                <span class="c-code__keywordflow">if</span> (condition == <span class="c-code__keyword">null</span> || condition.test(range)) {</div>
+<div class="c-code__line">                                    ranges.put(range);</div>
+<div class="c-code__line">                                    added++;</div>
+<div class="c-code__line">                                    <span class="c-code__keywordflow">if</span> (maxRanges &gt; 0 &amp;&amp; added &gt;= maxRanges) {</div>
+<div class="c-code__line">                                        <span class="c-code__keywordflow">break</span>;</div>
+<div class="c-code__line">                                    }</div>
 <div class="c-code__line">                                }</div>
 <div class="c-code__line">                            }</div>
 <div class="c-code__line">                        }</div>
+<div class="c-code__line">                    } <span class="c-code__keywordflow">finally</span> {</div>
+<div class="c-code__line">                        profile.close();</div>
 <div class="c-code__line">                    }</div>
-<div class="c-code__line">                } <span class="c-code__keywordflow">finally</span> {</div>
-<div class="c-code__line">                    profile.close();</div>
 <div class="c-code__line">                }</div>
+<div class="c-code__line">            } <span class="c-code__keywordflow">finally</span> {</div>
+<div class="c-code__line">                profiles.close();</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> added;</div>
@@ -513,13 +536,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_metr
 <div class="c-code__line">        String result = <span class="c-code__keyword">null</span>;</div>
 <div class="c-code__line">        <span class="c-code__comment">// Every value is closed, not only the first, as each one wraps a</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// native object of its own.</span></div>
-<div class="c-code__line">        <span class="c-code__keywordflow">try</span> (CloseableIterable&lt;ValueMetaData&gt; values = profile.getValues(name)) {</div>
+<div class="c-code__line">        CloseableIterable&lt;ValueMetaData&gt; values = profile.getValues(name);</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">for</span> (ValueMetaData value : values) {</div>
 <div class="c-code__line">                <span class="c-code__keywordflow">if</span> (result == <span class="c-code__keyword">null</span>) {</div>
 <div class="c-code__line">                    result = value.getName();</div>
 <div class="c-code__line">                }</div>
 <div class="c-code__line">                value.close();</div>
 <div class="c-code__line">            }</div>
+<div class="c-code__line">        } <span class="c-code__keywordflow">finally</span> {</div>
+<div class="c-code__line">            values.close();</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> result;</div>
 <div class="c-code__line">    }</div>
@@ -563,7 +589,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_metr
 <div class="c-code__line">                                  Map&lt;Key, Metric&gt; groups,</div>
 <div class="c-code__line">                                  InetAddress ipAddress) <span class="c-code__keywordflow">throws</span> Exception {</div>
 <div class="c-code__line">        <span class="c-code__comment">// Get the data for the IP address.</span></div>
-<div class="c-code__line">        <span class="c-code__keywordflow">try</span> (FlowData flowData = pipeline.createFlowData()) {</div>
+<div class="c-code__line">        FlowData flowData = pipeline.createFlowData();</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line">            flowData.addEvidence(<span class="c-code__stringliteral">&quot;query.client-ip&quot;</span>, ipAddress.getHostAddress());</div>
 <div class="c-code__line">            flowData.process();</div>
 <div class="c-code__line">            IPIntelligenceData data = flowData.get(IPIntelligenceData.class);</div>
@@ -581,7 +608,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_metr
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__comment">// Increase the total area and number of areas for the metric only</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// where a non zero area is available.</span></div>
-<div class="c-code__line">            Object areas = firstValue(tryGet(data::getAreas));</div>
+<div class="c-code__line">            Object areas = firstValue(tryGet(data::getAreas), Object.class);</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> (areas != <span class="c-code__keyword">null</span>) {</div>
 <div class="c-code__line">                Result result = wktAreas.computeIfAbsent(</div>
 <div class="c-code__line">                        areas.toString(),</div>
@@ -599,19 +626,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_metr
 <div class="c-code__line">                    metric.areaCount++;</div>
 <div class="c-code__line">                }</div>
 <div class="c-code__line">            }</div>
+<div class="c-code__line">        } <span class="c-code__keywordflow">finally</span> {</div>
+<div class="c-code__line">            flowData.close();</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> Key createKey(IPIntelligenceData data) {</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">new</span> Key(</div>
-<div class="c-code__line">                stringValue(firstValue(tryGet(data::getContinentName))),</div>
-<div class="c-code__line">                stringValue(firstValue(tryGet(data::getCountry))),</div>
-<div class="c-code__line">                stringValue(firstValue(tryGet(data::getLocationConfidence))),</div>
-<div class="c-code__line">                stringValue(firstValue(tryGet(data::getConnectionType))),</div>
-<div class="c-code__line">                stringValue(firstValue(tryGet(data::getIsVPN))),</div>
-<div class="c-code__line">                stringValue(firstValue(tryGet(data::getIsProxy))),</div>
-<div class="c-code__line">                stringValue(firstValue(tryGet(data::getIsTor))),</div>
-<div class="c-code__line">                stringValue(firstValue(tryGet(data::getIsPublicRouter))));</div>
+<div class="c-code__line">                stringValue(firstValue(tryGet(data::getContinentName), Object.class)),</div>
+<div class="c-code__line">                stringValue(firstValue(tryGet(data::getCountry), Object.class)),</div>
+<div class="c-code__line">                stringValue(firstValue(tryGet(data::getLocationConfidence), Object.class)),</div>
+<div class="c-code__line">                stringValue(firstValue(tryGet(data::getConnectionType), Object.class)),</div>
+<div class="c-code__line">                stringValue(firstValue(tryGet(data::getIsVPN), Object.class)),</div>
+<div class="c-code__line">                stringValue(firstValue(tryGet(data::getIsProxy), Object.class)),</div>
+<div class="c-code__line">                stringValue(firstValue(tryGet(data::getIsTor), Object.class)),</div>
+<div class="c-code__line">                stringValue(firstValue(tryGet(data::getIsPublicRouter), Object.class)));</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> String stringValue(Object value) {</div>
@@ -656,9 +685,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_metr
 <div class="c-code__line">                    metric.areaCount + <span class="c-code__stringliteral">&quot;,&quot;</span> +</div>
 <div class="c-code__line">                    metric.getAverageAreaKm() + <span class="c-code__stringliteral">&quot;,&quot;</span> +</div>
 <div class="c-code__line">                    metric.getEquivalentRadiusKm() + <span class="c-code__stringliteral">&quot;,&quot;</span> +</div>
-<div class="c-code__line">                    String.format(<span class="c-code__stringliteral">&quot;%.2f&quot;</span>, metric.getAveragePolygons()));</div>
+<div class="c-code__line">                    twoDecimalPlaces(metric.getAveragePolygons()));</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">        output.flush();</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">    <span class="c-code__keyword">static</span> String twoDecimalPlaces(<span class="c-code__keywordtype">double</span> value) {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> String.format(Locale.ROOT, <span class="c-code__stringliteral">&quot;%.2f&quot;</span>, value);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> String csvEscape(String field) {</div>
@@ -678,19 +711,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_metr
 <div class="c-code__line">        writer.flush();</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
-<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder_html"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html">fiftyone.ipintelligence.IPIntelligenceOnPremisePipelineBuilder</a></div><div class="ttdoc">Builder used to create pipelines with an on-premise IP Intelligence engine.</div><div class="ttdef"><b>Definition</b> IPIntelligenceOnPremisePipelineBuilder.java:48</div></div>
-<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder_html_a1523d65e4732231c384fa6df953d61bc"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html#a1523d65e4732231c384fa6df953d61bc">fiftyone.ipintelligence.IPIntelligenceOnPremisePipelineBuilder.setAutoUpdate</a></div><div class="ttdeci">IPIntelligenceOnPremisePipelineBuilder setAutoUpdate(boolean enabled)</div><div class="ttdoc">Enable/Disable auto update.</div><div class="ttdef"><b>Definition</b> IPIntelligenceOnPremisePipelineBuilder.java:129</div></div>
-<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder_html_a2cd9740d82a951be8f17e0fa257cad74"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html#a2cd9740d82a951be8f17e0fa257cad74">fiftyone.ipintelligence.IPIntelligenceOnPremisePipelineBuilder.setConcurrency</a></div><div class="ttdeci">IPIntelligenceOnPremisePipelineBuilder setConcurrency(int concurrency)</div><div class="ttdoc">Set the expected number of concurrent operations using the engine.</div><div class="ttdef"><b>Definition</b> IPIntelligenceOnPremisePipelineBuilder.java:264</div></div>
-<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder_html_a320870cc97e93945c28825832458f5da"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html#a320870cc97e93945c28825832458f5da">fiftyone.ipintelligence.IPIntelligenceOnPremisePipelineBuilder.setProperty</a></div><div class="ttdeci">IPIntelligenceOnPremisePipelineBuilder setProperty(String property)</div><div class="ttdoc">Add a property to the list of properties that the engine will populate in the response.</div><div class="ttdef"><b>Definition</b> IPIntelligenceOnPremisePipelineBuilder.java:275</div></div>
-<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder_html_a4c06fad70dbd79b609f683606a6f6d55"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html#a4c06fad70dbd79b609f683606a6f6d55">fiftyone.ipintelligence.IPIntelligenceOnPremisePipelineBuilder.setDataFileSystemWatcher</a></div><div class="ttdeci">IPIntelligenceOnPremisePipelineBuilder setDataFileSystemWatcher(boolean enabled)</div><div class="ttdoc">The DataUpdateService has the ability to watch a file on disk and refresh the engine as soon as that ...</div><div class="ttdef"><b>Definition</b> IPIntelligenceOnPremisePipelineBuilder.java:143</div></div>
-<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder_html_a5613aeaf75e96515b0edadf9eb0c246e"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html#a5613aeaf75e96515b0edadf9eb0c246e">fiftyone.ipintelligence.IPIntelligenceOnPremisePipelineBuilder.setDataUpdateOnStartup</a></div><div class="ttdeci">IPIntelligenceOnPremisePipelineBuilder setDataUpdateOnStartup(boolean enabled)</div><div class="ttdoc">Enable/Disable update on startup.</div><div class="ttdef"><b>Definition</b> IPIntelligenceOnPremisePipelineBuilder.java:171</div></div>
-<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder_html_a88caae5c89709f1b8726d8a878477e84"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html#a88caae5c89709f1b8726d8a878477e84">fiftyone.ipintelligence.IPIntelligenceOnPremisePipelineBuilder.build</a></div><div class="ttdeci">Pipeline build()</div><div class="ttdoc">Build and return a pipeline that can perform IP Intelligence.</div><div class="ttdef"><b>Definition</b> IPIntelligenceOnPremisePipelineBuilder.java:329</div></div>
-<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder_html_aa6bf6401f31e617a21d6f801330f153a"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html#aa6bf6401f31e617a21d6f801330f153a">fiftyone.ipintelligence.IPIntelligenceOnPremisePipelineBuilder.setShareUsage</a></div><div class="ttdeci">IPIntelligenceOnPremisePipelineBuilder setShareUsage(boolean enabled)</div><div class="ttdoc">Set share usage enabled/disabled.</div><div class="ttdef"><b>Definition</b> IPIntelligenceOnPremisePipelineBuilder.java:115</div></div>
-<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder_html_ab30a53dd8247ec1467e5a5cfc0ab8114"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html#ab30a53dd8247ec1467e5a5cfc0ab8114">fiftyone.ipintelligence.IPIntelligenceOnPremisePipelineBuilder.setPerformanceProfile</a></div><div class="ttdeci">IPIntelligenceOnPremisePipelineBuilder setPerformanceProfile(Constants.PerformanceProfiles profile)</div><div class="ttdoc">Set the performance profile for the IP Intelligence engine.</div><div class="ttdef"><b>Definition</b> IPIntelligenceOnPremisePipelineBuilder.java:251</div></div>
-<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_metrics_on_prem_html_a0f625403813417f392335531c4e0acc6"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_metrics_on_prem.html#a0f625403813417f392335531c4e0acc6">fiftyone.ipintelligence.examples.console.MetricsOnPrem.DEFAULT_OUTPUT_FILE</a></div><div class="ttdeci">static final String DEFAULT_OUTPUT_FILE</div><div class="ttdoc">Default name of the output file written to the working directory.</div><div class="ttdef"><b>Definition</b> MetricsOnPrem.java:120</div></div>
-<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_metrics_on_prem_html_a4f6003101be4f6518da27973898dc93f"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_metrics_on_prem.html#a4f6003101be4f6518da27973898dc93f">fiftyone.ipintelligence.examples.console.MetricsOnPrem.DEFAULT_PERFORMANCE_PROFILE</a></div><div class="ttdeci">static final Constants.PerformanceProfiles DEFAULT_PERFORMANCE_PROFILE</div><div class="ttdoc">The performance profile used unless one is given as the fourth argument.</div><div class="ttdef"><b>Definition</b> MetricsOnPrem.java:131</div></div>
-<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_metrics_on_prem_html_a730d7262c3d16b2d7b4a77daa4f512d0"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_metrics_on_prem.html#a730d7262c3d16b2d7b4a77daa4f512d0">fiftyone.ipintelligence.examples.console.MetricsOnPrem.run</a></div><div class="ttdeci">static void run(String dataFile, double samplePercentage, int maxRanges, Predicate&lt; String[]&gt; condition, PrintWriter output)</div><div class="ttdoc">Run the example.</div><div class="ttdef"><b>Definition</b> MetricsOnPrem.java:360</div></div>
-<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_metrics_on_prem_html_ac33f2cac0d2668f365bb878c3009a259"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_metrics_on_prem.html#ac33f2cac0d2668f365bb878c3009a259">fiftyone.ipintelligence.examples.console.MetricsOnPrem.DEFAULT_SAMPLE_PERCENTAGE</a></div><div class="ttdeci">static final double DEFAULT_SAMPLE_PERCENTAGE</div><div class="ttdoc">The percentage of registered IP addresses to randomly include in the metrics sample.</div><div class="ttdef"><b>Definition</b> MetricsOnPrem.java:115</div></div>
+<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder_html"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html">fiftyone.ipintelligence.IPIntelligenceOnPremisePipelineBuilder</a></div><div class="ttdoc">Builder used to create pipelines with an on-premise IP Intelligence engine.</div><div class="ttdef"><b>Definition</b> IPIntelligenceOnPremisePipelineBuilder.java:50</div></div>
+<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder_html_a1523d65e4732231c384fa6df953d61bc"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html#a1523d65e4732231c384fa6df953d61bc">fiftyone.ipintelligence.IPIntelligenceOnPremisePipelineBuilder.setAutoUpdate</a></div><div class="ttdeci">IPIntelligenceOnPremisePipelineBuilder setAutoUpdate(boolean enabled)</div><div class="ttdoc">Enable/Disable auto update.</div><div class="ttdef"><b>Definition</b> IPIntelligenceOnPremisePipelineBuilder.java:142</div></div>
+<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder_html_a2cd9740d82a951be8f17e0fa257cad74"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html#a2cd9740d82a951be8f17e0fa257cad74">fiftyone.ipintelligence.IPIntelligenceOnPremisePipelineBuilder.setConcurrency</a></div><div class="ttdeci">IPIntelligenceOnPremisePipelineBuilder setConcurrency(int concurrency)</div><div class="ttdoc">Set the expected number of concurrent operations using the engine.</div><div class="ttdef"><b>Definition</b> IPIntelligenceOnPremisePipelineBuilder.java:287</div></div>
+<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder_html_a320870cc97e93945c28825832458f5da"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html#a320870cc97e93945c28825832458f5da">fiftyone.ipintelligence.IPIntelligenceOnPremisePipelineBuilder.setProperty</a></div><div class="ttdeci">IPIntelligenceOnPremisePipelineBuilder setProperty(String property)</div><div class="ttdoc">Add a property to the list of properties that the engine will populate in the response.</div><div class="ttdef"><b>Definition</b> IPIntelligenceOnPremisePipelineBuilder.java:299</div></div>
+<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder_html_a4c06fad70dbd79b609f683606a6f6d55"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html#a4c06fad70dbd79b609f683606a6f6d55">fiftyone.ipintelligence.IPIntelligenceOnPremisePipelineBuilder.setDataFileSystemWatcher</a></div><div class="ttdeci">IPIntelligenceOnPremisePipelineBuilder setDataFileSystemWatcher(boolean enabled)</div><div class="ttdoc">The DataUpdateService has the ability to watch a file on disk and refresh the engine as soon as that ...</div><div class="ttdef"><b>Definition</b> IPIntelligenceOnPremisePipelineBuilder.java:157</div></div>
+<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder_html_a5613aeaf75e96515b0edadf9eb0c246e"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html#a5613aeaf75e96515b0edadf9eb0c246e">fiftyone.ipintelligence.IPIntelligenceOnPremisePipelineBuilder.setDataUpdateOnStartup</a></div><div class="ttdeci">IPIntelligenceOnPremisePipelineBuilder setDataUpdateOnStartup(boolean enabled)</div><div class="ttdoc">Enable/Disable update on startup.</div><div class="ttdef"><b>Definition</b> IPIntelligenceOnPremisePipelineBuilder.java:187</div></div>
+<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder_html_a88caae5c89709f1b8726d8a878477e84"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html#a88caae5c89709f1b8726d8a878477e84">fiftyone.ipintelligence.IPIntelligenceOnPremisePipelineBuilder.build</a></div><div class="ttdeci">Pipeline build()</div><div class="ttdoc">Build and return a pipeline that can perform IP Intelligence.</div><div class="ttdef"><b>Definition</b> IPIntelligenceOnPremisePipelineBuilder.java:356</div></div>
+<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder_html_aa6bf6401f31e617a21d6f801330f153a"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html#aa6bf6401f31e617a21d6f801330f153a">fiftyone.ipintelligence.IPIntelligenceOnPremisePipelineBuilder.setShareUsage</a></div><div class="ttdeci">IPIntelligenceOnPremisePipelineBuilder setShareUsage(boolean enabled)</div><div class="ttdoc">Set share usage enabled/disabled.</div><div class="ttdef"><b>Definition</b> IPIntelligenceOnPremisePipelineBuilder.java:127</div></div>
+<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder_html_ab30a53dd8247ec1467e5a5cfc0ab8114"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1_i_p_intelligence_on_premise_pipeline_builder.html#ab30a53dd8247ec1467e5a5cfc0ab8114">fiftyone.ipintelligence.IPIntelligenceOnPremisePipelineBuilder.setPerformanceProfile</a></div><div class="ttdeci">IPIntelligenceOnPremisePipelineBuilder setPerformanceProfile(Constants.PerformanceProfiles profile)</div><div class="ttdoc">Set the performance profile for the IP Intelligence engine.</div><div class="ttdef"><b>Definition</b> IPIntelligenceOnPremisePipelineBuilder.java:273</div></div>
+<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_metrics_on_prem_html_a0f625403813417f392335531c4e0acc6"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_metrics_on_prem.html#a0f625403813417f392335531c4e0acc6">fiftyone.ipintelligence.examples.console.MetricsOnPrem.DEFAULT_OUTPUT_FILE</a></div><div class="ttdeci">static final String DEFAULT_OUTPUT_FILE</div><div class="ttdoc">Default name of the output file written to the working directory.</div><div class="ttdef"><b>Definition</b> MetricsOnPrem.java:128</div></div>
+<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_metrics_on_prem_html_a4f6003101be4f6518da27973898dc93f"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_metrics_on_prem.html#a4f6003101be4f6518da27973898dc93f">fiftyone.ipintelligence.examples.console.MetricsOnPrem.DEFAULT_PERFORMANCE_PROFILE</a></div><div class="ttdeci">static final Constants.PerformanceProfiles DEFAULT_PERFORMANCE_PROFILE</div><div class="ttdoc">The performance profile used unless one is given as the fourth argument.</div><div class="ttdef"><b>Definition</b> MetricsOnPrem.java:139</div></div>
+<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_metrics_on_prem_html_a730d7262c3d16b2d7b4a77daa4f512d0"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_metrics_on_prem.html#a730d7262c3d16b2d7b4a77daa4f512d0">fiftyone.ipintelligence.examples.console.MetricsOnPrem.run</a></div><div class="ttdeci">static void run(String dataFile, double samplePercentage, int maxRanges, Predicate&lt; String[]&gt; condition, PrintWriter output)</div><div class="ttdoc">Run the example.</div><div class="ttdef"><b>Definition</b> MetricsOnPrem.java:374</div></div>
+<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_metrics_on_prem_html_ac33f2cac0d2668f365bb878c3009a259"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_metrics_on_prem.html#ac33f2cac0d2668f365bb878c3009a259">fiftyone.ipintelligence.examples.console.MetricsOnPrem.DEFAULT_SAMPLE_PERCENTAGE</a></div><div class="ttdeci">static final double DEFAULT_SAMPLE_PERCENTAGE</div><div class="ttdoc">The percentage of registered IP addresses to randomly include in the metrics sample.</div><div class="ttdef"><b>Definition</b> MetricsOnPrem.java:123</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

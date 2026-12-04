@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/pipeline-php/classfiftyone_1_1pipeline_1_1did_1_1_redeem_result.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/pipeline-php/classfiftyone_1_1pipeline_1_1did_1_1_redeem_result.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="fiftyone\pipeline\did\RedeemResult Class Reference - 51Degrees Pipeline for PHP - 51Degrees documentation."/>
-<title>51Degrees Pipeline PHP: fiftyone\pipeline\did\RedeemResult Class Reference</title>
+<title>fiftyone\pipeline\did\RedeemResult Class Reference | 51Degrees Pipeline PHP</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Pipeline PHP
-   &#160;<span id="projectnumber">4.4</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -71,11 +71,25 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classfiftyone_
 <dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc">DidClient::redeem()}, built from the body the cloud's redeem endpoint sent with a 200 or a 503.</dd></dl>
 <p>The two time fields describe the redemption rather than the identifier. {</p><dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc">RedeemResult::$verifiedAt} is when the verify endpoint checked the context and sealed the result, and {</dd>
 <dd>
-RedeemResult::$secondsSinceVerified} is how long ago that was by the service's clock, in whole seconds. Both are present on the redeemed and expired outcomes and null otherwise. </dd></dl>
+RedeemResult::$secondsSinceVerified} is how long ago that was by the service's clock, in whole seconds. Both are present on the redeemed and expired outcomes and null otherwise.</dd></dl>
+<p>{</p><dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc">RedeemResult::$status} says what happened to the sealed result, and on {</dd>
+<dd>
+RedeemStatus::Success} the unsealed result is in {</dd>
+<dd>
+RedeemResult::$context}, {</dd>
+<dd>
+RedeemResult::$signature} and {</dd>
+<dd>
+RedeemResult::$factors}, with the Human Confidence Value the 51Did carries in {</dd>
+<dd>
+RedeemResult::$humanConfidence}. The cloud still writes every other status to <code>context</code>, so a caller that reads only {</dd>
+<dd>
+RedeemResult::$context} reads it as before. </dd></dl>
 </div><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-methods" class="g-docs__section-heading"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="c-table__row memitem:acf3c9382bc73a4e5aecda7ff8b93286e" id="r_acf3c9382bc73a4e5aecda7ff8b93286e"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#acf3c9382bc73a4e5aecda7ff8b93286e">__construct</a> (ContextOutcome $context, string $rawContext, SignatureOutcome $signature, ?array $factors, ?DateTimeImmutable $verifiedAt, ?int $secondsSinceVerified, int $statusCode, string $raw)</td></tr>
+<tr class="c-table__row memitem:af9d1fb1bf41f4226d63752a8dec556a8" id="r_af9d1fb1bf41f4226d63752a8dec556a8"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#af9d1fb1bf41f4226d63752a8dec556a8">__construct</a> (ContextOutcome $context, string $rawContext, SignatureOutcome $signature, ?array $factors, ?DateTimeImmutable $verifiedAt, ?int $secondsSinceVerified, int $statusCode, string $raw, ?RedeemStatus $status=null, ?HumanConfidence $humanConfidence=null, ?string $humanConfidenceNullReason=null, ?string $rawHumanConfidence=null)</td></tr>
+<tr class="c-table__row memdesc:af9d1fb1bf41f4226d63752a8dec556a8"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Takes each value as given.  <br /></td></tr>
 <tr class="c-table__row memitem:a566bd09ea9f325f965f911602e51dbe5" id="r_a566bd09ea9f325f965f911602e51dbe5"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a566bd09ea9f325f965f911602e51dbe5">toArray</a> ()</td></tr>
 <tr class="c-table__row memdesc:a566bd09ea9f325f965f911602e51dbe5"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The result in the cloud's own shape (<code>signature</code>, <code>context</code>, <code>factors</code> when present, <code>verifiedAt</code>, <code>secondsSinceVerified</code>), for a server that relays a redemption to a page as JSON.  <br /></td></tr>
 </table><table class="c-table c-table--directory">
@@ -89,9 +103,8 @@ Data Fields</h2></td></tr>
 <tr class="c-table__row memitem:ad59dc8b943c13bbcae6d7cab5a076872" id="r_ad59dc8b943c13bbcae6d7cab5a076872"><td class="c-table__cell"><a id="ad59dc8b943c13bbcae6d7cab5a076872" name="ad59dc8b943c13bbcae6d7cab5a076872"></a>
 const&#160;</td><td class="c-table__cell"><b>VERIFIED_AT_FORMAT</b> = 'Y-m-d\TH:i:s\Z'</td></tr>
 <tr class="c-table__row memdesc:ad59dc8b943c13bbcae6d7cab5a076872"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The format the cloud writes <code>verifiedAt</code> in, ISO 8601 UTC to the second. <br /></td></tr>
-<tr class="c-table__row memitem:a1a390570f7d8da676be49c4e8c9adf35" id="r_a1a390570f7d8da676be49c4e8c9adf35"><td class="c-table__cell"><a id="a1a390570f7d8da676be49c4e8c9adf35" name="a1a390570f7d8da676be49c4e8c9adf35"></a>
-readonly&#160;ContextOutcome&#160;</td><td class="c-table__cell"><b>$context</b></td></tr>
-<tr class="c-table__row memdesc:a1a390570f7d8da676be49c4e8c9adf35"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The creator context verdict. <br /></td></tr>
+<tr class="c-table__row memitem:a1a390570f7d8da676be49c4e8c9adf35" id="r_a1a390570f7d8da676be49c4e8c9adf35"><td class="c-table__cell">readonly&#160;ContextOutcome&#160;</td><td class="c-table__cell"><a class="el" href="#a1a390570f7d8da676be49c4e8c9adf35">$context</a></td></tr>
+<tr class="c-table__row memdesc:a1a390570f7d8da676be49c4e8c9adf35"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The creator context verdict.  <br /></td></tr>
 <tr class="c-table__row memitem:a4929e6db0ff2feaa17c5e8c8f3d82c0b" id="r_a4929e6db0ff2feaa17c5e8c8f3d82c0b"><td class="c-table__cell">readonly&#160;string&#160;</td><td class="c-table__cell"><a class="el" href="#a4929e6db0ff2feaa17c5e8c8f3d82c0b">$rawContext</a></td></tr>
 <tr class="c-table__row memdesc:a4929e6db0ff2feaa17c5e8c8f3d82c0b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The <code>context</code> string exactly as the cloud sent it, so a value this build maps to {.  <br /></td></tr>
 <tr class="c-table__row memitem:a0c89e7f22a919ec9ce8e97c117972727" id="r_a0c89e7f22a919ec9ce8e97c117972727"><td class="c-table__cell">readonly&#160;SignatureOutcome&#160;</td><td class="c-table__cell"><a class="el" href="#a0c89e7f22a919ec9ce8e97c117972727">$signature</a></td></tr>
@@ -110,10 +123,18 @@ readonly&#160;int&#160;</td><td class="c-table__cell"><b>$statusCode</b></td></t
 <tr class="c-table__row memitem:a7c9d9c60dc5418a4884c00214410f59e" id="r_a7c9d9c60dc5418a4884c00214410f59e"><td class="c-table__cell"><a id="a7c9d9c60dc5418a4884c00214410f59e" name="a7c9d9c60dc5418a4884c00214410f59e"></a>
 readonly&#160;string&#160;</td><td class="c-table__cell"><b>$raw</b></td></tr>
 <tr class="c-table__row memdesc:a7c9d9c60dc5418a4884c00214410f59e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The response body exactly as received. <br /></td></tr>
+<tr class="c-table__row memitem:a461c21a7bc4b5cb87f1802ebaf31e5c7" id="r_a461c21a7bc4b5cb87f1802ebaf31e5c7"><td class="c-table__cell">readonly&#160;RedeemStatus&#160;</td><td class="c-table__cell"><a class="el" href="#a461c21a7bc4b5cb87f1802ebaf31e5c7">$status</a></td></tr>
+<tr class="c-table__row memdesc:a461c21a7bc4b5cb87f1802ebaf31e5c7"><td class="c-table__cell">&#160;</td><td class="c-table__cell">What happened to the sealed result, from the <code>status</code> the cloud sends with every redeem answer.  <br /></td></tr>
+<tr class="c-table__row memitem:aff5e372513b035602d62fc9dcde5974c" id="r_aff5e372513b035602d62fc9dcde5974c"><td class="c-table__cell">readonly&#160;HumanConfidence&#160;</td><td class="c-table__cell"><a class="el" href="#aff5e372513b035602d62fc9dcde5974c">$humanConfidence</a></td></tr>
+<tr class="c-table__row memdesc:aff5e372513b035602d62fc9dcde5974c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The Human Confidence Value the 51Did carries, sent on success to a call that presented a License Key valid for Human Confidence.  <br /></td></tr>
+<tr class="c-table__row memitem:aa7a1d6d15909a67b0e1ba4ea7b95b42e" id="r_aa7a1d6d15909a67b0e1ba4ea7b95b42e"><td class="c-table__cell">readonly&#160;string&#160;</td><td class="c-table__cell"><a class="el" href="#aa7a1d6d15909a67b0e1ba4ea7b95b42e">$humanConfidenceNullReason</a></td></tr>
+<tr class="c-table__row memdesc:aa7a1d6d15909a67b0e1ba4ea7b95b42e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Why the cloud sent no Value, as the cloud worded it, or {.  <br /></td></tr>
+<tr class="c-table__row memitem:a4363f897f15c22cb47cf2bcdf0d514c3" id="r_a4363f897f15c22cb47cf2bcdf0d514c3"><td class="c-table__cell">readonly&#160;string&#160;</td><td class="c-table__cell"><a class="el" href="#a4363f897f15c22cb47cf2bcdf0d514c3">$rawHumanConfidence</a></td></tr>
+<tr class="c-table__row memdesc:a4363f897f15c22cb47cf2bcdf0d514c3"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The <code>humanConfidence</code> string exactly as the cloud sent it, so a word this build reads as {.  <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="g-docs__section-heading">Constructor &amp; Destructor Documentation</h2>
-<a id="acf3c9382bc73a4e5aecda7ff8b93286e" name="acf3c9382bc73a4e5aecda7ff8b93286e"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#acf3c9382bc73a4e5aecda7ff8b93286e">&#9670;&#160;</a></span>__construct()</h2>
+<a id="af9d1fb1bf41f4226d63752a8dec556a8" name="af9d1fb1bf41f4226d63752a8dec556a8"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#af9d1fb1bf41f4226d63752a8dec556a8">&#9670;&#160;</a></span>__construct()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -158,12 +179,37 @@ readonly&#160;string&#160;</td><td class="c-table__cell"><b>$raw</b></td></tr>
         <tr class="c-table__row">
           <td class="c-table__cell"></td>
           <td></td>
-          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>$raw</em></span>&#160;)</td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>$raw</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">?RedeemStatus</td>          <td class="c-table__cell"><span class="paramname"><em>$status</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">?HumanConfidence</td>          <td class="c-table__cell"><span class="paramname"><em>$humanConfidence</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">?string</td>          <td class="c-table__cell"><span class="paramname"><em>$humanConfidenceNullReason</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">?string</td>          <td class="c-table__cell"><span class="paramname"><em>$rawHumanConfidence</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>&#160;)</td>
         </tr>
           </table>
         </div>
       </div>
 </div><div class="c-member__body">
+
+<p>Takes each value as given. </p>
+<p>Where no status is given, it's read from <code>$rawContext</code>, as {</p><dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc">RedeemStatus::fromAnswer()} describes. {</dd>
+<dd>
+RedeemResult::fromResponse()} is the way to read a response, as it applies what the HTTP status means.</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">array&lt;string,FactorOutcome&gt;|null</td><td>$factors </td></tr>
@@ -206,7 +252,17 @@ readonly&#160;string&#160;</td><td class="c-table__cell"><b>$raw</b></td></tr>
 </div><div class="c-member__body">
 
 <p>Builds the result from a redeem response. </p>
-<p>A body that is not a JSON object, or one without a <code>context</code>, reads as {</p><dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc">ContextOutcome::Unreadable}, so nothing unexpected passes as a verdict. </dd></dl>
+<p>A body that is not a JSON object, or one without a <code>context</code>, reads as {</p><dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc">ContextOutcome::Unreadable}, so nothing unexpected passes as a verdict. Where the body holds neither <code>status</code> nor <code>context</code>, the status is {</dd>
+<dd>
+RedeemStatus::Unreadable} and the signature {</dd>
+<dd>
+SignatureOutcome::Unknown}, whatever <code>signature</code> holds. A 503 reads as {</dd>
+<dd>
+RedeemStatus::Unconfirmed} and {</dd>
+<dd>
+ContextOutcome::Unconfirmed}, whatever the body says, and nothing else is read from it. The body is kept in {</dd>
+<dd>
+RedeemResult::$raw} only. </dd></dl>
 
 </div>
 </div>
@@ -230,12 +286,83 @@ readonly&#160;string&#160;</td><td class="c-table__cell"><b>$raw</b></td></tr>
 </div><div class="c-member__body">
 
 <p>The result in the cloud's own shape (<code>signature</code>, <code>context</code>, <code>factors</code> when present, <code>verifiedAt</code>, <code>secondsSinceVerified</code>), for a server that relays a redemption to a page as JSON. </p>
-<p>Fields the cloud did not send are left out, as the cloud leaves them out.</p>
+<p>Fields the cloud did not send are left out, as the cloud leaves them out. <code>status</code> and the Human Confidence fields are not included, so the array is the same whichever service answered, and a Value read with the licence key does not reach the page unless the server adds it.</p>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">array&lt;string, mixed&gt; </dd></dl>
 
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="g-docs__section-heading">Field Documentation</h2>
+<a id="a1a390570f7d8da676be49c4e8c9adf35" name="a1a390570f7d8da676be49c4e8c9adf35"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a1a390570f7d8da676be49c4e8c9adf35">&#9670;&#160;</a></span>$context</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">readonly ContextOutcome fiftyone\pipeline\did\RedeemResult::$context</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The creator context verdict. </p>
+<p>On any status other than success it holds the same word as {</p><dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc">RedeemResult::$status}, through the obsolete cases {</dd>
+<dd>
+ContextOutcome::Expired}, {</dd>
+<dd>
+ContextOutcome::Replayed}, {</dd>
+<dd>
+ContextOutcome::Unreadable} and {</dd>
+<dd>
+ContextOutcome::Unconfirmed}. </dd></dl>
+
+</div>
+</div>
+<a id="aff5e372513b035602d62fc9dcde5974c" name="aff5e372513b035602d62fc9dcde5974c"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aff5e372513b035602d62fc9dcde5974c">&#9670;&#160;</a></span>$humanConfidence</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">readonly HumanConfidence fiftyone\pipeline\did\RedeemResult::$humanConfidence</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The Human Confidence Value the 51Did carries, sent on success to a call that presented a License Key valid for Human Confidence. </p>
+<p>Null otherwise, and then {</p><dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc">RedeemResult::$humanConfidenceNullReason} says why where the cloud sent a reason. </dd></dl>
+
+</div>
+</div>
+<a id="aa7a1d6d15909a67b0e1ba4ea7b95b42e" name="aa7a1d6d15909a67b0e1ba4ea7b95b42e"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aa7a1d6d15909a67b0e1ba4ea7b95b42e">&#9670;&#160;</a></span>$humanConfidenceNullReason</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">readonly string fiftyone\pipeline\did\RedeemResult::$humanConfidenceNullReason</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Why the cloud sent no Value, as the cloud worded it, or {. </p>
+<dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc">HumanConfidence::NOT_RETURNED} on success where the answer held neither a Value nor a reason. Null otherwise. </dd></dl>
+
+</div>
+</div>
 <a id="a4929e6db0ff2feaa17c5e8c8f3d82c0b" name="a4929e6db0ff2feaa17c5e8c8f3d82c0b"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a4929e6db0ff2feaa17c5e8c8f3d82c0b">&#9670;&#160;</a></span>$rawContext</h2>
 
@@ -253,7 +380,28 @@ readonly&#160;string&#160;</td><td class="c-table__cell"><b>$raw</b></td></tr>
 </div><div class="c-member__body">
 
 <p>The <code>context</code> string exactly as the cloud sent it, so a value this build maps to {. </p>
-<dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc">ContextOutcome::Unreadable} because it is not known is still visible. Empty when the field was absent. </dd></dl>
+<dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc">ContextOutcome::Unreadable} because it is not known is still visible. Empty when the field was absent, and <code>unconfirmed</code> on a 503, whose body is not read. </dd></dl>
+
+</div>
+</div>
+<a id="a4363f897f15c22cb47cf2bcdf0d514c3" name="a4363f897f15c22cb47cf2bcdf0d514c3"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a4363f897f15c22cb47cf2bcdf0d514c3">&#9670;&#160;</a></span>$rawHumanConfidence</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">readonly string fiftyone\pipeline\did\RedeemResult::$rawHumanConfidence</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The <code>humanConfidence</code> string exactly as the cloud sent it, so a word this build reads as {. </p>
+<dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc">HumanConfidence::Absent} because it is not known is still visible. Null when the field was not sent. </dd></dl>
 
 </div>
 </div>
@@ -275,6 +423,31 @@ readonly&#160;string&#160;</td><td class="c-table__cell"><b>$raw</b></td></tr>
 
 <p>The signature outcome, {. </p>
 <dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc">SignatureOutcome::Unknown} when absent. </dd></dl>
+
+</div>
+</div>
+<a id="a461c21a7bc4b5cb87f1802ebaf31e5c7" name="a461c21a7bc4b5cb87f1802ebaf31e5c7"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a461c21a7bc4b5cb87f1802ebaf31e5c7">&#9670;&#160;</a></span>$status</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">readonly RedeemStatus fiftyone\pipeline\did\RedeemResult::$status</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>What happened to the sealed result, from the <code>status</code> the cloud sends with every redeem answer. </p>
+<p>A 503 is always {</p><dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc">RedeemStatus::Unconfirmed}, whatever the body says. Where the service sent no <code>status</code>, it's read from <code>context</code>, as {</dd>
+<dd>
+RedeemStatus::fromAnswer()} describes. A word this build does not know reads as {</dd>
+<dd>
+RedeemStatus::Unreadable}. </dd></dl>
 
 </div>
 </div>

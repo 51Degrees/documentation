@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/ip-intelligence-go/performance_2main_8go-example.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/ip-intelligence-go/performance_2main_8go-example.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="performance/main.go - IP Intelligence services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>51Degrees IP Intelligence Go: performance/main.go</title>
+<title>performance/main.go | 51Degrees IP Intelligence Go</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees IP Intelligence Go
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -124,6 +124,11 @@ and connection properties. <a href="https://51degrees.com/contact-us">Contact us
  </p><h3>3. Run evidence processing with parameters and get the report as returned value</h3>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">report, err := runPerformance(engine, params)</div>
 </div><!-- fragment --><p> <br  />
+ </p><h3>4. Show the properties only the Enterprise data file has</h3>
+<p>The lookups it measures ask for RegisteredName and AsnName alone. Afterwards it stops the engine, opens the data file again with the properties only the Enterprise data file has, and shows them for one address, as needing that file when the data file in use is a free one, so the measurement is unchanged.</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">engine.Stop()</div>
+<div class="c-code__line">common.ShowEnterprise(params.DataFile, contactUs, enterpriseProperties)</div>
+</div><!-- fragment --><p> <br  />
  </p><h3>Expected output (performance_report.log):</h3>
 <p>Multi-threaded mode (default): </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">Average 0.00075 ms per Evidence Record</div>
 <div class="c-code__line">Average 1333333.33 detections per second</div>
@@ -184,6 +189,19 @@ and connection properties. <a href="https://51degrees.com/contact-us">Contact us
 <div class="c-code__line"><span class="c-code__comment">// Asn data file it uses has AsnName, and the Lite and Enterprise data files</span></div>
 <div class="c-code__line"><span class="c-code__comment">// have RegisteredName, so the example runs with any of them.</span></div>
 <div class="c-code__line">var performanceProperties = []string{&quot;RegisteredName&quot;, &quot;AsnName&quot;}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// enterpriseProperties are shown after the measurement. Only the Enterprise</span></div>
+<div class="c-code__line"><span class="c-code__comment">// data file has values for Latitude, Longitude and Areas.</span></div>
+<div class="c-code__line">var enterpriseProperties = []string{</div>
+<div class="c-code__line">    &quot;AsnName&quot;,</div>
+<div class="c-code__line">    &quot;Latitude&quot;,</div>
+<div class="c-code__line">    &quot;Longitude&quot;,</div>
+<div class="c-code__line">    &quot;Areas&quot;,</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// contactUs is where to ask for a copy of the Enterprise data file, which has</span></div>
+<div class="c-code__line"><span class="c-code__comment">// the properties the free data files leave out.</span></div>
+<div class="c-code__line">const contactUs = &quot;https:<span class="c-code__comment">//51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-go&amp;utm_content=examples-ip-intelligence-performance-main.go&amp;utm_term=enterprise-data-file&quot;</span></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// hasValue reports whether the results have a value for one of the</span></div>
 <div class="c-code__line"><span class="c-code__comment">// properties the example processes.</span></div>
@@ -436,9 +454,6 @@ and connection properties. <a href="https://51degrees.com/contact-us">Contact us
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> err != nil {</div>
 <div class="c-code__line">                log.Fatalf(<span class="c-code__stringliteral">&quot;Failed to create engine: %v&quot;</span>, err)</div>
 <div class="c-code__line">            }</div>
-<div class="c-code__line">            <span class="c-code__comment">// Stopping the engine frees its data set. Deferring the call</span></div>
-<div class="c-code__line">            <span class="c-code__comment">// stops it however this function returns.</span></div>
-<div class="c-code__line">            defer engine.Stop()</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__comment">// Run example</span></div>
 <div class="c-code__line">            report, err := runPerformance(engine, params, numThreads)</div>
@@ -468,6 +483,12 @@ and connection properties. <a href="https://51degrees.com/contact-us">Contact us
 <div class="c-code__line">                    log.Fatalf(<span class="c-code__stringliteral">&quot;Failed to write the performance results: %v&quot;</span>, err)</div>
 <div class="c-code__line">                }</div>
 <div class="c-code__line">            }</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">            <span class="c-code__comment">// Stopping the engine frees its data set, so the data file is</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// never loaded twice at once when the properties only the</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// Enterprise data file has are shown.</span></div>
+<div class="c-code__line">            engine.Stop()</div>
+<div class="c-code__line">            common.ShowEnterprise(params.DataFile, contactUs, enterpriseProperties)</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__keywordflow">return</span> nil</div>
 <div class="c-code__line">        })</div>

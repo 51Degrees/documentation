@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/pipeline-php/classfiftyone_1_1pipeline_1_1devicedetection_1_1_device_detection_on_premise.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/pipeline-php/classfiftyone_1_1pipeline_1_1devicedetection_1_1_device_detection_on_premise.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="fiftyone\pipeline\devicedetection\DeviceDetectionOnPremise Class Reference - 51Degrees Pipeline for PHP - 51Degrees documentation."/>
-<title>51Degrees Pipeline PHP: fiftyone\pipeline\devicedetection\DeviceDetectionOnPremise Class Reference</title>
+<title>fiftyone\pipeline\devicedetection\DeviceDetectionOnPremise Class Reference | 51Degrees Pipeline PHP</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Pipeline PHP
-   &#160;<span id="projectnumber">4.4</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -81,21 +81,27 @@ Collaboration diagram for fiftyone\pipeline\devicedetection\DeviceDetectionOnPre
 Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a2c13984163ab4c866bae03020855c3fe" id="r_a2c13984163ab4c866bae03020855c3fe"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a2c13984163ab4c866bae03020855c3fe">__construct</a> ()</td></tr>
 <tr class="c-table__row memdesc:a2c13984163ab4c866bae03020855c3fe"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A default dummy constructor is needed for there are classes inheriting this class deeper than 1-level of inheritance and calling parent::__construct() in their explicit constructors.  <br /></td></tr>
+<tr class="c-table__row memitem:a6e1bf0693ed205b5619d5b557dfaaadf" id="r_a6e1bf0693ed205b5619d5b557dfaaadf"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a6e1bf0693ed205b5619d5b557dfaaadf">getDataSourceTier</a> ()</td></tr>
+<tr class="c-table__row memdesc:a6e1bf0693ed205b5619d5b557dfaaadf"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The tier of the data file in use, such as Lite or Enterprise, which a missing property message compares with the data files the property is present in.  <br /></td></tr>
 <tr class="c-table__row memitem:a41ece599e577a1add9c15c49f056f993" id="r_a41ece599e577a1add9c15c49f056f993"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a41ece599e577a1add9c15c49f056f993">getEvidenceKeyFilter</a> ()</td></tr>
-<tr class="c-table__row memdesc:a41ece599e577a1add9c15c49f056f993"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Instance of EvidenceKeyFilter based on the evidence keys fetched from the cloud service by the private getEvidenceKeys() method.  <br /></td></tr>
+<tr class="c-table__row memdesc:a41ece599e577a1add9c15c49f056f993"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The Evidence keys the data file in use accepts, as the engine gives them, in lower case.  <br /></td></tr>
 <tr class="c-table__row memitem:a1a607f2473d263fbfe104350f56fbf7c" id="r_a1a607f2473d263fbfe104350f56fbf7c"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a1a607f2473d263fbfe104350f56fbf7c">processInternal</a> (<a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_flow_data.html">FlowData</a> $flowData)</td></tr>
 <tr class="c-table__row memdesc:a1a607f2473d263fbfe104350f56fbf7c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Process FlowData - this is process function is usually overridden by specific FlowElements to do their core work.  <br /></td></tr>
 <tr class="c-table__row memitem:a9f7e217f312c36ece3eb6d2f0582fd8e" id="r_a9f7e217f312c36ece3eb6d2f0582fd8e"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a9f7e217f312c36ece3eb6d2f0582fd8e">setCache</a> (?<a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_data_keyed_cache.html">DataKeyedCache</a> $cache)</td></tr>
 <tr class="c-table__row memdesc:a9f7e217f312c36ece3eb6d2f0582fd8e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Add a cache to an engine.  <br /></td></tr>
 <tr class="c-table__row memitem:a3b01565c7621870aefb7f71a286a6927" id="r_a3b01565c7621870aefb7f71a286a6927"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a3b01565c7621870aefb7f71a286a6927">refreshData</a> (?string $fileName_or_data=null, ?int $length=null)</td></tr>
-<tr class="c-table__row memdesc:a3b01565c7621870aefb7f71a286a6927"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Ask the engine to start using the specified data file for detections.  <br /></td></tr>
+<tr class="c-table__row memdesc:a3b01565c7621870aefb7f71a286a6927"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Makes the engine use a new data file, in one of two ways.  <br /></td></tr>
+<tr class="c-table__row memitem:a44536bd4c0af114a2a047d0db33aecd0" id="r_a44536bd4c0af114a2a047d0db33aecd0"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a44536bd4c0af114a2a047d0db33aecd0">getComponents</a> ()</td></tr>
+<tr class="c-table__row memdesc:a44536bd4c0af114a2a047d0db33aecd0"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The components of the data set, each with its name, its id, the id of its default profile and the names of its properties, followed by the Metrics component, which holds the match metrics.  <br /></td></tr>
+<tr class="c-table__row memitem:a32ba0fec60af32c60fcbfda428df7ae3" id="r_a32ba0fec60af32c60fcbfda428df7ae3"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a32ba0fec60af32c60fcbfda428df7ae3">getProfiles</a> ()</td></tr>
+<tr class="c-table__row memdesc:a32ba0fec60af32c60fcbfda428df7ae3"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Every profile in the data set, each with its id and the name of its component.  <br /></td></tr>
+<tr class="c-table__row memitem:a55c121b7f840f88d681c74222e4f1a51" id="r_a55c121b7f840f88d681c74222e4f1a51"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a55c121b7f840f88d681c74222e4f1a51">getValues</a> ()</td></tr>
+<tr class="c-table__row memdesc:a55c121b7f840f88d681c74222e4f1a51"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Every value in the data set, each with its name, the name of its property, its description and its URL.  <br /></td></tr>
 <tr class="c-table__row memitem:a4b53b39cca32908847847bb7701653e7" id="r_a4b53b39cca32908847847bb7701653e7"><td class="c-table__cell">&amp;&#160;</td><td class="c-table__cell"><a class="el" href="#a4b53b39cca32908847847bb7701653e7">__get</a> (string $name)</td></tr>
 <tr class="c-table__row memdesc:a4b53b39cca32908847847bb7701653e7"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Builds the table of every property when it is first read.  <br /></td></tr>
 <tr class="c-table__row memitem:ab07c48b8fc0c5c52d860aac92a66a3ad" id="r_ab07c48b8fc0c5c52d860aac92a66a3ad"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ab07c48b8fc0c5c52d860aac92a66a3ad">findProperty</a> (string $name)</td></tr>
 <tr class="c-table__row memdesc:ab07c48b8fc0c5c52d860aac92a66a3ad"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The metadata a read needs of a property, holding at least its name, type and category, or null when the engine has no property of that name.  <br /></td></tr>
 <tr class="c-table__row inherit_header pub_methods_classfiftyone_1_1pipeline_1_1engines_1_1_engine"><td class="c-table__cell c-table__cell--parent" colspan="2"><h3 class="c-table__heading">Public Member Functions inherited from <a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_engine.html">fiftyone\pipeline\engines\Engine</a></h3></td></tr>
-<tr class="c-table__row memitem:a837399d0c933bb231ca88cd86ff494c0 pub_methods_classfiftyone_1_1pipeline_1_1engines_1_1_engine" id="r_a837399d0c933bb231ca88cd86ff494c0"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_engine.html#a837399d0c933bb231ca88cd86ff494c0">getDataSourceTier</a> ()</td></tr>
-<tr class="c-table__row memdesc:a837399d0c933bb231ca88cd86ff494c0 pub_methods_classfiftyone_1_1pipeline_1_1engines_1_1_engine"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the tier to which the current data source belongs.  <br /></td></tr>
 <tr class="c-table__row memitem:add7cdb46752b5eb41f186be14e9614aa pub_methods_classfiftyone_1_1pipeline_1_1engines_1_1_engine" id="r_add7cdb46752b5eb41f186be14e9614aa"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_engine.html#add7cdb46752b5eb41f186be14e9614aa">setCache</a> (<a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_data_keyed_cache.html">DataKeyedCache</a> $cache)</td></tr>
 <tr class="c-table__row memdesc:add7cdb46752b5eb41f186be14e9614aa pub_methods_classfiftyone_1_1pipeline_1_1engines_1_1_engine"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Add a cache to an engine.  <br /></td></tr>
 <tr class="c-table__row memitem:a19890faaa7546e128dd1b1f8da975a82 pub_methods_classfiftyone_1_1pipeline_1_1engines_1_1_engine" id="r_a19890faaa7546e128dd1b1f8da975a82"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_engine.html#a19890faaa7546e128dd1b1f8da975a82">setRestrictedProperties</a> (array $propertiesList)</td></tr>
@@ -124,6 +130,12 @@ Data Fields</h2></td></tr>
 string&#160;</td><td class="c-table__cell"><b>$dataKey</b> = 'device'</td></tr>
 <tr class="c-table__row memitem:adc014f5fd54a286a2175d6f6d8956a00" id="r_adc014f5fd54a286a2175d6f6d8956a00"><td class="c-table__cell"><a id="adc014f5fd54a286a2175d6f6d8956a00" name="adc014f5fd54a286a2175d6f6d8956a00"></a>
 EngineHashSwig&#160;</td><td class="c-table__cell"><b>$engine</b></td></tr>
+<tr class="c-table__row memitem:a485f2bda809aa1fbda32e56bedd5cc36" id="r_a485f2bda809aa1fbda32e56bedd5cc36"><td class="c-table__cell"><a id="a485f2bda809aa1fbda32e56bedd5cc36" name="a485f2bda809aa1fbda32e56bedd5cc36"></a>
+const&#160;</td><td class="c-table__cell"><b>METRICS_COMPONENT</b> = 'Metrics'</td></tr>
+<tr class="c-table__row memdesc:a485f2bda809aa1fbda32e56bedd5cc36"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The component the match metrics belong to, which the data set does not hold, so getComponents adds it after the data set's components. <br /></td></tr>
+<tr class="c-table__row memitem:aa4b8fc97b4f9ec2180c63f97ac95901b" id="r_aa4b8fc97b4f9ec2180c63f97ac95901b"><td class="c-table__cell"><a id="aa4b8fc97b4f9ec2180c63f97ac95901b" name="aa4b8fc97b4f9ec2180c63f97ac95901b"></a>
+const&#160;</td><td class="c-table__cell"><b>METRICS_CATEGORY</b> = 'Device Metrics'</td></tr>
+<tr class="c-table__row memdesc:aa4b8fc97b4f9ec2180c63f97ac95901b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The category of the match metrics, written as the specification writes it. <br /></td></tr>
 <tr class="c-table__row inherit_header pub_attribs_classfiftyone_1_1pipeline_1_1engines_1_1_engine"><td class="c-table__cell c-table__cell--parent" colspan="2"><h3 class="c-table__heading">Data Fields inherited from <a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_engine.html">fiftyone\pipeline\engines\Engine</a></h3></td></tr>
 <tr class="c-table__row memitem:ab3ad885da0a70f8e06c28cd7e1a123d2 pub_attribs_classfiftyone_1_1pipeline_1_1engines_1_1_engine" id="r_ab3ad885da0a70f8e06c28cd7e1a123d2"><td class="c-table__cell">
 array&#160;</td><td class="c-table__cell"><b>$restrictedProperties</b></td></tr>
@@ -134,6 +146,8 @@ string&#160;</td><td class="c-table__cell"><b>$dataKey</b></td></tr>
 array&#160;</td><td class="c-table__cell"><b>$properties</b> = []</td></tr>
 <tr class="c-table__row memitem:adb5dde466127681437071f5b5804da59 pub_attribs_classfiftyone_1_1pipeline_1_1core_1_1_flow_element" id="r_adb5dde466127681437071f5b5804da59"><td class="c-table__cell">
 array&#160;</td><td class="c-table__cell"><b>$pipelines</b> = []</td></tr>
+<tr class="c-table__row memitem:acc4448573bebb6230ccc26f6fee4aea0 pub_attribs_classfiftyone_1_1pipeline_1_1core_1_1_flow_element" id="r_acc4448573bebb6230ccc26f6fee4aea0"><td class="c-table__cell">
+array&#160;</td><td class="c-table__cell"><b>$deprecatedDataKeys</b> = []</td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-inherited" class="g-docs__section-heading"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
@@ -218,6 +232,56 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
+<a id="a44536bd4c0af114a2a047d0db33aecd0" name="a44536bd4c0af114a2a047d0db33aecd0"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a44536bd4c0af114a2a047d0db33aecd0">&#9670;&#160;</a></span>getComponents()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\devicedetection\DeviceDetectionOnPremise::getComponents </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The components of the data set, each with its name, its id, the id of its default profile and the names of its properties, followed by the Metrics component, which holds the match metrics. </p>
+<p>Keyed by the lowercase name.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">array&lt;string, array{name: string, componentId: ?int, defaultProfileId: ?int, properties: array&lt;string&gt;}&gt; </dd></dl>
+
+</div>
+</div>
+<a id="a6e1bf0693ed205b5619d5b557dfaaadf" name="a6e1bf0693ed205b5619d5b557dfaaadf"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a6e1bf0693ed205b5619d5b557dfaaadf">&#9670;&#160;</a></span>getDataSourceTier()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\devicedetection\DeviceDetectionOnPremise::getDataSourceTier </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The tier of the data file in use, such as Lite or Enterprise, which a missing property message compares with the data files the property is present in. </p>
+
+<p>Reimplemented from <a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_engine.html#a837399d0c933bb231ca88cd86ff494c0">fiftyone\pipeline\engines\Engine</a>.</p>
+
+</div>
+</div>
 <a id="a41ece599e577a1add9c15c49f056f993" name="a41ece599e577a1add9c15c49f056f993"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a41ece599e577a1add9c15c49f056f993">&#9670;&#160;</a></span>getEvidenceKeyFilter()</h2>
 
@@ -237,9 +301,59 @@ Additional Inherited Members</h2></td></tr>
       </div>
 </div><div class="c-member__body">
 
-<p>Instance of EvidenceKeyFilter based on the evidence keys fetched from the cloud service by the private getEvidenceKeys() method. </p>
+<p>The Evidence keys the data file in use accepts, as the engine gives them, in lower case. </p>
 
 <p>Reimplemented from <a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_flow_element.html#a2c484d74a791319d03ad077006c1c5ad">fiftyone\pipeline\core\FlowElement</a>.</p>
+
+</div>
+</div>
+<a id="a32ba0fec60af32c60fcbfda428df7ae3" name="a32ba0fec60af32c60fcbfda428df7ae3"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a32ba0fec60af32c60fcbfda428df7ae3">&#9670;&#160;</a></span>getProfiles()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\devicedetection\DeviceDetectionOnPremise::getProfiles </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Every profile in the data set, each with its id and the name of its component. </p>
+<p>A data set holds many profiles, so they are read from native code one at a time as the caller iterates.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">\Generator&lt;int, array{profileId: int, component: string}&gt; </dd></dl>
+
+</div>
+</div>
+<a id="a55c121b7f840f88d681c74222e4f1a51" name="a55c121b7f840f88d681c74222e4f1a51"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a55c121b7f840f88d681c74222e4f1a51">&#9670;&#160;</a></span>getValues()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\devicedetection\DeviceDetectionOnPremise::getValues </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Every value in the data set, each with its name, the name of its property, its description and its URL. </p>
+<p>A data set holds many values, so they are read from native code one at a time as the caller iterates.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">\Generator&lt;int, array{name: string, property: string, description: string, url: string}&gt; </dd></dl>
 
 </div>
 </div>
@@ -291,19 +405,26 @@ Additional Inherited Members</h2></td></tr>
       </div>
 </div><div class="c-member__body">
 
-<p>Ask the engine to start using the specified data file for detections. </p>
-<p>This can be used in 3 different scenarios:</p><ol type="1">
-<li>The data file that was originally used to create the engine has been updated on disk. In this case, no parameters are needed.</li>
-<li>A new data file is available, but it is in a different location to the original. In this case, the parameter should be the new data file location.</li>
-<li>A new data file is available in memory. The first parameter will be the variable holding the in-memory data file. The second will be the size of the data file in bytes.</li>
+<p>Makes the engine use a new data file, in one of two ways. </p>
+<ol type="1">
+<li>refreshData() reloads the data file the engine was built from, once that file has been replaced on disk.</li>
+<li>refreshData($fileName) loads the data file at that path.</li>
 </ol>
+<p>A data file held in memory cannot be passed to the engine from PHP, so giving a length throws an exception that says to use one of the two forms above. A data file the engine cannot use throws an exception, and the engine goes on with the data it had.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramtype">null&#160;|&#160;string</td><td class="paramname">$fileName_or_data</td><td>Data file path or the variable holding the in-memory data file </td></tr>
-    <tr><td class="paramtype">null&#160;|&#160;int</td><td class="paramname">$length</td><td>Length of the in-memory data file in bytes </td></tr>
+    <tr><td class="paramtype">null&#160;|&#160;string</td><td class="paramname">$fileName_or_data</td><td>Path of the new data file, or null to reload the file the engine was built from </td></tr>
+    <tr><td class="paramtype">null&#160;|&#160;int</td><td class="paramname">$length</td><td>Not supported, and throws when given </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"></td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Exception </p>
 
 </div>
 </div>

@@ -1,0 +1,6 @@
+var classfiftyone_1_1devicedetection_1_1examples_1_1console_1_1comparison_1_1_detection_impl_fifty_oaec7e5673b492c0ca2de7c83bd849836 =
+[
+    [ "FiftyOneSolution", "classfiftyone_1_1devicedetection_1_1examples_1_1console_1_1comparison_1_1_detection_impl_fifty_oaec7e5673b492c0ca2de7c83bd849836.html#a5aff058ce9e79bab2a975a8777b71fbe", null ],
+    [ "close", "classfiftyone_1_1devicedetection_1_1examples_1_1console_1_1comparison_1_1_detection_impl_fifty_oaec7e5673b492c0ca2de7c83bd849836.html#a99935a9711c4ccc9f3601870b6d22737", null ],
+    [ "writeNote", "classfiftyone_1_1devicedetection_1_1examples_1_1console_1_1comparison_1_1_detection_impl_fifty_oaec7e5673b492c0ca2de7c83bd849836.html#a12b1c1e9649953bfadfc637dc4ec8191", null ]
+];

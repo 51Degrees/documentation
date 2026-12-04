@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/pipeline-java/interfacefiftyone_1_1pipeline_1_1web_1_1mvc_1_1configuration_1_1_fifty_one_interceptor_config.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/pipeline-java/interfacefiftyone_1_1pipeline_1_1web_1_1mvc_1_1configuration_1_1_fifty_one_interceptor_config.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="fiftyone.pipeline.web.mvc.configuration.FiftyOneInterceptorConfig Interface Reference - 51Degrees Pipeline for Java - 51Degrees documentation."/>
-<title>51Degrees Pipeline Java: fiftyone.pipeline.web.mvc.configuration.FiftyOneInterceptorConfig Interface Reference</title>
+<title>fiftyone.pipeline.web.mvc.configuration.FiftyOneInterceptorConfig Interface Reference | 51Degrees Pipeline Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Pipeline Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -80,6 +80,8 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a455cf808b3dc84a410ea68a88ea445c8"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the path to the data file.  <br /></td></tr>
 <tr class="c-table__row memitem:ada9a11b7c535f206d03404113311bb9c" id="r_ada9a11b7c535f206d03404113311bb9c"><td class="c-table__cell">boolean&#160;</td><td class="c-table__cell"><a class="el" href="#ada9a11b7c535f206d03404113311bb9c">getClientsidePropertiesEnabled</a> ()</td></tr>
 <tr class="c-table__row memdesc:ada9a11b7c535f206d03404113311bb9c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get whether client-side properties are enabled.  <br /></td></tr>
+<tr class="c-table__row memitem:a87039a5aaec625341660476384b80a48" id="r_a87039a5aaec625341660476384b80a48"><td class="c-table__cell">default&#160;int&#160;</td><td class="c-table__cell"><a class="el" href="#a87039a5aaec625341660476384b80a48">getClientsideCacheMaxAge</a> ()</td></tr>
+<tr class="c-table__row memdesc:a87039a5aaec625341660476384b80a48"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get how many seconds a browser may keep the client-side JavaScript or JSON before it asks again, the max-age of their Cache-Control header.  <br /></td></tr>
 <tr class="c-table__row memitem:ac688c73dfcc46bb2718b3c5728ee8dc8" id="r_ac688c73dfcc46bb2718b3c5728ee8dc8"><td class="c-table__cell">default&#160;String&#160;</td><td class="c-table__cell"><a class="el" href="#ac688c73dfcc46bb2718b3c5728ee8dc8">getJavaScriptPath</a> ()</td></tr>
 <tr class="c-table__row memdesc:ac688c73dfcc46bb2718b3c5728ee8dc8"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the end of the request path the JavaScript is served for.  <br /></td></tr>
 <tr class="c-table__row memitem:a2629c40eb7921e35f9987a915701a773" id="r_a2629c40eb7921e35f9987a915701a773"><td class="c-table__cell">default&#160;String&#160;</td><td class="c-table__cell"><a class="el" href="#a2629c40eb7921e35f9987a915701a773">getJsonPath</a> ()</td></tr>
@@ -90,6 +92,32 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a492490188f7d643965e3a681c8187c1a"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get whether the Set Headers Element is added to the <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_pipeline.html" title="The Pipeline groups together FlowElements and is a factory for FlowData which serves as the evidence,...">Pipeline</a> when the configuration does not include it.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
+<a id="a87039a5aaec625341660476384b80a48" name="a87039a5aaec625341660476384b80a48"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a87039a5aaec625341660476384b80a48">&#9670;&#160;</a></span>getClientsideCacheMaxAge()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">default int fiftyone.pipeline.web.mvc.configuration.FiftyOneInterceptorConfig.getClientsideCacheMaxAge </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Get how many seconds a browser may keep the client-side JavaScript or JSON before it asks again, the max-age of their Cache-Control header. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the max-age in seconds, 0 or more </dd></dl>
+
+<p>Implemented in <a class="el" href="classfiftyone_1_1pipeline_1_1web_1_1mvc_1_1configuration_1_1_fifty_one_interceptor_config_default.html#a7620704a6eb1f8585ad05c54dee016af">fiftyone.pipeline.web.mvc.configuration.FiftyOneInterceptorConfigDefault</a>.</p>
+
+</div>
+</div>
 <a id="ada9a11b7c535f206d03404113311bb9c" name="ada9a11b7c535f206d03404113311bb9c"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#ada9a11b7c535f206d03404113311bb9c">&#9670;&#160;</a></span>getClientsidePropertiesEnabled()</h2>
 

@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/pipeline-java/classfiftyone_1_1pipeline_1_1javascriptbuilder_1_1templates_1_1_java_script_resource.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/pipeline-java/classfiftyone_1_1pipeline_1_1javascriptbuilder_1_1templates_1_1_java_script_resource.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="fiftyone.pipeline.javascriptbuilder.templates.JavaScriptResource Class Reference - 51Degrees Pipeline for Java - 51Degrees documentation."/>
-<title>51Degrees Pipeline Java: fiftyone.pipeline.javascriptbuilder.templates.JavaScriptResource Class Reference</title>
+<title>fiftyone.pipeline.javascriptbuilder.templates.JavaScriptResource Class Reference | 51Degrees Pipeline Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Pipeline Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -68,13 +68,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classfiftyone_
 <div class="g-docs__primary" id="primary">
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
 <div class="textblock"><p>[class] </p>
+<p>The values the JavaScript template is filled in with. </p>
 </div><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-methods" class="g-docs__section-heading"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a492d4011c7eadd57dc7f587da15a3d8c" id="r_a492d4011c7eadd57dc7f587da15a3d8c"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a492d4011c7eadd57dc7f587da15a3d8c">JavaScriptResource</a> (String objName, String jsonObject, String sessionId, int sequence, boolean supportsPromises, String url, String parameters, boolean enableCookies, boolean updateEnabled, boolean hasDelayedProperties)</td></tr>
 <tr class="c-table__row memdesc:a492d4011c7eadd57dc7f587da15a3d8c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Constructor The callback mechanism is a feature that allows the client-side data to be updated in the background when any properties that contain JavaScript code have been executed on the client and therefore, new evidence is available.  <br /></td></tr>
-<tr class="c-table__row memitem:a1fb25eebcdba8d46222df05bd9c636a9" id="r_a1fb25eebcdba8d46222df05bd9c636a9"><td class="c-table__cell"><a id="a1fb25eebcdba8d46222df05bd9c636a9" name="a1fb25eebcdba8d46222df05bd9c636a9"></a>
-HashMap&lt;&#160;String,&#160;Object&#160;&gt;&#160;</td><td class="c-table__cell"><b>asMap</b> ()</td></tr>
+<tr class="c-table__row memitem:a1fb25eebcdba8d46222df05bd9c636a9" id="r_a1fb25eebcdba8d46222df05bd9c636a9"><td class="c-table__cell">HashMap&lt;&#160;String,&#160;Object&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#a1fb25eebcdba8d46222df05bd9c636a9">asMap</a> ()</td></tr>
+<tr class="c-table__row memdesc:a1fb25eebcdba8d46222df05bd9c636a9"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The values by the names the template uses.  <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="g-docs__section-heading">Constructor &amp; Destructor Documentation</h2>
 <a id="a492d4011c7eadd57dc7f587da15a3d8c" name="a492d4011c7eadd57dc7f587da15a3d8c"></a>
@@ -145,14 +146,42 @@ HashMap&lt;&#160;String,&#160;Object&#160;&gt;&#160;</td><td class="c-table__cel
   <table class="params">
     <tr><td class="paramname">objName</td><td>the name of the global-scope JavaScript object that will be created on the client-side by the JavaScript produced by the template. </td></tr>
     <tr><td class="paramname">jsonObject</td><td>the JSON data payload to be inserted into the template. </td></tr>
+    <tr><td class="paramname">sessionId</td><td>the session id sent with each callback. </td></tr>
+    <tr><td class="paramname">sequence</td><td>the sequence number of this request in the session. </td></tr>
     <tr><td class="paramname">supportsPromises</td><td>if true, the template will produce JavaScript that makes use of promises. If false, promises will not be used. </td></tr>
     <tr><td class="paramname">url</td><td>the complete URL to use for the callback mechanism described in remarks for this constructor. </td></tr>
+    <tr><td class="paramname">parameters</td><td>the parameters sent with each callback, as JSON. </td></tr>
     <tr><td class="paramname">enableCookies</td><td>if false, any cookies created by JavaScript properties that execute on the client-side and that start with '51D_' will be deleted automatically. </td></tr>
     <tr><td class="paramname">updateEnabled</td><td>true to use the callback mechanism that is described in remarks for this constructor. False to disable that mechanism. In this case, a second request must be initiated by the user in order for the server to access the additional evidence gathered by client-side code. </td></tr>
     <tr><td class="paramname">hasDelayedProperties</td><td>true to include support for JavaScript properties that are not executed immediately when the JavaScript is loaded. </td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
+<a id="a1fb25eebcdba8d46222df05bd9c636a9" name="a1fb25eebcdba8d46222df05bd9c636a9"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a1fb25eebcdba8d46222df05bd9c636a9">&#9670;&#160;</a></span>asMap()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">HashMap&lt; String, Object &gt; fiftyone.pipeline.javascriptbuilder.templates.JavaScriptResource.asMap </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The values by the names the template uses. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the values </dd></dl>
 
 </div>
 </div>

@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/pipeline-php/classfiftyone_1_1pipeline_1_1core_1_1_logger.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/pipeline-php/classfiftyone_1_1pipeline_1_1core_1_1_logger.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="fiftyone\pipeline\core\Logger Class Reference - 51Degrees Pipeline for PHP - 51Degrees documentation."/>
-<title>51Degrees Pipeline PHP: fiftyone\pipeline\core\Logger Class Reference</title>
+<title>fiftyone\pipeline\core\Logger Class Reference | 51Degrees Pipeline PHP</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Pipeline PHP
-   &#160;<span id="projectnumber">4.4</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -68,6 +68,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classfiftyone_
 <div class="g-docs__primary" id="primary">
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
 <div class="textblock"><p>Logging for a Pipeline. </p>
+<p>With a 'file' setting, the logger appends each entry at or above its level to the file, or stream such as php://stderr, that the setting names, one line for each entry: the time, the level in brackets and the message. With none it writes nothing, unless a subclass overrides logInternal to send the entries elsewhere.</p>
+<p>The level and the file can be set without changing code, in the PipelineOptions.Logging section of the configuration that PipelineBuilder::buildFromConfig reads: </p><pre class="fragment">"Logging": { "Level": "Warning", "File": "/var/log/pipeline.log" }
+</pre><dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc"><a href="https://github.com/51Degrees/specifications/blob/main/pipeline-specification/features/logging.md">https://github.com/51Degrees/specifications/blob/main/pipeline-specification/features/logging.md</a> </dd></dl>
 </div><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-methods" class="g-docs__section-heading"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -77,10 +80,15 @@ Public Member Functions</h2></td></tr>
 &#160;</td><td class="c-table__cell"><b>log</b> (string $level, string $message)</td></tr>
 <tr class="c-table__row memdesc:a442373a6532fa36866cb6804acbd299f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Log a message. <br /></td></tr>
 <tr class="c-table__row memitem:a7ae4cc648170c72b5eebe07b0ec5eb2e" id="r_a7ae4cc648170c72b5eebe07b0ec5eb2e"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a7ae4cc648170c72b5eebe07b0ec5eb2e">logInternal</a> (array $<a class="el" href="#a442373a6532fa36866cb6804acbd299f">log</a>)</td></tr>
-<tr class="c-table__row memdesc:a7ae4cc648170c72b5eebe07b0ec5eb2e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Internal logging function overridden by specific loggers.  <br /></td></tr>
+<tr class="c-table__row memdesc:a7ae4cc648170c72b5eebe07b0ec5eb2e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Adds the entry to the location in the file setting as one line of time, level in brackets and message, or does nothing without one.  <br /></td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-attribs" class="g-docs__section-heading"><a id="pub-attribs" name="pub-attribs"></a>
 Data Fields</h2></td></tr>
+<tr class="c-table__row memitem:af633526ed2800aa883be4f5df7747724" id="r_af633526ed2800aa883be4f5df7747724"><td class="c-table__cell"><a id="af633526ed2800aa883be4f5df7747724" name="af633526ed2800aa883be4f5df7747724"></a>
+const&#160;</td><td class="c-table__cell"><b>FILE_SETTING</b> = 'file'</td></tr>
+<tr class="c-table__row memdesc:af633526ed2800aa883be4f5df7747724"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The setting that gives the location entries are added to, being a file path or a PHP stream such as php://stderr. <br /></td></tr>
+<tr class="c-table__row memitem:abd564a4cd205a975831f7699cb9b1e62" id="r_abd564a4cd205a975831f7699cb9b1e62"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#abd564a4cd205a975831f7699cb9b1e62">DEFAULT_LEVEL</a> = 'error'</td></tr>
+<tr class="c-table__row memdesc:abd564a4cd205a975831f7699cb9b1e62"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The level used when none, or one the Logger does not know, is given.  <br /></td></tr>
 <tr class="c-table__row memitem:acc8ac4fae4a7e07e06fda9b448ed6a34" id="r_acc8ac4fae4a7e07e06fda9b448ed6a34"><td class="c-table__cell"><a id="acc8ac4fae4a7e07e06fda9b448ed6a34" name="acc8ac4fae4a7e07e06fda9b448ed6a34"></a>
 array&#160;</td><td class="c-table__cell"><b>$settings</b></td></tr>
 </table>
@@ -111,8 +119,8 @@ array&#160;</td><td class="c-table__cell"><b>$settings</b></td></tr>
 <p>Create a logger. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramtype">null&#160;|&#160;string</td><td class="paramname">$level</td><td>Values: 'trace', 'debug', 'info', 'warning', 'error', 'critical' </td></tr>
-    <tr><td class="paramtype"></td><td class="paramname">array&lt;string,mixed&gt;</td><td>$settings Custom settings for a logger </td></tr>
+    <tr><td class="paramtype">null&#160;|&#160;string</td><td class="paramname">$level</td><td>Values: 'trace', 'debug', 'info', 'warning', 'error', 'critical'. Defaults to DEFAULT_LEVEL. </td></tr>
+    <tr><td class="paramtype"></td><td class="paramname">array&lt;string,mixed&gt;</td><td>$settings Custom settings for a logger, including FILE_SETTING, the location entries are added to, which has no default </td></tr>
   </table>
   </dd>
 </dl>
@@ -139,13 +147,36 @@ array&#160;</td><td class="c-table__cell"><b>$settings</b></td></tr>
       </div>
 </div><div class="c-member__body">
 
-<p>Internal logging function overridden by specific loggers. </p>
+<p>Adds the entry to the location in the file setting as one line of time, level in brackets and message, or does nothing without one. </p>
+<p>Writing never throws, so a location that cannot be written does not stop the request being processed, and the entry goes where PHP logs its own errors instead. Overridden by loggers that send entries elsewhere.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">array&lt;string,string&gt;</td><td>$log </td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="g-docs__section-heading">Field Documentation</h2>
+<a id="abd564a4cd205a975831f7699cb9b1e62" name="abd564a4cd205a975831f7699cb9b1e62"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#abd564a4cd205a975831f7699cb9b1e62">&#9670;&#160;</a></span>DEFAULT_LEVEL</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const fiftyone\pipeline\core\Logger::DEFAULT_LEVEL = 'error'</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The level used when none, or one the Logger does not know, is given. </p>
+<dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc"><a href="https://github.com/51Degrees/specifications/blob/main/pipeline-specification/reference-implementation-notes.md#builders">https://github.com/51Degrees/specifications/blob/main/pipeline-specification/reference-implementation-notes.md#builders</a> </dd></dl>
 
 </div>
 </div>

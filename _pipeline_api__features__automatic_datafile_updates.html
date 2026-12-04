@@ -1,15 +1,15 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/_pipeline_api__features__automatic_datafile_updates.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/_pipeline_api__features__automatic_datafile_updates.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="Automatic data file updates - 51Degrees API Documentation documentation."/>
-<title>51Degrees API Documentation: Automatic data file updates</title>
+<meta name="description" content="Automatic data file updates - 51Degrees documentation."/>
+<title>Automatic data file updates | 51Degrees</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees API Documentation
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -82,8 +82,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <p>To download a new <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data file</a> when one becomes available, the <a class="el" href="_pipeline_api__features__automatic_datafile_updates.html" title="Automatic data file updates">data update service</a> must have a URL to download it from. This can be a constant URL, or a <a class="el" href="#PipelineApi_Features_AutomaticDatafileUpdates_UrlFormatter" title="URL formatter">URL formatter</a> can be used to dynamically generate the URL based on other options.</p>
 <h2 class="doxsection" id="license-keys">License Keys<a class="headerlink" href="#license-keys" aria-label="Permalink to this section">🔗</a></h2>
 <p>A License Key may be required when downloading certain types of data files. The <a class="el" href="_pipeline_api__features__automatic_datafile_updates.html" title="Automatic data file updates">data update service</a> uses the License Key, in combination with a <a class="el" href="#PipelineApi_Features_AutomaticDatafileUpdates_UrlFormatter" title="URL formatter">URL formatter</a>, to ensure the <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data file</a> is only made available to licensed users.</p>
+<p>A License Key is needed only to download, which is what polling for updates and updating on start-up do. An application with no License Key, such as one using a free Lite <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data file</a>, turns automatic updates off, and its file watcher still runs.</p>
 <h2 class="doxsection" id="file-watcher">File watcher<a class="headerlink" href="#file-watcher" aria-label="Permalink to this section">🔗</a></h2>
 <p>The location of the <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data file</a> in the file system can be monitored by enabling the file system watcher. If the <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data file</a> changes, then the <a class="el" href="_pipeline_api__features__automatic_datafile_updates.html" title="Automatic data file updates">data update service</a> will be called to refresh the <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html" title="On-premise engine">On-premise Engine</a> using that file. This can be useful when distributing <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data files</a> to a local cluster.</p>
+<p>The file watcher runs on its own setting, whether automatic updates are on or off. Watching a file downloads nothing, so the file watcher needs no License Key.</p>
 <h2 class="doxsection" id="polling-interval">Polling interval<a class="headerlink" href="#polling-interval" aria-label="Permalink to this section">🔗</a></h2>
 <p>The polling interval tells the <a class="el" href="_pipeline_api__features__automatic_datafile_updates.html" title="Automatic data file updates">data update service</a> the frequency with which to check for the availability of a new <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data file</a> when the expected date is not known. If the <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data file</a> itself provides the date when the next update is expected, then the <a class="el" href="_pipeline_api__features__automatic_datafile_updates.html" title="Automatic data file updates">data update service</a> will not check for updates at all until after that date is passed.</p>
 <h2 class="doxsection" id="randomization">Randomization<a class="headerlink" href="#randomization" aria-label="Permalink to this section">🔗</a></h2>

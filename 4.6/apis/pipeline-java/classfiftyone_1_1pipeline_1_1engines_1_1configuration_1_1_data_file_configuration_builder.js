@@ -1,0 +1,4 @@
+var classfiftyone_1_1pipeline_1_1engines_1_1configuration_1_1_data_file_configuration_builder =
+[
+    [ "DataFileConfigurationBuilder", "classfiftyone_1_1pipeline_1_1engines_1_1configuration_1_1_data_file_configuration_builder.html#acfafb8208aa25b8f46ea93ff2eafb1ce", null ]
+];

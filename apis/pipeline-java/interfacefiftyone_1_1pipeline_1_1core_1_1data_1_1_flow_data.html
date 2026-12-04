@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/pipeline-java/interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/pipeline-java/interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="fiftyone.pipeline.core.data.FlowData Interface Reference - 51Degrees Pipeline for Java - 51Degrees documentation."/>
-<title>51Degrees Pipeline Java: fiftyone.pipeline.core.data.FlowData Interface Reference</title>
+<title>fiftyone.pipeline.core.data.FlowData Interface Reference | 51Degrees Pipeline Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Pipeline Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -68,7 +68,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacefifty
 <div class="g-docs__primary" id="primary">
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
 <div class="textblock"><p>A closeable structure to contain the inputs and outputs of <code><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_pipeline.html">Pipeline</a></code> processing. </p>
-<dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc"><a href="https://github.com/51Degrees/specifications/blob/main/pipeline-specification/conceptual-overview.md#flow-data">Specification</a> </dd></dl>
+<p>A Flow <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_data.html" title="Represents a collection of property values.">Data</a> is used by one thread at a time. It is not safe to use from several threads at once, even once processing has finished, and a caller that shares one across threads is responsible for any locking. </p>
+<p>Closing a Flow <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_data.html" title="Represents a collection of property values.">Data</a> closes the Element <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_data.html" title="Represents a collection of property values.">Data</a> that can be pooled. A read of it after that, through a kept Element <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_data.html" title="Represents a collection of property values.">Data</a> or a kept Flow <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_data.html" title="Represents a collection of property values.">Data</a>, fails with an <code><a class="el" href="">IllegalStateException</a></code>. It never returns another request's values. </p><dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc"><a href="https://github.com/51Degrees/specifications/blob/main/pipeline-specification/conceptual-overview.md#flow-data">Specification</a> </dd>
+<dd>
+<a href="https://github.com/51Degrees/specifications/blob/main/pipeline-specification/features/thread-safety.md#flow-data">Thread safety</a> </dd></dl>
 </div><h2 class="g-docs__section-heading">
 Inheritance diagram for fiftyone.pipeline.core.data.FlowData:</h2>
 <div class="dyncontent">
@@ -82,7 +85,9 @@ Collaboration diagram for fiftyone.pipeline.core.data.FlowData:</h2>
 <table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-methods" class="g-docs__section-heading"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="c-table__row memitem:a360f036037135251f9116a11ffe1e919" id="r_a360f036037135251f9116a11ffe1e919"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="#a360f036037135251f9116a11ffe1e919">process</a> ()</td></tr>
+<tr class="c-table__row memitem:a48fd96832f99697bef26458668e660b4" id="r_a48fd96832f99697bef26458668e660b4"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="#a48fd96832f99697bef26458668e660b4">close</a> ()</td></tr>
+<tr class="c-table__row memdesc:a48fd96832f99697bef26458668e660b4"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Close the Element <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_data.html" title="Represents a collection of property values.">Data</a> that needs it and give pooled Element <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_data.html" title="Represents a collection of property values.">Data</a> back to its pool.  <br /></td></tr>
+<tr class="c-table__row memitem:a360f036037135251f9116a11ffe1e919" id="r_a360f036037135251f9116a11ffe1e919"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="#a360f036037135251f9116a11ffe1e919">process</a> ()  throws IllegalStateException, <a class="el" href="classfiftyone_1_1pipeline_1_1exceptions_1_1_aggregate_exception.html">AggregateException</a></td></tr>
 <tr class="c-table__row memdesc:a360f036037135251f9116a11ffe1e919"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Process this <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html" title="A closeable structure to contain the inputs and outputs of Pipeline processing.">FlowData</a> via the owning <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_pipeline.html" title="The Pipeline groups together FlowElements and is a factory for FlowData which serves as the evidence,...">Pipeline</a>.  <br /></td></tr>
 <tr class="c-table__row memitem:abd836a9a3e5f8540e8d5b20699150b6f" id="r_abd836a9a3e5f8540e8d5b20699150b6f"><td class="c-table__cell">boolean&#160;</td><td class="c-table__cell"><a class="el" href="#abd836a9a3e5f8540e8d5b20699150b6f">isStopped</a> ()</td></tr>
 <tr class="c-table__row memdesc:abd836a9a3e5f8540e8d5b20699150b6f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">If this flag is set to true, future FlowElements will not process this <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html" title="A closeable structure to contain the inputs and outputs of Pipeline processing.">FlowData</a>.  <br /></td></tr>
@@ -94,8 +99,8 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a68a3ee9aa0eda9b1af96ed51a1728354"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Obtain the collection of errors which occurred so far.  <br /></td></tr>
 <tr class="c-table__row memitem:af5bee8b24f1094c0fac5757c8bf06c1f" id="r_af5bee8b24f1094c0fac5757c8bf06c1f"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="#af5bee8b24f1094c0fac5757c8bf06c1f">addError</a> (<a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_error.html">FlowError</a> error)</td></tr>
 <tr class="c-table__row memdesc:af5bee8b24f1094c0fac5757c8bf06c1f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Add an error which has occurred during processing.  <br /></td></tr>
-<tr class="c-table__row memitem:a0eecccbc285148ef4cfd0a173b082502" id="r_a0eecccbc285148ef4cfd0a173b082502"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="#a0eecccbc285148ef4cfd0a173b082502">addError</a> (Throwable e, <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_flow_element.html">FlowElement</a> element)</td></tr>
-<tr class="c-table__row memdesc:a0eecccbc285148ef4cfd0a173b082502"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Add an error which has occurred during processing.  <br /></td></tr>
+<tr class="c-table__row memitem:a5b6b6894a062e5e68ac49f817d475dcf" id="r_a5b6b6894a062e5e68ac49f817d475dcf"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="#a5b6b6894a062e5e68ac49f817d475dcf">addError</a> (Throwable e, <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_flow_element.html">FlowElement</a>&lt;?, ?&gt; element)</td></tr>
+<tr class="c-table__row memdesc:a5b6b6894a062e5e68ac49f817d475dcf"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Add an error which has occurred during processing.  <br /></td></tr>
 <tr class="c-table__row memitem:a73de9209ef260030c3349dd1b2cf1448" id="r_a73de9209ef260030c3349dd1b2cf1448"><td class="c-table__cell"><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence.html">Evidence</a>&#160;</td><td class="c-table__cell"><a class="el" href="#a73de9209ef260030c3349dd1b2cf1448">getEvidence</a> ()</td></tr>
 <tr class="c-table__row memdesc:a73de9209ef260030c3349dd1b2cf1448"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get an <code><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence.html">Evidence</a></code> collection.  <br /></td></tr>
 <tr class="c-table__row memitem:a99471219c152ad11126aef1180b4a22e" id="r_a99471219c152ad11126aef1180b4a22e"><td class="c-table__cell">&lt;&#160;T&#160;&gt;&#160;<a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1data_1_1_try_get_result.html">TryGetResult</a>&lt;&#160;T&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#a99471219c152ad11126aef1180b4a22e">tryGetEvidence</a> (String key, Class&lt; T &gt; type)</td></tr>
@@ -106,29 +111,29 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:ac02b2750dd4300f547c96ae3df9bb5df"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Add a single item of evidence.  <br /></td></tr>
 <tr class="c-table__row memitem:ad008d3a6a937f0f581128f6571dfb462" id="r_ad008d3a6a937f0f581128f6571dfb462"><td class="c-table__cell"><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html">FlowData</a>&#160;</td><td class="c-table__cell"><a class="el" href="#ad008d3a6a937f0f581128f6571dfb462">addEvidence</a> (Map&lt; String, ?&gt; values)</td></tr>
 <tr class="c-table__row memdesc:ad008d3a6a937f0f581128f6571dfb462"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Add a map of evidence items.  <br /></td></tr>
-<tr class="c-table__row memitem:ac8965e188e96ddd89c5a29ebb7bc6080" id="r_ac8965e188e96ddd89c5a29ebb7bc6080"><td class="c-table__cell">&lt;&#160;T&#160;extends&#160;<a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a>&#160;&gt;&#160;T&#160;</td><td class="c-table__cell"><a class="el" href="#ac8965e188e96ddd89c5a29ebb7bc6080">get</a> (<a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1typed_1_1_typed_key.html">TypedKey</a>&lt; T &gt; key)</td></tr>
+<tr class="c-table__row memitem:ac8965e188e96ddd89c5a29ebb7bc6080" id="r_ac8965e188e96ddd89c5a29ebb7bc6080"><td class="c-table__cell">&lt;&#160;T&#160;extends&#160;<a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a>&#160;&gt;&#160;T&#160;</td><td class="c-table__cell"><a class="el" href="#ac8965e188e96ddd89c5a29ebb7bc6080">get</a> (<a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1typed_1_1_typed_key.html">TypedKey</a>&lt; T &gt; key)  throws IllegalStateException, IllegalArgumentException,         java.util.NoSuchElementException</td></tr>
 <tr class="c-table__row memdesc:ac8965e188e96ddd89c5a29ebb7bc6080"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the <code><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a></code> for the requested aspect.  <br /></td></tr>
-<tr class="c-table__row memitem:a33b7cd281b5e9db11a76b266af8866b2" id="r_a33b7cd281b5e9db11a76b266af8866b2"><td class="c-table__cell"><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a>&#160;</td><td class="c-table__cell"><a class="el" href="#a33b7cd281b5e9db11a76b266af8866b2">get</a> (String key)</td></tr>
+<tr class="c-table__row memitem:a33b7cd281b5e9db11a76b266af8866b2" id="r_a33b7cd281b5e9db11a76b266af8866b2"><td class="c-table__cell"><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a>&#160;</td><td class="c-table__cell"><a class="el" href="#a33b7cd281b5e9db11a76b266af8866b2">get</a> (String key)  throws IllegalStateException, java.util.NoSuchElementException</td></tr>
 <tr class="c-table__row memdesc:a33b7cd281b5e9db11a76b266af8866b2"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the <code><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a></code> for the requested data key.  <br /></td></tr>
-<tr class="c-table__row memitem:a83a0a97b7587a9a7001f9fb5d3080a6b" id="r_a83a0a97b7587a9a7001f9fb5d3080a6b"><td class="c-table__cell">&lt;&#160;T&#160;extends&#160;<a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a>&#160;&gt;&#160;T&#160;</td><td class="c-table__cell"><a class="el" href="#a83a0a97b7587a9a7001f9fb5d3080a6b">get</a> (Class&lt; T &gt; type)</td></tr>
+<tr class="c-table__row memitem:a83a0a97b7587a9a7001f9fb5d3080a6b" id="r_a83a0a97b7587a9a7001f9fb5d3080a6b"><td class="c-table__cell">&lt;&#160;T&#160;extends&#160;<a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a>&#160;&gt;&#160;T&#160;</td><td class="c-table__cell"><a class="el" href="#a83a0a97b7587a9a7001f9fb5d3080a6b">get</a> (Class&lt; T &gt; type)  throws <a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1exceptions_1_1_pipeline_data_exception.html">PipelineDataException</a></td></tr>
 <tr class="c-table__row memdesc:a83a0a97b7587a9a7001f9fb5d3080a6b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the <code><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a></code> for the requested <code><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a></code> implementation.  <br /></td></tr>
-<tr class="c-table__row memitem:af32888ddf278f89842bd769815822159" id="r_af32888ddf278f89842bd769815822159"><td class="c-table__cell">&lt;&#160;T&#160;extends&#160;<a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a>&#160;&gt;&#160;T&#160;</td><td class="c-table__cell"><a class="el" href="#af32888ddf278f89842bd769815822159">getFromElement</a> (<a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_flow_element.html">FlowElement</a>&lt; T, ?&gt; element)</td></tr>
+<tr class="c-table__row memitem:af32888ddf278f89842bd769815822159" id="r_af32888ddf278f89842bd769815822159"><td class="c-table__cell">&lt;&#160;T&#160;extends&#160;<a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a>&#160;&gt;&#160;T&#160;</td><td class="c-table__cell"><a class="el" href="#af32888ddf278f89842bd769815822159">getFromElement</a> (<a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_flow_element.html">FlowElement</a>&lt; T, ?&gt; element)  throws IllegalStateException, IllegalArgumentException</td></tr>
 <tr class="c-table__row memdesc:af32888ddf278f89842bd769815822159"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html" title="Represents property values that have be determined by a specific FlowElement based on the supplied ev...">ElementData</a> for the requested <code><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_flow_element.html">FlowElement</a></code>.  <br /></td></tr>
-<tr class="c-table__row memitem:a248b6468863682f346f0f55946ec011a" id="r_a248b6468863682f346f0f55946ec011a"><td class="c-table__cell">&lt;&#160;T&#160;&gt;&#160;T&#160;</td><td class="c-table__cell"><a class="el" href="#a248b6468863682f346f0f55946ec011a">getAs</a> (String key, Class&lt; T &gt; type)</td></tr>
+<tr class="c-table__row memitem:a248b6468863682f346f0f55946ec011a" id="r_a248b6468863682f346f0f55946ec011a"><td class="c-table__cell">&lt;&#160;T&#160;&gt;&#160;T&#160;</td><td class="c-table__cell"><a class="el" href="#a248b6468863682f346f0f55946ec011a">getAs</a> (String key, Class&lt; T &gt; type)  throws <a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1exceptions_1_1_pipeline_data_exception.html">PipelineDataException</a>, ClassCastException</td></tr>
 <tr class="c-table__row memdesc:a248b6468863682f346f0f55946ec011a"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the specified property as the specified type.  <br /></td></tr>
 <tr class="c-table__row memitem:a14d68ad7c28f971565ad6a3f0a384cb8" id="r_a14d68ad7c28f971565ad6a3f0a384cb8"><td class="c-table__cell">&lt;&#160;T&#160;extends&#160;<a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a>&#160;&gt;&#160;<a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1data_1_1_try_get_result.html">TryGetResult</a>&lt;&#160;T&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#a14d68ad7c28f971565ad6a3f0a384cb8">tryGetValue</a> (<a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1typed_1_1_typed_key.html">TypedKey</a>&lt; T &gt; key)</td></tr>
 <tr class="c-table__row memdesc:a14d68ad7c28f971565ad6a3f0a384cb8"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Check if the flow data contains an item with the specified key name and type.  <br /></td></tr>
-<tr class="c-table__row memitem:a9b8c56c962e058cab3af6b4a981ab17c" id="r_a9b8c56c962e058cab3af6b4a981ab17c"><td class="c-table__cell">String&#160;</td><td class="c-table__cell"><a class="el" href="#a9b8c56c962e058cab3af6b4a981ab17c">getAsString</a> (String propertyName)</td></tr>
+<tr class="c-table__row memitem:a9b8c56c962e058cab3af6b4a981ab17c" id="r_a9b8c56c962e058cab3af6b4a981ab17c"><td class="c-table__cell">String&#160;</td><td class="c-table__cell"><a class="el" href="#a9b8c56c962e058cab3af6b4a981ab17c">getAsString</a> (String propertyName)  throws <a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1exceptions_1_1_pipeline_data_exception.html">PipelineDataException</a>, ClassCastException</td></tr>
 <tr class="c-table__row memdesc:a9b8c56c962e058cab3af6b4a981ab17c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the specified property as a string.  <br /></td></tr>
-<tr class="c-table__row memitem:a4377747725ed3382c19a543f2a209897" id="r_a4377747725ed3382c19a543f2a209897"><td class="c-table__cell">Boolean&#160;</td><td class="c-table__cell"><a class="el" href="#a4377747725ed3382c19a543f2a209897">getAsBool</a> (String propertyName)</td></tr>
+<tr class="c-table__row memitem:a4377747725ed3382c19a543f2a209897" id="r_a4377747725ed3382c19a543f2a209897"><td class="c-table__cell">Boolean&#160;</td><td class="c-table__cell"><a class="el" href="#a4377747725ed3382c19a543f2a209897">getAsBool</a> (String propertyName)  throws <a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1exceptions_1_1_pipeline_data_exception.html">PipelineDataException</a>, ClassCastException</td></tr>
 <tr class="c-table__row memdesc:a4377747725ed3382c19a543f2a209897"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the specified property as a boolean.  <br /></td></tr>
-<tr class="c-table__row memitem:af34a84354262c85fb79cbf566a28ffdb" id="r_af34a84354262c85fb79cbf566a28ffdb"><td class="c-table__cell">Integer&#160;</td><td class="c-table__cell"><a class="el" href="#af34a84354262c85fb79cbf566a28ffdb">getAsInt</a> (String propertyName)</td></tr>
+<tr class="c-table__row memitem:af34a84354262c85fb79cbf566a28ffdb" id="r_af34a84354262c85fb79cbf566a28ffdb"><td class="c-table__cell">Integer&#160;</td><td class="c-table__cell"><a class="el" href="#af34a84354262c85fb79cbf566a28ffdb">getAsInt</a> (String propertyName)  throws <a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1exceptions_1_1_pipeline_data_exception.html">PipelineDataException</a>, ClassCastException</td></tr>
 <tr class="c-table__row memdesc:af34a84354262c85fb79cbf566a28ffdb"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the specified property as an integer.  <br /></td></tr>
-<tr class="c-table__row memitem:a371a5570ff371b8ed85044b833e79745" id="r_a371a5570ff371b8ed85044b833e79745"><td class="c-table__cell">Long&#160;</td><td class="c-table__cell"><a class="el" href="#a371a5570ff371b8ed85044b833e79745">getAsLong</a> (String propertyName)</td></tr>
+<tr class="c-table__row memitem:a371a5570ff371b8ed85044b833e79745" id="r_a371a5570ff371b8ed85044b833e79745"><td class="c-table__cell">Long&#160;</td><td class="c-table__cell"><a class="el" href="#a371a5570ff371b8ed85044b833e79745">getAsLong</a> (String propertyName)  throws <a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1exceptions_1_1_pipeline_data_exception.html">PipelineDataException</a>, ClassCastException</td></tr>
 <tr class="c-table__row memdesc:a371a5570ff371b8ed85044b833e79745"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the specified property as a long.  <br /></td></tr>
-<tr class="c-table__row memitem:a25730a7590ea0a488e1deaccb68cce54" id="r_a25730a7590ea0a488e1deaccb68cce54"><td class="c-table__cell">Float&#160;</td><td class="c-table__cell"><a class="el" href="#a25730a7590ea0a488e1deaccb68cce54">getAsFloat</a> (String propertyName)</td></tr>
+<tr class="c-table__row memitem:a25730a7590ea0a488e1deaccb68cce54" id="r_a25730a7590ea0a488e1deaccb68cce54"><td class="c-table__cell">Float&#160;</td><td class="c-table__cell"><a class="el" href="#a25730a7590ea0a488e1deaccb68cce54">getAsFloat</a> (String propertyName)  throws <a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1exceptions_1_1_pipeline_data_exception.html">PipelineDataException</a>, ClassCastException</td></tr>
 <tr class="c-table__row memdesc:a25730a7590ea0a488e1deaccb68cce54"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the specified property as a float.  <br /></td></tr>
-<tr class="c-table__row memitem:ae738d5baeb57c2f796e48f822ad17111" id="r_ae738d5baeb57c2f796e48f822ad17111"><td class="c-table__cell">Double&#160;</td><td class="c-table__cell"><a class="el" href="#ae738d5baeb57c2f796e48f822ad17111">getAsDouble</a> (String propertyName)</td></tr>
+<tr class="c-table__row memitem:ae738d5baeb57c2f796e48f822ad17111" id="r_ae738d5baeb57c2f796e48f822ad17111"><td class="c-table__cell">Double&#160;</td><td class="c-table__cell"><a class="el" href="#ae738d5baeb57c2f796e48f822ad17111">getAsDouble</a> (String propertyName)  throws <a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1exceptions_1_1_pipeline_data_exception.html">PipelineDataException</a>, ClassCastException</td></tr>
 <tr class="c-table__row memdesc:ae738d5baeb57c2f796e48f822ad17111"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the specified property as a double.  <br /></td></tr>
 <tr class="c-table__row memitem:a88f1e6358cf211acfba98d244fa1c93c" id="r_a88f1e6358cf211acfba98d244fa1c93c"><td class="c-table__cell">&lt;&#160;T&#160;extends&#160;<a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a>&#160;&gt;&#160;T&#160;</td><td class="c-table__cell"><a class="el" href="#a88f1e6358cf211acfba98d244fa1c93c">getOrAdd</a> (String elementDataKey, <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_flow_element_1_1_data_factory.html">FlowElement.DataFactory</a>&lt; T &gt; dataFactory)</td></tr>
 <tr class="c-table__row memdesc:a88f1e6358cf211acfba98d244fa1c93c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get or add the specified element data to the internal map.  <br /></td></tr>
@@ -138,7 +143,7 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a64b0b9be87efba40ed88f8b0afcec1f0"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the <code><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a></code> for this instance as a <code><a class="el" href="">Map</a></code>.  <br /></td></tr>
 <tr class="c-table__row memitem:a4278a3a01b648dc93bad2d1f8550fcd9" id="r_a4278a3a01b648dc93bad2d1f8550fcd9"><td class="c-table__cell">Iterable&lt;&#160;<a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a>&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#a4278a3a01b648dc93bad2d1f8550fcd9">elementDataAsIterable</a> ()</td></tr>
 <tr class="c-table__row memdesc:a4278a3a01b648dc93bad2d1f8550fcd9"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the <code><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a></code> for this instance as an <code><a class="el" href="">Iterable</a></code>.  <br /></td></tr>
-<tr class="c-table__row memitem:ac9a2fb2210ba809f313130f00364ab3d" id="r_ac9a2fb2210ba809f313130f00364ab3d"><td class="c-table__cell">Map&lt;&#160;String,&#160;String&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#ac9a2fb2210ba809f313130f00364ab3d">getWhere</a> (<a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_property_matcher.html">PropertyMatcher</a> matcher)</td></tr>
+<tr class="c-table__row memitem:ac9a2fb2210ba809f313130f00364ab3d" id="r_ac9a2fb2210ba809f313130f00364ab3d"><td class="c-table__cell">Map&lt;&#160;String,&#160;String&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#ac9a2fb2210ba809f313130f00364ab3d">getWhere</a> (<a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_property_matcher.html">PropertyMatcher</a> matcher)  throws IllegalStateException</td></tr>
 <tr class="c-table__row memdesc:ac9a2fb2210ba809f313130f00364ab3d"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get all element data values that match the specified predicate.  <br /></td></tr>
 <tr class="c-table__row memitem:a461ecca739569208c63f9e1e4d6a716f" id="r_a461ecca739569208c63f9e1e4d6a716f"><td class="c-table__cell"><a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1data_1_1_data_key.html">DataKey</a>&#160;</td><td class="c-table__cell"><a class="el" href="#a461ecca739569208c63f9e1e4d6a716f">generateKey</a> (<a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence_key_filter.html">EvidenceKeyFilter</a> filter)</td></tr>
 <tr class="c-table__row memdesc:a461ecca739569208c63f9e1e4d6a716f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Generate a <code><a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1data_1_1_data_key.html">DataKey</a></code> that contains the evidence data from this instance that matches the specified filter.  <br /></td></tr>
@@ -175,8 +180,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a0eecccbc285148ef4cfd0a173b082502" name="a0eecccbc285148ef4cfd0a173b082502"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a0eecccbc285148ef4cfd0a173b082502">&#9670;&#160;</a></span>addError() <span class="c-member__count">[2/2]</span></h2>
+<a id="a5b6b6894a062e5e68ac49f817d475dcf" name="a5b6b6894a062e5e68ac49f817d475dcf"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a5b6b6894a062e5e68ac49f817d475dcf">&#9670;&#160;</a></span>addError() <span class="c-member__count">[2/2]</span></h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -191,7 +196,7 @@ Public Member Functions</h2></td></tr>
         <tr class="c-table__row">
           <td class="c-table__cell"></td>
           <td></td>
-          <td class="c-table__cell"><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_flow_element.html">FlowElement</a></td>          <td class="c-table__cell"><span class="paramname"><em>element</em></span>&#160;)</td>
+          <td class="c-table__cell"><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_flow_element.html">FlowElement</a>&lt;?, ?&gt;</td>          <td class="c-table__cell"><span class="paramname"><em>element</em></span>&#160;)</td>
         </tr>
           </table>
         </div>
@@ -271,6 +276,35 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">this <code><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html">FlowData</a></code> instance </dd></dl>
+
+</div>
+</div>
+<a id="a48fd96832f99697bef26458668e660b4" name="a48fd96832f99697bef26458668e660b4"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a48fd96832f99697bef26458668e660b4">&#9670;&#160;</a></span>close()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">void fiftyone.pipeline.core.data.FlowData.close </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Close the Element <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_data.html" title="Represents a collection of property values.">Data</a> that needs it and give pooled Element <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_data.html" title="Represents a collection of property values.">Data</a> back to its pool. </p>
+<p>It throws no checked exception, so a try-with-resources block needs no catch for it. </p><dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">fiftyone.pipeline.core.exceptions.CloseException</td><td>if closing Element <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_data.html" title="Represents a collection of property values.">Data</a> threw a checked exception, which is the cause </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -364,7 +398,7 @@ Public Member Functions</h2></td></tr>
               <td class="c-table__cell">&lt; T extends <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a> &gt; T fiftyone.pipeline.core.data.FlowData.get </td>
           <td>(</td>
           <td class="c-table__cell">Class&lt; T &gt;</td>          <td class="c-table__cell"><span class="paramname"><em>type</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1exceptions_1_1_pipeline_data_exception.html">PipelineDataException</a></td>
         </tr>
           </table>
         </div>
@@ -372,14 +406,20 @@ Public Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Get the <code><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a></code> for the requested <code><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a></code> implementation. </p>
-<p>If multiple instances of the type exist then an exception is thrown. </p><dl class="params"><dt>Parameters</dt><dd>
+<dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">type</td><td>the type of <code><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a></code> to return </td></tr>
     <tr><td class="paramname">&lt;T&gt;</td><td>the type of <code><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a></code> to return </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">aspect's <code><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a></code> or null if the type is not present </dd></dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">aspect's <code><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a></code> </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">PipelineDataException</td><td>if no data of the type is present, or more than one instance is </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -395,7 +435,7 @@ Public Member Functions</h2></td></tr>
               <td class="c-table__cell"><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a> fiftyone.pipeline.core.data.FlowData.get </td>
           <td>(</td>
           <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>key</em></span></td><td>)</td>
-          <td></td>
+          <td> throws IllegalStateException, java.util.NoSuchElementException</td>
         </tr>
           </table>
         </div>
@@ -409,7 +449,14 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">aspect's <code><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a></code> or null if not present </dd></dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">aspect's <code><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a></code> </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalStateException</td><td>if this <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html" title="A closeable structure to contain the inputs and outputs of Pipeline processing.">FlowData</a> has not been processed </td></tr>
+    <tr><td class="paramname">java.util.NoSuchElementException</td><td>if no element added data under the key </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -425,7 +472,7 @@ Public Member Functions</h2></td></tr>
               <td class="c-table__cell">&lt; T extends <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a> &gt; T fiftyone.pipeline.core.data.FlowData.get </td>
           <td>(</td>
           <td class="c-table__cell"><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1typed_1_1_typed_key.html">TypedKey</a>&lt; T &gt;</td>          <td class="c-table__cell"><span class="paramname"><em>key</em></span></td><td>)</td>
-          <td></td>
+          <td> throws IllegalStateException, IllegalArgumentException,         java.util.NoSuchElementException</td>
         </tr>
           </table>
         </div>
@@ -440,7 +487,15 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">aspect's <code><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a></code> or null if not present </dd></dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">aspect's <code><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a></code> </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalStateException</td><td>if this <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html" title="A closeable structure to contain the inputs and outputs of Pipeline processing.">FlowData</a> has not been processed </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>if the key is null </td></tr>
+    <tr><td class="paramname">java.util.NoSuchElementException</td><td>if no element added data under the key </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -460,7 +515,7 @@ Public Member Functions</h2></td></tr>
         <tr class="c-table__row">
           <td class="c-table__cell"></td>
           <td></td>
-          <td class="c-table__cell">Class&lt; T &gt;</td>          <td class="c-table__cell"><span class="paramname"><em>type</em></span>&#160;)</td>
+          <td class="c-table__cell">Class&lt; T &gt;</td>          <td class="c-table__cell"><span class="paramname"><em>type</em></span>&#160;) throws <a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1exceptions_1_1_pipeline_data_exception.html">PipelineDataException</a>, ClassCastException</td>
         </tr>
           </table>
         </div>
@@ -477,6 +532,13 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the property value </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">PipelineDataException</td><td>if this <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html" title="A closeable structure to contain the inputs and outputs of Pipeline processing.">FlowData</a> has not been processed, or no element of the <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_pipeline.html" title="The Pipeline groups together FlowElements and is a factory for FlowData which serves as the evidence,...">Pipeline</a> has a property of that name </td></tr>
+    <tr><td class="paramname">ClassCastException</td><td>if the value is not of the type given </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -492,7 +554,7 @@ Public Member Functions</h2></td></tr>
               <td class="c-table__cell">Boolean fiftyone.pipeline.core.data.FlowData.getAsBool </td>
           <td>(</td>
           <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>propertyName</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1exceptions_1_1_pipeline_data_exception.html">PipelineDataException</a>, ClassCastException</td>
         </tr>
           </table>
         </div>
@@ -507,6 +569,13 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the property value </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">PipelineDataException</td><td>if this <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html" title="A closeable structure to contain the inputs and outputs of Pipeline processing.">FlowData</a> has not been processed, or no element of the <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_pipeline.html" title="The Pipeline groups together FlowElements and is a factory for FlowData which serves as the evidence,...">Pipeline</a> has a property of that name </td></tr>
+    <tr><td class="paramname">ClassCastException</td><td>if the value is not a boolean </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -522,7 +591,7 @@ Public Member Functions</h2></td></tr>
               <td class="c-table__cell">Double fiftyone.pipeline.core.data.FlowData.getAsDouble </td>
           <td>(</td>
           <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>propertyName</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1exceptions_1_1_pipeline_data_exception.html">PipelineDataException</a>, ClassCastException</td>
         </tr>
           </table>
         </div>
@@ -537,6 +606,13 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the property value </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">PipelineDataException</td><td>if this <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html" title="A closeable structure to contain the inputs and outputs of Pipeline processing.">FlowData</a> has not been processed, or no element of the <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_pipeline.html" title="The Pipeline groups together FlowElements and is a factory for FlowData which serves as the evidence,...">Pipeline</a> has a property of that name </td></tr>
+    <tr><td class="paramname">ClassCastException</td><td>if the value is not a double </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -552,7 +628,7 @@ Public Member Functions</h2></td></tr>
               <td class="c-table__cell">Float fiftyone.pipeline.core.data.FlowData.getAsFloat </td>
           <td>(</td>
           <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>propertyName</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1exceptions_1_1_pipeline_data_exception.html">PipelineDataException</a>, ClassCastException</td>
         </tr>
           </table>
         </div>
@@ -567,6 +643,13 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the property value </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">PipelineDataException</td><td>if this <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html" title="A closeable structure to contain the inputs and outputs of Pipeline processing.">FlowData</a> has not been processed, or no element of the <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_pipeline.html" title="The Pipeline groups together FlowElements and is a factory for FlowData which serves as the evidence,...">Pipeline</a> has a property of that name </td></tr>
+    <tr><td class="paramname">ClassCastException</td><td>if the value is not a float </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -582,7 +665,7 @@ Public Member Functions</h2></td></tr>
               <td class="c-table__cell">Integer fiftyone.pipeline.core.data.FlowData.getAsInt </td>
           <td>(</td>
           <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>propertyName</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1exceptions_1_1_pipeline_data_exception.html">PipelineDataException</a>, ClassCastException</td>
         </tr>
           </table>
         </div>
@@ -597,6 +680,13 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the property value </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">PipelineDataException</td><td>if this <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html" title="A closeable structure to contain the inputs and outputs of Pipeline processing.">FlowData</a> has not been processed, or no element of the <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_pipeline.html" title="The Pipeline groups together FlowElements and is a factory for FlowData which serves as the evidence,...">Pipeline</a> has a property of that name </td></tr>
+    <tr><td class="paramname">ClassCastException</td><td>if the value is not an integer </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -612,7 +702,7 @@ Public Member Functions</h2></td></tr>
               <td class="c-table__cell">Long fiftyone.pipeline.core.data.FlowData.getAsLong </td>
           <td>(</td>
           <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>propertyName</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1exceptions_1_1_pipeline_data_exception.html">PipelineDataException</a>, ClassCastException</td>
         </tr>
           </table>
         </div>
@@ -627,6 +717,13 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the property value </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">PipelineDataException</td><td>if this <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html" title="A closeable structure to contain the inputs and outputs of Pipeline processing.">FlowData</a> has not been processed, or no element of the <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_pipeline.html" title="The Pipeline groups together FlowElements and is a factory for FlowData which serves as the evidence,...">Pipeline</a> has a property of that name </td></tr>
+    <tr><td class="paramname">ClassCastException</td><td>if the value is not a long </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -642,7 +739,7 @@ Public Member Functions</h2></td></tr>
               <td class="c-table__cell">String fiftyone.pipeline.core.data.FlowData.getAsString </td>
           <td>(</td>
           <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>propertyName</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1exceptions_1_1_pipeline_data_exception.html">PipelineDataException</a>, ClassCastException</td>
         </tr>
           </table>
         </div>
@@ -657,6 +754,13 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the property value </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">PipelineDataException</td><td>if this <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html" title="A closeable structure to contain the inputs and outputs of Pipeline processing.">FlowData</a> has not been processed, or no element of the <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_pipeline.html" title="The Pipeline groups together FlowElements and is a factory for FlowData which serves as the evidence,...">Pipeline</a> has a property of that name </td></tr>
+    <tr><td class="paramname">ClassCastException</td><td>if the value is not a string </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -768,7 +872,7 @@ Public Member Functions</h2></td></tr>
               <td class="c-table__cell">&lt; T extends <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data.html">ElementData</a> &gt; T fiftyone.pipeline.core.data.FlowData.getFromElement </td>
           <td>(</td>
           <td class="c-table__cell"><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_flow_element.html">FlowElement</a>&lt; T, ?&gt;</td>          <td class="c-table__cell"><span class="paramname"><em>element</em></span></td><td>)</td>
-          <td></td>
+          <td> throws IllegalStateException, IllegalArgumentException</td>
         </tr>
           </table>
         </div>
@@ -785,6 +889,13 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">element data stored by the element </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalStateException</td><td>if this <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html" title="A closeable structure to contain the inputs and outputs of Pipeline processing.">FlowData</a> has not been processed </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>if the element is null </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -812,7 +923,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Get or add the specified element data to the internal map. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>As the key has no type, the data already held under it is assumed to be of the factory's type. Use <code><a class="el" href="">getOrAdd(TypedKey, FlowElement.DataFactory)</a></code> for a key that checks the type. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">&lt;T&gt;</td><td>the type of the data being stored </td></tr>
     <tr><td class="paramname">elementDataKey</td><td>the name of the element to store the data under </td></tr>
@@ -896,7 +1007,7 @@ Public Member Functions</h2></td></tr>
               <td class="c-table__cell">Map&lt; String, String &gt; fiftyone.pipeline.core.data.FlowData.getWhere </td>
           <td>(</td>
           <td class="c-table__cell"><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_property_matcher.html">PropertyMatcher</a></td>          <td class="c-table__cell"><span class="paramname"><em>matcher</em></span></td><td>)</td>
-          <td></td>
+          <td> throws IllegalStateException</td>
         </tr>
           </table>
         </div>
@@ -904,13 +1015,19 @@ Public Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Get all element data values that match the specified predicate. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>The properties of an element that added no data, and properties with no value, are left out. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">matcher</td><td>if a property passed to this matcher returns true then it will be included in the results </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">all the element data values that match the matcher </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalStateException</td><td>if this <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html" title="A closeable structure to contain the inputs and outputs of Pipeline processing.">FlowData</a> has not been processed </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -950,7 +1067,7 @@ Public Member Functions</h2></td></tr>
               <td class="c-table__cell">void fiftyone.pipeline.core.data.FlowData.process </td>
           <td>(</td>
           <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
+          <td> throws IllegalStateException, <a class="el" href="classfiftyone_1_1pipeline_1_1exceptions_1_1_aggregate_exception.html">AggregateException</a></td>
         </tr>
           </table>
         </div>
@@ -958,7 +1075,13 @@ Public Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Process this <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html" title="A closeable structure to contain the inputs and outputs of Pipeline processing.">FlowData</a> via the owning <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_pipeline.html" title="The Pipeline groups together FlowElements and is a factory for FlowData which serves as the evidence,...">Pipeline</a>. </p>
-<p>Once this method returns the <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html" title="A closeable structure to contain the inputs and outputs of Pipeline processing.">FlowData</a> will not be changed further and cannot be processed again. </p>
+<p>Once this method returns the <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html" title="A closeable structure to contain the inputs and outputs of Pipeline processing.">FlowData</a> will not be changed further and cannot be processed again. It is read only from then on, apart from lazy properties, so adding <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence.html" title="Evidence used by a FlowElement when processing.">Evidence</a>, Element <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_data.html" title="Represents a collection of property values.">Data</a> or errors throws an <code><a class="el" href="">IllegalStateException</a></code>. </p><dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalStateException</td><td>if this <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html" title="A closeable structure to contain the inputs and outputs of Pipeline processing.">FlowData</a> has already been processed, or its <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_pipeline.html" title="The Pipeline groups together FlowElements and is a factory for FlowData which serves as the evidence,...">Pipeline</a> has been closed </td></tr>
+    <tr><td class="paramname">AggregateException</td><td>if a Flow Element failed and the <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_pipeline.html" title="The Pipeline groups together FlowElements and is a factory for FlowData which serves as the evidence,...">Pipeline</a> does not suppress process exceptions, holding each failure </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

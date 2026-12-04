@@ -1,15 +1,15 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/_pipeline_api__concepts__data__evidence_key_filter.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/_pipeline_api__concepts__data__evidence_key_filter.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="Evidence key filter - 51Degrees API Documentation documentation."/>
-<title>51Degrees API Documentation: Evidence key filter</title>
+<meta name="description" content="Evidence key filter - 51Degrees documentation."/>
+<title>Evidence key filter | 51Degrees</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees API Documentation
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -85,18 +85,20 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <h2 class="doxsection" id="share-usage-filter">Share usage filter<a class="headerlink" href="#share-usage-filter" aria-label="Permalink to this section">🔗</a></h2>
 <p>The share usage filter is a specific implementation for 51Degrees <a class="el" href="_pipeline_api__features__usage_sharing.html" title="Usage sharing feature">usage sharing</a>. It will include anything that meets the following criteria:</p>
 <ol type="1">
-<li>Any HTTP header.</li>
+<li>Any HTTP header other than <code>Cookie</code>.</li>
 <li>Any cookie with a name that starts with '51D_'.</li>
-<li>A user session cookie, in .NET and Java. It is used only to tell user sessions apart when session tracking is turned on, and it is never sent to 51Degrees.</li>
 <li>Any session value with a name that starts with '51D_'.</li>
+<li>Any query string or form parameter.</li>
 <li>Any evidence that is not a header, cookie, session value or query string parameter.</li>
 </ol>
-<p>In .NET, evidence named <code>id.email</code>, <code>id.salt</code>, <code>request-query</code> or <code>request-path</code> is never shared, whatever its prefix and however the filter is configured.</p>
+<p>Some evidence is never shared, whatever the configuration. That includes <code>id.email</code>, <code>id.salt</code>, <code>request-query</code> and <code>request-path</code> under any prefix, and every cookie whose name does not start with '51D_'. The <a class="el" href="_pipeline_api__features__usage_sharing.html" title="Usage sharing feature">Usage sharing feature</a> page lists it all.</p>
+<p>Go and Rust work this way. In .NET, Java, Node.js and Python, a query string or form parameter is shared only when its name starts with '51D_' or it is on the allow list, unless sharing all query string parameters is turned on, and sharing all evidence also shares every cookie other than the <code>Cookie</code> header.</p>
 <p>Configuration options allow this to be tuned to meet your requirements:</p>
 <ol type="1">
-<li>A blacklist of HTTP header names to exclude from sharing can be supplied.</li>
-<li>In .NET and Java, session tracking can be turned on and the name of the session cookie can be changed. (The default is the ASP.NET session cookie in .NET and <code>JSESSIONID</code> in Java.)</li>
-<li>A whitelist of query string parameters to share can be supplied. </li>
+<li>A block list of HTTP header names to exclude from sharing can be supplied.</li>
+<li>Sharing every query string and form parameter can be turned off. Only those whose names start with '51D_' are then shared, along with any on an allow list that can be supplied.</li>
+<li>Session tracking can be turned on, so that a repeat of the same evidence from a new user session is shared again. It compares the session cookie, which is not sent to 51Degrees unless its name starts with '51D_'. By default .NET uses the ASP.NET session cookie and Java uses <code>JSESSIONID</code>. Node.js, Python, Go and Rust have no default, so give the cookie's name when turning session tracking on.</li>
+<li>All evidence can be shared, apart from the evidence that is never shared. </li>
 </ol>
 </div></div><!-- primary -->
 </div><!-- inner -->

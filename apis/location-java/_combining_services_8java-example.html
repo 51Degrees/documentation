@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/location-java/_combining_services_8java-example.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/location-java/_combining_services_8java-example.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="CombiningServices.java - Geo-location services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>51Degrees Geo-Location Java: CombiningServices.java</title>
+<title>CombiningServices.java | 51Degrees Geo-Location Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', init_search);
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Geo-Location Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -154,9 +154,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_combining_ser
 <div class="c-code__line">    .addEvidence(EVIDENCE_GEO_LON_PARAM_KEY, <span class="c-code__stringliteral">&quot;-0.9822207999999999&quot;</span>)</div>
 <div class="c-code__line">    .process();</div>
 </div><!-- fragment --></li>
-<li>Extract the value of a property as a string from the results. <div class="c-code__block c-code__block--outline"><div class="c-code__line">AspectPropertyValue&lt;Boolean&gt; isMobile = data.get(Device.class).getIsMobile();</div>
-<div class="c-code__line">AspectPropertyValue&lt;String&gt; country = data.get(GeoData.class).getCountry();</div>
-</div><!-- fragment --></li>
+<li>Extract the value of a property as a string from the results. <pre><code class="JavaDocCode"><br/>
+   AspectPropertyValue&lt;Boolean&gt; isMobile = data.get(Device.class).getIsMobile();<br/>
+   AspectPropertyValue&lt;String&gt; country = data.get(GeoData.class).getCountry();<br/>
+   </code></pre></li>
 </ol>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment">/* *********************************************************************</span></div>
 <div class="c-code__line"><span class="c-code__comment"> * This Original Work is copyright of 51 Degrees Mobile Experts Limited.</span></div>
@@ -201,13 +202,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_combining_ser
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.pipeline.engines.services.HttpClientDefault;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> org.slf4j.ILoggerFactory;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> org.slf4j.LoggerFactory;</div>
-<div class="c-code__line"><span class="c-code__keyword">import</span> java.util.concurrent.Future;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> <span class="c-code__keyword">static</span> fiftyone.geolocation.core.Constants.EVIDENCE_GEO_LAT_PARAM_KEY;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> <span class="c-code__keyword">static</span> fiftyone.geolocation.core.Constants.EVIDENCE_GEO_LON_PARAM_KEY;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> <span class="c-code__keyword">static</span> fiftyone.pipeline.core.Constants.EVIDENCE_HEADER_USERAGENT_KEY;</div>
 <div class="c-code__line"></div>
 <div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>CombiningServices {</div>
+<div class="c-code__line">    <span class="c-code__keyword">public</span> <a id="a0" name="a0"></a><a class="code hl_function" href="classfiftyone_1_1geolocation_1_1examples_1_1_combining_services.html#a68e60a55165c780b778292ca794a9bac">CombiningServices</a>() {</div>
+<div class="c-code__line">    }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> ILoggerFactory loggerFactory = LoggerFactory.getILoggerFactory();</div>
 <div class="c-code__line"> </div>
@@ -217,16 +219,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_combining_ser
 <div class="c-code__line">        <span class="c-code__stringliteral">&quot;Mozilla/5.0 (iPhone; CPU iPhone OS 7_1 like Mac OS X) &quot;</span> +</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;AppleWebKit/537.51.2 (KHTML, like Gecko) Version/7.0 Mobile&quot;</span> +</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;/11D167 Safari/9537.53&quot;</span>;</div>
-<div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> main(String[] args) <span class="c-code__keywordflow">throws</span> Exception {</div>
-<div class="c-code__line">        <span class="c-code__comment">// Obtain a resource key for free at https://configure.51degrees.com?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-java&amp;utm_content=geo-location.shell.examples-src-main-java-fiftyone-geolocation-examples-combiningservices.java&amp;utm_term=main</span></div>
+<div class="c-code__line"></div>
+<div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> <a id="a1" name="a1"></a><a class="code hl_function" href="classfiftyone_1_1geolocation_1_1examples_1_1_combining_services.html#a3f8da67800299edfb90c6b3497cf7c16">main</a>(String[] args) <span class="c-code__keywordflow">throws</span> Exception {</div>
+<div class="c-code__line">        <span class="c-code__comment">// Obtain a resource key for free at https://51degrees.com/configure?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-java&amp;utm_content=geo-location.shell.examples-src-main-java-fiftyone-geolocation-examples-combiningservices.java&amp;utm_term=main</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// Make sure to include the &#39;Country&#39; and &#39;IsMobile&#39; properties as they</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// are used by this example.</span></div>
-<div class="c-code__line">        String resourceKey = <span class="c-code__stringliteral">&quot;!!Your resource license key!!&quot;</span>;</div>
+<div class="c-code__line">        String resourceKey = ResourceKey.find(args);</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        <span class="c-code__keywordflow">if</span> (resourceKey.startsWith(<span class="c-code__stringliteral">&quot;!!&quot;</span>)) {</div>
-<div class="c-code__line">            System.out.println(<span class="c-code__stringliteral">&quot;You need to create a resource key at &quot;</span> +</div>
-<div class="c-code__line">                <span class="c-code__stringliteral">&quot;https://configure.51degrees.com?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-java&amp;utm_content=geo-location.shell.examples-src-main-java-fiftyone-geolocation-examples-combiningservices.java&amp;utm_term=resource-key-required and paste it into this example.&quot;</span>);</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> (resourceKey == <span class="c-code__keyword">null</span>) {</div>
+<div class="c-code__line">            System.out.println(<span class="c-code__stringliteral">&quot;This example calls the 51Degrees cloud &quot;</span> +</div>
+<div class="c-code__line">                <span class="c-code__stringliteral">&quot;service, which needs a resource key, and none is set.&quot;</span>);</div>
+<div class="c-code__line">            System.out.println(<span class="c-code__stringliteral">&quot;Set the &quot;</span> + ResourceKey.VARIABLE +</div>
+<div class="c-code__line">                <span class="c-code__stringliteral">&quot; environment variable to a resource key, or give the key &quot;</span> +</div>
+<div class="c-code__line">                <span class="c-code__stringliteral">&quot;as the first argument, and run the example again.&quot;</span>);</div>
+<div class="c-code__line">            System.out.println(<span class="c-code__stringliteral">&quot;Create a resource key at &quot;</span> +</div>
+<div class="c-code__line">                <span class="c-code__stringliteral">&quot;https://51degrees.com/configure?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-java&amp;utm_content=geo-location.shell.examples-src-main-java-fiftyone-geolocation-examples-combiningservices.java&amp;utm_term=resource-key-required&quot;</span>);</div>
 <div class="c-code__line">            System.out.println(<span class="c-code__stringliteral">&quot;Make sure to include the &#39;Country&#39; and &quot;</span> +</div>
 <div class="c-code__line">                <span class="c-code__stringliteral">&quot;&#39;IsMobile&#39; properties as they are used by this example.&quot;</span>);</div>
 <div class="c-code__line">        }</div>
@@ -262,27 +269,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_combining_ser
 <div class="c-code__line"> </div>
 <div class="c-code__line">                AspectPropertyValue&lt;Boolean&gt; isMobile = flowData.get(DeviceData.class).getIsMobile();</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">                Future&lt;?&gt; future = flowData.get(GeoData.class).getProcessFuture();</div>
-<div class="c-code__line">                System.out.print(<span class="c-code__stringliteral">&quot;Awaiting response&quot;</span>);</div>
-<div class="c-code__line">                outputUntilCancelled(<span class="c-code__stringliteral">&quot;.&quot;</span>, 1000, future);</div>
-<div class="c-code__line">                System.out.println();</div>
 <div class="c-code__line">                System.out.println(<span class="c-code__stringliteral">&quot;Country: &quot;</span> + country.toString());</div>
 <div class="c-code__line">                System.out.println(<span class="c-code__stringliteral">&quot;IsMobile: &quot;</span> + isMobile.toString());</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line">        }</div>
-<div class="c-code__line">    }</div>
-<div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> outputUntilCancelled(</div>
-<div class="c-code__line">        String text,</div>
-<div class="c-code__line">        <span class="c-code__keywordtype">int</span> intervalMs,</div>
-<div class="c-code__line">        Future&lt;?&gt; future) <span class="c-code__keywordflow">throws</span> InterruptedException {</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">while</span> (future.isDone() == <span class="c-code__keyword">false</span>) {</div>
-<div class="c-code__line">            System.out.print(text);</div>
-<div class="c-code__line">            Thread.sleep(intervalMs);</div>
-<div class="c-code__line">        }</div>
-<div class="c-code__line">        future.cancel(<span class="c-code__keyword">true</span>);</div>
+<div class="c-code__line">        FindOutMore.write(</div>
+<div class="c-code__line">            System.out,</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;https://51degrees.com/documentation/_reverse_geocoding__examples__combining_services.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-java&amp;utm_content=geo-location.shell.examples-combiningservices.java&amp;utm_term=find-out-more&quot;</span>,</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;https://51degrees.com/location?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-java&amp;utm_content=geo-location.shell.examples-combiningservices.java&amp;utm_term=find-out-more&quot;</span>);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
+<div class="ttc" id="aclassfiftyone_1_1geolocation_1_1examples_1_1_combining_services_html_a3f8da67800299edfb90c6b3497cf7c16"><div class="ttname"><a href="classfiftyone_1_1geolocation_1_1examples_1_1_combining_services.html#a3f8da67800299edfb90c6b3497cf7c16">fiftyone.geolocation.examples.CombiningServices.main</a></div><div class="ttdeci">static void main(String[] args)</div><div class="ttdoc">Run the example.</div><div class="ttdef"><b>Definition</b> CombiningServices.java:138</div></div>
+<div class="ttc" id="aclassfiftyone_1_1geolocation_1_1examples_1_1_combining_services_html_a68e60a55165c780b778292ca794a9bac"><div class="ttname"><a href="classfiftyone_1_1geolocation_1_1examples_1_1_combining_services.html#a68e60a55165c780b778292ca794a9bac">fiftyone.geolocation.examples.CombiningServices.CombiningServices</a></div><div class="ttdeci">CombiningServices()</div><div class="ttdoc">Create a new instance.</div><div class="ttdef"><b>Definition</b> CombiningServices.java:120</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

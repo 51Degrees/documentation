@@ -1,15 +1,15 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/_pipeline_api__examples__custom_element__flow_element.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/_pipeline_api__examples__custom_element__flow_element.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="Simple custom flow element - 51Degrees API Documentation documentation."/>
-<title>51Degrees API Documentation: Simple custom flow element</title>
+<meta name="description" content="Simple custom flow element - 51Degrees documentation."/>
+<title>Simple custom flow element | 51Degrees</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees API Documentation
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -118,7 +118,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 </div><!-- fragment --><p> </div>   <div class="c-tabgroup__main" data-lang="java" style="display:none;"> </p>
 <p>Java supports interfaces, so the <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> should have a public interface and a package private concrete implementation with easy 'setters'.</p>
 <p>In this example, only one value is populated. So an interface <code>StarSignData</code> will extend <code>ElementData</code> to add a 'getter' for it.</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">interface </span>StarSignData <span class="c-code__keyword">extends</span> ElementData {</div>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
+<div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">interface </span>StarSignData <span class="c-code__keyword">extends</span> ElementData {</div>
 <div class="c-code__line">    String getStarSign();</div>
 <div class="c-code__line">}</div>
 </div><!-- fragment --><p>Now the internal implementation of it will implement this 'getter' and add a 'setter' for the <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a> to use.</p>
@@ -279,8 +280,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 </div><!-- fragment --><p> </div>   <div class="c-tabgroup__main" data-lang="java" style="display:none;"> </p>
 <p>First let's define a class which extends <code>FlowElementBase</code> (which partially implements <code>FlowElement</code>). This has the type arguments of <code>StarSignData</code> - the interface extending <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> which will be added to the <a class="el" href="_pipeline_api__concepts__data__flow_data.html" title="Flow data">flow data</a>, and <code>ElementPropertyMetaData</code> - as we only need the standard metadata for <a class="el" href="_pipeline_api__concepts__meta_data__element_properties.html" title="Element properties">element properties</a>.</p>
 <p>This needs a constructor matching the <code>FlowElementBase</code> class. So it takes a logger, and an <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> factory which will be used to construct a <code>StarSignData</code>:</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleFlowElement <span class="c-code__keyword">extends</span> FlowElementBase&lt;StarSignData, ElementPropertyMetaData&gt; {</div>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
+<div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleFlowElement <span class="c-code__keyword">extends</span> FlowElementBase&lt;StarSignData, ElementPropertyMetaData&gt; {</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">    @Override</div>
+<div class="c-code__line">    <span class="c-code__keyword">protected</span> Class&lt;StarSignData&gt; getDataType() {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> StarSignData.class;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> SimpleFlowElement(</div>
 <div class="c-code__line">        Logger logger,</div>
 <div class="c-code__line">        ElementDataFactory&lt;StarSignData&gt; elementDataFactory) {</div>
@@ -288,11 +295,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">        init();</div>
 <div class="c-code__line">    }</div>
 </div><!-- fragment --><p>The <code>init</code> method in this example will simply initialize a list of star signs with the start and end dates of each star sign and add each to a list of a new class named <code>StarSign</code> which has the following simple implementation:</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>StarSign {</div>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
+<div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>StarSign {</div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">final</span> Calendar end;</div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">final</span> Calendar start;</div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">final</span> String name;</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> StarSign(String name, String start, String end) {</div>
 <div class="c-code__line">        this.name = name;</div>
 <div class="c-code__line">        this.start = Calendar.getInstance();</div>
@@ -308,15 +316,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">            Integer.parseInt(endDate[1]) - 1,</div>
 <div class="c-code__line">            Integer.parseInt(endDate[0]));</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> String getName() {</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> name;</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> Calendar getStart() {</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> start;</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> Calendar getEnd() {</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> end;</div>
 <div class="c-code__line">    }</div>
@@ -334,8 +342,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">        this.starSigns = starSigns;</div>
 <div class="c-code__line">    }</div>
 </div><!-- fragment --><p>Now the abstract methods can be implemented to create a functional <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a>.</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleFlowElement <span class="c-code__keyword">extends</span> FlowElementBase&lt;StarSignData, ElementPropertyMetaData&gt; {</div>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
+<div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleFlowElement <span class="c-code__keyword">extends</span> FlowElementBase&lt;StarSignData, ElementPropertyMetaData&gt; {</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">    @Override</div>
+<div class="c-code__line">    <span class="c-code__keyword">protected</span> Class&lt;StarSignData&gt; getDataType() {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> StarSignData.class;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> SimpleFlowElement(</div>
 <div class="c-code__line">        Logger logger,</div>
 <div class="c-code__line">        ElementDataFactory&lt;StarSignData&gt; elementDataFactory) {</div>
@@ -619,13 +633,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">    }</div>
 </div><!-- fragment --><p> </div>   <div class="c-tabgroup__main" data-lang="java" style="display:none;">  The <a class="el" href="_pipeline_api__concepts__configuration__builders__element_builder.html" title="Element builder">element builder</a> has one important method, and that is <code>build</code>. This returns a new <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a> which the <a class="el" href="_pipeline_api__concepts__configuration__builders__element_builder.html" title="Element builder">element builder</a> provides with a logger and an <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> factory.</p>
 <p>The <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> factory is implemented in the <a class="el" href="_pipeline_api__concepts__configuration__builders__element_builder.html" title="Element builder">element builder</a> class to make use of the same logger factory.</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleFlowElementBuilder {</div>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
+<div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleFlowElementBuilder {</div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">final</span> ILoggerFactory loggerFactory;</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> SimpleFlowElementBuilder(ILoggerFactory loggerFactory) {</div>
 <div class="c-code__line">        this.loggerFactory = loggerFactory;</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> SimpleFlowElement build() {</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">new</span> SimpleFlowElement(</div>
 <div class="c-code__line">            loggerFactory.getLogger(SimpleFlowElement.class.getName()),</div>
@@ -700,6 +715,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">    -&gt;add(<span class="c-code__keyword">new</span> AstrologyFlowElement())</div>
 <div class="c-code__line">    -&gt;build();</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// A Flow Data is for this one request. PHP runs each request on one</span></div>
+<div class="c-code__line"><span class="c-code__comment">// thread, so nothing else uses it at the same time. A Flow Data</span></div>
+<div class="c-code__line"><span class="c-code__comment">// must not be used by two threads at once, so never keep one for</span></div>
+<div class="c-code__line"><span class="c-code__comment">// another request or hand it to another thread.</span></div>
 <div class="c-code__line">$flowData = $Pipeline-&gt;createFlowData();</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// Add any information from the request (headers, cookies and additional</span></div>
@@ -768,6 +787,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line"><span class="c-code__stringliteral">            })};&#39;</span>;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">$output .= <span class="c-code__stringliteral">&#39;&lt;/script&gt;&#39;</span>;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Find out more, the links for the person running this example to follow</span></div>
+<div class="c-code__line"><span class="c-code__comment">// up.</span></div>
+<div class="c-code__line">$output .= <span class="c-code__stringliteral">&#39;&lt;div id=&quot;find-out-more&quot;&gt;&lt;h3&gt;Find out more&lt;/h3&gt;&lt;ul&gt;&#39;</span>;</div>
+<div class="c-code__line">$output .= <span class="c-code__stringliteral">&#39;&lt;li&gt;This example: &lt;a href=&quot;https://github.com/51Degrees/51degrees-php/tree/main/pipeline/core&quot;&gt;https://github.com/51Degrees/51degrees-php/tree/main/pipeline/core&lt;/a&gt;&lt;/li&gt;&#39;</span>;</div>
+<div class="c-code__line">$output .= <span class="c-code__stringliteral">&#39;&lt;li&gt;The Pipeline API specification: &lt;a href=&quot;https://github.com/51Degrees/specifications/tree/main/pipeline-specification&quot;&gt;https://github.com/51Degrees/specifications/tree/main/pipeline-specification&lt;/a&gt;&lt;/li&gt;&#39;</span>;</div>
+<div class="c-code__line">$output .= <span class="c-code__stringliteral">&#39;&lt;li&gt;&lt;a href=&quot;&#39;</span> . htmlspecialchars(</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&#39;https://51degrees.com/documentation/_pipeline_api__concepts__pipeline_basics.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-php&amp;utm_content=examples-customflowelement.php&amp;utm_term=find-out-more-pipeline-api&#39;</span></div>
+<div class="c-code__line">) . <span class="c-code__stringliteral">&#39;&quot;&gt;The Pipeline API&lt;/a&gt;&lt;/li&gt;&#39;</span>;</div>
+<div class="c-code__line">$output .= <span class="c-code__stringliteral">&#39;&lt;li&gt;&lt;a href=&quot;&#39;</span> . htmlspecialchars(</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&#39;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-php&amp;utm_content=examples-customflowelement.php&amp;utm_term=find-out-more-contact&#39;</span></div>
+<div class="c-code__line">) . <span class="c-code__stringliteral">&#39;&quot;&gt;Contact us&lt;/a&gt;&lt;/li&gt;&#39;</span>;</div>
+<div class="c-code__line">$output .= <span class="c-code__stringliteral">&#39;&lt;/ul&gt;&lt;/div&gt;&#39;</span>;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// Return the full output to the page</span></div>
 <div class="c-code__line">echo $output;</div>

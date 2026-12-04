@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/pipeline-java/classfiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence_key_filter_whitelist.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/pipeline-java/classfiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence_key_filter_whitelist.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="fiftyone.pipeline.core.data.EvidenceKeyFilterWhitelist Class Reference - 51Degrees Pipeline for Java - 51Degrees documentation."/>
-<title>51Degrees Pipeline Java: fiftyone.pipeline.core.data.EvidenceKeyFilterWhitelist Class Reference</title>
+<title>fiftyone.pipeline.core.data.EvidenceKeyFilterWhitelist Class Reference | 51Degrees Pipeline Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Pipeline Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -100,8 +100,10 @@ Public Member Functions</h2></td></tr>
 Protected Attributes</h2></td></tr>
 <tr class="c-table__row memitem:aaf6759a2c480f439b04884aa4e381304" id="r_aaf6759a2c480f439b04884aa4e381304"><td class="c-table__cell"><a id="aaf6759a2c480f439b04884aa4e381304" name="aaf6759a2c480f439b04884aa4e381304"></a>
 final&#160;Map&lt;&#160;String,&#160;Integer&#160;&gt;&#160;</td><td class="c-table__cell"><b>whitelist</b></td></tr>
+<tr class="c-table__row memdesc:aaf6759a2c480f439b04884aa4e381304"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The keys to include, each with its order of importance. <br /></td></tr>
 <tr class="c-table__row memitem:a46b5812c8453032805404416ba1475be" id="r_a46b5812c8453032805404416ba1475be"><td class="c-table__cell"><a id="a46b5812c8453032805404416ba1475be" name="a46b5812c8453032805404416ba1475be"></a>
 final&#160;Comparator&lt;&#160;String&#160;&gt;&#160;</td><td class="c-table__cell"><b>comparator</b></td></tr>
+<tr class="c-table__row memdesc:a46b5812c8453032805404416ba1475be"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Compares keys, for example ignoring case. <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="g-docs__section-heading">Constructor &amp; Destructor Documentation</h2>
 <a id="ac82b5ce58eb6ac2e06533e6b52c83bc0" name="ac82b5ce58eb6ac2e06533e6b52c83bc0"></a>
@@ -124,7 +126,7 @@ final&#160;Comparator&lt;&#160;String&#160;&gt;&#160;</td><td class="c-table__ce
 </div><div class="c-member__body">
 
 <p>Construct a new instance using the list of evidence keys provided. </p>
-<p>By default, all keys will have the same order of precedence. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Keys are compared ignoring case, as <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence.html" title="Evidence used by a FlowElement when processing.">Evidence</a> keys are. By default, all keys will have the same order of precedence. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">whitelist</td><td>evidence keys to add to the whitelist </td></tr>
   </table>
@@ -187,7 +189,7 @@ final&#160;Comparator&lt;&#160;String&#160;&gt;&#160;</td><td class="c-table__ce
 </div><div class="c-member__body">
 
 <p>Construct a new instance using the map of evidence keys and order of precedence provided. </p>
-<p>The order of precedence of each key is given by the value of the key/value pair. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>The order of precedence of each key is given by the value of the key/value pair. Keys are compared ignoring case, as <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence.html" title="Evidence used by a FlowElement when processing.">Evidence</a> keys are. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">whitelist</td><td>evidence keys to add to the whitelist </td></tr>
   </table>

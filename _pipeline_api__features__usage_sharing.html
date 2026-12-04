@@ -1,15 +1,15 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/_pipeline_api__features__usage_sharing.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/_pipeline_api__features__usage_sharing.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="Usage sharing feature - 51Degrees API Documentation documentation."/>
-<title>51Degrees API Documentation: Usage sharing feature</title>
+<meta name="description" content="Usage sharing feature - 51Degrees documentation."/>
+<title>Usage sharing feature | 51Degrees</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees API Documentation
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <h1 class="g-docs__page-title">Usage sharing feature </h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
-<div class="textblock"><h2 class="doxsection" id="introduction-79">Introduction<a class="headerlink" href="#introduction-79" aria-label="Permalink to this section">🔗</a></h2>
+<div class="textblock"><h2 class="doxsection" id="introduction-80">Introduction<a class="headerlink" href="#introduction-80" aria-label="Permalink to this section">🔗</a></h2>
 <p>Some of the services offered by 51Degrees benefit from <a class="el" href="_pipeline_api__concepts__data__evidence.html" title="Evidence">evidence</a> (optionally) being sent back to 51Degrees data processing system from live installations of the <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a>. We use this evidence to ensure that our data is up-to-date, comprehensive, and continues to provide accurate results.</p>
 <p>A specific set of evidence must be seen a number of times, from a number of sources to be deemed reliable enough to contribute to the data file.</p>
 <p>See the <a href="https://github.com/51Degrees/specifications/blob/main/pipeline-specification/features/usage-sharing.md#">Specification</a> for more technical details.</p>
@@ -87,18 +87,54 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <h2 class="doxsection" id="RepeatEvidence">Repeated evidence<a class="headerlink" href="#RepeatEvidence" aria-label="Permalink to this section">🔗</a></h2>
 <p>To avoid situations where the same <a class="el" href="_pipeline_api__concepts__data__evidence.html" title="Evidence">evidence</a> is sent multiple times (for example, a single user visiting multiple pages on a website), we keep track of the <a class="el" href="_pipeline_api__concepts__data__evidence.html" title="Evidence">evidence</a> that has been shared over a defined time period (maximum 20 minutes by default) and only share <a class="el" href="_pipeline_api__concepts__data__evidence.html" title="Evidence">evidence</a> which is different to any already shared during the window.</p>
 <p>Note that the amount of <a class="el" href="_pipeline_api__concepts__data__evidence.html" title="Evidence">evidence</a> tracked is also constrained based upon available memory. In high-traffic scenarios, this may mean that the time period covered by the <a class="el" href="_pipeline_api__concepts__data__evidence.html" title="Evidence">evidence</a> in the tracker is much smaller than the configured maximum.</p>
-<h2 class="doxsection" id="configuration-7">Configuration<a class="headerlink" href="#configuration-7" aria-label="Permalink to this section">🔗</a></h2>
+<h2 class="doxsection" id="configuration-8">Configuration<a class="headerlink" href="#configuration-8" aria-label="Permalink to this section">🔗</a></h2>
 <p>The <b>usage sharing</b> feature is provided by a <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a> that is added to the <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a>. Certain <a class="el" href="_pipeline_api__concepts__configuration__builders__pipeline_builder.html" title="Pipeline builder">pipeline builders</a> will do this automatically. For example, the <a class="el" href="_device_detection__overview.html" title="Device Detection overview">device detection</a> <a class="el" href="_pipeline_api__concepts__configuration__builders__pipeline_builder.html" title="Pipeline builder">pipeline builder</a> will add the <b>usage sharing</b> element by default. This can be disabled using the SetShareUsage method on the builder.</p>
 <p>There are also several configuration options when building a <b>usage sharing</b> element. These can be used to control what is shared and how it is collected:</p>
 <h2 class="doxsection" id="evidence-shared">Evidence shared<a class="headerlink" href="#evidence-shared" aria-label="Permalink to this section">🔗</a></h2>
-<p>The <b>usage sharing</b> element will not be interested in all <a class="el" href="_pipeline_api__concepts__data__evidence.html" title="Evidence">evidence</a> in the <a class="el" href="_pipeline_api__concepts__data__flow_data.html" title="Flow data">flow data</a>. These are the rules for whether or not a particular piece of evidence is shared:</p>
+<p>The <b>usage sharing</b> element accepts no <a class="el" href="_pipeline_api__concepts__data__evidence.html" title="Evidence">evidence</a> of its own, so it never changes what the <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a> accepts. It shares what it finds in two places instead:</p>
 <ul>
-<li>Any evidence named 'header.&lt;name&gt;', if &lt;name&gt; is <b>not</b> on a configured blocklist.</li>
-<li>Any evidence named 'query.&lt;name&gt;', if &lt;name&gt; <b>is</b> on a configured allowlist.</li>
-<li>Any evidence named 'cookie.&lt;name&gt;' is ignored, unless &lt;name&gt; starts with '51D_'.</li>
-<li>Any other evidence is shared if it is not on a configured blocklist.</li>
+<li>every <a class="el" href="_pipeline_api__concepts__data__evidence.html" title="Evidence">evidence</a> value in the <a class="el" href="_pipeline_api__concepts__data__flow_data.html" title="Flow data">flow data</a>, and</li>
+<li>the web request, which a <a class="el" href="_pipeline_api__features__web_integration.html" title="Web integration feature">web integration</a> hands to the <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a> as <code>server.http-request</code>. From it the element reads every header other than <code>Cookie</code>, every cookie, query string and form parameter and session value, the client IP address, the protocol, and the method and path of the request line. This is how a header that no other element reads is still shared.</li>
 </ul>
-<p>The various blocklists and allowlists can be configured using the <b>share usage</b> <a class="el" href="_pipeline_api__concepts__configuration__builders__element_builder.html" title="Element builder">element builder</a>.</p>
+<p>A key found in both places is shared once, with the value from the <a class="el" href="_pipeline_api__concepts__data__evidence.html" title="Evidence">evidence</a>. Keys are compared without regard to letter case.</p>
+<p>These are never shared, whatever the configuration, even when all <a class="el" href="_pipeline_api__concepts__data__evidence.html" title="Evidence">evidence</a> is shared:</p>
+<ul>
+<li><code>id.email</code>, a raw email address, and <code>id.salt</code>, the salt used to make hashed email identifiers, under any prefix.</li>
+<li><code>server.request-query</code>, the whole query string, and <code>server.request-path</code>, the path of the request.</li>
+<li><code>header.cookie</code>, the <code>Cookie</code> header, which carries every cookie. The cookies whose names start <code>51D_</code> are shared as their own <code>cookie.</code> values instead.</li>
+<li>The <code>server.http-request</code> value itself. Only the values read from it are shared.</li>
+<li>A cookie whose name does not start <code>51D_</code>. A cookie a site sets for itself, such as its session cookie, is never shared.</li>
+</ul>
+<p>Unless all <a class="el" href="_pipeline_api__concepts__data__evidence.html" title="Evidence">evidence</a> is shared, these rules decide the rest:</p>
+<ul>
+<li>'header.&lt;name&gt;' is shared unless &lt;name&gt; is on the configured block list.</li>
+<li>'session.&lt;name&gt;' is shared only when &lt;name&gt; starts with '51D_'.</li>
+<li>'query.&lt;name&gt;' is shared, for every query string and form parameter. When sharing all query string parameters is turned off, it is shared only when &lt;name&gt; starts with '51D_' or is on the configured allow list.</li>
+<li>Any other <a class="el" href="_pipeline_api__concepts__data__evidence.html" title="Evidence">evidence</a> is shared.</li>
+</ul>
+<p>The Resource Key and License Key, held as <code>fiftyone.resource-key</code> and <code>fiftyone.license-key</code>, are always shared, because usage is counted against them.</p>
+<p>The block list and the allow list can be configured using the <b>share usage</b> <a class="el" href="_pipeline_api__concepts__configuration__builders__element_builder.html" title="Element builder">element builder</a>, along with options to share all query string parameters, which is on by default, or all <a class="el" href="_pipeline_api__concepts__data__evidence.html" title="Evidence">evidence</a>. Sharing all <a class="el" href="_pipeline_api__concepts__data__evidence.html" title="Evidence">evidence</a> still leaves out what is never shared, so it shares no cookie other than the '51D_' ones.</p>
+<p>Go and Rust follow these rules. In .NET, Java, Node.js and Python, sharing all query string parameters is still off by default, so only the query string and form parameters whose names start '51D_' and those on the allow list are shared, and sharing all <a class="el" href="_pipeline_api__concepts__data__evidence.html" title="Evidence">evidence</a> also shares every cookie, though never the <code>Cookie</code> header itself.</p>
+<h2 class="doxsection" id="what-else-each-record-carries">What else each record carries<a class="headerlink" href="#what-else-each-record-carries" aria-label="Permalink to this section">🔗</a></h2>
+<p>Each record also names the <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow elements</a> in the <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a>, the version of the <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a>, the language and its version, the platform and the server's IP address. Naming every 51Degrees package in use with its version, so that 51Degrees can see how far each release has spread, is not in any package yet.</p>
+<h2 class="doxsection" id="handing-over-the-web-request">Handing over the web request<a class="headerlink" href="#handing-over-the-web-request" aria-label="Permalink to this section">🔗</a></h2>
+<p>Each <a class="el" href="_pipeline_api__features__web_integration.html" title="Web integration feature">web integration</a> adds <code>server.http-request</code> on every request, so a website that uses one has nothing to do. An application that adds <a class="el" href="_pipeline_api__concepts__data__evidence.html" title="Evidence">evidence</a> itself, and adds a value only when the <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a>'s <a class="el" href="_pipeline_api__concepts__data__evidence_key_filter.html" title="Evidence key filter">evidence key filter</a> accepts its key, leaves out every header that no element reads, because the <b>usage sharing</b> element accepts none. Such an application adds the request as well.</p>
+<table class="c-table">
+<tr class="c-table__row--heading">
+<td class="c-table__cell">Language  </td><td class="c-table__cell">Web integration  </td><td class="c-table__cell">Adding <a class="el" href="_pipeline_api__concepts__data__evidence.html" title="Evidence">evidence</a> yourself  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">.NET  </td><td class="c-table__cell"><code>IWebRequestEvidenceService.AddEvidenceFromRequest</code> in ASP.NET Core, and the ASP.NET module, add the request.  </td><td class="c-table__cell">Add an <code>IReadOnlyDictionary&lt;string, object&gt;</code> holding each value of the request under its <a class="el" href="_pipeline_api__concepts__data__evidence.html" title="Evidence">evidence</a> key, with the key <code>Constants.EVIDENCE_HTTPREQUEST_KEY</code>.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">Java  </td><td class="c-table__cell">The servlet filter adds the request.  </td><td class="c-table__cell">Add a <code>Map</code> holding each value of the request under its <a class="el" href="_pipeline_api__concepts__data__evidence.html" title="Evidence">evidence</a> key, with <code>flowData.addEvidence(ShareUsageEvidence.HTTP_REQUEST_KEY, request)</code>.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">Node.js  </td><td class="c-table__cell"><code>evidence.addFromRequest</code> adds the request.  </td><td class="c-table__cell">Nothing to do. <code>evidence.add</code> keeps a value that the <b>usage sharing</b> element would share.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">Python  </td><td class="c-table__cell"><code>webevidence</code> adds the request.  </td><td class="c-table__cell">Nothing to do. The <b>usage sharing</b> element finds every value given to the <a class="el" href="_pipeline_api__concepts__data__flow_data.html" title="Flow data">flow data</a>.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">Go  </td><td class="c-table__cell"><code>web.Middleware</code> adds the request.  </td><td class="c-table__cell">Add <code>core.NewWebRequest(r).WithClientIP(ip)</code> with the key <code>core.EvidenceHTTPRequest</code>, where <code>r</code> is the <code>*http.Request</code>.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">Rust  </td><td class="c-table__cell"><code>build_evidence</code> in <code>fiftyone_pipeline_web</code> adds the request.  </td><td class="c-table__cell">Give the request with <code>EvidenceBuilder::http_request</code>, as a second <a class="el" href="_pipeline_api__concepts__data__evidence.html" title="Evidence">evidence</a> holding each value under its <a class="el" href="_pipeline_api__concepts__data__evidence.html" title="Evidence">evidence</a> key.  </td></tr>
+</table>
 <h3 class="doxsection" id="evidence-detail">Evidence detail<a class="headerlink" href="#evidence-detail" aria-label="Permalink to this section">🔗</a></h3>
 <p>Some of the values sent as evidence are more important for our backend processing than others. This section describes some of the most important, along with why they are useful to us. Any values marked with 'REQUIRED' must be included, or our backend systems will discard the data.</p>
 <ul>

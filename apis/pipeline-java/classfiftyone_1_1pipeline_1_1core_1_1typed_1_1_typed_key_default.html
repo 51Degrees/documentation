@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/pipeline-java/classfiftyone_1_1pipeline_1_1core_1_1typed_1_1_typed_key_default.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/pipeline-java/classfiftyone_1_1pipeline_1_1core_1_1typed_1_1_typed_key_default.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="fiftyone.pipeline.core.typed.TypedKeyDefault&lt; T &gt; Class Template Reference - 51Degrees Pipeline for Java - 51Degrees documentation."/>
-<title>51Degrees Pipeline Java: fiftyone.pipeline.core.typed.TypedKeyDefault&lt; T &gt; Class Template Reference</title>
+<title>fiftyone.pipeline.core.typed.TypedKeyDefault&lt; T &gt; Class Template Reference | 51Degrees Pipeline Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Pipeline Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -88,9 +88,9 @@ Collaboration diagram for fiftyone.pipeline.core.typed.TypedKeyDefault&lt; T &gt
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-methods" class="g-docs__section-heading"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a6389961d605ebff58d9553c3a2b6a09a" id="r_a6389961d605ebff58d9553c3a2b6a09a"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a6389961d605ebff58d9553c3a2b6a09a">TypedKeyDefault</a> (String name)</td></tr>
-<tr class="c-table__row memdesc:a6389961d605ebff58d9553c3a2b6a09a"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Construct a new instance with the name provided, and <code><a class="el" href="">Object</a></code> as the type.  <br /></td></tr>
-<tr class="c-table__row memitem:a5c429ac5eced21ab0a860c5ab94a2769" id="r_a5c429ac5eced21ab0a860c5ab94a2769"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a5c429ac5eced21ab0a860c5ab94a2769">TypedKeyDefault</a> (String name, Class type)</td></tr>
-<tr class="c-table__row memdesc:a5c429ac5eced21ab0a860c5ab94a2769"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Construct a new instance with the name and type provided.  <br /></td></tr>
+<tr class="c-table__row memdesc:a6389961d605ebff58d9553c3a2b6a09a"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Construct a new instance with the name provided, whose reads are not checked against a type.  <br /></td></tr>
+<tr class="c-table__row memitem:a3c413d9d9cca2973fc18936709693018" id="r_a3c413d9d9cca2973fc18936709693018"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a3c413d9d9cca2973fc18936709693018">TypedKeyDefault</a> (String name, Class&lt;?&gt; type)</td></tr>
+<tr class="c-table__row memdesc:a3c413d9d9cca2973fc18936709693018"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Construct a new instance with the name and type provided.  <br /></td></tr>
 <tr class="c-table__row memitem:aefe04df541466f0f37d81938681ae87a" id="r_aefe04df541466f0f37d81938681ae87a"><td class="c-table__cell">String&#160;</td><td class="c-table__cell"><a class="el" href="#aefe04df541466f0f37d81938681ae87a">getName</a> ()</td></tr>
 <tr class="c-table__row memdesc:aefe04df541466f0f37d81938681ae87a"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the name.  <br /></td></tr>
 <tr class="c-table__row memitem:a54cc8a6900692c13af1b239fadc5fb74" id="r_a54cc8a6900692c13af1b239fadc5fb74"><td class="c-table__cell">Class&lt;&#160;T&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#a54cc8a6900692c13af1b239fadc5fb74">getType</a> ()</td></tr>
@@ -116,18 +116,19 @@ Public Member Functions</h2></td></tr>
       </div>
 </div><div class="c-member__body">
 
-<p>Construct a new instance with the name provided, and <code><a class="el" href="">Object</a></code> as the type. </p>
+<p>Construct a new instance with the name provided, whose reads are not checked against a type. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">name</td><td>the name of the key </td></tr>
+    <tr><td class="paramname">name</td><td>the name of the key</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000002">Deprecated</a></b></dt><dd>give the type with <code><a class="el" href="">TypedKeyDefault(String, Class)</a></code>, so that reads through the key are checked against it </dd></dl>
 
 </div>
 </div>
-<a id="a5c429ac5eced21ab0a860c5ab94a2769" name="a5c429ac5eced21ab0a860c5ab94a2769"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a5c429ac5eced21ab0a860c5ab94a2769">&#9670;&#160;</a></span>TypedKeyDefault() <span class="c-member__count">[2/2]</span></h2>
+<a id="a3c413d9d9cca2973fc18936709693018" name="a3c413d9d9cca2973fc18936709693018"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a3c413d9d9cca2973fc18936709693018">&#9670;&#160;</a></span>TypedKeyDefault() <span class="c-member__count">[2/2]</span></h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -142,7 +143,7 @@ Public Member Functions</h2></td></tr>
         <tr class="c-table__row">
           <td class="c-table__cell"></td>
           <td></td>
-          <td class="c-table__cell">Class</td>          <td class="c-table__cell"><span class="paramname"><em>type</em></span>&#160;)</td>
+          <td class="c-table__cell">Class&lt;?&gt;</td>          <td class="c-table__cell"><span class="paramname"><em>type</em></span>&#160;)</td>
         </tr>
           </table>
         </div>
@@ -153,7 +154,7 @@ Public Member Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">name</td><td>the name of the key </td></tr>
-    <tr><td class="paramname">type</td><td>the type of the key </td></tr>
+    <tr><td class="paramname">type</td><td>the type of the value the key gives, which reads through the key are checked against. Any class is accepted, so that a raw class, the class of a generic type and the class of an implementation of <code class="JavaDocCode">T</code> can be given. <code><a class="el" href="#a54cc8a6900692c13af1b239fadc5fb74">getType()</a></code> returns it. For a value that is not of it, <code class="JavaDocCode">get</code> through the key throws a <code><a class="el" href="">ClassCastException</a></code>, and <code class="JavaDocCode">tryGet</code> and <code class="JavaDocCode">containsKey</code> find no value. </td></tr>
   </table>
   </dd>
 </dl>

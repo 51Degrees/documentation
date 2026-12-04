@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/pipeline-php/classfiftyone_1_1pipeline_1_1did_1_1_fod_id.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/pipeline-php/classfiftyone_1_1pipeline_1_1did_1_1_fod_id.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="fiftyone\pipeline\did\FodId Class Reference - 51Degrees Pipeline for PHP - 51Degrees documentation."/>
-<title>51Degrees Pipeline PHP: fiftyone\pipeline\did\FodId Class Reference</title>
+<title>fiftyone\pipeline\did\FodId Class Reference | 51Degrees Pipeline PHP</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Pipeline PHP
-   &#160;<span id="projectnumber">4.4</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -103,7 +103,7 @@ FodId::fromOwid()} and the constructor, raise for the same inputs and are kept f
 <p>The cloud issues a 51Did in standard base64 with padding, and a page puts one in a link in the URL-safe alphabet without padding, so the base64 factories accept either form and {</p><dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc">FodId::asBase64Url()} produces the URL-safe one. White space around the text is ignored, and a text with white space inside it, or with characters from both alphabets, is refused, as {</dd>
 <dd>
 FodId::toStandardBase64()} explains.</dd></dl>
-<p>The owid-php {</p><dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc">Owid} is <code>final</code>, so this type <b>composes</b> an OWID (holds the envelope and delegates OWID-level concerns to it) rather than inheriting from it. An OWID only exists once it has been read or signed and its fields are read only, so the one handed in is held as it is. Reading a {</dd>
+<p>The owid-php {</p><dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc">Owid} is <code>final</code>, so this type <b>composes</b> an OWID (holds the envelope and delegates OWID-level concerns to it) rather than inheriting from it. An OWID is made by reading or signing and its fields are read only, so the one handed in is held as it is. A serialized 51Did keeps only the envelope's bytes, which unserializing it reads again. Reading a {</dd>
 <dd>
 FodId} does <b>not</b> verify the signature, and a parsed 51Did is not necessarily genuine. Call {</dd>
 <dd>
@@ -115,6 +115,10 @@ FodId::signatureStatus()} explicitly. </dd></dl>
 Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a4640573f72ad8c41e8e1b8eb44f5d9cb" id="r_a4640573f72ad8c41e8e1b8eb44f5d9cb"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a4640573f72ad8c41e8e1b8eb44f5d9cb">__construct</a> (Owid $owid)</td></tr>
 <tr class="c-table__row memdesc:a4640573f72ad8c41e8e1b8eb44f5d9cb"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Promotes an already-read {.  <br /></td></tr>
+<tr class="c-table__row memitem:aebf9a899e9f33e0cb525b294a5e0cb34" id="r_aebf9a899e9f33e0cb525b294a5e0cb34"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#aebf9a899e9f33e0cb525b294a5e0cb34">__serialize</a> ()</td></tr>
+<tr class="c-table__row memdesc:aebf9a899e9f33e0cb525b294a5e0cb34"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Keeps only the envelope's bytes, so that {.  <br /></td></tr>
+<tr class="c-table__row memitem:a1cc36d8c2a1111dc99da64e489c32c08" id="r_a1cc36d8c2a1111dc99da64e489c32c08"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a1cc36d8c2a1111dc99da64e489c32c08">__unserialize</a> (array $data)</td></tr>
+<tr class="c-table__row memdesc:a1cc36d8c2a1111dc99da64e489c32c08"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Reads the envelope's bytes with the reader the public readers use, so a serialized 51Did is made only by reading a complete envelope.  <br /></td></tr>
 <tr class="c-table__row memitem:afbad8a4ec32a0bcab5fe73c80e9ac021" id="r_afbad8a4ec32a0bcab5fe73c80e9ac021"><td class="c-table__cell"><a id="afbad8a4ec32a0bcab5fe73c80e9ac021" name="afbad8a4ec32a0bcab5fe73c80e9ac021"></a>
 &#160;</td><td class="c-table__cell"><b>getType</b> ()</td></tr>
 <tr class="c-table__row memdesc:afbad8a4ec32a0bcab5fe73c80e9ac021"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The identifier type carried in bits 6-7 of the flags byte. <br /></td></tr>
@@ -204,6 +208,68 @@ Static Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
+<a id="aebf9a899e9f33e0cb525b294a5e0cb34" name="aebf9a899e9f33e0cb525b294a5e0cb34"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aebf9a899e9f33e0cb525b294a5e0cb34">&#9670;&#160;</a></span>__serialize()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\did\FodId::__serialize </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Keeps only the envelope's bytes, so that {. </p>
+<dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc">FodId::__unserialize()} reads them again rather than taking fields a serialized string could carry.</dd></dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">array{envelope: string} </dd></dl>
+
+</div>
+</div>
+<a id="a1cc36d8c2a1111dc99da64e489c32c08" name="a1cc36d8c2a1111dc99da64e489c32c08"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a1cc36d8c2a1111dc99da64e489c32c08">&#9670;&#160;</a></span>__unserialize()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\did\FodId::__unserialize </td>
+          <td>(</td>
+          <td class="c-table__cell">array</td>          <td class="c-table__cell"><span class="paramname"><em>$data</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Reads the envelope's bytes with the reader the public readers use, so a serialized 51Did is made only by reading a complete envelope. </p>
+<p>A changed envelope is refused or reads as what it now holds, whose signature then fails. A string written before this class had {</p><dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc">FodId::__serialize()} holds the OWID and the fields read from it, and only the OWID's bytes are taken from it.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">array&lt;array-key,mixed&gt;</td><td>$data </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">OwidException</td><td>when the bytes are not a valid OWID envelope. </td></tr>
+    <tr><td class="paramname">InvalidArgumentException</td><td>when the value holds no envelope, or the payload does not fit a 51Did. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="ac4bc8acdd0526270f5e8eb95500f79e8" name="ac4bc8acdd0526270f5e8eb95500f79e8"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#ac4bc8acdd0526270f5e8eb95500f79e8">&#9670;&#160;</a></span>asBase64()</h2>
 

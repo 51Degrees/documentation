@@ -1,15 +1,15 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/_pipeline_api__examples__custom_element__on_premise.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/_pipeline_api__examples__custom_element__on_premise.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="Custom on-premise engine - 51Degrees API Documentation documentation."/>
-<title>51Degrees API Documentation: Custom on-premise engine</title>
+<meta name="description" content="Custom on-premise engine - 51Degrees documentation."/>
+<title>Custom on-premise engine | 51Degrees</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees API Documentation
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -114,7 +114,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 </div><!-- fragment --><p> </div>   <div class="c-tabgroup__main" data-lang="java" style="display:none;">  Instead of implementing <code>ElementData</code>, the <code>StarSignData</code> will now implement <code>AspectData</code> which extends <code>ElementData</code>.</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">interface </span>StarSignData <span class="c-code__keyword">extends</span> AspectData {</div>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
+<div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">interface </span>StarSignData <span class="c-code__keyword">extends</span> AspectData {</div>
 <div class="c-code__line">    String getStarSign();</div>
 <div class="c-code__line">}</div>
 </div><!-- fragment --><p>Now the internal implementation of it will implement a 'getter' and add a 'setter' for <code>StarSign</code> in the same way as the <a class="el" href="_pipeline_api__examples__custom_element__flow_element.html" title="Simple custom flow element">previous example</a>.</p>
@@ -309,8 +310,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 </div><!-- fragment --><p> </div>   <div class="c-tabgroup__main" data-lang="java" style="display:none;">  First let's change the class to extend <code>OnPremiseAspectEngineBase</code> (which partially implements <code>OnPremiseAspectEngine</code>). This has the type arguments of <code>StarSignData</code> - the interface extending <a class="el" href="_pipeline_api__concepts__data__aspect_data.html" title="Aspect data">aspect data</a> which will be added to the <a class="el" href="_pipeline_api__concepts__data__flow_data.html" title="Flow data">flow data</a>, and <code>AspectPropertyMetaData</code> - instead of <code>ElementPropertyMetaData</code>.</p>
 <p>The existing constructor needs to change to match the <code>OnPremiseAspectEngineBase</code> class. So it takes the additional arguments of a <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data file</a> path, and a temporary <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data file</a> path. This is the location of the <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data file</a> that the <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> will use, and where to make a temporary copy if required.</p>
 <p>The constructor will also read the <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data file</a> containing the star signs into memory. This is done in another method so that it can also be used by the <code>refreshData</code> method when a new <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data file</a> is downloaded (this is not applicable for this example as star sign data is static).</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleOnPremiseEngine <span class="c-code__keyword">extends</span> OnPremiseAspectEngineBase&lt;StarSignData, AspectPropertyMetaData&gt; {</div>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
+<div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleOnPremiseEngine <span class="c-code__keyword">extends</span> OnPremiseAspectEngineBase&lt;StarSignData, AspectPropertyMetaData&gt; {</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">    @Override</div>
+<div class="c-code__line">    <span class="c-code__keyword">protected</span> Class&lt;StarSignData&gt; getDataType() {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> StarSignData.class;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> SimpleOnPremiseEngine(</div>
 <div class="c-code__line">        String dataFile,</div>
 <div class="c-code__line">        Logger logger,</div>
@@ -326,11 +333,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">Cancer,21/06,22/07</div>
 <div class="c-code__line">...</div>
 </div><!-- fragment --><p>and add each to a list of a new class named <code>StarSign</code> which has the following simple implementation:</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>StarSign {</div>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
+<div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>StarSign {</div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">final</span> Calendar end;</div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">final</span> Calendar start;</div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">final</span> String name;</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> StarSign(String name, String start, String end) {</div>
 <div class="c-code__line">        this.name = name;</div>
 <div class="c-code__line">        this.start = Calendar.getInstance();</div>
@@ -346,15 +354,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">            Integer.parseInt(endDate[1]) - 1,</div>
 <div class="c-code__line">            Integer.parseInt(endDate[0]));</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> String getName() {</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> name;</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> Calendar getStart() {</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> start;</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> Calendar getEnd() {</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> end;</div>
 <div class="c-code__line">    }</div>
@@ -378,8 +386,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">        this.starSigns = starSigns;</div>
 <div class="c-code__line">    }</div>
 </div><!-- fragment --><p>Now the abstract methods can be implemented to create a functional <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a>.</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleOnPremiseEngine <span class="c-code__keyword">extends</span> OnPremiseAspectEngineBase&lt;StarSignData, AspectPropertyMetaData&gt; {</div>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
+<div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleOnPremiseEngine <span class="c-code__keyword">extends</span> OnPremiseAspectEngineBase&lt;StarSignData, AspectPropertyMetaData&gt; {</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">    @Override</div>
+<div class="c-code__line">    <span class="c-code__keyword">protected</span> Class&lt;StarSignData&gt; getDataType() {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> StarSignData.class;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> SimpleOnPremiseEngine(</div>
 <div class="c-code__line">        String dataFile,</div>
 <div class="c-code__line">        Logger logger,</div>
@@ -762,11 +776,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 </div><!-- fragment --><p> </div>   <div class="c-tabgroup__main" data-lang="java" style="display:none;">  As this <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> is using a <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data file</a>, the builder can make use of the logic in the <code>SingleFileAspectEngineBuilderBase</code>.</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleOnPremiseEngineBuilder</div>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
+<div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleOnPremiseEngineBuilder</div>
 <div class="c-code__line">    <span class="c-code__keyword">extends</span> SingleFileAspectEngineBuilderBase&lt;</div>
 <div class="c-code__line">        SimpleOnPremiseEngineBuilder,</div>
 <div class="c-code__line">        SimpleOnPremiseEngine&gt; {</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">    @Override</div>
+<div class="c-code__line">    <span class="c-code__keyword">protected</span> SimpleOnPremiseEngineBuilder <span class="c-code__keyword">self</span>() {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">this</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> SimpleOnPremiseEngineBuilder(ILoggerFactory loggerFactory) {</div>
 <div class="c-code__line">        super(loggerFactory);</div>
 <div class="c-code__line">    }</div>

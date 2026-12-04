@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/pipeline-java/classfiftyone_1_1pipeline_1_1engines_1_1fiftyone_1_1data_1_1_evidence_key_filter_share_usage.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/pipeline-java/classfiftyone_1_1pipeline_1_1engines_1_1fiftyone_1_1data_1_1_evidence_key_filter_share_usage.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="fiftyone.pipeline.engines.fiftyone.data.EvidenceKeyFilterShareUsage Class Reference - 51Degrees Pipeline for Java - 51Degrees documentation."/>
-<title>51Degrees Pipeline Java: fiftyone.pipeline.engines.fiftyone.data.EvidenceKeyFilterShareUsage Class Reference</title>
+<title>fiftyone.pipeline.engines.fiftyone.data.EvidenceKeyFilterShareUsage Class Reference | 51Degrees Pipeline Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Pipeline Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classfiftyone_
 <div class="g-docs__primary" id="primary">
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
 <div class="textblock"><p>This filter is used by the <code><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1fiftyone_1_1flowelements_1_1_share_usage_element.html">ShareUsageElement</a></code> to decide which of the values <code><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1fiftyone_1_1data_1_1_share_usage_evidence.html#adef517894fe64b243ae176e688a38888">ShareUsageEvidence#find</a></code> finds are shared. </p>
-<p>It is not the element's accepted <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence.html" title="Evidence used by a FlowElement when processing.">Evidence</a>, which is empty. It will include anything that is: 1) An HTTP header that is not blocked by the constructor parameter, other than Cookie. 2) A cookie that starts with <code><a class="el" href="">Constants#FIFTYONE_COOKIE_PREFIX</a></code> or is the session cookie (if configured in the constructor). 3) A session value that starts with <code><a class="el" href="">Constants#FIFTYONE_COOKIE_PREFIX</a></code>. 4) A query string parameter that starts with <code><a class="el" href="">Constants#FIFTYONE_COOKIE_PREFIX</a></code> or has been configured to be shared using the constructor parameter. 5) Not a header, cookie, session value or query string parameter. When all <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence.html" title="Evidence used by a FlowElement when processing.">Evidence</a> is shared, everything is included. When all query string parameters are shared, every query string parameter is included. The prefix of a key is everything before its first '.', and the field everything after it. An email address, the salt for hashed email identifiers, the query string, the path and the Cookie header are never included, whatever the configuration. </p>
+<p>It is not the element's accepted <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence.html" title="Evidence used by a FlowElement when processing.">Evidence</a>, which is empty. It will include anything that is: 1) An HTTP header that is not blocked by the constructor parameter, other than Cookie. 2) A cookie that starts with <code><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_constants.html#a1d58922b03e34fa67b6e0c31668fa0fe">Constants#FIFTYONE_COOKIE_PREFIX</a></code> or is the session cookie (if configured in the constructor). 3) A session value that starts with <code><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_constants.html#a1d58922b03e34fa67b6e0c31668fa0fe">Constants#FIFTYONE_COOKIE_PREFIX</a></code>. 4) A query string or HTTP form parameter that starts with <code><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_constants.html#a1d58922b03e34fa67b6e0c31668fa0fe">Constants#FIFTYONE_COOKIE_PREFIX</a></code>, or that is <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence.html" title="Evidence used by a FlowElement when processing.">Evidence</a> the Pipeline uses, being a key a Flow Element in the Pipeline accepts, whatever the configuration. The included query string parameters and share all query string parameters options are deprecated and have no effect. 5) Not a header, cookie, session value or query string parameter. When all <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence.html" title="Evidence used by a FlowElement when processing.">Evidence</a> is shared, everything is included but cookies and query string and form parameters, which follow rules 2 and 4 whatever the configuration. The prefix of a key is everything before its first '.', and the field everything after it. An email address, the salt for hashed email identifiers, the query string, the path and the Cookie header are never included, whatever the configuration. </p>
 </div><h2 class="g-docs__section-heading">
 Inheritance diagram for fiftyone.pipeline.engines.fiftyone.data.EvidenceKeyFilterShareUsage:</h2>
 <div class="dyncontent">
@@ -88,6 +88,8 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a7a4d350ba51737b2743576db25d1fadb"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Constructor.  <br /></td></tr>
 <tr class="c-table__row memitem:a34d5e8dcf98921cf780cf1ca5e301efd" id="r_a34d5e8dcf98921cf780cf1ca5e301efd"><td class="c-table__cell">boolean&#160;</td><td class="c-table__cell"><a class="el" href="#a34d5e8dcf98921cf780cf1ca5e301efd">include</a> (String key)</td></tr>
 <tr class="c-table__row memdesc:a34d5e8dcf98921cf780cf1ca5e301efd"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Check if the specified evidence key is included by this filter.  <br /></td></tr>
+<tr class="c-table__row memitem:a206fb556f8a6ae19afbc7f433edc8106" id="r_a206fb556f8a6ae19afbc7f433edc8106"><td class="c-table__cell">boolean&#160;</td><td class="c-table__cell"><a class="el" href="#a206fb556f8a6ae19afbc7f433edc8106">include</a> (String key, <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence_key_filter.html">EvidenceKeyFilter</a> pipelineUses)</td></tr>
+<tr class="c-table__row memdesc:a206fb556f8a6ae19afbc7f433edc8106"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Whether the value with this key is shared.  <br /></td></tr>
 <tr class="c-table__row memitem:aec53a47b454fb0410012495c11bc875f" id="r_aec53a47b454fb0410012495c11bc875f"><td class="c-table__cell">Integer&#160;</td><td class="c-table__cell"><a class="el" href="#aec53a47b454fb0410012495c11bc875f">order</a> (String key)</td></tr>
 <tr class="c-table__row memdesc:aec53a47b454fb0410012495c11bc875f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the order of precedence of the specified key.  <br /></td></tr>
 </table>
@@ -126,10 +128,10 @@ Public Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Constructor. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>All <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence.html" title="Evidence used by a FlowElement when processing.">Evidence</a> is not shared, as is the default. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">blockedHttpHeaders</td><td>a list of the names of the HTTP headers that share usage should not send to 51Degrees </td></tr>
-    <tr><td class="paramname">includedQueryStringParams</td><td>a list of the names of query string parameters that share usage should send to 51Degrees </td></tr>
+    <tr><td class="paramname">includedQueryStringParams</td><td>deprecated, and has no effect </td></tr>
     <tr><td class="paramname">includeSession</td><td>if true then the session cookie will be included in the filter </td></tr>
     <tr><td class="paramname">sessionCookieName</td><td>the name of the cookie that contains the session id </td></tr>
   </table>
@@ -185,11 +187,11 @@ Public Member Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">blockedHttpHeaders</td><td>a list of the names of the HTTP headers that share usage should not send to 51Degrees </td></tr>
-    <tr><td class="paramname">includedQueryStringParams</td><td>a list of the names of query string parameters that share usage should send to 51Degrees </td></tr>
+    <tr><td class="paramname">includedQueryStringParams</td><td>deprecated, and has no effect </td></tr>
     <tr><td class="paramname">includeSession</td><td>if true then the session cookie will be included in the filter </td></tr>
     <tr><td class="paramname">sessionCookieName</td><td>the name of the cookie that contains the session id </td></tr>
-    <tr><td class="paramname">shareAllEvidence</td><td>if true then all <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence.html" title="Evidence used by a FlowElement when processing.">Evidence</a> is included, apart from the keys that are never shared </td></tr>
-    <tr><td class="paramname">shareAllQueryStringParameters</td><td>if true then all query string parameters are included </td></tr>
+    <tr><td class="paramname">shareAllEvidence</td><td>if true then all <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence.html" title="Evidence used by a FlowElement when processing.">Evidence</a> is included, apart from the keys that are never shared and the cookies other than the 51Degrees ones </td></tr>
+    <tr><td class="paramname">shareAllQueryStringParameters</td><td>deprecated, and has no effect </td></tr>
   </table>
   </dd>
 </dl>
@@ -198,7 +200,7 @@ Public Member Functions</h2></td></tr>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
 <a id="a34d5e8dcf98921cf780cf1ca5e301efd" name="a34d5e8dcf98921cf780cf1ca5e301efd"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a34d5e8dcf98921cf780cf1ca5e301efd">&#9670;&#160;</a></span>include()</h2>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a34d5e8dcf98921cf780cf1ca5e301efd">&#9670;&#160;</a></span>include() <span class="c-member__count">[1/2]</span></h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -228,6 +230,43 @@ Public Member Functions</h2></td></tr>
 <p>Implements <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence_key_filter.html#abec5db92fe761025d83bd117f59efe3f">fiftyone.pipeline.core.data.EvidenceKeyFilter</a>.</p>
 
 <p>Reimplemented in <a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1fiftyone_1_1data_1_1_evidence_key_filter_share_usage_tracker.html#a7cdaf9b1708d10afb6215b683bc934a9">fiftyone.pipeline.engines.fiftyone.data.EvidenceKeyFilterShareUsageTracker</a>.</p>
+
+</div>
+</div>
+<a id="a206fb556f8a6ae19afbc7f433edc8106" name="a206fb556f8a6ae19afbc7f433edc8106"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a206fb556f8a6ae19afbc7f433edc8106">&#9670;&#160;</a></span>include() <span class="c-member__count">[2/2]</span></h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">boolean fiftyone.pipeline.engines.fiftyone.data.EvidenceKeyFilterShareUsage.include </td>
+          <td>(</td>
+          <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence_key_filter.html">EvidenceKeyFilter</a></td>          <td class="c-table__cell"><span class="paramname"><em>pipelineUses</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Whether the value with this key is shared. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>the <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence.html" title="Evidence used by a FlowElement when processing.">Evidence</a> key </td></tr>
+    <tr><td class="paramname">pipelineUses</td><td>the <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence.html" title="Evidence used by a FlowElement when processing.">Evidence</a> key filter of the Pipeline the value came through, which decides whether a query string or form parameter is <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence.html" title="Evidence used by a FlowElement when processing.">Evidence</a> the Pipeline uses, or null if there is none </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">true if the value is shared </dd></dl>
+
+<p>Reimplemented in <a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1fiftyone_1_1data_1_1_evidence_key_filter_share_usage_tracker.html#aaaaf89a5e264e29b090f0a341c381216">fiftyone.pipeline.engines.fiftyone.data.EvidenceKeyFilterShareUsageTracker</a>.</p>
 
 </div>
 </div>

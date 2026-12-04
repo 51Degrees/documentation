@@ -1,15 +1,15 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/device-detection-nginx/ipi_2getting_started_8conf-example.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/device-detection-nginx/ipi_2getting_started_8conf-example.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="ipi/gettingStarted.conf - A device detection module for Nginx - 51Degrees documentation."/>
-<title>51Degrees Device Detection Nginx: ipi/gettingStarted.conf</title>
+<meta name="description" content="ipi/gettingStarted.conf - Device detection and IP intelligence for Nginx - 51Degrees documentation."/>
+<title>ipi/gettingStarted.conf | 51Degrees Nginx</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -28,12 +28,12 @@
 <div id="titlearea" class="g-header g-header--docs">
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
-  <span class="c-tagline">51Degrees Device Detection Nginx
-   &#160;<span id="projectnumber">4.5</span>
+  <span class="c-tagline">51Degrees Nginx
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
-   <div id="projectbrief">A device detection module for Nginx</div>
+   <div id="projectbrief">Device detection and IP intelligence for Nginx</div>
   </div>
   <div id="main-nav"></div>
   <section class="g-search" hidden="hidden">
@@ -83,7 +83,8 @@ for illustration. The Enterprise data file has every property, including the loc
 and connection properties. <a href="https://51degrees.com/contact-us">Contact us</a> about a copy.
 </p>
   </p>
-<p>This example uses the AsnName property which is available in the free 51Degrees-IPIV4AsnIpiV41.ipi data file. From the root of the repository, <code>sh cxx/data/get-data-files.sh 51Degrees-IPIV4AsnIpiV41.ipi</code> downloads it to cxx/data/ip-intelligence. When using a data file with a fuller set of properties, such as the Lite or Enterprise files, properties like RegisteredName, RegisteredCountry and RegisteredOwner can be requested in the same way.</p>
+<p>This example uses the RegisteredName property, which is in the free 51Degrees-LiteV41.ipi data file with RegisteredCountry and RegisteredOwner. <code>make install _51DEGREES_API=ipi</code> downloads that file to cxx/data/ip-intelligence when it is missing, and from the root of the repository <code>sh cxx/data/get-data-files.sh 51Degrees-LiteV41.ipi</code> does the same. The free 51Degrees-IPIV4AsnIpiV41.ipi file has AsnName and Asn instead, which are requested in the same way.</p>
+<p>The example also asks for Country, Latitude and Longitude, which only the Enterprise data file has. On a free data file each reads NoMatch, and the x-enterprise header says where to ask for a copy of the Enterprise data file.</p>
 <p>When running on a local machine the client IP address reported by Nginx is a loopback or private network address, which has no useful IP intelligence associated with it. The second match below therefore reads a real IP address from the client_ip query string argument via the $arg_client_ip variable, overriding the reported client IP address for that match. This is the mechanism used by the tests. In production the variable argument can be omitted, as in the first match below, so the client IP address is used directly.</p>
 <p>Before using the example, update the followings:</p><ul>
 <li>Remove this 'how to' guide block.</li>
@@ -98,8 +99,11 @@ and connection properties. <a href="https://51degrees.com/contact-us">Contact us
 <p>In a Linux environment, once Nginx has started, run the following command: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">$ curl <span class="c-code__stringliteral">&quot;localhost:8080/ipi?client_ip=212.58.224.22&quot;</span> -I</div>
 </div><!-- fragment --><p> Expected output: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">HTTP/1.1 200 OK</div>
 <div class="c-code__line">...</div>
-<div class="c-code__line">x-asn: &lt;the ASN name of the network the client IP belongs to&gt;</div>
-<div class="c-code__line">x-asn-query: \<span class="c-code__stringliteral">&quot;BBC\&quot;:1</span></div>
+<div class="c-code__line">x-registered-name: &lt;the registered name of the network the client IP belongs to&gt;</div>
+<div class="c-code__line">x-registered-name-query: \<span class="c-code__stringliteral">&quot;UK-BBC-991005\&quot;:1</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">x-location-query: NoMatch,NoMatch,NoMatch</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">x-enterprise: Some of these properties need the Enterprise data file. Contact us for a copy at https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-nginx&amp;utm_content=examples-ipi-gettingstarted.conf&amp;utm_term=enterprise-data-file</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">x-find-out-more: This module is at https://github.com/51Degrees/51degrees-nginx and the engine it uses at https://github.com/51Degrees/51degrees-cxx. Read about IP intelligence at https://51degrees.com/ip-intelligence?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-nginx&amp;utm_content=examples-ipi-gettingstarted.conf&amp;utm_term=ip-intelligence and about data files and pricing at https://51degrees.com/pricing?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-nginx&amp;utm_content=examples-ipi-gettingstarted.conf&amp;utm_term=pricing</span></div>
 <div class="c-code__line"><span class="c-code__stringliteral">...</span></div>
 </div><!-- fragment --><p> Values are returned in the form <code>"value":weight</code> where the weight indicates the confidence the engine has in the value.</p>
 <p><code>NOTE</code>: All the lines above, this line and the end of comment block line after this line should be removed before using this example.</p>
@@ -129,26 +133,44 @@ and connection properties. <a href="https://51degrees.com/contact-us">Contact us
 <div class="c-code__line"><span class="c-code__preprocessor">    ## Update the FILE_PATH_IPI before running with Nginx. ##</span></div>
 <div class="c-code__line">    51D_file_path_ipi %%FILE_PATH_IPI%%;</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__preprocessor">    ## Country, Latitude and Longitude are only in the Enterprise data ##</span></div>
+<div class="c-code__line"><span class="c-code__preprocessor">    ## file, and read NoMatch on a free one. Then x-enterprise says ##</span></div>
+<div class="c-code__line"><span class="c-code__preprocessor">    ## where to ask for a copy. ##</span></div>
+<div class="c-code__line">    map $http_x_location_query $enterprise_note {</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&quot;~NoMatch&quot;</span> <span class="c-code__stringliteral">&quot;Some of these properties need the Enterprise data file. Contact us for a copy at https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-nginx&amp;utm_content=examples-ipi-gettingstarted.conf&amp;utm_term=enterprise-data-file&quot;</span>;</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">default</span> <span class="c-code__stringliteral">&quot;&quot;</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">    server {</div>
 <div class="c-code__line">        listen 127.0.0.1:8080;</div>
 <div class="c-code__line">        server_name localhost;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        location /ipi {</div>
 <div class="c-code__line"><span class="c-code__preprocessor">            ## Do an IP intelligence match on the client IP address ##</span></div>
-<div class="c-code__line">            51D_match_ipi x-asn AsnName;</div>
+<div class="c-code__line">            51D_match_ipi x-registered-name RegisteredName;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__preprocessor">            ## Do an IP intelligence match on the IP address passed ##</span></div>
 <div class="c-code__line"><span class="c-code__preprocessor">            ## in the &#39;client_ip&#39; query argument ##</span></div>
-<div class="c-code__line">            51D_match_ipi x-asn-query AsnName $arg_client_ip;</div>
+<div class="c-code__line">            51D_match_ipi x-registered-name-query RegisteredName $arg_client_ip;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__preprocessor">            ## Match the location of the IP address passed in the ##</span></div>
+<div class="c-code__line"><span class="c-code__preprocessor">            ## &#39;client_ip&#39; query argument, which only the Enterprise ##</span></div>
+<div class="c-code__line"><span class="c-code__preprocessor">            ## data file has ##</span></div>
+<div class="c-code__line">            51D_match_ipi x-location-query Country,Latitude,Longitude $arg_client_ip;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__preprocessor">            ## Add to response headers for easy viewing. ##</span></div>
-<div class="c-code__line">            add_header x-asn $http_x_asn;</div>
-<div class="c-code__line">            add_header x-asn-query $http_x_asn_query;</div>
+<div class="c-code__line">            add_header x-registered-name $http_x_registered_name;</div>
+<div class="c-code__line">            add_header x-registered-name-query $http_x_registered_name_query;</div>
+<div class="c-code__line">            add_header x-location-query $http_x_location_query;</div>
+<div class="c-code__line">            add_header x-enterprise $enterprise_note;</div>
+<div class="c-code__line"><span class="c-code__preprocessor">            ## Say where to find out more, after the ##</span></div>
+<div class="c-code__line"><span class="c-code__preprocessor">            ## other headers. ##</span></div>
+<div class="c-code__line">            add_header x-find-out-more <span class="c-code__stringliteral">&quot;This module is at https://github.com/51Degrees/51degrees-nginx and the engine it uses at https://github.com/51Degrees/51degrees-cxx. Read about IP intelligence at https://51degrees.com/ip-intelligence?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-nginx&amp;utm_content=examples-ipi-gettingstarted.conf&amp;utm_term=ip-intelligence and about data files and pricing at https://51degrees.com/pricing?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-nginx&amp;utm_content=examples-ipi-gettingstarted.conf&amp;utm_term=pricing&quot;</span>;</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
 <div class="c-code__line"><span class="c-code__preprocessor"># </span><span class="c-code__comment">// Snippet End</span></div>
-<div class="ttc" id="agroup__ngx__http__51_d__ipi__module_html_gaf5edd862755229617ddac7ff62c454b9"><div class="ttname"><a href="group__ngx__http__51_d__ipi__module.html#gaf5edd862755229617ddac7ff62c454b9">ngx_http_51D_ipi_module</a></div><div class="ttdeci">ngx_module_t ngx_http_51D_ipi_module</div><div class="ttdoc">Global module declaration.</div><div class="ttdef"><b>Definition</b> ngx_http_51D_ipi_module.c:97</div></div>
+<div class="ttc" id="agroup__ngx__http__51_d__ipi__module_html_gaf5edd862755229617ddac7ff62c454b9"><div class="ttname"><a href="group__ngx__http__51_d__ipi__module.html#gaf5edd862755229617ddac7ff62c454b9">ngx_http_51D_ipi_module</a></div><div class="ttdeci">ngx_module_t ngx_http_51D_ipi_module</div><div class="ttdoc">Global module declaration.</div><div class="ttdef"><b>Definition</b> ngx_http_51D_ipi_module.c:112</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

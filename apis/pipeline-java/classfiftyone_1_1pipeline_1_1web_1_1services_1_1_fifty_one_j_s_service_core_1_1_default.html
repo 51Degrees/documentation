@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/pipeline-java/classfiftyone_1_1pipeline_1_1web_1_1services_1_1_fifty_one_j_s_service_core_1_1_default.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/pipeline-java/classfiftyone_1_1pipeline_1_1web_1_1services_1_1_fifty_one_j_s_service_core_1_1_default.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="fiftyone.pipeline.web.services.FiftyOneJSServiceCore.Default Class Reference - 51Degrees Pipeline for Java - 51Degrees documentation."/>
-<title>51Degrees Pipeline Java: fiftyone.pipeline.web.services.FiftyOneJSServiceCore.Default Class Reference</title>
+<title>fiftyone.pipeline.web.services.FiftyOneJSServiceCore.Default Class Reference | 51Degrees Pipeline Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Pipeline Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -91,17 +91,23 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a0e66e1f685b9537dfa478197d2e967d4"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Check if the 51Degrees JavaScript is being requested and write it to the response if it is.  <br /></td></tr>
 <tr class="c-table__row memitem:a3316d15ecd4550baf99816991584b3af" id="r_a3316d15ecd4550baf99816991584b3af"><td class="c-table__cell">boolean&#160;</td><td class="c-table__cell"><a class="el" href="#a3316d15ecd4550baf99816991584b3af">serveJson</a> (HttpServletRequest request, HttpServletResponse response)  throws IOException </td></tr>
 <tr class="c-table__row memdesc:a3316d15ecd4550baf99816991584b3af"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Check if the 51Degrees JSON is being requested and write it to the response if it is.  <br /></td></tr>
+<tr class="c-table__row memitem:a73f817690fe994f247e2d5acec444105" id="r_a73f817690fe994f247e2d5acec444105"><td class="c-table__cell">boolean&#160;</td><td class="c-table__cell"><a class="el" href="#a73f817690fe994f247e2d5acec444105">serveNotModified</a> (HttpServletRequest request, HttpServletResponse response, <a class="el" href="interfacefiftyone_1_1pipeline_1_1web_1_1services_1_1_pipeline_result_service_core.html">PipelineResultServiceCore</a> resultService)  throws IOException </td></tr>
+<tr class="c-table__row memdesc:a73f817690fe994f247e2d5acec444105"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Answer a request for the 51Degrees JavaScript or JSON whose If-None-Match matches the ETag of the <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence.html" title="Evidence used by a FlowElement when processing.">Evidence</a> it supplies, without processing it, because that <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence.html" title="Evidence used by a FlowElement when processing.">Evidence</a> alone decides the content.  <br /></td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pro-attribs" class="g-docs__section-heading"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
 <tr class="c-table__row memitem:a16b79b8638467bb1fde231b6ac51e78e" id="r_a16b79b8638467bb1fde231b6ac51e78e"><td class="c-table__cell"><a id="a16b79b8638467bb1fde231b6ac51e78e" name="a16b79b8638467bb1fde231b6ac51e78e"></a>
 final&#160;<a class="el" href="interfacefiftyone_1_1pipeline_1_1web_1_1services_1_1_clientside_property_service_core.html">ClientsidePropertyServiceCore</a>&#160;</td><td class="c-table__cell"><b>clientsidePropertyServiceCore</b></td></tr>
+<tr class="c-table__row memdesc:a16b79b8638467bb1fde231b6ac51e78e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Serves the JavaScript and JSON. <br /></td></tr>
 <tr class="c-table__row memitem:aa987868c6675f6a395f13c1fe77eec0c" id="r_aa987868c6675f6a395f13c1fe77eec0c"><td class="c-table__cell"><a id="aa987868c6675f6a395f13c1fe77eec0c" name="aa987868c6675f6a395f13c1fe77eec0c"></a>
 boolean&#160;</td><td class="c-table__cell"><b>enabled</b></td></tr>
+<tr class="c-table__row memdesc:aa987868c6675f6a395f13c1fe77eec0c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Whether the JavaScript and JSON are served. <br /></td></tr>
 <tr class="c-table__row memitem:ac17f58f80497fe3f20a090af05e0534b" id="r_ac17f58f80497fe3f20a090af05e0534b"><td class="c-table__cell"><a id="ac17f58f80497fe3f20a090af05e0534b" name="ac17f58f80497fe3f20a090af05e0534b"></a>
 String&#160;</td><td class="c-table__cell"><b>javaScriptPath</b></td></tr>
+<tr class="c-table__row memdesc:ac17f58f80497fe3f20a090af05e0534b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The end of the request path the JavaScript is served for. <br /></td></tr>
 <tr class="c-table__row memitem:a7ce020f7053b4cbbc29d01c229234ad9" id="r_a7ce020f7053b4cbbc29d01c229234ad9"><td class="c-table__cell"><a id="a7ce020f7053b4cbbc29d01c229234ad9" name="a7ce020f7053b4cbbc29d01c229234ad9"></a>
 String&#160;</td><td class="c-table__cell"><b>jsonPath</b></td></tr>
+<tr class="c-table__row memdesc:a7ce020f7053b4cbbc29d01c229234ad9"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The end of the request path the JSON is served for. <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="g-docs__section-heading">Constructor &amp; Destructor Documentation</h2>
 <a id="ac29347a13ead5c92157a56d3154be4ae" name="ac29347a13ead5c92157a56d3154be4ae"></a>
@@ -268,6 +274,55 @@ String&#160;</td><td class="c-table__cell"><b>jsonPath</b></td></tr>
 </dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1pipeline_1_1web_1_1services_1_1_fifty_one_j_s_service_core.html#abbcd04e122a7914e078ba9bcbe70a055">fiftyone.pipeline.web.services.FiftyOneJSServiceCore</a>.</p>
+
+</div>
+</div>
+<a id="a73f817690fe994f247e2d5acec444105" name="a73f817690fe994f247e2d5acec444105"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a73f817690fe994f247e2d5acec444105">&#9670;&#160;</a></span>serveNotModified()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">boolean fiftyone.pipeline.web.services.FiftyOneJSServiceCore.Default.serveNotModified </td>
+          <td>(</td>
+          <td class="c-table__cell">HttpServletRequest</td>          <td class="c-table__cell"><span class="paramname"><em>request</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">HttpServletResponse</td>          <td class="c-table__cell"><span class="paramname"><em>response</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"><a class="el" href="interfacefiftyone_1_1pipeline_1_1web_1_1services_1_1_pipeline_result_service_core.html">PipelineResultServiceCore</a></td>          <td class="c-table__cell"><span class="paramname"><em>resultService</em></span>&#160;) throws IOException</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Answer a request for the 51Degrees JavaScript or JSON whose If-None-Match matches the ETag of the <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence.html" title="Evidence used by a FlowElement when processing.">Evidence</a> it supplies, without processing it, because that <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence.html" title="Evidence used by a FlowElement when processing.">Evidence</a> alone decides the content. </p>
+<p>A GET or HEAD gets a 304 and any other method a 412. Call it before the request is processed. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">request</td><td>the <code><a class="el" href="">HttpServletRequest</a></code> to answer </td></tr>
+    <tr><td class="paramname">response</td><td>the <code><a class="el" href="">HttpServletResponse</a></code> to write the answer to </td></tr>
+    <tr><td class="paramname">resultService</td><td>the service that creates the request's <code><a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html">FlowData</a></code>, with the <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence.html" title="Evidence used by a FlowElement when processing.">Evidence</a> processing would use </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">true if the request was answered and is not to be processed, false otherwise </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IOException</td><td>if there was a failure reading or writing to the request or response </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implements <a class="el" href="interfacefiftyone_1_1pipeline_1_1web_1_1services_1_1_fifty_one_j_s_service_core.html#aa91f09f010a363fa4bf1cccc42a4f2fe">fiftyone.pipeline.web.services.FiftyOneJSServiceCore</a>.</p>
 
 </div>
 </div>

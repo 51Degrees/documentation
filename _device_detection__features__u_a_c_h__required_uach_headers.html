@@ -1,15 +1,15 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/_device_detection__features__u_a_c_h__required_uach_headers.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/_device_detection__features__u_a_c_h__required_uach_headers.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="Required UA-CH headers - 51Degrees API Documentation documentation."/>
-<title>51Degrees API Documentation: Required UA-CH headers</title>
+<meta name="description" content="Required UA-CH headers - 51Degrees documentation."/>
+<title>Required UA-CH headers | 51Degrees</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees API Documentation
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -90,8 +90,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_device_detect
 <p>The table shows the UA-CH values used to build pseudo-headers for each component. We recommend providing all UA-CH values for the best detection results. This applies to Chromium-based browsers. Continue supplying User-Agent information for other browsers.</p>
 <p>Some pseudo-headers are not required to detect the component but can provide more detailed detection results. For example, Sec-CH-UA-Platform-Version is not required to determine the Platform component, but provides additional version information when supplied.</p>
 <p>In some cases, there are multiple pseudo-headers for a component. These are processed in order from providing most detail to least. In addition, a pseudo-header within the length limit below will take precedence over the User-Agent, even in cases where the User-Agent provides more detail.</p>
-<p>Pseudo-headers are built in working memory of a fixed size, so a pseudo-header longer than the limit is ignored. A single header such as User-Agent has the same limit and is ignored in the same way, including when it is passed directly rather than as evidence. No error is reported and detection moves on to the next header, which can mean the result rests on less detailed evidence. If no other header is usable the results hold no match. The limit is 500 bytes by default and counts one separator between each value of a pseudo-header.</p>
-<p>To raise the limit, set a larger value before creating the engine, which uses more memory for each set of results. The setting is <code>maxMatchedUserAgentLength</code> in C and Node.js, <code>setMaxMatchedUserAgentLength</code> in C++, and <code>max_matched_useragent_length</code> in Python and PHP. The .NET and Java pipeline builders do not offer this setting.</p>
+<p>A pseudo-header longer than 500 bytes, counting one separator between each value, is ignored with no error, and detection moves on to the next header. Every single header such as User-Agent has the same limit. See <a class="el" href="_device_detection__hash.html#DeviceDetection_Hash_HeaderLengthLimit" title="Header length limit">Header length limit</a> for why the limit is 500 bytes, how to tell a header was ignored, and the setting in each language.</p>
 <h2 class="doxsection" id="key">Key<a class="headerlink" href="#key" aria-label="Permalink to this section">🔗</a></h2>
 <ul>
 <li>x = This value is required in order to determine the component.</li>

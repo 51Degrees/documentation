@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/pipeline-java/usagesharing_2_main_8java-example.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/pipeline-java/usagesharing_2_main_8java-example.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="usagesharing/Main.java - 51Degrees Pipeline for Java - 51Degrees documentation."/>
-<title>51Degrees Pipeline Java: usagesharing/Main.java</title>
+<title>usagesharing/Main.java | 51Degrees Pipeline Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Pipeline Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -186,19 +186,27 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('usagesharing_2
 <div class="c-code__line"><span class="c-code__keyword">import</span> org.slf4j.LoggerFactory;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.io.File;</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> java.io.PrintStream;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.util.Objects;</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> java.util.stream.Collectors;</div>
 <div class="c-code__line"></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>Main {</div>
+<div class="c-code__line">    <span class="c-code__keyword">public</span> <a id="a0" name="a0"></a><a class="code hl_function" href="classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html#ab9a31cb9a1a18218791004b755814832">Main</a>() {</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> ILoggerFactory loggerFactory =</div>
 <div class="c-code__line">        LoggerFactory.getILoggerFactory();</div>
 <div class="c-code__line">        </div>
 <div class="c-code__line">    <span class="c-code__comment">// The HTTP service that will be used to send usage</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// data back to 51Degrees.</span></div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> HttpClient http = <span class="c-code__keyword">new</span> HttpClientDefault();</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">class </span>Example {</div>
-<div class="c-code__line">        <span class="c-code__keyword">public</span> <span class="c-code__keywordtype">void</span> run() <span class="c-code__keywordflow">throws</span> Exception {</div>
+<div class="c-code__line">        <span class="c-code__keyword">public</span> <a id="a1" name="a1"></a><a class="code hl_function" href="classpipeline_1_1developerexamples_1_1usagesharing_1_1_main_1_1_example.html#a8f574a9af7d07a5da73dc1a6c835f10f">Example</a>() {</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">        <span class="c-code__keyword">public</span> <span class="c-code__keywordtype">void</span> <a id="a2" name="a2"></a><a class="code hl_function" href="classpipeline_1_1developerexamples_1_1usagesharing_1_1_main_1_1_example.html#a217e39e9e5134a2fbacf4e1836601809">run</a>() <span class="c-code__keywordflow">throws</span> Exception {</div>
 <div class="c-code__line">            System.out.println(<span class="c-code__stringliteral">&quot;Constructing pipeline from configuration file.&quot;</span>);</div>
 <div class="c-code__line">            System.out.println();</div>
 <div class="c-code__line"> </div>
@@ -230,14 +238,39 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('usagesharing_2
 <div class="c-code__line">                    <span class="c-code__stringliteral">&quot;Pipeline created with share usage element. Evidence processed &quot;</span> +</div>
 <div class="c-code__line">                    <span class="c-code__stringliteral">&quot;with this pipeline will now be periodically shared with &quot;</span> +</div>
 <div class="c-code__line">                    <span class="c-code__stringliteral">&quot;51Degrees using the specified configuration.&quot;</span>);</div>
+<div class="c-code__line">                System.out.println(</div>
+<div class="c-code__line">                    <span class="c-code__stringliteral">&quot;The Pipeline&#39;s elements are &quot;</span> +</div>
+<div class="c-code__line">                    pipeline.getFlowElements().stream()</div>
+<div class="c-code__line">                        .map(element -&gt; element.getClass().getSimpleName())</div>
+<div class="c-code__line">                        .collect(Collectors.joining(<span class="c-code__stringliteral">&quot;, &quot;</span>)) + <span class="c-code__stringliteral">&quot;.&quot;</span>);</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> main(String[] args) <span class="c-code__keywordflow">throws</span> Exception {</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> String RULE =</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&quot;----------------------------------------------------------------&quot;</span>;</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">    <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> writeFindOutMore(PrintStream output) {</div>
+<div class="c-code__line">        output.println();</div>
+<div class="c-code__line">        output.println(RULE);</div>
+<div class="c-code__line">        output.println(<span class="c-code__stringliteral">&quot;Find out more&quot;</span>);</div>
+<div class="c-code__line">        output.println(<span class="c-code__stringliteral">&quot;\tThis example: https://51degrees.com/documentation/_pipeline_api__examples__usage_sharing.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-java&amp;utm_content=pipeline.developer-examples.usage-sharing-main.java&amp;utm_term=find-out-more&quot;</span>);</div>
+<div class="c-code__line">        output.println(<span class="c-code__stringliteral">&quot;\tUsage sharing: https://51degrees.com/documentation/_pipeline_api__features__usage_sharing.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-java&amp;utm_content=pipeline.developer-examples.usage-sharing-main.java&amp;utm_term=find-out-more&quot;</span>);</div>
+<div class="c-code__line">        output.println(<span class="c-code__stringliteral">&quot;\thttps://github.com/51Degrees/51degrees-java&quot;</span>);</div>
+<div class="c-code__line">        output.println(<span class="c-code__stringliteral">&quot;\thttps://github.com/51Degrees/specifications&quot;</span>);</div>
+<div class="c-code__line">        output.println(RULE);</div>
+<div class="c-code__line">        output.flush();</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> <a id="a3" name="a3"></a><a class="code hl_function" href="classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html#a94efea7bbc555f8c37d8e74be6e677f7">main</a>(String[] args) <span class="c-code__keywordflow">throws</span> Exception {</div>
 <div class="c-code__line">        <span class="c-code__keyword">new</span> Example().run();</div>
+<div class="c-code__line">        writeFindOutMore(System.out);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
+<div class="ttc" id="aclasspipeline_1_1developerexamples_1_1usagesharing_1_1_main_1_1_example_html_a217e39e9e5134a2fbacf4e1836601809"><div class="ttname"><a href="classpipeline_1_1developerexamples_1_1usagesharing_1_1_main_1_1_example.html#a217e39e9e5134a2fbacf4e1836601809">pipeline.developerexamples.usagesharing.Main.Example.run</a></div><div class="ttdeci">void run()</div><div class="ttdoc">Run the example.</div><div class="ttdef"><b>Definition</b> Main.java:98</div></div>
+<div class="ttc" id="aclasspipeline_1_1developerexamples_1_1usagesharing_1_1_main_1_1_example_html_a8f574a9af7d07a5da73dc1a6c835f10f"><div class="ttname"><a href="classpipeline_1_1developerexamples_1_1usagesharing_1_1_main_1_1_example.html#a8f574a9af7d07a5da73dc1a6c835f10f">pipeline.developerexamples.usagesharing.Main.Example.Example</a></div><div class="ttdeci">Example()</div><div class="ttdoc">Create a new instance.</div><div class="ttdef"><b>Definition</b> Main.java:90</div></div>
+<div class="ttc" id="aclasspipeline_1_1developerexamples_1_1usagesharing_1_1_main_html_a94efea7bbc555f8c37d8e74be6e677f7"><div class="ttname"><a href="classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html#a94efea7bbc555f8c37d8e74be6e677f7">pipeline.developerexamples.usagesharing.Main.main</a></div><div class="ttdeci">static void main(String[] args)</div><div class="ttdoc">Run the example, then print where to find out more.</div><div class="ttdef"><b>Definition</b> Main.java:168</div></div>
+<div class="ttc" id="aclasspipeline_1_1developerexamples_1_1usagesharing_1_1_main_html_ab9a31cb9a1a18218791004b755814832"><div class="ttname"><a href="classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html#ab9a31cb9a1a18218791004b755814832">pipeline.developerexamples.usagesharing.Main.Main</a></div><div class="ttdeci">Main()</div><div class="ttdoc">Create a new instance.</div><div class="ttdef"><b>Definition</b> Main.java:77</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

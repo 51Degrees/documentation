@@ -1,15 +1,15 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/device-detection-nginx/structngx__http__51_d__ipi__main__conf__t.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/device-detection-nginx/structngx__http__51_d__ipi__main__conf__t.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="ngx_http_51D_ipi_main_conf_t Struct Reference - A device detection module for Nginx - 51Degrees documentation."/>
-<title>51Degrees Device Detection Nginx: ngx_http_51D_ipi_main_conf_t Struct Reference</title>
+<meta name="description" content="ngx_http_51D_ipi_main_conf_t Struct Reference - Device detection and IP intelligence for Nginx - 51Degrees documentation."/>
+<title>ngx_http_51D_ipi_main_conf_t Struct Reference | 51Degrees Nginx</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -28,12 +28,12 @@
 <div id="titlearea" class="g-header g-header--docs">
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
-  <span class="c-tagline">51Degrees Device Detection Nginx
-   &#160;<span id="projectnumber">4.5</span>
+  <span class="c-tagline">51Degrees Nginx
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
-   <div id="projectbrief">A device detection module for Nginx</div>
+   <div id="projectbrief">Device detection and IP intelligence for Nginx</div>
   </div>
   <div id="main-nav"></div>
   <section class="g-search" hidden="hidden">
@@ -97,10 +97,37 @@ ngx_str_t&#160;</td><td class="c-table__cell"><b>valueSeparator</b></td></tr>
 <tr class="c-table__row memitem:a471b40cf2d42fa675cdf4ace0ca06d13" id="r_a471b40cf2d42fa675cdf4ace0ca06d13"><td class="c-table__cell"><a id="a471b40cf2d42fa675cdf4ace0ca06d13" name="a471b40cf2d42fa675cdf4ace0ca06d13"></a>
 ngx_uint_t&#160;</td><td class="c-table__cell"><b>maxConcurrency</b></td></tr>
 <tr class="c-table__row memdesc:a471b40cf2d42fa675cdf4ace0ca06d13"><td class="c-table__cell">&#160;</td><td class="c-table__cell">51Degrees max concurrency value to set. <br /></td></tr>
+<tr class="c-table__row memitem:ac409c37eb31b400379104181e66fdf05" id="r_ac409c37eb31b400379104181e66fdf05"><td class="c-table__cell"><a id="ac409c37eb31b400379104181e66fdf05" name="ac409c37eb31b400379104181e66fdf05"></a>
+ngx_uint_t&#160;</td><td class="c-table__cell"><b>performanceProfile</b></td></tr>
+<tr class="c-table__row memdesc:ac409c37eb31b400379104181e66fdf05"><td class="c-table__cell">&#160;</td><td class="c-table__cell">One of <a class="el" href="group__ngx__http__51_d__ipi__module.html#gad5b743eb3a0a0733a48a021b3131faa9" title="Performance profiles that 51D_performance_profile_ipi can set.">ngx_http_51D_ipi_performance_profile</a>, HighPerformance by default. <br /></td></tr>
 <tr class="c-table__row memitem:acac78df5b8bf07eaedd5705e5c1fa002" id="r_acac78df5b8bf07eaedd5705e5c1fa002"><td class="c-table__cell"><a id="acac78df5b8bf07eaedd5705e5c1fa002" name="acac78df5b8bf07eaedd5705e5c1fa002"></a>
 <a class="el" href="structngx__http__51_d__ipi__match__conf__t.html">ngx_http_51D_ipi_match_conf_t</a>&#160;</td><td class="c-table__cell"><b>matchConf</b></td></tr>
 <tr class="c-table__row memdesc:acac78df5b8bf07eaedd5705e5c1fa002"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The match to carry out in this block's locations. <br /></td></tr>
+<tr class="c-table__row memitem:aee454f79984fdd396c983c07f52038f6" id="r_aee454f79984fdd396c983c07f52038f6"><td class="c-table__cell">ngx_shm_zone_t&#160;*&#160;</td><td class="c-table__cell"><a class="el" href="#aee454f79984fdd396c983c07f52038f6">shmZone</a></td></tr>
+<tr class="c-table__row memdesc:aee454f79984fdd396c983c07f52038f6"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The shared memory zone for this configuration's data set.  <br /></td></tr>
 </table>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="g-docs__section-heading">Field Documentation</h2>
+<a id="aee454f79984fdd396c983c07f52038f6" name="aee454f79984fdd396c983c07f52038f6"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aee454f79984fdd396c983c07f52038f6">&#9670;&#160;</a></span>shmZone</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">ngx_shm_zone_t* ngx_http_51D_ipi_main_conf_t::shmZone</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The shared memory zone for this configuration's data set. </p>
+<p>init_module uses it once NGINX has committed to this configuration. </p>
+
+</div>
+</div>
 <hr/>The documentation for this struct was generated from the following file:<ul>
 <li><b>ngx_http_51D_ipi_module.c</b></li>
 </ul>

@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/pipeline-php/classfiftyone_1_1pipeline_1_1core_1_1_javascript_builder_element.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/pipeline-php/classfiftyone_1_1pipeline_1_1core_1_1_javascript_builder_element.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="fiftyone\pipeline\core\JavascriptBuilderElement Class Reference - 51Degrees Pipeline for PHP - 51Degrees documentation."/>
-<title>51Degrees Pipeline PHP: fiftyone\pipeline\core\JavascriptBuilderElement Class Reference</title>
+<title>fiftyone\pipeline\core\JavascriptBuilderElement Class Reference | 51Degrees Pipeline PHP</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Pipeline PHP
-   &#160;<span id="projectnumber">4.4</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -68,7 +68,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classfiftyone_
 <div class="g-docs__primary" id="primary">
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
 <div class="textblock"><p>The JavaScriptBuilder aggregates JavaScript properties from FlowElements in the Pipeline. </p>
-<p>This JavaScript also (when needed) generates a fetch request to retrieve additional properties populated with data from the client side It depends on the JSON Bundler element (both are automatically added to a Pipeline unless specifically removed) for its list of properties. The results of the JSON Bundler should also be used in a user-specified endpoint which retrieves the JSON from the client side. The JavaScriptBuilder is constructed with a url for this endpoint. </p>
+<p>This JavaScript also (when needed) generates a fetch request to retrieve additional properties populated with data from the client side It depends on the JSON Bundler element (both are automatically added to a Pipeline unless specifically removed) for its list of properties. The results of the JSON Bundler should also be used in a user-specified endpoint which retrieves the JSON from the client side. The JavaScriptBuilder is constructed with a url for this endpoint.</p>
+<dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc"><a href="https://github.com/51Degrees/specifications/blob/main/pipeline-specification/pipeline-elements/javascript-builder.md">https://github.com/51Degrees/specifications/blob/main/pipeline-specification/pipeline-elements/javascript-builder.md</a> </dd></dl>
 </div><h2 class="g-docs__section-heading">
 Inheritance diagram for fiftyone\pipeline\core\JavascriptBuilderElement:</h2>
 <div class="dyncontent">
@@ -121,12 +122,15 @@ Data Fields</h2></td></tr>
 <tr class="c-table__row memitem:ad686049a9a24912d39013a8ba26777da" id="r_ad686049a9a24912d39013a8ba26777da"><td class="c-table__cell"><a id="ad686049a9a24912d39013a8ba26777da" name="ad686049a9a24912d39013a8ba26777da"></a>
 const&#160;</td><td class="c-table__cell"><b>MAX_SEQUENCE</b> = 2147483646</td></tr>
 <tr class="c-table__row memdesc:ad686049a9a24912d39013a8ba26777da"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The largest sequence the SequenceElement counts from, so that adding one stays within a 32 bit signed integer. <br /></td></tr>
+<tr class="c-table__row memitem:a519e3e016e9d083fc936842958e17ffd" id="r_a519e3e016e9d083fc936842958e17ffd"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a519e3e016e9d083fc936842958e17ffd">DEFAULTS</a></td></tr>
+<tr class="c-table__row memdesc:a519e3e016e9d083fc936842958e17ffd"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The default of each setting the constructor reads, used where the settings leave it out or give null.  <br /></td></tr>
 <tr class="c-table__row memitem:a381e9014055ef25b53978758a412f142" id="r_a381e9014055ef25b53978758a412f142"><td class="c-table__cell"><a id="a381e9014055ef25b53978758a412f142" name="a381e9014055ef25b53978758a412f142"></a>
 array&#160;</td><td class="c-table__cell"><b>$settings</b></td></tr>
 <tr class="c-table__row memitem:a457a580c52861218b58fc2b3dfccfbd1" id="r_a457a580c52861218b58fc2b3dfccfbd1"><td class="c-table__cell"><a id="a457a580c52861218b58fc2b3dfccfbd1" name="a457a580c52861218b58fc2b3dfccfbd1"></a>
 bool&#160;</td><td class="c-table__cell"><b>$minify</b></td></tr>
 <tr class="c-table__row memitem:a3b1e234de8c592af0172e4485d22211f" id="r_a3b1e234de8c592af0172e4485d22211f"><td class="c-table__cell"><a id="a3b1e234de8c592af0172e4485d22211f" name="a3b1e234de8c592af0172e4485d22211f"></a>
 string&#160;</td><td class="c-table__cell"><b>$dataKey</b> = 'javascriptbuilder'</td></tr>
+<tr class="c-table__row memitem:af03e437eb85bd0b4871b4b26b8a36a29" id="r_af03e437eb85bd0b4871b4b26b8a36a29"><td class="c-table__cell">array&#160;</td><td class="c-table__cell"><a class="el" href="#af03e437eb85bd0b4871b4b26b8a36a29">$properties</a></td></tr>
 <tr class="c-table__row inherit_header pub_attribs_classfiftyone_1_1pipeline_1_1core_1_1_flow_element"><td class="c-table__cell c-table__cell--parent" colspan="2"><h3 class="c-table__heading">Data Fields inherited from <a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_flow_element.html">fiftyone\pipeline\core\FlowElement</a></h3></td></tr>
 <tr class="c-table__row memitem:a031d79b6013a73fe22a04700556d4186 pub_attribs_classfiftyone_1_1pipeline_1_1core_1_1_flow_element" id="r_a031d79b6013a73fe22a04700556d4186"><td class="c-table__cell">
 string&#160;</td><td class="c-table__cell"><b>$dataKey</b></td></tr>
@@ -134,6 +138,8 @@ string&#160;</td><td class="c-table__cell"><b>$dataKey</b></td></tr>
 array&#160;</td><td class="c-table__cell"><b>$properties</b> = []</td></tr>
 <tr class="c-table__row memitem:adb5dde466127681437071f5b5804da59 pub_attribs_classfiftyone_1_1pipeline_1_1core_1_1_flow_element" id="r_adb5dde466127681437071f5b5804da59"><td class="c-table__cell">
 array&#160;</td><td class="c-table__cell"><b>$pipelines</b> = []</td></tr>
+<tr class="c-table__row memitem:acc4448573bebb6230ccc26f6fee4aea0 pub_attribs_classfiftyone_1_1pipeline_1_1core_1_1_flow_element" id="r_acc4448573bebb6230ccc26f6fee4aea0"><td class="c-table__cell">
+array&#160;</td><td class="c-table__cell"><b>$deprecatedDataKeys</b> = []</td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="g-docs__section-heading">Constructor &amp; Destructor Documentation</h2>
 <a id="a513f0eab7faa6d7c26959c5fb4a2a93e" name="a513f0eab7faa6d7c26959c5fb4a2a93e"></a>
@@ -156,10 +162,17 @@ array&#160;</td><td class="c-table__cell"><b>$pipelines</b> = []</td></tr>
 </div><div class="c-member__body">
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">array&lt;string,mixed&gt;</td><td>$settings 'objName' is the name of the client side object, 'fod' when absent or null. The page request can ask for a different name with the 'query.fod-js-object-name' evidence. A name must be a JavaScript identifier (ASCII letters, digits, '_' and '$', not starting with a digit) and not a reserved word. An invalid 'objName', the empty string included, throws an \InvalidArgumentException, and an invalid requested name is ignored with a warning logged. 'protocol', when set, must be http or https in any case of its ASCII letters, or the constructor throws an \InvalidArgumentException. Left out, the 'header.protocol' evidence is used, or https when there is none. </td></tr>
+    <tr><td class="paramname">array&lt;string,mixed&gt;</td><td>$settings 'objName' is the name of the client side object, 'fod' when absent or null. The page request can ask for a different name with the 'query.fod-js-object-name' evidence. A name must be a JavaScript identifier (ASCII letters, digits, '_' and '$', not starting with a digit) and not a reserved word. An invalid 'objName', the empty string included, throws an \InvalidArgumentException, and an invalid requested name is ignored with a warning logged. 'protocol', when set, must be http or https in any case of its ASCII letters, or the constructor throws an \InvalidArgumentException. Left out, the 'header.protocol' evidence is used, or https when there is none. The default of each setting is in DEFAULTS. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"></td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<p>InvalidArgumentException when 'objName' is not a valid name or 'protocol' is not http or https </p>
 
 </div>
 </div>
@@ -368,6 +381,58 @@ array&#160;</td><td class="c-table__cell"><b>$pipelines</b> = []</td></tr>
 <p>The JavaScriptBundler collects client side javascript to serve. </p>
 
 <p>Reimplemented from <a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_flow_element.html#aaee01c777a74e29bc51bd507389752b8">fiftyone\pipeline\core\FlowElement</a>.</p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="g-docs__section-heading">Field Documentation</h2>
+<a id="af03e437eb85bd0b4871b4b26b8a36a29" name="af03e437eb85bd0b4871b4b26b8a36a29"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#af03e437eb85bd0b4871b4b26b8a36a29">&#9670;&#160;</a></span>$properties</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">array fiftyone\pipeline\core\JavascriptBuilderElement::$properties</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">                         = [</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&#39;javascript&#39;</span> =&gt; [<span class="c-code__stringliteral">&#39;name&#39;</span> =&gt; <span class="c-code__stringliteral">&#39;javascript&#39;</span>, <span class="c-code__stringliteral">&#39;type&#39;</span> =&gt; <span class="c-code__stringliteral">&#39;string&#39;</span>],</div>
+<div class="c-code__line">]</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a519e3e016e9d083fc936842958e17ffd" name="a519e3e016e9d083fc936842958e17ffd"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a519e3e016e9d083fc936842958e17ffd">&#9670;&#160;</a></span>DEFAULTS</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const fiftyone\pipeline\core\JavascriptBuilderElement::DEFAULTS</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">                      = [</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&#39;objName&#39;</span> =&gt; <span class="c-code__stringliteral">&#39;fod&#39;</span>,</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&#39;protocol&#39;</span> =&gt; <span class="c-code__keyword">null</span>,</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&#39;host&#39;</span> =&gt; <span class="c-code__keyword">null</span>,</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&#39;endpoint&#39;</span> =&gt; <span class="c-code__stringliteral">&#39;&#39;</span>,</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&#39;enableCookies&#39;</span> =&gt; <span class="c-code__keyword">true</span>,</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&#39;minify&#39;</span> =&gt; <span class="c-code__keyword">true</span>,</div>
+<div class="c-code__line">]</div>
+</div><!-- fragment -->
+<p>The default of each setting the constructor reads, used where the settings leave it out or give null. </p>
+<p>A null protocol or host is taken from the request's Evidence.</p>
+<dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc"><a href="https://github.com/51Degrees/specifications/blob/main/pipeline-specification/reference-implementation-notes.md#builders">https://github.com/51Degrees/specifications/blob/main/pipeline-specification/reference-implementation-notes.md#builders</a> </dd></dl>
 
 </div>
 </div>

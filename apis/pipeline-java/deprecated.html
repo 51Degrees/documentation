@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/pipeline-java/deprecated.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/pipeline-java/deprecated.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="Deprecated List - 51Degrees Pipeline for Java - 51Degrees documentation."/>
-<title>51Degrees Pipeline Java: Deprecated List</title>
+<title>Deprecated List | 51Degrees Pipeline Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Pipeline Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -68,21 +68,25 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('deprecated.htm
 <div class="g-docs__primary" id="primary">
 <div class="textblock"><dl class="reflist">
 <dt>Member <a class="el" href="classfiftyone_1_1pipeline_1_1cloudrequestengine_1_1flowelements_1_1_constants.html#a40f69736bbe70137c2e150758ae42923">fiftyone.pipeline.cloudrequestengine.flowelements.Constants.FOD_CLOUD_API_URL</a>  </dt>
-<dd><span class="anchor" id="_deprecated000001"></span>use <code><a class="el" href="">CLOUD_ENDPOINT_VARIABLE</a></code>, and set the environment variable it names in place of this one.  </dd>
+<dd><span class="anchor" id="_deprecated000001"></span>set <code><a class="el" href="classfiftyone_1_1pipeline_1_1cloudrequestengine_1_1flowelements_1_1_constants.html#a68b8aae03ea32dae4759e56075e99334">CLOUD_ENDPOINT_VARIABLE</a></code> instead  </dd>
+<dt>Member <a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1typed_1_1_typed_key_default.html#a6389961d605ebff58d9553c3a2b6a09a">fiftyone.pipeline.core.typed.TypedKeyDefault&lt; T &gt;.TypedKeyDefault</a>  (String name)</dt>
+<dd><span class="anchor" id="_deprecated000002"></span>give the type with <code><a class="el" href="">TypedKeyDefault(String, Class)</a></code>, so that reads through the key are checked against it  </dd>
+<dt>Member <a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1fiftyone_1_1flowelements_1_1_share_usage_base.html#ad4c175cb495b7979d40caefa2b8079c4">fiftyone.pipeline.engines.fiftyone.flowelements.ShareUsageBase.DATE_FMT</a>  </dt>
+<dd><span class="anchor" id="_deprecated000006"></span>the record takes DateSent from <code><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1fiftyone_1_1flowelements_1_1_share_usage_base.html#a63933d26579572d27a0746702175d0d6">dateSentNow()</a></code>, which is safe to call from any thread.  </dd>
 <dt>Member <a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1fiftyone_1_1flowelements_1_1_share_usage_builder.html#a13b7eaa2fcfd0f6887e5a73baad00843">fiftyone.pipeline.engines.fiftyone.flowelements.ShareUsageBuilder.ShareUsageBuilder</a>  (ILoggerFactory loggerFactory, <a class="el" href="interfacefiftyone_1_1pipeline_1_1engines_1_1services_1_1_http_client.html" title="Interface used by the DataUpdateService to process HTTP requests.">HttpClient</a> httpClient)</dt>
-<dd><span class="anchor" id="_deprecated000005"></span>use other constructor without httpClient  </dd>
+<dd><span class="anchor" id="_deprecated000007"></span>use other constructor without httpClient  </dd>
 <dt>Member <a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1fiftyone_1_1flowelements_1_1_share_usage_builder.html#a71570bc6237b1da7b16b8c34ee3e5a4a">fiftyone.pipeline.engines.fiftyone.flowelements.ShareUsageBuilder.ShareUsageBuilder</a>  (ILoggerFactory loggerFactory, Logger logger, <a class="el" href="interfacefiftyone_1_1pipeline_1_1engines_1_1services_1_1_http_client.html" title="Interface used by the DataUpdateService to process HTTP requests.">HttpClient</a> httpClient)</dt>
-<dd><span class="anchor" id="_deprecated000006"></span>use other constructor without <a class="el" href="interfacefiftyone_1_1pipeline_1_1engines_1_1services_1_1_http_client.html" title="Interface used by the DataUpdateService to process HTTP requests.">HttpClient</a>  </dd>
+<dd><span class="anchor" id="_deprecated000008"></span>use other constructor without <a class="el" href="interfacefiftyone_1_1pipeline_1_1engines_1_1services_1_1_http_client.html" title="Interface used by the DataUpdateService to process HTTP requests.">HttpClient</a>  </dd>
 <dt>Member <a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1fiftyone_1_1flowelements_1_1_share_usage_builder_base.html#ae8f6cb6fa0d86c2c60310bdcc6f25891">fiftyone.pipeline.engines.fiftyone.flowelements.ShareUsageBuilderBase&lt; T extends ShareUsageBase &gt;.setAddTimeout</a>  (int milliseconds)</dt>
-<dd><span class="anchor" id="_deprecated000007"></span>Use <code><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1fiftyone_1_1flowelements_1_1_share_usage_builder_base.html#aa28e608080a6f08ca0a038df94056882">setAddTimeoutMillis</a></code>  </dd>
+<dd><span class="anchor" id="_deprecated000009"></span>Use <code><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1fiftyone_1_1flowelements_1_1_share_usage_builder_base.html#aa28e608080a6f08ca0a038df94056882">setAddTimeoutMillis</a></code>  </dd>
 <dt>Member <a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1fiftyone_1_1flowelements_1_1_share_usage_builder_base.html#a297b397ed7d9ce599e3c0b0b32c3dc41">fiftyone.pipeline.engines.fiftyone.flowelements.ShareUsageBuilderBase&lt; T extends ShareUsageBase &gt;.setTakeTimeout</a>  (int milliseconds)</dt>
-<dd><span class="anchor" id="_deprecated000008"></span>use <code><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1fiftyone_1_1flowelements_1_1_share_usage_builder_base.html#a1e5bb3725800d1864bbda36ca2ee23ae">setTakeTimeoutMillis(int)</a></code>  </dd>
-<dt>Member <a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1flowelements_1_1_single_file_aspect_engine_builder_base.html#a680ad6438065c8d9bf57c08b737bd048">fiftyone.pipeline.engines.flowelements.SingleFileAspectEngineBuilderBase&lt; TBuilder extends OnPremiseAspectEngineBuilderBase&lt; TBuilder, TEngine, TEngine extends OnPremiseAspectEngine &gt;.setUpdatePollingInterval</a>  (int pollingIntervalSeconds)</dt>
-<dd><span class="anchor" id="_deprecated000002"></span>use <code><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1flowelements_1_1_single_file_aspect_engine_builder_base.html#a8580a2390b67a46921ea409ebe22c081">setUpdatePollingIntervalSeconds(int)</a></code>  </dd>
-<dt>Member <a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1flowelements_1_1_single_file_aspect_engine_builder_base.html#a9d98526fd73b96ecb2aa679d38f06a56">fiftyone.pipeline.engines.flowelements.SingleFileAspectEngineBuilderBase&lt; TBuilder extends OnPremiseAspectEngineBuilderBase&lt; TBuilder, TEngine, TEngine extends OnPremiseAspectEngine &gt;.setUpdatePollingInterval</a>  (long pollingIntervalMillis)</dt>
-<dd><span class="anchor" id="_deprecated000003"></span>use <code><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1flowelements_1_1_single_file_aspect_engine_builder_base.html#a8580a2390b67a46921ea409ebe22c081">setUpdatePollingIntervalSeconds(int)</a></code>  </dd>
-<dt>Member <a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1flowelements_1_1_single_file_aspect_engine_builder_base.html#a9764ac298d69820e69c7e979480e6148">fiftyone.pipeline.engines.flowelements.SingleFileAspectEngineBuilderBase&lt; TBuilder extends OnPremiseAspectEngineBuilderBase&lt; TBuilder, TEngine, TEngine extends OnPremiseAspectEngine &gt;.setUpdateRandomisationMax</a>  (long maximumDeviationMillis)</dt>
-<dd><span class="anchor" id="_deprecated000004"></span>use <code><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1flowelements_1_1_single_file_aspect_engine_builder_base.html#a509a7406dd96a64a2915d89b6d75cd8b">setUpdateRandomisationMaxMillis(long)</a></code> </dd>
+<dd><span class="anchor" id="_deprecated000010"></span>use <code><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1fiftyone_1_1flowelements_1_1_share_usage_builder_base.html#a1e5bb3725800d1864bbda36ca2ee23ae">setTakeTimeoutMillis(int)</a></code>  </dd>
+<dt>Member <a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1flowelements_1_1_single_file_aspect_engine_builder_base.html#a4bfc7a0de0990ea34f78ccf97ca926a9">fiftyone.pipeline.engines.flowelements.SingleFileAspectEngineBuilderBase&lt; TBuilder extends OnPremiseAspectEngineBuilderBase&lt; TBuilder, TEngine, TEngine extends OnPremiseAspectEngine&lt;?, ?&gt;.setUpdatePollingInterval</a>  (int pollingIntervalSeconds)</dt>
+<dd><span class="anchor" id="_deprecated000003"></span>use <code><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1flowelements_1_1_single_file_aspect_engine_builder_base.html#a2ab14690287daf7e1aec176e7cab2793">setUpdatePollingIntervalSeconds(int)</a></code>  </dd>
+<dt>Member <a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1flowelements_1_1_single_file_aspect_engine_builder_base.html#ae3f777f8b388aec372bd37793765a2c3">fiftyone.pipeline.engines.flowelements.SingleFileAspectEngineBuilderBase&lt; TBuilder extends OnPremiseAspectEngineBuilderBase&lt; TBuilder, TEngine, TEngine extends OnPremiseAspectEngine&lt;?, ?&gt;.setUpdatePollingInterval</a>  (long pollingIntervalMillis)</dt>
+<dd><span class="anchor" id="_deprecated000004"></span>use <code><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1flowelements_1_1_single_file_aspect_engine_builder_base.html#a2ab14690287daf7e1aec176e7cab2793">setUpdatePollingIntervalSeconds(int)</a></code>  </dd>
+<dt>Member <a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1flowelements_1_1_single_file_aspect_engine_builder_base.html#a91dfc94caadd5bb5ec55d1b191b51b2c">fiftyone.pipeline.engines.flowelements.SingleFileAspectEngineBuilderBase&lt; TBuilder extends OnPremiseAspectEngineBuilderBase&lt; TBuilder, TEngine, TEngine extends OnPremiseAspectEngine&lt;?, ?&gt;.setUpdateRandomisationMax</a>  (long maximumDeviationMillis)</dt>
+<dd><span class="anchor" id="_deprecated000005"></span>use <code><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1flowelements_1_1_single_file_aspect_engine_builder_base.html#a4685e25d8ca40280568b5abdbee81e9e">setUpdateRandomisationMaxMillis(long)</a></code> </dd>
 </dl>
 </div></div><!-- primary -->
 </div><!-- inner -->

@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/pipeline-php/classfiftyone_1_1pipeline_1_1engines_1_1_engine.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/pipeline-php/classfiftyone_1_1pipeline_1_1engines_1_1_engine.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="fiftyone\pipeline\engines\Engine Class Reference - 51Degrees Pipeline for PHP - 51Degrees documentation."/>
-<title>51Degrees Pipeline PHP: fiftyone\pipeline\engines\Engine Class Reference</title>
+<title>fiftyone\pipeline\engines\Engine Class Reference | 51Degrees Pipeline PHP</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Pipeline PHP
-   &#160;<span id="projectnumber">4.4</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -68,10 +68,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classfiftyone_
 <div class="g-docs__primary" id="primary">
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
 <div class="textblock"><p>An engine is an extension of the Pipeline Core flowElement class It allows for a cache, restricted properties and meaningful errors when a property isn't available via the aspect data missingPropertyService. </p>
+<dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc"><a href="https://github.com/51Degrees/specifications/blob/main/pipeline-specification/conceptual-overview.md#aspect-engine">https://github.com/51Degrees/specifications/blob/main/pipeline-specification/conceptual-overview.md#aspect-engine</a> </dd></dl>
 </div><h2 class="g-docs__section-heading">
 Inheritance diagram for fiftyone\pipeline\engines\Engine:</h2>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfiftyone_1_1pipeline_1_1engines_1_1_engine__inherit__graph.svg" width="1334" height="368"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfiftyone_1_1pipeline_1_1engines_1_1_engine__inherit__graph.svg" width="1358" height="368"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <h2 class="g-docs__section-heading">
 Collaboration diagram for fiftyone\pipeline\engines\Engine:</h2>
@@ -122,6 +123,8 @@ string&#160;</td><td class="c-table__cell"><b>$dataKey</b></td></tr>
 array&#160;</td><td class="c-table__cell"><b>$properties</b> = []</td></tr>
 <tr class="c-table__row memitem:adb5dde466127681437071f5b5804da59 pub_attribs_classfiftyone_1_1pipeline_1_1core_1_1_flow_element" id="r_adb5dde466127681437071f5b5804da59"><td class="c-table__cell">
 array&#160;</td><td class="c-table__cell"><b>$pipelines</b> = []</td></tr>
+<tr class="c-table__row memitem:acc4448573bebb6230ccc26f6fee4aea0 pub_attribs_classfiftyone_1_1pipeline_1_1core_1_1_flow_element" id="r_acc4448573bebb6230ccc26f6fee4aea0"><td class="c-table__cell">
+array&#160;</td><td class="c-table__cell"><b>$deprecatedDataKeys</b> = []</td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pro-methods" class="g-docs__section-heading"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
@@ -150,6 +153,8 @@ Protected Member Functions</h2></td></tr>
 
 <p>Get the tier to which the current data source belongs. </p>
 <p>For 51Degrees this will usually be one of: Lite Premium Enterprise. </p>
+
+<p>Reimplemented in <a class="el" href="classfiftyone_1_1pipeline_1_1devicedetection_1_1_device_detection_on_premise.html#a6e1bf0693ed205b5619d5b557dfaaadf">fiftyone\pipeline\devicedetection\DeviceDetectionOnPremise</a>, and <a class="el" href="classfiftyone_1_1pipeline_1_1ipintelligence_1_1_ip_intelligence_on_premise.html#ac8acf2704a304c0c3e81dedd826c9bd3">fiftyone\pipeline\ipintelligence\IpIntelligenceOnPremise</a>.</p>
 
 </div>
 </div>
@@ -183,7 +188,7 @@ Protected Member Functions</h2></td></tr>
 <p>Whether a result holds a value created for the one request that asked for it, such as a 51Did. </p>
 <p>A cache neither stores nor serves such a result. An engine whose results can hold one overrides this. </p>
 
-<p>Reimplemented in <a class="el" href="classfiftyone_1_1pipeline_1_1cloudrequestengine_1_1_cloud_request_engine.html#ac66def6370f6a3b261d5fe4315302928">fiftyone\pipeline\cloudrequestengine\CloudRequestEngine</a>.</p>
+<p>Reimplemented in <a class="el" href="classfiftyone_1_1pipeline_1_1cloudrequestengine_1_1_cloud_engine.html#a7259b0b46dae8a7924cfdb1f90b6e2a9">fiftyone\pipeline\cloudrequestengine\CloudEngine</a>, and <a class="el" href="classfiftyone_1_1pipeline_1_1cloudrequestengine_1_1_cloud_request_engine.html#ac66def6370f6a3b261d5fe4315302928">fiftyone\pipeline\cloudrequestengine\CloudRequestEngine</a>.</p>
 
 </div>
 </div>
@@ -207,6 +212,7 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>A method to check if a flowData's evidence is in the cache. </p>
+<p>Each FlowData is given its own copy of the cached ElementData, so a value code sets on it after processing stays with that FlowData and never reaches the cache or another FlowData.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramtype">\fiftyone\pipeline\core\FlowData</td><td class="paramname">$flowData</td><td></td></tr>
@@ -240,6 +246,8 @@ Protected Member Functions</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_flow_element.html#a10174b44cd661f225aa88eb7a552849d">fiftyone\pipeline\core\FlowElement</a>.</p>
 
+<p>Reimplemented in <a class="el" href="classfiftyone_1_1pipeline_1_1cloudrequestengine_1_1_cloud_request_engine.html#a449591bc347d5a31229052a3195c61ce">fiftyone\pipeline\cloudrequestengine\CloudRequestEngine</a>, and <a class="el" href="classfiftyone_1_1pipeline_1_1cloudrequestengine_1_1_derived_cloud_engine.html#a876265c95ab5fb04b99d7f7fb18d7ebe">fiftyone\pipeline\cloudrequestengine\DerivedCloudEngine</a>.</p>
+
 </div>
 </div>
 <a id="add7cdb46752b5eb41f186be14e9614aa" name="add7cdb46752b5eb41f186be14e9614aa"></a>
@@ -268,6 +276,8 @@ Protected Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+<p>Reimplemented in <a class="el" href="classfiftyone_1_1pipeline_1_1cloudrequestengine_1_1_cloud_engine.html#a97fe089da4f981dfdce15d560009c429">fiftyone\pipeline\cloudrequestengine\CloudEngine</a>.</p>
 
 </div>
 </div>

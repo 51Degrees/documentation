@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/ip-intelligence-java/classfiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data_base_on_premise.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/ip-intelligence-java/classfiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data_base_on_premise.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="fiftyone.ipintelligence.shared.IPIntelligenceDataBaseOnPremise Class Reference - IP Intelligence services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>51Degrees IP Intelligence Java: fiftyone.ipintelligence.shared.IPIntelligenceDataBaseOnPremise Class Reference</title>
+<title>fiftyone.ipintelligence.shared.IPIntelligenceDataBaseOnPremise Class Reference | 51Degrees IP Intelligence Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees IP Intelligence Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -68,21 +68,23 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classfiftyone_
 <div class="g-docs__primary" id="primary">
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
 <div class="textblock"><p>Base class used for all 51Degrees on-premise IP Intelligence results classes. </p>
+<p>An instance reads its values from native results, and reading a value writes into them, so an instance is not safe to use from several threads at once. The caller is responsible for thread-safe access, for example by wrapping its calls in a lock of its own. See the <a href="https://github.com/51Degrees/specifications/blob/d79bbe3b2aef86273570742f6b660f29bfe72816/pipeline-specification/features/thread-safety.md#L196-L221">thread safety specification</a>. </p>
 </div><h2 class="g-docs__section-heading">
 Inheritance diagram for fiftyone.ipintelligence.shared.IPIntelligenceDataBaseOnPremise:</h2>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data_base_on_premise__inherit__graph.svg" width="1351" height="107"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data_base_on_premise__inherit__graph.svg" width="1351" height="128"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <h2 class="g-docs__section-heading">
 Collaboration diagram for fiftyone.ipintelligence.shared.IPIntelligenceDataBaseOnPremise:</h2>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data_base_on_premise__coll__graph.svg" width="379" height="316"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data_base_on_premise__coll__graph.svg" width="479" height="316"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-methods" class="g-docs__section-heading"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:aa64f9a7a2f3320ad6013d6887f766d46" id="r_aa64f9a7a2f3320ad6013d6887f766d46"><td class="c-table__cell">abstract&#160;AspectPropertyValue&lt;&#160;List&lt;?&gt;&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#aa64f9a7a2f3320ad6013d6887f766d46">getValues</a> (String propertyName, Class&lt;?&gt;[] parametrizedTypes)</td></tr>
 <tr class="c-table__row memdesc:aa64f9a7a2f3320ad6013d6887f766d46"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the values for the specified property as a <code><a class="el" href="">List</a></code>.  <br /></td></tr>
+<tr class="c-table__row memitem:a17d9f7281ce784a15273c976e6722884" id="r_a17d9f7281ce784a15273c976e6722884"><td class="c-table__cell">AspectPropertyValue&lt;&#160;String&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#a17d9f7281ce784a15273c976e6722884">getStoredValueAsString</a> (String propertyName)</td></tr>
 <tr class="c-table__row memitem:a5f2c1c082fdd8746d978ca4963415177" id="r_a5f2c1c082fdd8746d978ca4963415177"><td class="c-table__cell">Map&lt;&#160;String,&#160;Object&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#a5f2c1c082fdd8746d978ca4963415177">asKeyMap</a> ()</td></tr>
 <tr class="c-table__row memdesc:a5f2c1c082fdd8746d978ca4963415177"><td class="c-table__cell">&#160;</td><td class="c-table__cell">By default, the base map will not be populated as doing so is a fairly expensive operation.  <br /></td></tr>
 <tr class="c-table__row inherit_header pub_methods_classfiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data_base"><td class="c-table__cell c-table__cell--parent" colspan="2"><h3 class="c-table__heading">Public Member Functions inherited from <a class="el" href="classfiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data_base.html">fiftyone.ipintelligence.shared.IPIntelligenceDataBase</a></h3></td></tr>
@@ -233,8 +235,8 @@ Protected Member Functions</h2></td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pro-attribs" class="g-docs__section-heading"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
-<tr class="c-table__row memitem:a43e22f028016c807d71a1e92ed6819dc" id="r_a43e22f028016c807d71a1e92ed6819dc"><td class="c-table__cell"><a id="a43e22f028016c807d71a1e92ed6819dc" name="a43e22f028016c807d71a1e92ed6819dc"></a>
-final&#160;Map&lt;&#160;Class&lt;?&gt;,&#160;Class&lt;?&gt;&#160;&gt;&#160;</td><td class="c-table__cell"><b>primitiveTypes</b></td></tr>
+<tr class="c-table__row memitem:a43e22f028016c807d71a1e92ed6819dc" id="r_a43e22f028016c807d71a1e92ed6819dc"><td class="c-table__cell">final&#160;Map&lt;&#160;Class&lt;?&gt;,&#160;Class&lt;?&gt;&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#a43e22f028016c807d71a1e92ed6819dc">primitiveTypes</a></td></tr>
+<tr class="c-table__row memdesc:a43e22f028016c807d71a1e92ed6819dc"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Maps each primitive type to its boxed type.  <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="g-docs__section-heading">Constructor &amp; Destructor Documentation</h2>
 <a id="ac9975bbc1cc40bf5c6bab027b7b2875b" name="ac9975bbc1cc40bf5c6bab027b7b2875b"></a>
@@ -351,6 +353,31 @@ final&#160;Map&lt;&#160;Class&lt;?&gt;,&#160;Class&lt;?&gt;&#160;&gt;&#160;</td>
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">value type, or <code><a class="el" href="">Object</a></code> if unknown </dd></dl>
+
+</div>
+</div>
+<a id="a17d9f7281ce784a15273c976e6722884" name="a17d9f7281ce784a15273c976e6722884"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a17d9f7281ce784a15273c976e6722884">&#9670;&#160;</a></span>getStoredValueAsString()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">AspectPropertyValue&lt; String &gt; fiftyone.ipintelligence.shared.IPIntelligenceDataBaseOnPremise.getStoredValueAsString </td>
+          <td>(</td>
+          <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>propertyName</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p></p>
+<p>The Property is first read as <code><a class="el" href="">get(String)</a></code> reads it, so a Property that is not in the results throws, and a lazy loaded result is waited for, exactly as for that accessor. </p>
+<p>The value is read from the results instance with no lock, so this instance is not safe to use from several threads at once. A caller that shares it coordinates its own access. </p>
 
 </div>
 </div>
@@ -750,6 +777,36 @@ final&#160;Map&lt;&#160;Class&lt;?&gt;,&#160;Class&lt;?&gt;&#160;&gt;&#160;</td>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">true if the property is available </dd></dl>
 
 <p>Reimplemented in <a class="el" href="classfiftyone_1_1ipintelligence_1_1engine_1_1onpremise_1_1flowelements_1_1_i_p_intelligence_data_hash_default.html#a618feecc93906275a58344fbe23abe81">fiftyone.ipintelligence.engine.onpremise.flowelements.IPIntelligenceDataHashDefault</a>.</p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="g-docs__section-heading">Member Data Documentation</h2>
+<a id="a43e22f028016c807d71a1e92ed6819dc" name="a43e22f028016c807d71a1e92ed6819dc"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a43e22f028016c807d71a1e92ed6819dc">&#9670;&#160;</a></span>primitiveTypes</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">final Map&lt;Class&lt;?&gt;, Class&lt;?&gt; &gt; fiftyone.ipintelligence.shared.IPIntelligenceDataBaseOnPremise.primitiveTypes</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Maps each primitive type to its boxed type. </p>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000003">Deprecated</a></b></dt><dd>no longer used, as native values are converted without it. Use <code><a class="el" href="">fiftyone.pipeline.util.Types#getPrimitiveTypeMap()</a></code> for the same map. </dd></dl>
 
 </div>
 </div>

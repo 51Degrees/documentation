@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/pipeline-java/classfiftyone_1_1pipeline_1_1web_1_1_pipeline_filter.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/pipeline-java/classfiftyone_1_1pipeline_1_1web_1_1_pipeline_filter.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="fiftyone.pipeline.web.PipelineFilter Class Reference - 51Degrees Pipeline for Java - 51Degrees documentation."/>
-<title>51Degrees Pipeline Java: fiftyone.pipeline.web.PipelineFilter Class Reference</title>
+<title>fiftyone.pipeline.web.PipelineFilter Class Reference | 51Degrees Pipeline Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Pipeline Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classfiftyone_
 <div class="g-docs__primary" id="primary">
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
 <div class="textblock"><p>Servlet filter used to intercept HTTP requests and process them using the 51Degrees <a class="el" href="interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_pipeline.html" title="The Pipeline groups together FlowElements and is a factory for FlowData which serves as the evidence,...">Pipeline</a>. </p>
-<dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc"><a href="https://github.com/51Degrees/specifications/blob/main/pipeline-specification/features/web-integration.md">Specification</a> </dd></dl>
+<p>A Flow Data cannot be used by two threads at once. Application code reads the values it needs from the Flow Data on the request's thread, and hands those values, not the Flow Data, to any other thread or task. The Flow Data is closed when the request ends. </p><dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc"><a href="https://github.com/51Degrees/specifications/blob/main/pipeline-specification/features/web-integration.md">Specification</a> </dd></dl>
 </div><h2 class="g-docs__section-heading">
 Inheritance diagram for fiftyone.pipeline.web.PipelineFilter:</h2>
 <div class="dyncontent">
@@ -82,6 +82,9 @@ Collaboration diagram for fiftyone.pipeline.web.PipelineFilter:</h2>
 <table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-methods" class="g-docs__section-heading"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="c-table__row memitem:a8bbee636b42b3cd581f9dc12918f63b9" id="r_a8bbee636b42b3cd581f9dc12918f63b9"><td class="c-table__cell"><a id="a8bbee636b42b3cd581f9dc12918f63b9" name="a8bbee636b42b3cd581f9dc12918f63b9"></a>
+&#160;</td><td class="c-table__cell"><b>PipelineFilter</b> ()</td></tr>
+<tr class="c-table__row memdesc:a8bbee636b42b3cd581f9dc12918f63b9"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Create a new instance. <br /></td></tr>
 <tr class="c-table__row memitem:afaeee7d513466d6e1f5afbcecfbd1d58" id="r_afaeee7d513466d6e1f5afbcecfbd1d58"><td class="c-table__cell"><a id="afaeee7d513466d6e1f5afbcecfbd1d58" name="afaeee7d513466d6e1f5afbcecfbd1d58"></a>
 void&#160;</td><td class="c-table__cell"><b>init</b> (FilterConfig filterConfig)  throws ServletException </td></tr>
 <tr class="c-table__row memitem:a42c1409c279571fd31b3960b3f0d33f1" id="r_a42c1409c279571fd31b3960b3f0d33f1"><td class="c-table__cell"><a id="a42c1409c279571fd31b3960b3f0d33f1" name="a42c1409c279571fd31b3960b3f0d33f1"></a>

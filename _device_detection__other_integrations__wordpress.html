@@ -1,15 +1,15 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/_device_detection__other_integrations__wordpress.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/_device_detection__other_integrations__wordpress.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="WordPress - 51Degrees API Documentation documentation."/>
-<title>51Degrees API Documentation: WordPress</title>
+<meta name="description" content="WordPress - 51Degrees documentation."/>
+<title>WordPress | 51Degrees</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees API Documentation
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_device_detect
 <li><b>Terms / Privacy URL</b> is linked from the popup, so a visitor can read your terms before answering, and is required.</li>
 <li><b>Brand Name</b> and <b>Brand Logo URL</b> set the branding shown in the popup. Replace the placeholder defaults with your own.</li>
 <li><b>Show Standard Marketing Option</b> shows the <code>Standard</code> choice alongside <code>Personalized</code> and the alternative button.</li>
-<li><b>TCF Vendor String</b> is the base IAB TCF v2 consent string onto which PMP overlays the visitor's purpose consents at runtime. The built-in default gives consent to every vendor that asks for it on one fixed version of the IAB Global Vendor List, so vendors added to the list after that version are not included. Override it to restrict the vendor set or to cover a later version of the list.</li>
+<li><b>TCF Vendor String</b> is an IAB TCF v2 consent string, made with a TCF tool, that carries the vendor consents your site signals. PMP overlays the visitor's purpose consents onto it for each <code>Standard</code> or <code>Personalized</code> choice, as <a class="el" href="_identifiers__p_m_p__configuration.html" title="Configuration attributes">Configuration attributes</a> describes. It must hold a Core TC String followed by a Disclosed Vendors segment, joined by a dot, as the <a href="https://github.com/InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework/blob/778c8c4272ce664f3f7f3be140b63508f1e02e8b/TCFv2/IAB%20Tech%20Lab%20-%20Consent%20string%20and%20vendor%20list%20formats%20v2.md#tc-string-format">TCF consent string format</a> requires from version 2.3, and saving the tab refuses anything else. It is empty by default, because the plugin ships no string of its own, and while it is empty PMP reports an empty consent string. Plugin versions 4.5.15 to 4.5.30 showed a built-in string in this box, so saving the tab stored that string. Upgrading deletes a stored copy of that string and keeps any other.</li>
 </ul>
 <p>The popup works out of the box. To react to the visitor's choice, override the global callback on your page - the plugin ships a no-op default:</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">&lt;script&gt;</div>

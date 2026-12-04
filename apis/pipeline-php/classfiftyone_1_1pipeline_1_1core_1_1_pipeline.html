@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/pipeline-php/classfiftyone_1_1pipeline_1_1core_1_1_pipeline.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/pipeline-php/classfiftyone_1_1pipeline_1_1core_1_1_pipeline.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="fiftyone\pipeline\core\Pipeline Class Reference - 51Degrees Pipeline for PHP - 51Degrees documentation."/>
-<title>51Degrees Pipeline PHP: fiftyone\pipeline\core\Pipeline Class Reference</title>
+<title>fiftyone\pipeline\core\Pipeline Class Reference | 51Degrees Pipeline PHP</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Pipeline PHP
-   &#160;<span id="projectnumber">4.4</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -66,20 +66,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classfiftyone_
 <h1 class="g-docs__page-title">fiftyone\pipeline\core\Pipeline Class Reference</h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
-<a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
-<div class="textblock"><p>Pipeline holding a list of FlowElements for processing, can create FlowData that will be passed through these, collecting ElementData Should be constructed through the PipelineBuilder class. </p>
-</div><h2 class="g-docs__section-heading">
-Collaboration diagram for fiftyone\pipeline\core\Pipeline:</h2>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfiftyone_1_1pipeline_1_1core_1_1_pipeline__coll__graph.svg" width="170" height="174"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-<center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-methods" class="g-docs__section-heading"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a02700ad51fbe7eb8530d42f3036cf020" id="r_a02700ad51fbe7eb8530d42f3036cf020"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a02700ad51fbe7eb8530d42f3036cf020">__construct</a> (array $flowElements, array $settings)</td></tr>
 <tr class="c-table__row memdesc:a02700ad51fbe7eb8530d42f3036cf020"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Pipeline constructor.  <br /></td></tr>
 <tr class="c-table__row memitem:abe734292694599ab59a6abea4edd8767" id="r_abe734292694599ab59a6abea4edd8767"><td class="c-table__cell">&amp;&#160;</td><td class="c-table__cell"><a class="el" href="#abe734292694599ab59a6abea4edd8767">__get</a> (string $name)</td></tr>
-<tr class="c-table__row memdesc:abe734292694599ab59a6abea4edd8767"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Builds propertyDatabase from every element when it is first read.  <br /></td></tr>
+<tr class="c-table__row memdesc:abe734292694599ab59a6abea4edd8767"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Gives a copy of an element list, a setting or propertyDatabase, which it builds from every element when it is first read.  <br /></td></tr>
+<tr class="c-table__row memitem:af2d241f7c28c1d8b758ebf55ae26e817" id="r_af2d241f7c28c1d8b758ebf55ae26e817"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#af2d241f7c28c1d8b758ebf55ae26e817">__isset</a> (string $name)</td></tr>
+<tr class="c-table__row memdesc:af2d241f7c28c1d8b758ebf55ae26e817"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Whether a property read through __get is there, so that isset, ?  <br /></td></tr>
+<tr class="c-table__row memitem:a0b82e7a59996d5da0575d403c573136d" id="r_a0b82e7a59996d5da0575d403c573136d"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a0b82e7a59996d5da0575d403c573136d">__set</a> (string $name, $value)</td></tr>
+<tr class="c-table__row memdesc:a0b82e7a59996d5da0575d403c573136d"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A setting set once the Pipeline is built takes the new value, with a warning logged once for each setting, so code that sets suppressProcessExceptions or the logger this way keeps working.  <br /></td></tr>
 <tr class="c-table__row memitem:a0d50a892d742b86da21696122d007463" id="r_a0d50a892d742b86da21696122d007463"><td class="c-table__cell"><a id="a0d50a892d742b86da21696122d007463" name="a0d50a892d742b86da21696122d007463"></a>
 &#160;</td><td class="c-table__cell"><b>createFlowData</b> ()</td></tr>
 <tr class="c-table__row memdesc:a0d50a892d742b86da21696122d007463"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Create a FlowData based on what's in the Pipeline. <br /></td></tr>
@@ -87,30 +84,30 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a0b72b3e8044d40b3dda2d1c402df6706"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Close the FlowElements that have a close method, which releases the native resources they hold, unless the autoCloseElements setting is false.  <br /></td></tr>
 <tr class="c-table__row memitem:ad7aea02f29d8e26066d339e96b54aa39" id="r_ad7aea02f29d8e26066d339e96b54aa39"><td class="c-table__cell"><a id="ad7aea02f29d8e26066d339e96b54aa39" name="ad7aea02f29d8e26066d339e96b54aa39"></a>
 &#160;</td><td class="c-table__cell"><b>log</b> (string $level, string $message)</td></tr>
-<tr class="c-table__row memitem:ae1176a62fdd6fedaf7de382997c6f55d" id="r_ae1176a62fdd6fedaf7de382997c6f55d"><td class="c-table__cell"><a id="ae1176a62fdd6fedaf7de382997c6f55d" name="ae1176a62fdd6fedaf7de382997c6f55d"></a>
-&#160;</td><td class="c-table__cell"><b>getElement</b> (string $key)</td></tr>
-<tr class="c-table__row memdesc:ae1176a62fdd6fedaf7de382997c6f55d"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get a FlowElement by its name. <br /></td></tr>
+<tr class="c-table__row memitem:ac90139495dcb02142a945690356dae51" id="r_ac90139495dcb02142a945690356dae51"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ac90139495dcb02142a945690356dae51">logOnce</a> (string $level, string $about, string $message)</td></tr>
+<tr class="c-table__row memdesc:ac90139495dcb02142a945690356dae51"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Logs a message the first time it is given for what it is about, and not again for the life of the Pipeline, for a warning that would otherwise repeat on every request.  <br /></td></tr>
+<tr class="c-table__row memitem:a408acb757d43dfa32e5bd34083d76080" id="r_a408acb757d43dfa32e5bd34083d76080"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a408acb757d43dfa32e5bd34083d76080">getEvidenceKeyFilter</a> ()</td></tr>
+<tr class="c-table__row memdesc:a408acb757d43dfa32e5bd34083d76080"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The Evidence the Pipeline accepts, being every key that at least one of its FlowElements accepts, in any letter case.  <br /></td></tr>
+<tr class="c-table__row memitem:a8a598f825e0e9ad92dcee38cc8a795be" id="r_a8a598f825e0e9ad92dcee38cc8a795be"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a8a598f825e0e9ad92dcee38cc8a795be">acceptsRequestLine</a> ()</td></tr>
+<tr class="c-table__row memdesc:a8a598f825e0e9ad92dcee38cc8a795be"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Whether an element in the Pipeline accepts any of the request line keys, being Evidence::REQUEST_METHOD_KEY, REQUEST_PATH_KEY and REQUEST_QUERY_KEY.  <br /></td></tr>
+<tr class="c-table__row memitem:ae1176a62fdd6fedaf7de382997c6f55d" id="r_ae1176a62fdd6fedaf7de382997c6f55d"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ae1176a62fdd6fedaf7de382997c6f55d">getElement</a> (string $key)</td></tr>
+<tr class="c-table__row memdesc:ae1176a62fdd6fedaf7de382997c6f55d"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get a FlowElement by its Data Key, compared ignoring case as every string key is, after the exact key.  <br /></td></tr>
+<tr class="c-table__row memitem:a4f8d06d74eea920fdc0440dddc4862e9" id="r_a4f8d06d74eea920fdc0440dddc4862e9"><td class="c-table__cell"><a id="a4f8d06d74eea920fdc0440dddc4862e9" name="a4f8d06d74eea920fdc0440dddc4862e9"></a>
+&#160;</td><td class="c-table__cell"><b>dataKeyPosition</b> (string $key)</td></tr>
+<tr class="c-table__row memdesc:a4f8d06d74eea920fdc0440dddc4862e9"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The position of a data key in Pipeline order, being the order the FlowElements were added, or null for a key no FlowElement has. <br /></td></tr>
+<tr class="c-table__row memitem:a9deb63ac859e54bc5c3514e3e9add4d1" id="r_a9deb63ac859e54bc5c3514e3e9add4d1"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a9deb63ac859e54bc5c3514e3e9add4d1">currentDataKey</a> (string $key)</td></tr>
+<tr class="c-table__row memdesc:a9deb63ac859e54bc5c3514e3e9add4d1"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The Data Key of the FlowElement a deprecated Data Key gives, in any letter case, logging once for each deprecated key that it was used, or the key unchanged when it is not deprecated.  <br /></td></tr>
 <tr class="c-table__row memitem:ac0755264f7a5adda78625df3e393f201" id="r_ac0755264f7a5adda78625df3e393f201"><td class="c-table__cell"><a id="ac0755264f7a5adda78625df3e393f201" name="ac0755264f7a5adda78625df3e393f201"></a>
 &#160;</td><td class="c-table__cell"><b>updatePropertyDatabaseForFlowElement</b> (<a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_flow_element.html">FlowElement</a> $flowElement)</td></tr>
 <tr class="c-table__row memdesc:ac0755264f7a5adda78625df3e393f201"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Update metadata store for a FlowElement based on its list of properties. <br /></td></tr>
+<tr class="c-table__row memitem:aa3232c3db7230db089080dcbd72c9479" id="r_aa3232c3db7230db089080dcbd72c9479"><td class="c-table__cell"><a id="aa3232c3db7230db089080dcbd72c9479" name="aa3232c3db7230db089080dcbd72c9479"></a>
+&#160;</td><td class="c-table__cell"><b>getPropertyListUpdates</b> ()</td></tr>
+<tr class="c-table__row memdesc:aa3232c3db7230db089080dcbd72c9479"><td class="c-table__cell">&#160;</td><td class="c-table__cell">How many times an element of the Pipeline has updated its property list, so that an element keeping what it worked out from those properties knows when to work it out again. <br /></td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-attribs" class="g-docs__section-heading"><a id="pub-attribs" name="pub-attribs"></a>
 Data Fields</h2></td></tr>
-<tr class="c-table__row memitem:a3dac01f7f2ff1707837b14140d99dc03" id="r_a3dac01f7f2ff1707837b14140d99dc03"><td class="c-table__cell"><a id="a3dac01f7f2ff1707837b14140d99dc03" name="a3dac01f7f2ff1707837b14140d99dc03"></a>
-array&#160;</td><td class="c-table__cell"><b>$flowElements</b></td></tr>
-<tr class="c-table__row memitem:a18913f3f724d6628786667dba29e83c8" id="r_a18913f3f724d6628786667dba29e83c8"><td class="c-table__cell"><a id="a18913f3f724d6628786667dba29e83c8" name="a18913f3f724d6628786667dba29e83c8"></a>
-array&#160;</td><td class="c-table__cell"><b>$flowElementsList</b> = []</td></tr>
-<tr class="c-table__row memitem:a1c36870e8a01c2efbb88079f2c7c1501" id="r_a1c36870e8a01c2efbb88079f2c7c1501"><td class="c-table__cell"><a id="a1c36870e8a01c2efbb88079f2c7c1501" name="a1c36870e8a01c2efbb88079f2c7c1501"></a>
-<a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_logger.html">Logger</a>&#160;</td><td class="c-table__cell"><b>$logger</b></td></tr>
-<tr class="c-table__row memitem:a30469f56da6b73c410d819a11f60c6cc" id="r_a30469f56da6b73c410d819a11f60c6cc"><td class="c-table__cell"><a id="a30469f56da6b73c410d819a11f60c6cc" name="a30469f56da6b73c410d819a11f60c6cc"></a>
-&#160;</td><td class="c-table__cell"><b>$metaDataStore</b></td></tr>
-<tr class="c-table__row memdesc:a30469f56da6b73c410d819a11f60c6cc"><td class="c-table__cell">&#160;</td><td class="c-table__cell">@phpstan-ignore-next-line <br /></td></tr>
-<tr class="c-table__row memitem:a1047be6e27bdcdac5d5158cb65f9a682" id="r_a1047be6e27bdcdac5d5158cb65f9a682"><td class="c-table__cell"><a id="a1047be6e27bdcdac5d5158cb65f9a682" name="a1047be6e27bdcdac5d5158cb65f9a682"></a>
-bool&#160;</td><td class="c-table__cell"><b>$suppressProcessExceptions</b></td></tr>
-<tr class="c-table__row memitem:a13a8a1d7830a2095b121822c4ea2f130" id="r_a13a8a1d7830a2095b121822c4ea2f130"><td class="c-table__cell">bool&#160;</td><td class="c-table__cell"><a class="el" href="#a13a8a1d7830a2095b121822c4ea2f130">$autoCloseElements</a></td></tr>
-<tr class="c-table__row memdesc:a13a8a1d7830a2095b121822c4ea2f130"><td class="c-table__cell">&#160;</td><td class="c-table__cell">If true, the default, closing the Pipeline closes its FlowElements.  <br /></td></tr>
-<tr class="c-table__row memitem:af015eb8f1b50e661f06eb141077d6d7d" id="r_af015eb8f1b50e661f06eb141077d6d7d"><td class="c-table__cell"><a id="af015eb8f1b50e661f06eb141077d6d7d" name="af015eb8f1b50e661f06eb141077d6d7d"></a>
-array&#160;</td><td class="c-table__cell"><b>$propertyDatabase</b></td></tr>
+<tr class="c-table__row memitem:aec185fa8ce9442aaa62d9ebbd9179009" id="r_aec185fa8ce9442aaa62d9ebbd9179009"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#aec185fa8ce9442aaa62d9ebbd9179009">DEFAULTS</a></td></tr>
+<tr class="c-table__row memdesc:aec185fa8ce9442aaa62d9ebbd9179009"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The default of each setting, used where the settings leave it out.  <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="g-docs__section-heading">Constructor &amp; Destructor Documentation</h2>
 <a id="a02700ad51fbe7eb8530d42f3036cf020" name="a02700ad51fbe7eb8530d42f3036cf020"></a>
@@ -145,7 +142,7 @@ array&#160;</td><td class="c-table__cell"><b>$propertyDatabase</b></td></tr>
 </dl>
 <p>fiftyone\pipeline\core\FlowElement&gt; $flowElements List of FlowElements </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">array&lt;string,mixed&gt;</td><td>$settings </td></tr>
+    <tr><td class="paramname">array&lt;string,mixed&gt;</td><td>$settings The logger, metaDataStore, suppressProcessExceptions and autoCloseElements settings, whose defaults are in DEFAULTS </td></tr>
   </table>
   </dd>
 </dl>
@@ -172,8 +169,94 @@ array&#160;</td><td class="c-table__cell"><b>$propertyDatabase</b></td></tr>
       </div>
 </div><div class="c-member__body">
 
-<p>Builds propertyDatabase from every element when it is first read. </p>
+<p>Gives a copy of an element list, a setting or propertyDatabase, which it builds from every element when it is first read. </p>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">mixed </dd></dl>
+
+</div>
+</div>
+<a id="af2d241f7c28c1d8b758ebf55ae26e817" name="af2d241f7c28c1d8b758ebf55ae26e817"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#af2d241f7c28c1d8b758ebf55ae26e817">&#9670;&#160;</a></span>__isset()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\core\Pipeline::__isset </td>
+          <td>(</td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>$name</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Whether a property read through __get is there, so that isset, ? </p>
+<p>? and empty read it. The element lists always are, and so is propertyDatabase, which __get builds when it is first read. A setting is there unless it is null.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">bool </dd></dl>
+
+</div>
+</div>
+<a id="a0b82e7a59996d5da0575d403c573136d" name="a0b82e7a59996d5da0575d403c573136d"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a0b82e7a59996d5da0575d403c573136d">&#9670;&#160;</a></span>__set()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\core\Pipeline::__set </td>
+          <td>(</td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>$name</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>$value</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>A setting set once the Pipeline is built takes the new value, with a warning logged once for each setting, so code that sets suppressProcessExceptions or the logger this way keeps working. </p>
+<p>A setting is better given when the Pipeline is built.</p>
+<p>Any other property the Pipeline declares, such as flowElements, is left as it is, because the Pipeline's elements cannot change once it is built, and a warning is logged. Any property the Pipeline does not declare is set.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">mixed</td><td class="paramname">$value</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">void </dd></dl>
+
+</div>
+</div>
+<a id="a8a598f825e0e9ad92dcee38cc8a795be" name="a8a598f825e0e9ad92dcee38cc8a795be"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a8a598f825e0e9ad92dcee38cc8a795be">&#9670;&#160;</a></span>acceptsRequestLine()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\core\Pipeline::acceptsRequestLine </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Whether an element in the Pipeline accepts any of the request line keys, being Evidence::REQUEST_METHOD_KEY, REQUEST_PATH_KEY and REQUEST_QUERY_KEY. </p>
+<p>Evidence::setFromWebRequest adds the three only when it does.</p>
+<p>The answer depends only on the Pipeline, so the elements are asked once, the first time a request needs the answer, and every later request reads the answer kept here. Asking every element about the three keys on every request made each detection slower. An element that starts to accept a request line key after the first request, as a Cloud Request Engine could if the cloud service listed one and the list could not be fetched until then, is seen by a Pipeline built after that. </p>
 
 </div>
 </div>
@@ -198,13 +281,19 @@ array&#160;</td><td class="c-table__cell"><b>$propertyDatabase</b></td></tr>
 
 <p>Close the FlowElements that have a close method, which releases the native resources they hold, unless the autoCloseElements setting is false. </p>
 <p>Call it in a finally block once the Pipeline is finished with.</p>
-<p>FlowData created by the Pipeline are not closed by it. Close each one as well, because the results it holds keep the engine's data in memory until they are released. </p>
+<p>FlowData created by the Pipeline are not closed by it. Close each one as well, because the results it holds keep the engine's data in memory until they are released.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"></td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Throwable the first error a FlowElement's close threw, once every FlowElement has been closed </p>
 
 </div>
 </div>
-<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="g-docs__section-heading">Field Documentation</h2>
-<a id="a13a8a1d7830a2095b121822c4ea2f130" name="a13a8a1d7830a2095b121822c4ea2f130"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a13a8a1d7830a2095b121822c4ea2f130">&#9670;&#160;</a></span>$autoCloseElements</h2>
+<a id="a9deb63ac859e54bc5c3514e3e9add4d1" name="a9deb63ac859e54bc5c3514e3e9add4d1"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a9deb63ac859e54bc5c3514e3e9add4d1">&#9670;&#160;</a></span>currentDataKey()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -212,15 +301,141 @@ array&#160;</td><td class="c-table__cell"><b>$propertyDatabase</b></td></tr>
         <div class="g-table g-table--overflow">
           <table class="c-table c-table--article">
             <tr class="c-table__row">
-              <td class="c-table__cell">bool fiftyone\pipeline\core\Pipeline::$autoCloseElements</td>
-            </tr>
+              <td class="c-table__cell">fiftyone\pipeline\core\Pipeline::currentDataKey </td>
+          <td>(</td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>$key</em></span></td><td>)</td>
+          <td></td>
+        </tr>
           </table>
         </div>
       </div>
 </div><div class="c-member__body">
 
-<p>If true, the default, closing the Pipeline closes its FlowElements. </p>
-<p>Set the autoCloseElements setting to false when the elements are shared with another Pipeline, and close each element once every Pipeline using it is finished with. </p>
+<p>The Data Key of the FlowElement a deprecated Data Key gives, in any letter case, logging once for each deprecated key that it was used, or the key unchanged when it is not deprecated. </p>
+<p>getElement and FlowData::get call it after their own keys, so an old key finds the element and its data. </p>
+
+</div>
+</div>
+<a id="ae1176a62fdd6fedaf7de382997c6f55d" name="ae1176a62fdd6fedaf7de382997c6f55d"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ae1176a62fdd6fedaf7de382997c6f55d">&#9670;&#160;</a></span>getElement()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\core\Pipeline::getElement </td>
+          <td>(</td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>$key</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Get a FlowElement by its Data Key, compared ignoring case as every string key is, after the exact key. </p>
+<p>As in FlowData::get, an element's own Data Key comes before a deprecated Data Key, which is logged once.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"></td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Exception if no FlowElement has the key </p>
+
+</div>
+</div>
+<a id="a408acb757d43dfa32e5bd34083d76080" name="a408acb757d43dfa32e5bd34083d76080"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a408acb757d43dfa32e5bd34083d76080">&#9670;&#160;</a></span>getEvidenceKeyFilter()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\core\Pipeline::getEvidenceKeyFilter </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The Evidence the Pipeline accepts, being every key that at least one of its FlowElements accepts, in any letter case. </p>
+<p>Each element is asked when a key is checked, so the filter follows an element whose accepted Evidence changes, as it does when an engine's data is refreshed.</p>
+<p>The filter is built once, when the Pipeline is built, and every call gives that same filter. </p>
+
+</div>
+</div>
+<a id="ac90139495dcb02142a945690356dae51" name="ac90139495dcb02142a945690356dae51"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ac90139495dcb02142a945690356dae51">&#9670;&#160;</a></span>logOnce()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\core\Pipeline::logOnce </td>
+          <td>(</td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>$level</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>$about</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>$message</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Logs a message the first time it is given for what it is about, and not again for the life of the Pipeline, for a warning that would otherwise repeat on every request. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">string</td><td class="paramname">$about</td><td>what the message is about, such as a setting's name, which decides whether it has been logged </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="g-docs__section-heading">Field Documentation</h2>
+<a id="aec185fa8ce9442aaa62d9ebbd9179009" name="aec185fa8ce9442aaa62d9ebbd9179009"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aec185fa8ce9442aaa62d9ebbd9179009">&#9670;&#160;</a></span>DEFAULTS</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const fiftyone\pipeline\core\Pipeline::DEFAULTS</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">                      = [</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&#39;logger&#39;</span> =&gt; <span class="c-code__keyword">null</span>,</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&#39;metaDataStore&#39;</span> =&gt; <span class="c-code__keyword">null</span>,</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&#39;suppressProcessExceptions&#39;</span> =&gt; <span class="c-code__keyword">false</span>,</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&#39;autoCloseElements&#39;</span> =&gt; <span class="c-code__keyword">true</span>,</div>
+<div class="c-code__line">]</div>
+</div><!-- fragment -->
+<p>The default of each setting, used where the settings leave it out. </p>
+<p>The logger entry records the setting's default of null, and a Pipeline given no logger makes a Logger at Logger::DEFAULT_LEVEL with no file setting, which writes nothing.</p>
+<dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc"><a href="https://github.com/51Degrees/specifications/blob/main/pipeline-specification/reference-implementation-notes.md#builders">https://github.com/51Degrees/specifications/blob/main/pipeline-specification/reference-implementation-notes.md#builders</a> </dd></dl>
 
 </div>
 </div>

@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/device-detection-java/classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base_on_premise.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/device-detection-java/classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base_on_premise.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="fiftyone.devicedetection.shared.DeviceDataBaseOnPremise Class Reference - Device detection services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>51Degrees Device Detection Java: fiftyone.devicedetection.shared.DeviceDataBaseOnPremise Class Reference</title>
+<title>fiftyone.devicedetection.shared.DeviceDataBaseOnPremise Class Reference | 51Degrees Device Detection Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Device Detection Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -68,21 +68,23 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classfiftyone_
 <div class="g-docs__primary" id="primary">
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
 <div class="textblock"><p>Base class used for all 51Degrees on-premise device detection results classes. </p>
+<p>An instance reads its values from native results, and reading a value writes into them, so an instance is not safe to use from several threads at once. The caller is responsible for thread-safe access, for example by wrapping its calls in a lock of its own. See the <a href="https://github.com/51Degrees/specifications/blob/d79bbe3b2aef86273570742f6b660f29bfe72816/pipeline-specification/features/thread-safety.md#L196-L221">thread safety specification</a>. </p>
 </div><h2 class="g-docs__section-heading">
 Inheritance diagram for fiftyone.devicedetection.shared.DeviceDataBaseOnPremise:</h2>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base_on_premise__inherit__graph.svg" width="1788" height="195"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base_on_premise__inherit__graph.svg" width="1788" height="246"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <h2 class="g-docs__section-heading">
 Collaboration diagram for fiftyone.devicedetection.shared.DeviceDataBaseOnPremise:</h2>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base_on_premise__coll__graph.svg" width="1310" height="195"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base_on_premise__coll__graph.svg" width="1310" height="246"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-methods" class="g-docs__section-heading"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a5d886222597a161ddd9b54ed3cfe7107" id="r_a5d886222597a161ddd9b54ed3cfe7107"><td class="c-table__cell">abstract&#160;<a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_property_value.html">AspectPropertyValue</a>&lt;&#160;List&lt;&#160;String&#160;&gt;&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#a5d886222597a161ddd9b54ed3cfe7107">getValues</a> (String propertyName)</td></tr>
 <tr class="c-table__row memdesc:a5d886222597a161ddd9b54ed3cfe7107"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the values for the specified property as a <code><a class="el" href="">List</a></code>.  <br /></td></tr>
+<tr class="c-table__row memitem:ab477c00d03f3e87ce72da5f8779467bc" id="r_ab477c00d03f3e87ce72da5f8779467bc"><td class="c-table__cell"><a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_property_value.html">AspectPropertyValue</a>&lt;&#160;String&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#ab477c00d03f3e87ce72da5f8779467bc">getStoredValueAsString</a> (String propertyName)</td></tr>
 <tr class="c-table__row memitem:a4f5504160086600b4f10524ec022c6c3" id="r_a4f5504160086600b4f10524ec022c6c3"><td class="c-table__cell">Map&lt;&#160;String,&#160;Object&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#a4f5504160086600b4f10524ec022c6c3">asKeyMap</a> ()</td></tr>
 <tr class="c-table__row memdesc:a4f5504160086600b4f10524ec022c6c3"><td class="c-table__cell">&#160;</td><td class="c-table__cell">By default, the base map will not be populated as doing so is a fairly expensive operation.  <br /></td></tr>
 <tr class="c-table__row inherit_header pub_methods_classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base"><td class="c-table__cell c-table__cell--parent" colspan="2"><h3 class="c-table__heading">Public Member Functions inherited from <a class="el" href="classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base.html">fiftyone.devicedetection.shared.DeviceDataBase</a></h3></td></tr>
@@ -499,6 +501,7 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a7dc73d9386921ab39066feab3b0a2a1f pub_methods_classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base" id="r_a7dc73d9386921ab39066feab3b0a2a1f"><td class="c-table__cell"><a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_property_value.html">AspectPropertyValue</a>&lt;&#160;String&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base.html#a7dc73d9386921ab39066feab3b0a2a1f">getPriceBand</a> ()</td></tr>
 <tr class="c-table__row memdesc:a7dc73d9386921ab39066feab3b0a2a1f pub_methods_classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Indicates a price range describing the recommended retail price of the device at the date of release, inclusive of tax (where applicable).  <br /></td></tr>
 <tr class="c-table__row memitem:af200db09136a7f054b5d05abd5b33de7 pub_methods_classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base" id="r_af200db09136a7f054b5d05abd5b33de7"><td class="c-table__cell"><a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_property_value.html">AspectPropertyValue</a>&lt;&#160;String&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base.html#af200db09136a7f054b5d05abd5b33de7">getProfiles</a> ()</td></tr>
+<tr class="c-table__row memdesc:af200db09136a7f054b5d05abd5b33de7 pub_methods_classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Gets the Profiles property.  <br /></td></tr>
 <tr class="c-table__row memitem:a609af1cd6b6eba416fd110cf27267448 pub_methods_classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base" id="r_a609af1cd6b6eba416fd110cf27267448"><td class="c-table__cell"><a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_property_value.html">AspectPropertyValue</a>&lt;&#160;Boolean&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base.html#a609af1cd6b6eba416fd110cf27267448">getProgress</a> ()</td></tr>
 <tr class="c-table__row memdesc:a609af1cd6b6eba416fd110cf27267448 pub_methods_classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Indicates if the browser supports progress reports, such as with HTTP requests.  <br /></td></tr>
 <tr class="c-table__row memitem:aae224396ee754678685a35b950369b0f pub_methods_classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base" id="r_aae224396ee754678685a35b950369b0f"><td class="c-table__cell"><a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_property_value.html">AspectPropertyValue</a>&lt;&#160;String&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base.html#aae224396ee754678685a35b950369b0f">getPromise</a> ()</td></tr>
@@ -579,6 +582,8 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:aa7df8c57f338267faebcb8d7fc006348 pub_methods_classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Indicates the width of the device's second screen in pixels.  <br /></td></tr>
 <tr class="c-table__row memitem:a5ab188b4432a4fc555a0e14046aff714 pub_methods_classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base" id="r_a5ab188b4432a4fc555a0e14046aff714"><td class="c-table__cell"><a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_property_value.html">AspectPropertyValue</a>&lt;&#160;Boolean&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base.html#a5ab188b4432a4fc555a0e14046aff714">getSelector</a> ()</td></tr>
 <tr class="c-table__row memdesc:a5ab188b4432a4fc555a0e14046aff714 pub_methods_classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Indicates if the browser supports the querySelector() method that returns the first element matching a specified CSS selector(s) in the document.  <br /></td></tr>
+<tr class="c-table__row memitem:a2f7b71ef3a8b4ab6c2217c53689f86ab pub_methods_classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base" id="r_a2f7b71ef3a8b4ab6c2217c53689f86ab"><td class="c-table__cell"><a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_property_value.html">AspectPropertyValue</a>&lt;&#160;Boolean&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base.html#a2f7b71ef3a8b4ab6c2217c53689f86ab">getServiceWorkers</a> ()</td></tr>
+<tr class="c-table__row memdesc:a2f7b71ef3a8b4ab6c2217c53689f86ab pub_methods_classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Indicates if the browser supports service workers, scripts that run in the background separately from any web page.  <br /></td></tr>
 <tr class="c-table__row memitem:a8a1ece9400b56b8542d9e6fd6797b158 pub_methods_classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base" id="r_a8a1ece9400b56b8542d9e6fd6797b158"><td class="c-table__cell"><a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_property_value.html">AspectPropertyValue</a>&lt;&#160;String&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base.html#a8a1ece9400b56b8542d9e6fd6797b158">getSetHeaderBrowserAcceptCH</a> ()</td></tr>
 <tr class="c-table__row memdesc:a8a1ece9400b56b8542d9e6fd6797b158 pub_methods_classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Contains the Accept-CH HTTP header values to add to the HTTP response for the browser component.  <br /></td></tr>
 <tr class="c-table__row memitem:afd868d53d7357ef46f36c2b1e9757b3f pub_methods_classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base" id="r_afd868d53d7357ef46f36c2b1e9757b3f"><td class="c-table__cell"><a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_property_value.html">AspectPropertyValue</a>&lt;&#160;String&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base.html#afd868d53d7357ef46f36c2b1e9757b3f">getSetHeaderHardwareAcceptCH</a> ()</td></tr>
@@ -680,6 +685,8 @@ Public Member Functions</h2></td></tr>
 List&lt;&#160;AspectEngine&lt;?&#160;extends&#160;<a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_data.html">AspectData</a>,?&#160;extends&#160;<a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_property_meta_data.html">AspectPropertyMetaData</a>&#160;&gt;&#160;&gt;&#160;</td><td class="c-table__cell"><a class="elRef" href="../../pipeline-java/4.4/classfiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_data_base.html#a89ff507c19898717376a73911572ea21">getEngines</a> ()</td></tr>
 <tr class="c-table__row memitem:ae14ecd6a4d3896fd6b2797634d7b5050 pub_methods_classfiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_data_base" id="r_ae14ecd6a4d3896fd6b2797634d7b5050"><td class="c-table__cell">
 Future&lt;?&gt;&#160;</td><td class="c-table__cell"><a class="elRef" href="../../pipeline-java/4.4/classfiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_data_base.html#ae14ecd6a4d3896fd6b2797634d7b5050">getProcessFuture</a> ()</td></tr>
+<tr class="c-table__row memitem:a6739b1f749a2a7992535c551305383a4 pub_methods_classfiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_data_base" id="r_a6739b1f749a2a7992535c551305383a4"><td class="c-table__cell">
+void&#160;</td><td class="c-table__cell"><a class="elRef" href="../../pipeline-java/4.4/classfiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_data_base.html#a6739b1f749a2a7992535c551305383a4">setCloudRequestFailed</a> ()</td></tr>
 <tr class="c-table__row memitem:a9855a857601baa88c902f4ffb19b4567 pub_methods_classfiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_data_base" id="r_a9855a857601baa88c902f4ffb19b4567"><td class="c-table__cell">
 void&#160;</td><td class="c-table__cell"><a class="elRef" href="../../pipeline-java/4.4/classfiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_data_base.html#a9855a857601baa88c902f4ffb19b4567">addEngine</a> (AspectEngine&lt;? extends <a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_data.html">AspectData</a>,? extends <a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_property_meta_data.html">AspectPropertyMetaData</a> &gt; engine)</td></tr>
 <tr class="c-table__row memitem:abe392cec6e5ab559c7fdaa15b07e2048 pub_methods_classfiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_data_base" id="r_abe392cec6e5ab559c7fdaa15b07e2048"><td class="c-table__cell">
@@ -715,11 +722,16 @@ Protected Member Functions</h2></td></tr>
 <tr class="c-table__row inherit_header pro_methods_classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base"><td class="c-table__cell c-table__cell--parent" colspan="2"><h3 class="c-table__heading">Protected Member Functions inherited from <a class="el" href="classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base.html">fiftyone.devicedetection.shared.DeviceDataBase</a></h3></td></tr>
 <tr class="c-table__row memitem:a6873b036d89135b4e88d6b7841093b5e pro_methods_classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base" id="r_a6873b036d89135b4e88d6b7841093b5e"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base.html#a6873b036d89135b4e88d6b7841093b5e">DeviceDataBase</a> (Logger logger, <a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html">FlowData</a> flowData, <a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1flowelements_1_1_aspect_engine.html">AspectEngine</a>&lt;? extends <a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_data.html">AspectData</a>, ? extends <a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_property_meta_data.html">AspectPropertyMetaData</a> &gt; engine, <a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1services_1_1_missing_property_service.html">MissingPropertyService</a> missingPropertyService)</td></tr>
 <tr class="c-table__row memdesc:a6873b036d89135b4e88d6b7841093b5e pro_methods_classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Constructor.  <br /></td></tr>
+<tr class="c-table__row inherit_header pro_methods_classfiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_data_base"><td class="c-table__cell c-table__cell--parent" colspan="2"><h3 class="c-table__heading">Protected Member Functions inherited from <a class="el"  href="../../pipeline-java/4.4/classfiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_data_base.html">fiftyone::pipeline::engines::data::AspectDataBase</a></h3></td></tr>
+<tr class="c-table__row memitem:a152666311cb5b1be8fdc214d6d7ede44 pro_methods_classfiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_data_base" id="r_a152666311cb5b1be8fdc214d6d7ede44"><td class="c-table__cell">
+void&#160;</td><td class="c-table__cell"><a class="elRef" href="../../pipeline-java/4.4/classfiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_data_base.html#a152666311cb5b1be8fdc214d6d7ede44">onReuse</a> ()</td></tr>
+<tr class="c-table__row memitem:a38f2490dfce77552142c593175121c5f pro_methods_classfiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_data_base" id="r_a38f2490dfce77552142c593175121c5f"><td class="c-table__cell">
+Object&#160;</td><td class="c-table__cell"><a class="elRef" href="../../pipeline-java/4.4/classfiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_data_base.html#a38f2490dfce77552142c593175121c5f">getWithoutWaiting</a> (String key)</td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pro-attribs" class="g-docs__section-heading"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
-<tr class="c-table__row memitem:a3b53d539eb152f0135247444bee3ac18" id="r_a3b53d539eb152f0135247444bee3ac18"><td class="c-table__cell"><a id="a3b53d539eb152f0135247444bee3ac18" name="a3b53d539eb152f0135247444bee3ac18"></a>
-final&#160;Map&lt;&#160;Class&lt;?&gt;,&#160;Class&lt;?&gt;&#160;&gt;&#160;</td><td class="c-table__cell"><b>primitiveTypes</b></td></tr>
+<tr class="c-table__row memitem:a3b53d539eb152f0135247444bee3ac18" id="r_a3b53d539eb152f0135247444bee3ac18"><td class="c-table__cell">final&#160;Map&lt;&#160;Class&lt;?&gt;,&#160;Class&lt;?&gt;&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#a3b53d539eb152f0135247444bee3ac18">primitiveTypes</a></td></tr>
+<tr class="c-table__row memdesc:a3b53d539eb152f0135247444bee3ac18"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Maps each primitive type to its boxed type.  <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="g-docs__section-heading">Constructor &amp; Destructor Documentation</h2>
 <a id="a3a8f3470abc8b687275264d95789506b" name="a3a8f3470abc8b687275264d95789506b"></a>
@@ -836,6 +848,33 @@ final&#160;Map&lt;&#160;Class&lt;?&gt;,&#160;Class&lt;?&gt;&#160;&gt;&#160;</td>
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">value type, or <code><a class="el" href="">Object</a></code> if unknown </dd></dl>
+
+</div>
+</div>
+<a id="ab477c00d03f3e87ce72da5f8779467bc" name="ab477c00d03f3e87ce72da5f8779467bc"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ab477c00d03f3e87ce72da5f8779467bc">&#9670;&#160;</a></span>getStoredValueAsString()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell"><a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_property_value.html">AspectPropertyValue</a>&lt; String &gt; fiftyone.devicedetection.shared.DeviceDataBaseOnPremise.getStoredValueAsString </td>
+          <td>(</td>
+          <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>propertyName</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p></p>
+<p>The Property is first read through its typed accessor, so a Property that is not in the results throws, and a lazy loaded result is waited for, exactly as for that accessor. </p>
+<p>The value is read from the results instance with no lock, so this instance is not safe to use from several threads at once. A caller that shares it coordinates its own access. </p>
+
+<p>Implements <a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1data_1_1_provides_values_as_string.html#a19debda395de2393d0061583e3767746">fiftyone::pipeline::engines::data::ProvidesValuesAsString</a>.</p>
 
 </div>
 </div>
@@ -1116,6 +1155,36 @@ final&#160;Map&lt;&#160;Class&lt;?&gt;,&#160;Class&lt;?&gt;&#160;&gt;&#160;</td>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">true if the property is available </dd></dl>
 
 <p>Reimplemented in <a class="el" href="classfiftyone_1_1devicedetection_1_1hash_1_1engine_1_1onpremise_1_1flowelements_1_1_device_data_hash_default.html#abcdc624627839a37c29fdd56bc6d7d97">fiftyone.devicedetection.hash.engine.onpremise.flowelements.DeviceDataHashDefault</a>.</p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="g-docs__section-heading">Member Data Documentation</h2>
+<a id="a3b53d539eb152f0135247444bee3ac18" name="a3b53d539eb152f0135247444bee3ac18"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a3b53d539eb152f0135247444bee3ac18">&#9670;&#160;</a></span>primitiveTypes</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">final Map&lt;Class&lt;?&gt;, Class&lt;?&gt; &gt; fiftyone.devicedetection.shared.DeviceDataBaseOnPremise.primitiveTypes</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Maps each primitive type to its boxed type. </p>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000004">Deprecated</a></b></dt><dd>no longer used, as native values are converted without it. Use <code><a class="elRef" href="../../pipeline-java/4.4/classfiftyone_1_1pipeline_1_1util_1_1_types.html#aaf98b838b029ac964e11a3b72df00889">fiftyone.pipeline.util.Types#getPrimitiveTypeMap()</a></code> for the same map. </dd></dl>
 
 </div>
 </div>

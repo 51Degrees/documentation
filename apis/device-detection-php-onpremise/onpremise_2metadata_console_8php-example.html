@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/device-detection-php-onpremise/onpremise_2metadata_console_8php-example.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/device-detection-php-onpremise/onpremise_2metadata_console_8php-example.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="onpremise/metadataConsole.php - Device detection services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>51Degrees Device Detection On-Premise PHP: onpremise/metadataConsole.php</title>
+<title>onpremise/metadataConsole.php | 51Degrees Device Detection On-Premise PHP</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Device Detection On-Premise PHP
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -124,12 +124,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2met
 <div class="c-code__line"><span class="c-code__comment">// This prevents main from being run where examples are run as part of</span></div>
 <div class="c-code__line"><span class="c-code__comment">// PHPUnit tests.</span></div>
 <div class="c-code__line"><span class="c-code__keywordflow">if</span> (basename(__FILE__) == basename($_SERVER[<span class="c-code__stringliteral">&#39;SCRIPT_FILENAME&#39;</span>])) {</div>
+<div class="c-code__line">    <span class="c-code__comment">// The example uses the engine the extension builds once, when PHP</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// starts, from the FiftyOneDegreesHashEngine.data_file php.ini setting.</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// Without it, the example runs again in a PHP started with a data file,</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// the free Lite file unless another is named, downloaded when it is</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// missing.</span></div>
+<div class="c-code__line">    ExampleUtils::startWithEngine($argv ?? []);</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keyword">function</span> main($argv)</div>
 <div class="c-code__line">    {</div>
 <div class="c-code__line">        <span class="c-code__comment">// Configure a logger to output to the console.</span></div>
 <div class="c-code__line">        $logger = <span class="c-code__keyword">new</span> Logger(<span class="c-code__stringliteral">&#39;info&#39;</span>);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        (<span class="c-code__keyword">new</span> MetaDataConsole())-&gt;run($logger, [ExampleUtils::class, <span class="c-code__stringliteral">&#39;output&#39;</span>]);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        ExampleUtils::printFindOutMore(__FILE__);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    main(isset($argv) ? array_slice($argv, 1) : <span class="c-code__keyword">null</span>);</div>

@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/location-java/mvc_2configuration_2_example_mvc_config_8java-example.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/location-java/mvc_2configuration_2_example_mvc_config_8java-example.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="mvc/configuration/ExampleMvcConfig.java - Geo-location services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>51Degrees Geo-Location Java: mvc/configuration/ExampleMvcConfig.java</title>
+<title>mvc/configuration/ExampleMvcConfig.java | 51Degrees Geo-Location Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', init_search);
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Geo-Location Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -114,8 +114,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mvc_2configura
 <h1 class="g-docs__page-title">mvc/configuration/ExampleMvcConfig.java</h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
-<p>Spring MVC device detection example.</p>
-<p>Spring MVC device detection example This example shows how to:</p>
+<p>Spring MVC location example.</p>
+<p>Spring MVC location exampleThis example shows how to:</p>
 <ol type="1">
 <li>Set up configuration options to add elements to the 51Degrees Pipeline.</li>
 </ol>
@@ -146,9 +146,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mvc_2configura
 <div class="c-code__line">    &lt;<span class="c-code__keywordtype">Elements</span>&gt;</div>
 <div class="c-code__line">        &lt;<span class="c-code__keywordtype">Element</span>&gt;</div>
 <div class="c-code__line">            &lt;<span class="c-code__keywordtype">BuildParameters</span>&gt;</div>
-<div class="c-code__line">                &lt;<span class="c-code__keywordtype">EndPoint</span>&gt;<span class="c-code__keyword">https:</span>//<span class="c-code__keyword">cloud.51degrees.com</span>/<span class="c-code__keyword">api</span>/<span class="c-code__keyword">v4</span>&lt;/<span class="c-code__keywordtype">EndPoint</span>&gt;</div>
+<div class="c-code__line">                <span class="c-code__comment">&lt;!-- The cloud service to call. Set the environment variable</span></div>
+<div class="c-code__line"><span class="c-code__comment">                or system property &quot;_51DEGREES_CLOUD_ENDPOINT&quot; to name</span></div>
+<div class="c-code__line"><span class="c-code__comment">                another. --&gt;</span></div>
+<div class="c-code__line">                &lt;<span class="c-code__keywordtype">EndPoint</span>&gt;${<span class="c-code__keyword">_51DEGREES_CLOUD_ENDPOINT:-https:</span>//<span class="c-code__keyword">cloud.51degrees.com</span>/<span class="c-code__keyword">api</span>/<span class="c-code__keyword">v4</span>}&lt;/<span class="c-code__keywordtype">EndPoint</span>&gt;</div>
 <div class="c-code__line">                <span class="c-code__comment">&lt;!-- Obtain a resource key for free at</span></div>
-<div class="c-code__line"><span class="c-code__comment">                https://configure.51degrees.com?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-java&amp;amp;utm_content=geo-location.web.examples-geo-location.web.examples.mvc-src-main-webapp-web-inf-51degrees-cloud.xml&amp;amp;utm_term=buildparameters</span></div>
+<div class="c-code__line"><span class="c-code__comment">                https://51degrees.com/configure?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-java&amp;amp;utm_content=geo-location.web.examples-geo-location.web.examples.mvc-src-main-webapp-web-inf-51degrees-cloud.xml&amp;amp;utm_term=buildparameters</span></div>
 <div class="c-code__line"><span class="c-code__comment">                Make sure to include the &#39;Country&#39;,&#39;State&#39;,</span></div>
 <div class="c-code__line"><span class="c-code__comment">                &#39;County&#39;,&#39;Town&#39; properties as they are used</span></div>
 <div class="c-code__line"><span class="c-code__comment">                by this example. --&gt;</span></div>
@@ -169,34 +172,41 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mvc_2configura
 <li>Configure the interceptor.</li>
 <li>Enable client-side code to improve detection accuracy on devices like iPhones.</li>
 <li>Add the interceptor.</li>
-<li>Inject the <code>FlowDataProvider</code> into a controller. <div class="c-code__block c-code__block--outline"><div class="c-code__line">@Controller</div>
-<div class="c-code__line">@RequestMapping(<span class="c-code__stringliteral">&quot;/&quot;</span>)</div>
-<div class="c-code__line">public class ExampleController {</div>
-<div class="c-code__line">    <span class="c-code__keyword">private</span> FlowDataProvider flowDataProvider;</div>
-<div class="c-code__line"> </div>
-<div class="c-code__line">    @Autowired</div>
-<div class="c-code__line">    <span class="c-code__keyword">public</span> ExampleController(FlowDataProvider flowDataProvider) {</div>
-<div class="c-code__line">        this.flowDataProvider = flowDataProvider;</div>
-<div class="c-code__line">    }</div>
-<div class="c-code__line">    ...</div>
-</div><!-- fragment --></li>
-<li>Use the results contained in the flow data to display something on a page view. <div class="c-code__block c-code__block--outline"><div class="c-code__line">@Controller</div>
-<div class="c-code__line">@RequestMapping(<span class="c-code__stringliteral">&quot;/&quot;</span>)</div>
-<div class="c-code__line">public class ExampleController {</div>
-<div class="c-code__line">    ...</div>
-<div class="c-code__line">    @RequestMapping(method = RequestMethod.GET)</div>
-<div class="c-code__line">    <span class="c-code__keyword">public</span> String <span class="c-code__keyword">get</span>(ModelMap model, HttpServletRequest request) {</div>
-<div class="c-code__line">        FlowData data = flowDataProvider.getFlowData(request);</div>
-<div class="c-code__line">        GeoData geo = data.get(GeoData.class);</div>
-<div class="c-code__line"> </div>
-<div class="c-code__line">        model.addAttribute(<span class="c-code__stringliteral">&quot;town&quot;</span>, geo.getTown());</div>
-<div class="c-code__line">        model.addAttribute(<span class="c-code__stringliteral">&quot;county&quot;</span>, geo.getCounty());</div>
-<div class="c-code__line">        model.addAttribute(<span class="c-code__stringliteral">&quot;state&quot;</span>, geo.getState());</div>
-<div class="c-code__line">        model.addAttribute(<span class="c-code__stringliteral">&quot;country&quot;</span>, geo.getCountry());</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;example&quot;</span>;</div>
-<div class="c-code__line">    }</div>
-<div class="c-code__line">    ...</div>
-</div><!-- fragment --> <h2>Controller</h2>
+<li>Inject the <code>FlowDataProvider</code> into a controller. <pre>
+@Controller
+@RequestMapping("/")
+public class ExampleController {
+    private FlowDataProvider flowDataProvider;
+
+    @Autowired
+    public ExampleController(FlowDataProvider flowDataProvider) {
+        this.flowDataProvider = flowDataProvider;
+    }
+    ...
+}
+</pre></li>
+<li>Use the results contained in the flow data to display something on a page view. <pre>
+@Controller
+@RequestMapping("/")
+public class ExampleController {
+    ...
+    @RequestMapping(method = RequestMethod.GET)
+    public String get(ModelMap model, HttpServletRequest request) {
+        // A Flow Data cannot be used by two threads at once. Work handed to
+        // another thread or task gets the values it needs, read here on the
+        // request's thread, not the Flow Data.
+        FlowData data = flowDataProvider.getFlowData(request);
+        GeoData geo = data.get(GeoData.class);
+
+        model.addAttribute("town", geo.getTown());
+        model.addAttribute("county", geo.getCounty());
+        model.addAttribute("state", geo.getState());
+        model.addAttribute("country", geo.getCountry());
+        return "example";
+    }
+    ...
+}
+</pre> <h2>Controller</h2>
 </li>
 </ol>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment">/* *********************************************************************</span></div>
@@ -233,20 +243,23 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mvc_2configura
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.pipeline.web.mvc.components.FlowDataProvider;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> javax.servlet.http.HttpServletRequest;</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">@Controller</div>
 <div class="c-code__line">@RequestMapping(<span class="c-code__stringliteral">&quot;/&quot;</span>)</div>
 <div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>ExampleController {</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> FlowDataProvider flowDataProvider;</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    @Autowired</div>
-<div class="c-code__line">    <span class="c-code__keyword">public</span> ExampleController(FlowDataProvider flowDataProvider) {</div>
+<div class="c-code__line">    <span class="c-code__keyword">public</span> <a id="a0" name="a0"></a><a class="code hl_function" href="classfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1controller_1_1_example_controller.html#ae300d7888e95afea07435d1999f31401">ExampleController</a>(FlowDataProvider flowDataProvider) {</div>
 <div class="c-code__line">        this.flowDataProvider = flowDataProvider;</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    @RequestMapping(method = RequestMethod.GET)</div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> String <span class="c-code__keyword">get</span>(ModelMap model, HttpServletRequest request) {</div>
+<div class="c-code__line">        <span class="c-code__comment">// A Flow Data cannot be used by two threads at once. Work handed to</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// another thread or task gets the values it needs, read here on the</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// request&#39;s thread, not the Flow Data.</span></div>
 <div class="c-code__line">        FlowData data = flowDataProvider.getFlowData(request);</div>
 <div class="c-code__line">        GeoData geo = data.get(GeoData.class);</div>
 <div class="c-code__line"> </div>
@@ -257,6 +270,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mvc_2configura
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;example&quot;</span>;</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
+<div class="ttc" id="aclassfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1controller_1_1_example_controller_html_ae300d7888e95afea07435d1999f31401"><div class="ttname"><a href="classfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1controller_1_1_example_controller.html#ae300d7888e95afea07435d1999f31401">fiftyone.geolocation.web.examples.mvc.controller.ExampleController.ExampleController</a></div><div class="ttdeci">ExampleController(FlowDataProvider flowDataProvider)</div><div class="ttdoc">Create a new instance.</div><div class="ttdef"><b>Definition</b> ExampleController.java:49</div></div>
 </div><!-- fragment --><h2>Config</h2>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment">/* *********************************************************************</span></div>
 <div class="c-code__line"><span class="c-code__comment"> * This Original Work is copyright of 51 Degrees Mobile Experts Limited.</span></div>
@@ -306,7 +320,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mvc_2configura
 <div class="c-code__line">@Configuration</div>
 <div class="c-code__line">@ComponentScan({<span class="c-code__stringliteral">&quot;fiftyone.geolocation.web.examples.mvc.controller&quot;</span>,<span class="c-code__stringliteral">&quot;fiftyone.pipeline.web.mvc&quot;</span>})</div>
 <div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class</span> ExampleMvcConfig implements WebMvcConfigurer {</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> ExampleMvcConfig() {</div>
 <div class="c-code__line">        super();</div>
 <div class="c-code__line">    }</div>
@@ -318,7 +332,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mvc_2configura
 <div class="c-code__line"> </div>
 <div class="c-code__line">    @Autowired</div>
 <div class="c-code__line">    ServletContext servletContext;</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    @Bean</div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> FiftyOneInterceptorConfig fiftyOneInterceptorConfig() {</div>
 <div class="c-code__line">        <span class="c-code__keyword">final</span> FiftyOneInterceptorConfigDefault bean = <span class="c-code__keyword">new</span> FiftyOneInterceptorConfigDefault();</div>
@@ -328,7 +342,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mvc_2configura
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> bean;</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    @Bean</div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> ViewResolver viewResolver() {</div>
 <div class="c-code__line">        <span class="c-code__keyword">final</span> InternalResourceViewResolver bean = <span class="c-code__keyword">new</span> InternalResourceViewResolver();</div>

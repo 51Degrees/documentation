@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/pipeline-php/classfiftyone_1_1pipeline_1_1core_1_1_utils.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/pipeline-php/classfiftyone_1_1pipeline_1_1core_1_1_utils.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="fiftyone\pipeline\core\Utils Class Reference - 51Degrees Pipeline for PHP - 51Degrees documentation."/>
-<title>51Degrees Pipeline PHP: fiftyone\pipeline\core\Utils Class Reference</title>
+<title>fiftyone\pipeline\core\Utils Class Reference | 51Degrees Pipeline PHP</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Pipeline PHP
-   &#160;<span id="projectnumber">4.4</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -66,9 +66,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classfiftyone_
 <h1 class="g-docs__page-title">fiftyone\pipeline\core\Utils Class Reference</h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
-<table class="c-table c-table--directory">
+<a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
+<div class="textblock"><p>The web integration of a Pipeline, which sets the response headers the Pipeline's elements ask for and builds the responses to requests for the client-side JavaScript and JSON. </p>
+<dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc"><a href="https://github.com/51Degrees/specifications/blob/main/pipeline-specification/features/web-integration.md">https://github.com/51Degrees/specifications/blob/main/pipeline-specification/features/web-integration.md</a> </dd></dl>
+</div><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-static-methods" class="g-docs__section-heading"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
+<tr class="c-table__row memitem:a98b05541434f59aad25b8e4379a68149" id="r_a98b05541434f59aad25b8e4379a68149"><td class="c-table__cell">static&#160;</td><td class="c-table__cell"><a class="el" href="#a98b05541434f59aad25b8e4379a68149">processWebRequest</a> (<a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_pipeline.html">Pipeline</a> $pipeline, ?array $server=null, ?array $cookies=null, ?array $query=null)</td></tr>
+<tr class="c-table__row memdesc:a98b05541434f59aad25b8e4379a68149"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Handle a web request with the Pipeline.  <br /></td></tr>
+<tr class="c-table__row memitem:a99a14a98c9bba2ea047680536e4caf84" id="r_a99a14a98c9bba2ea047680536e4caf84"><td class="c-table__cell">static&#160;</td><td class="c-table__cell"><a class="el" href="#a99a14a98c9bba2ea047680536e4caf84">getFlowData</a> ()</td></tr>
+<tr class="c-table__row memdesc:a99a14a98c9bba2ea047680536e4caf84"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The Flow Data the last call to processWebRequest() processed, or null when there has been none.  <br /></td></tr>
 <tr class="c-table__row memitem:afcb8b8940552286f9825f98cad56a638" id="r_afcb8b8940552286f9825f98cad56a638"><td class="c-table__cell">static&#160;</td><td class="c-table__cell"><a class="el" href="#afcb8b8940552286f9825f98cad56a638">javascriptResponse</a> (<a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_flow_data.html">FlowData</a> $flowData, ?array $server=null, int $maxAgeSeconds=self::CLIENT_SIDE_MAX_AGE_SECONDS)</td></tr>
 <tr class="c-table__row memdesc:afcb8b8940552286f9825f98cad56a638"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Answer a request for the client-side JavaScript with the JavaScript the Pipeline's JavaScript Builder Element writes, and the cache headers of the web integration specification.  <br /></td></tr>
 <tr class="c-table__row memitem:a0d6fd4026e82a05887714b88425ff8f9" id="r_a0d6fd4026e82a05887714b88425ff8f9"><td class="c-table__cell">static&#160;</td><td class="c-table__cell"><a class="el" href="#a0d6fd4026e82a05887714b88425ff8f9">jsonResponse</a> (<a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_flow_data.html">FlowData</a> $flowData, ?array $server=null, int $maxAgeSeconds=self::CLIENT_SIDE_MAX_AGE_SECONDS)</td></tr>
@@ -83,6 +90,39 @@ const&#160;</td><td class="c-table__cell"><b>CLIENT_SIDE_MAX_AGE_SECONDS</b> = 1
 <tr class="c-table__row memdesc:a2ca4e76a75847d8d4743ad84addf69d9"><td class="c-table__cell">&#160;</td><td class="c-table__cell">How long a browser may keep a client-side response, unless the caller gives another time. <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
+<a id="a99a14a98c9bba2ea047680536e4caf84" name="a99a14a98c9bba2ea047680536e4caf84"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a99a14a98c9bba2ea047680536e4caf84">&#9670;&#160;</a></span>getFlowData()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\core\Utils::getFlowData </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The Flow Data the last call to processWebRequest() processed, or null when there has been none. </p>
+<p>A PHP that builds its state afresh for every request starts each one with none. A PHP that serves one request after another, as a worker does, keeps it between them, so a request there that has not called processWebRequest() gets the previous request's Flow Data. Call processWebRequest() first in every request that reads it.</p>
+<p>So these methods suit a PHP that handles one request at a time in each process or thread. In a runtime that interleaves requests in one thread, such as one that runs them as coroutines, the next request's call to processWebRequest() closes and replaces the Flow Data an earlier request may still use. Code there passes on the Flow Data that processWebRequest() returns instead of reading it here. </p>
+
+</div>
+</div>
 <a id="afcb8b8940552286f9825f98cad56a638" name="afcb8b8940552286f9825f98cad56a638"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#afcb8b8940552286f9825f98cad56a638">&#9670;&#160;</a></span>javascriptResponse()</h2>
 
@@ -121,7 +161,7 @@ const&#160;</td><td class="c-table__cell"><b>CLIENT_SIDE_MAX_AGE_SECONDS</b> = 1
 
 <p>Answer a request for the client-side JavaScript with the JavaScript the Pipeline's JavaScript Builder Element writes, and the cache headers of the web integration specification. </p>
 <p>The FlowData holds the request's Evidence and has not been processed, because the ETag is a hash of the Evidence the request supplied, and processing adds Evidence, such as the session id the Sequence Element gives a request without one. The ETag is weak, W/"...", because the response can change while the Evidence does not, for example when the data file is updated.</p>
-<p>A request whose If-None-Match header matches the ETag, by the weak comparison of RFC 9110 section 13.1.2, is not processed. It gets a 304 when it is a GET or HEAD and a 412 otherwise. An If-None-Match that is neither "*" nor a list of entity tags matches nothing. Any other request is processed and gets a 200 with Cache-Control 'max-age=1800, private', or the max age given, and the ETag, or 'private, no-cache' and no ETag when processing recorded errors.</p>
+<p>A request whose If-None-Match header matches the ETag, by the weak comparison of RFC 9110 section 13.1.2, is not processed. It gets a 304 when it is a GET or HEAD and a 412 otherwise. An If-None-Match that is neither "*" nor a list of entity tags matches nothing. Any other request is processed and gets a 200 with Cache-Control 'max-age=1800, private', or the max age given, and the ETag, or 'private, no-cache' and no ETag when processing recorded errors. When the JavaScript Builder Element itself failed, the script is empty.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramtype">\fiftyone\pipeline\core\FlowData</td><td class="paramname">$flowData</td><td>The request's FlowData, with its Evidence set and not yet processed </td></tr>
@@ -177,6 +217,7 @@ const&#160;</td><td class="c-table__cell"><b>CLIENT_SIDE_MAX_AGE_SECONDS</b> = 1
 </div><div class="c-member__body">
 
 <p>Answer a request from the client-side JavaScript with the JSON the Pipeline's JSON Builder Element writes, in the same way as javascriptResponse(). </p>
+<p>When the JSON Bundler Element itself failed, the JSON is an empty object.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramtype">\fiftyone\pipeline\core\FlowData</td><td class="paramname">$flowData</td><td>The request's FlowData, with its Evidence set and not yet processed </td></tr>
@@ -192,6 +233,64 @@ const&#160;</td><td class="c-table__cell"><b>CLIENT_SIDE_MAX_AGE_SECONDS</b> = 1
   </dd>
 </dl>
 <p>LogicException When the FlowData has been processed </p>
+
+</div>
+</div>
+<a id="a98b05541434f59aad25b8e4379a68149" name="a98b05541434f59aad25b8e4379a68149"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a98b05541434f59aad25b8e4379a68149">&#9670;&#160;</a></span>processWebRequest()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\core\Utils::processWebRequest </td>
+          <td>(</td>
+          <td class="c-table__cell"><a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_pipeline.html">Pipeline</a></td>          <td class="c-table__cell"><span class="paramname"><em>$pipeline</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">?array</td>          <td class="c-table__cell"><span class="paramname"><em>$server</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">?array</td>          <td class="c-table__cell"><span class="paramname"><em>$cookies</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">?array</td>          <td class="c-table__cell"><span class="paramname"><em>$query</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Handle a web request with the Pipeline. </p>
+<p>A Flow Data is created, the request's Evidence is added to it with Evidence::setFromWebRequest(), and it is processed. The processed Flow Data is then kept, where any other part of the application reads it with getFlowData() without being handed it. It is closed when PHP finishes the request, or when a later call replaces it, as in a PHP that serves one request after another. There it is kept until that later call, so see getFlowData() for a request that does not call this.</p>
+<p>A Flow Data is not safe to use from several threads at once, and must not be used by two threads at once. The caller is responsible for any locking, so code that hands the Flow Data to another thread coordinates that itself.</p>
+<p>Requests for the client-side JavaScript and JSON need a Flow Data that has not been processed, so answer those with javascriptResponse() and jsonResponse() instead.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">\fiftyone\pipeline\core\Pipeline</td><td class="paramname">$pipeline</td><td>The Pipeline, built once for the request </td></tr>
+    <tr><td class="paramtype"></td><td class="paramname">null|array&lt;string,string&gt;</td><td>$server The request's server values, $_SERVER when not given </td></tr>
+    <tr><td class="paramtype"></td><td class="paramname">null|array&lt;string,string&gt;</td><td>$cookies The request's cookies, $_COOKIE when not given </td></tr>
+    <tr><td class="paramtype"></td><td class="paramname">null|array&lt;string,string&gt;</td><td>$query The request's form parameters, read from the request when not given </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">\fiftyone\pipeline\core\FlowData The processed Flow Data </dd></dl>
 
 </div>
 </div>
@@ -223,7 +322,7 @@ const&#160;</td><td class="c-table__cell"><b>CLIENT_SIDE_MAX_AGE_SECONDS</b> = 1
 </div><div class="c-member__body">
 
 <p>Set response headers in the response object (e.g. </p>
-<p>Accept-CH).</p>
+<p>Accept-CH). When the Set Headers Element failed during processing, no header is set, and the FlowData's errors hold why.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramtype">\fiftyone\pipeline\core\FlowData</td><td class="paramname">$flowData</td><td>A processed FlowData instance to get the response header values from </td></tr>

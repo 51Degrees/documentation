@@ -1,15 +1,15 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/device-detection-nginx/hash_2getting_started_8conf-example.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/device-detection-nginx/hash_2getting_started_8conf-example.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="hash/gettingStarted.conf - A device detection module for Nginx - 51Degrees documentation."/>
-<title>51Degrees Device Detection Nginx: hash/gettingStarted.conf</title>
+<meta name="description" content="hash/gettingStarted.conf - Device detection and IP intelligence for Nginx - 51Degrees documentation."/>
+<title>hash/gettingStarted.conf | 51Degrees Nginx</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -28,12 +28,12 @@
 <div id="titlearea" class="g-header g-header--docs">
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
-  <span class="c-tagline">51Degrees Device Detection Nginx
-   &#160;<span id="projectnumber">4.5</span>
+  <span class="c-tagline">51Degrees Nginx
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
-   <div id="projectbrief">A device detection module for Nginx</div>
+   <div id="projectbrief">Device detection and IP intelligence for Nginx</div>
   </div>
   <div id="main-nav"></div>
   <section class="g-search" hidden="hidden">
@@ -84,6 +84,7 @@ The Enterprise data file has every property.
 </p>
   </p>
 <p>Make sure to include at least IsMobile, BrowserName and PlatformName properties for this to work.</p>
+<p>The example also asks for HardwareVendor, HardwareName and DeviceType, which only the Enterprise data file has. On the free Lite data file each reads NoMatch, and the x-enterprise header says where to ask for a copy of the Enterprise data file. With the Enterprise data file x-hardware holds their values and there is no x-enterprise header.</p>
 <p>Before using the example, update the followings:</p><ul>
 <li>Remove this 'how to' guide block.</li>
 <li>Update the %%DAEMON_MODE%% to 'on' or 'off'.</li>
@@ -95,10 +96,13 @@ The Enterprise data file has every property.
 <li>Create a static file <code>hash</code> in the Nginx <code>document_root</code>.</li>
 </ul>
 <p>In a Linux environment, once Nginx has started, run the following command: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">$ curl localhost:8080/hash -I -A <span class="c-code__stringliteral">&quot;Mozilla/5.0 (iPhone; CPU iPhone OS 7_1 like Mac OS X) AppleWebKit/537.51.2 (KHTML, like Gecko) Version/7.0 Mobile/11D167 Safari/9537.53&quot;</span></div>
-</div><!-- fragment --><p> Expected output: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">HTTP/1.1 200 OK</div>
+</div><!-- fragment --><p> Expected output, on the free Lite data file: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">HTTP/1.1 200 OK</div>
 <div class="c-code__line">...</div>
 <div class="c-code__line">x-device: Mobile Safari,iOS</div>
 <div class="c-code__line">x-mobile: True</div>
+<div class="c-code__line">x-hardware: NoMatch,NoMatch,NoMatch</div>
+<div class="c-code__line">x-enterprise: Some of these properties need the Enterprise data file. Contact us <span class="c-code__keywordflow">for</span> a copy at https:<span class="c-code__comment">//51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-nginx&amp;utm_content=examples-hash-gettingstarted.conf&amp;utm_term=enterprise-data-file</span></div>
+<div class="c-code__line">x-find-out-more: This module is at https:<span class="c-code__comment">//github.com/51Degrees/51degrees-nginx and the engine it uses at https://github.com/51Degrees/51degrees-cxx. Read about device detection at https://51degrees.com/device-detection?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-nginx&amp;utm_content=examples-hash-gettingstarted.conf&amp;utm_term=device-detection and about data files and pricing at https://51degrees.com/pricing?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-nginx&amp;utm_content=examples-hash-gettingstarted.conf&amp;utm_term=pricing</span></div>
 <div class="c-code__line">...</div>
 </div><!-- fragment --><p><code>NOTE</code>: All the lines above, this line and the end of comment block line after this line should be removed before using this example.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
@@ -127,6 +131,14 @@ The Enterprise data file has every property.
 <div class="c-code__line"><span class="c-code__preprocessor">    ## Update the FILE_PATH before running with Nginx. ##</span></div>
 <div class="c-code__line">    51D_file_path %%FILE_PATH%%;</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__preprocessor">    ## HardwareVendor, HardwareName and DeviceType are only in the ##</span></div>
+<div class="c-code__line"><span class="c-code__preprocessor">    ## Enterprise data file, and read NoMatch on a free one. Then ##</span></div>
+<div class="c-code__line"><span class="c-code__preprocessor">    ## x-enterprise says where to ask for a copy. ##</span></div>
+<div class="c-code__line">    map $http_x_hardware $enterprise_note {</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&quot;~NoMatch&quot;</span> <span class="c-code__stringliteral">&quot;Some of these properties need the Enterprise data file. Contact us for a copy at https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-nginx&amp;utm_content=examples-hash-gettingstarted.conf&amp;utm_term=enterprise-data-file&quot;</span>;</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">default</span> <span class="c-code__stringliteral">&quot;&quot;</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">    server {</div>
 <div class="c-code__line">        listen 127.0.0.1:8080;</div>
 <div class="c-code__line">        server_name localhost;</div>
@@ -141,10 +153,19 @@ The Enterprise data file has every property.
 <div class="c-code__line"><span class="c-code__preprocessor">            ## Do a multiple HTTP header match for IsMobile ##</span></div>
 <div class="c-code__line">            51D_match_all x-mobile IsMobile;</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__preprocessor">            ## Do a multiple HTTP header match for the hardware, which ##</span></div>
+<div class="c-code__line"><span class="c-code__preprocessor">            ## only the Enterprise data file has ##</span></div>
+<div class="c-code__line">            51D_match_all x-hardware HardwareVendor,HardwareName,DeviceType;</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__preprocessor">            ## Add to response headers for easy viewing. ##</span></div>
 <div class="c-code__line">            add_header x-device $http_x_device;</div>
 <div class="c-code__line">            add_header x-device-hinted $http_x_device_hinted;</div>
 <div class="c-code__line">            add_header x-mobile $http_x_mobile;</div>
+<div class="c-code__line">            add_header x-hardware $http_x_hardware;</div>
+<div class="c-code__line">            add_header x-enterprise $enterprise_note;</div>
+<div class="c-code__line"><span class="c-code__preprocessor">            ## Say where to find out more, after the ##</span></div>
+<div class="c-code__line"><span class="c-code__preprocessor">            ## other headers. ##</span></div>
+<div class="c-code__line">            add_header x-find-out-more <span class="c-code__stringliteral">&quot;This module is at https://github.com/51Degrees/51degrees-nginx and the engine it uses at https://github.com/51Degrees/51degrees-cxx. Read about device detection at https://51degrees.com/device-detection?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-nginx&amp;utm_content=examples-hash-gettingstarted.conf&amp;utm_term=device-detection and about data files and pricing at https://51degrees.com/pricing?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-nginx&amp;utm_content=examples-hash-gettingstarted.conf&amp;utm_term=pricing&quot;</span>;</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>

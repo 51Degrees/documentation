@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/ip-intelligence-java/dir_801962d5f365d548ee2d3f1573178e29.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/ip-intelligence-java/dir_801962d5f365d548ee2d3f1573178e29.html" />
 <meta name="robots" content="noindex,follow"/>
@@ -10,7 +10,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="ip-intelligence Directory Reference - IP Intelligence services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>51Degrees IP Intelligence Java: ip-intelligence Directory Reference</title>
+<title>ip-intelligence Directory Reference | 51Degrees IP Intelligence Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -30,7 +30,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees IP Intelligence Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -112,7 +112,7 @@ Directory dependency graph for ip-intelligence:</h2>
 <h1>Examples</h1>
 <p>The tables below describe the examples available in this repository.</p>
 <h2>Cloud</h2>
-<p>Cloud examples require a resource key, supplied via the <code>TestResourceKey</code> environment variable, system property, or command line argument. Resource keys for IP Intelligence are not yet generally available, so these examples can also be pointed at a custom hosted cloud endpoint using the <code>TestCloudEndPoint</code> environment variable or system property.</p>
+<p>Cloud examples require a resource key, supplied via the <code>_51DEGREES_RESOURCE_KEY</code> environment variable or system property, or a command line argument. Resource keys for IP Intelligence are not yet generally available, so these examples can also be pointed at a custom hosted cloud endpoint using the <code>_51DEGREES_CLOUD_ENDPOINT</code> environment variable or system property.</p>
 <table class="c-table">
 <tr class="c-table__row--heading">
 <td class="c-table__cell">Example  </td><td class="c-table__cell">Description  </td></tr>
@@ -125,13 +125,13 @@ Directory dependency graph for ip-intelligence:</h2>
 <tr class="c-table__row">
 <td class="c-table__cell">MetadataCloud  </td><td class="c-table__cell">How to access the meta-data that relates to the properties available from the cloud IP intelligence service.  </td></tr>
 </table>
-<p>Cloud examples need a resource key. The key is read from the <code>_51DEGREES_RESOURCE_KEY</code> environment variable or system property first. The legacy <code>TestResourceKey</code> name is still supported and is checked second.</p>
+<p>Cloud examples need a resource key. The key is read from the <code>_51DEGREES_RESOURCE_KEY</code> environment variable or system property, and no other name.</p>
 <p>The cloud property tiers changed in May 2026. The examples and this documentation now reflect what is free and what needs a paid subscription.</p>
 <ul>
 <li>Free tier IP properties are Country, LocationConfidence, Ip and IpV6.</li>
 <li>Paid IP properties used by the examples are CountryCode, CountryCode3, Region, State, Town, TimeZoneOffset, RegisteredName, RegisteredOwner, RegisteredCountry, IpRangeStart, IpRangeEnd, Latitude, Longitude, Areas and AccuracyRadiusMin.</li>
 </ul>
-<p>A free resource key selecting the free tier properties can be created at <a href="https://configure.51degrees.com/Wkqxf3Bs?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-java&amp;utm_content=readme.md&amp;utm_term=cloud-coming-soon">https://configure.51degrees.com/Wkqxf3Bs?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-java&amp;utm_content=readme.md&amp;utm_term=cloud-coming-soon</a>. A resource key that also includes the paid properties used by the examples can be created at <a href="https://configure.51degrees.com/hYzn3TV3?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-java&amp;utm_content=readme.md&amp;utm_term=cloud-coming-soon">https://configure.51degrees.com/hYzn3TV3?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-java&amp;utm_content=readme.md&amp;utm_term=cloud-coming-soon</a>. See <a href="https://51degrees.com/pricing?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-java&amp;utm_content=readme.md&amp;utm_term=cloud-coming-soon">https://51degrees.com/pricing?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-java&amp;utm_content=readme.md&amp;utm_term=cloud-coming-soon</a> to get a paid subscription with more properties.</p>
+<p>A free resource key selecting the free tier properties can be created at <a href="https://51degrees.com/configure/Wkqxf3Bs?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-java&amp;utm_content=readme.md&amp;utm_term=cloud-coming-soon">https://51degrees.com/configure/Wkqxf3Bs?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-java&amp;utm_content=readme.md&amp;utm_term=cloud-coming-soon</a>. A resource key that also includes the paid properties used by the examples can be created at <a href="https://51degrees.com/configure/hYzn3TV3?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-java&amp;utm_content=readme.md&amp;utm_term=cloud-coming-soon">https://51degrees.com/configure/hYzn3TV3?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-java&amp;utm_content=readme.md&amp;utm_term=cloud-coming-soon</a>. See <a href="https://51degrees.com/pricing?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-java&amp;utm_content=readme.md&amp;utm_term=cloud-coming-soon">https://51degrees.com/pricing?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-java&amp;utm_content=readme.md&amp;utm_term=cloud-coming-soon</a> to get a paid subscription with more properties.</p>
 <h2>On-Premise</h2>
 <table class="c-table">
 <tr class="c-table__row--heading">
@@ -189,15 +189,18 @@ Directory dependency graph for ip-intelligence:</h2>
 </div><!-- fragment --><p>Web examples:</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line"># From examples/ip-intelligence</div>
 <div class="c-code__line">mvn compile exec:java -pl web/getting-started.onprem -Dexec.mainClass=&quot;fiftyone.ipintelligence.examples.web.GettingStartedWebOnPrem&quot;</div>
-</div><!-- fragment --><p>The web example will start a Jetty server on port 8081. Access it at: <code><a href="http://localhost:8081">http://localhost:8081</a></code></p>
+</div><!-- fragment --><p>The web example will start a Jetty server on port 5151. Access it at: <code><a href="http://localhost:5151">http://localhost:5151</a></code></p>
 <h2>Running Examples from Packaged JARs</h2>
 <p>Alternatively, you can build "fat" JARs and run examples from the command line.</p>
+<p>Build the examples with JDK 17. They compile for Java 8 and treat every compiler warning as an error, and javac 21 and later warn that Java 8 is obsolete, so the build fails on JDK 21 and later. The JARs it makes run on Java 8 or later.</p>
 <p>First, build the packages:</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">mvn package</div>
 </div><!-- fragment --><p>This will produce JARs with dependencies inside <code>target</code> subfolders.</p>
-<p>Then run examples using the JAR:</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line">java -cp .\console\target\ip-intelligence-java-examples.console-4.4.19-jar-with-dependencies.jar fiftyone.ipintelligence.examples.console.OfflineProcessing</div>
-</div><!-- fragment --> </div></div><!-- primary -->
+<p>Then run examples using the JAR, from this folder. The version in the name is the one in this folder's <code>pom.xml</code>, which is not the version of the packages the examples use.</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">java -cp ./console/target/ip-intelligence-java-examples.console-4.5.127-SNAPSHOT-jar-with-dependencies.jar fiftyone.ipintelligence.examples.console.OfflineProcessing</div>
+</div><!-- fragment --><h1>Flow Data and threads</h1>
+<p>A Flow Data cannot be used by two threads at once. The web examples handle each request on one thread, and read the Flow Data there. An application that hands work from a request to another thread or task reads the values that work needs from the Flow Data on the request's thread, into its own variables, and passes those values, not the Flow Data. The Flow Data is closed when the request ends, so work that outlives the request must not keep it either. The <a href="../../pipeline/README.md#flow-data-and-threads">pipeline README</a> shows such a hand-off. </p>
+</div></div><!-- primary -->
 </div><!-- inner -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

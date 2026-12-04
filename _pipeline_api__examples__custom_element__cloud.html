@@ -1,15 +1,15 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/_pipeline_api__examples__custom_element__cloud.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/_pipeline_api__examples__custom_element__cloud.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="Custom cloud engine - 51Degrees API Documentation documentation."/>
-<title>51Degrees API Documentation: Custom cloud engine</title>
+<meta name="description" content="Custom cloud engine - 51Degrees documentation."/>
+<title>Custom cloud engine | 51Degrees</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees API Documentation
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -118,7 +118,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 </div><!-- fragment --><p> </div>   <div class="c-tabgroup__main" data-lang="java" style="display:none;">  Instead of implementing <code>ElementData</code>, the <code>StarSignData</code> will now implement <code>AspectData</code> which extends <code>ElementData</code>.</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">interface </span>StarSignData <span class="c-code__keyword">extends</span> AspectData {</div>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
+<div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">interface </span>StarSignData <span class="c-code__keyword">extends</span> AspectData {</div>
 <div class="c-code__line">    String getStarSign();</div>
 <div class="c-code__line">}</div>
 </div><!-- fragment --><p>Now the internal implementation of it will implement a 'getter' and add a 'setter' for <code>StarSign</code> in the same way as the <a class="el" href="_pipeline_api__examples__custom_element__flow_element.html" title="Simple custom flow element">previous example</a>.</p>
@@ -216,10 +217,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 </div><!-- fragment --><p> </div>   <div class="c-tabgroup__main" data-lang="java" style="display:none;">  First let's change the class to extend <code>CloudAspectEngineBase</code>. This has the type arguments of <code>StarSignData</code> - the interface extending <a class="el" href="_pipeline_api__concepts__data__aspect_data.html" title="Aspect data">aspect data</a> which will be added to the <a class="el" href="_pipeline_api__concepts__data__flow_data.html" title="Flow data">flow data</a>, and <code>AspectPropertyMetaData</code> - instead of <code>ElementPropertyMetaData</code>.</p>
 <p>The existing constructor needs to change to match the <code>CloudAspectEngineBase</code> class.</p>
 <p>The constructor will also take a <code>CloudRequestEngine</code> instance to get the available properties from.</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleCloudEngine <span class="c-code__keyword">extends</span> CloudAspectEngineBase&lt;StarSignData&gt; {</div>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
+<div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleCloudEngine <span class="c-code__keyword">extends</span> CloudAspectEngineBase&lt;StarSignData&gt; {</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    @Override</div>
+<div class="c-code__line">    <span class="c-code__keyword">protected</span> Class&lt;StarSignData&gt; getDataType() {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> StarSignData.class;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> List&lt;AspectPropertyMetaData&gt; aspectProperties;</div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> String dataSourceTier;</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> SimpleCloudEngine(</div>
 <div class="c-code__line">        Logger logger,</div>
 <div class="c-code__line">        ElementDataFactory&lt;StarSignData&gt; dataFactory) {</div>
@@ -229,10 +237,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">    }</div>
 </div><!-- fragment --><p>The <code>loadAspectProperties</code> method in this example will get the <a class="el" href="_pipeline_api__concepts__meta_data__aspect_properties.html" title="Aspect properties">aspect properties</a> from the <code>CloudRequestEngine</code> and store them. In this case we know the only property will be 'star sign', but more complex <a class="el" href="_pipeline_api__concepts__flow_elements__cloud_engine.html" title="Cloud engine">Cloud Engines</a> can have many properties.</p>
 <div class="c-code__block c-code__block--outline"></div><!-- fragment --><p>Now the abstract methods can be implemented to create a functional <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a>.</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleCloudEngine <span class="c-code__keyword">extends</span> CloudAspectEngineBase&lt;StarSignData&gt; {</div>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
+<div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleCloudEngine <span class="c-code__keyword">extends</span> CloudAspectEngineBase&lt;StarSignData&gt; {</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    @Override</div>
+<div class="c-code__line">    <span class="c-code__keyword">protected</span> Class&lt;StarSignData&gt; getDataType() {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> StarSignData.class;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> List&lt;AspectPropertyMetaData&gt; aspectProperties;</div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> String dataSourceTier;</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> SimpleCloudEngine(</div>
 <div class="c-code__line">        Logger logger,</div>
 <div class="c-code__line">        ElementDataFactory&lt;StarSignData&gt; dataFactory) {</div>
@@ -277,7 +292,24 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">        }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        CloudRequestData requestData = data.getFromElement(cloudRequestEngine);</div>
-<div class="c-code__line">        String json = requestData.getJsonResponse();</div>
+<div class="c-code__line">        <span class="c-code__comment">// Wait for the cloud response. A failed request is recorded as the</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// Cloud Request Engine&#39;s error and leaves no response to read.</span></div>
+<div class="c-code__line">        String json = getJsonResponse(</div>
+<div class="c-code__line">            data,</div>
+<div class="c-code__line">            aspectData,</div>
+<div class="c-code__line">            requestData,</div>
+<div class="c-code__line">            cloudRequestEngine);</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> (json == <span class="c-code__keyword">null</span>) {</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span>;</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        <span class="c-code__comment">// A failed cloud request leaves no response. The Cloud Request</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// Engine reports why, so this engine adds no error of its own.</span></div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> (json == <span class="c-code__keyword">null</span> || json.isEmpty()) {</div>
+<div class="c-code__line">            logger.warn(String.format(</div>
+<div class="c-code__line">                NoCloudResponse, getClass().getSimpleName()));</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span>;</div>
+<div class="c-code__line">        }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__comment">// Extract data from json to the aspectData instance. A cloud</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// service answers only for the products the resource key covers,</span></div>
@@ -343,11 +375,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line"> </div>
 <div class="c-code__line">    }</div>
 </div><!-- fragment --><p> </div>   <div class="c-tabgroup__main" data-lang="java" style="display:none;">  As this <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> gets its results from a cloud service, the builder can make use of the logic in the <code>CloudAspectEngineBuilderBase</code>.</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleCloudEngineBuilder</div>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
+<div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleCloudEngineBuilder</div>
 <div class="c-code__line">    <span class="c-code__keyword">extends</span> CloudAspectEngineBuilderBase&lt;</div>
 <div class="c-code__line">            SimpleCloudEngineBuilder,</div>
 <div class="c-code__line">            SimpleCloudEngine&gt; {</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">    @Override</div>
+<div class="c-code__line">    <span class="c-code__keyword">protected</span> SimpleCloudEngineBuilder <span class="c-code__keyword">self</span>() {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">this</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> SimpleCloudEngineBuilder(</div>
 <div class="c-code__line">        ILoggerFactory loggerFactory) {</div>
 <div class="c-code__line">        super(loggerFactory);</div>
@@ -370,7 +408,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">                }</div>
 <div class="c-code__line">            });</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> SimpleCloudEngine build() throws Exception {</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> buildEngine();</div>
 <div class="c-code__line">    }</div>
@@ -449,9 +487,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">            <span class="c-code__comment">// server or a privately hosted version of the 51Degrees cloud,</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// and otherwise at the star sign service it was written for.</span></div>
 <div class="c-code__line">            CloudRequestEngine cloudRequestEngine =</div>
-<div class="c-code__line">                <span class="c-code__keyword">new</span> CloudRequestEngineBuilder(loggerFactory, httpClient)</div>
+<div class="c-code__line">                <span class="c-code__keyword">new</span> CloudRequestEngineBuilder(loggerFactory, client)</div>
 <div class="c-code__line">                    .setEndpoint(endpoint())</div>
 <div class="c-code__line">                    .setResourceKey(resourceKey())</div>
+<div class="c-code__line">                    .setTimeOutSeconds(timeoutSeconds)</div>
 <div class="c-code__line">                    .build();</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            SimpleCloudEngine ageElement =</div>

@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/ip-intelligence-java/classfiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data_base.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/ip-intelligence-java/classfiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data_base.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="fiftyone.ipintelligence.shared.IPIntelligenceDataBase Class Reference - IP Intelligence services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>51Degrees IP Intelligence Java: fiftyone.ipintelligence.shared.IPIntelligenceDataBase Class Reference</title>
+<title>fiftyone.ipintelligence.shared.IPIntelligenceDataBase Class Reference | 51Degrees IP Intelligence Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees IP Intelligence Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -66,7 +66,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classfiftyone_
 <h1 class="g-docs__page-title">fiftyone.ipintelligence.shared.IPIntelligenceDataBase Class Reference<span class="mlabels"><span class="mlabel abstract">abstract</span></span></h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
-<h2 class="g-docs__section-heading">
+<a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
+<div class="textblock"><p>Abstract base class for properties relating to an IP. </p>
+<p>This includes the network, and location. </p>
+</div><h2 class="g-docs__section-heading">
 Inheritance diagram for fiftyone.ipintelligence.shared.IPIntelligenceDataBase:</h2>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data_base__inherit__graph.svg" width="1404" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
@@ -277,7 +280,8 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Radius in kilometers of the circle centred around the most probable location that encompasses the entire area, measured against the trimmed area. </p>
-<p>Where multiple areas are returned, this will only cover the area the most probable location is in. See Areas property. This will likely be a very large distance. It is recommended to use the AccuracyRadiusMin property. </p>
+<p>Where multiple areas are returned, this will only cover the area the most probable location is in. See Areas property. This will likely be a very large distance. It is recommended to use the AccuracyRadiusMin property.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the AccuracyRadiusMax property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a0509919f2acde58b978e9a1338efdba5">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -303,7 +307,8 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Radius in kilometers of the largest circle centred around the most probable location that fits within the area, measured against the trimmed area. </p>
-<p>Where multiple areas are returned, only the area that the most probable location falls within is considered. See Areas property. </p>
+<p>Where multiple areas are returned, only the area that the most probable location falls within is considered. See Areas property.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the AccuracyRadiusMin property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a42a4f3dd4c5b48b414a6abd2043f61c4">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -330,6 +335,7 @@ Protected Member Functions</h2></td></tr>
 
 <p>The area the IP range is likely to be in, trimmed to the land of the country the location is in, so it does not reach into neighbouring countries or over the sea. </p>
 <p>Returned as a WKT string stored as a reduced format of WKB.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the Areas property </dd></dl>
 <dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc"><a href="https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry">More information</a> </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a39a5afd3f3db1e4fc8dde3ac102b4349">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
@@ -356,6 +362,7 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Autonomous System Number associated with the IP address. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the Asn property </dd></dl>
 <dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc"><a href="https://en.wikipedia.org/wiki/Autonomous_system_(Internet)">More information</a> </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#af263470a90683b9f9b79764132231a3f">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
@@ -382,6 +389,7 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The name registered to the Asn associated with the IP address. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the AsnName property </dd></dl>
 <dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc"><a href="https://en.wikipedia.org/wiki/Autonomous_system_(Internet)">More information</a> </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a49c34fd537318abc33755425563e9ad9">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
@@ -408,7 +416,8 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Refers to the diversity of browsers observed from the IP range. </p>
-<p>An integer between 1-10, a lower value indicates a low number of browsers seen per IP address, while a higher value indicates a high number of browsers seen per IP address. A 0 value indicates that the probability is unknown. </p>
+<p>An integer between 1-10, a lower value indicates a low number of browsers seen per IP address, while a higher value indicates a high number of browsers seen per IP address. A 0 value indicates that the probability is unknown.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the BrowserDiversity property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a801dd27e05c3af92a2f409eddaacebb6">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -434,7 +443,8 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Indicates the type of connection being used. </p>
-<p>Returns either Broadband, Cellular, or Hosting and Anonymous. </p>
+<p>Returns either Broadband, Cellular, or Hosting and Anonymous.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the ConnectionType property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a4d8c4bb8f9672ae7d946e350e3ac4bf7">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -460,6 +470,7 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The 2-character ISO 3166-1 continent code for the supplied location. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the ContinentCode2 property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#ac43a15a96a913a4af24835585f952a04">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -485,6 +496,7 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The GeoNames identifier of the continent associated with the supplied location. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the ContinentGeoNameId property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#adf0b7651a3f8979e61dca35818573bb2">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -510,6 +522,7 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The name of the continent the supplied location is in. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the ContinentName property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a2690672a4d8ff8bb37116c39a5565e66">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -535,6 +548,7 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The name of the country that the supplied location is in. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the Country property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a54299daf69c1a776bdf9ebc82656cc57">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -560,6 +574,7 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The 2-character ISO 3166-1 code of the country that the supplied location is in. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the CountryCode property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#ac7213d20808a7ddd280b70bf5d28fa5f">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -585,6 +600,7 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The 3-character ISO 3166-1 alpha-3 code of the country that the supplied location is in. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the CountryCode3 property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#acbeeee35b4e439982cf7d17f8f6afdb7">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -610,7 +626,8 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>A list of countries in ISO 3166-1 alpha-2 country code format that overlap with the area likely associated with the provided evidence, weighted and ordered by each country's proportion of the area. </p>
-<p>Administrative areas that cannot be cleanly resolved to the country level will not contribute to the resulting data. </p>
+<p>Administrative areas that cannot be cleanly resolved to the country level will not contribute to the resulting data.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the CountryCodesGeographical property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a308b3a296b27db485708de0dd1202f67">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -636,7 +653,8 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>A list of countries in ISO 3166-1 alpha-2 country code format that overlap with the area likely associated with the provided evidence, weighted and ordered by each country's proportion of the total population within the area. </p>
-<p>Administrative areas that cannot be cleanly resolved to the country level will not contribute to the resulting data. </p>
+<p>Administrative areas that cannot be cleanly resolved to the country level will not contribute to the resulting data.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the CountryCodesPopulation property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a845167f695b814ee695631ba8f2bb762">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -662,6 +680,7 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The GeoNames identifier of the country associated with the supplied location. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the CountryGeoNameId property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a6ebc43b76f954ef77d3351b8859e03aa">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -687,7 +706,8 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The name of the county that the supplied location is in. </p>
-<p>In this case, a county is defined as an administrative sub-section of a country or state. </p>
+<p>In this case, a county is defined as an administrative sub-section of a country or state.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the County property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a9ae18e25f767116db428cedb431a4f27">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -713,7 +733,8 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The GeoNames identifier of the county, a second-level administrative subdivision (admin2) associated with the supplied location. </p>
-<p>Unknown where the nearest subdivision lies in a different country from the location. </p>
+<p>Unknown where the nearest subdivision lies in a different country from the location.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the CountyGeoNameId property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#af1f41e81ea0bfa4990c526b0b6941f77">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -739,6 +760,7 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The Alpha-3 ISO 4217 code of the currency associated with the supplied location. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the CurrencyCode property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#ab8a2c399ee5de1cfbf2b89ec964ef3a2">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -764,6 +786,7 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>ITU international telephone numbering plan code for the country. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the DialCode property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a1804cee2ca1b5abe02750310ea3bacaf">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -789,7 +812,8 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Refers to the diversity of hardware devices observed from the IP range. </p>
-<p>An integer between 1-10, a lower value indicates a low number of devices seen per IP address, while a higher value indicates a high number of devices seen per IP address. A 0 value indicates that the probability is unknown. </p>
+<p>An integer between 1-10, a lower value indicates a low number of devices seen per IP address, while a higher value indicates a high number of devices seen per IP address. A 0 value indicates that the probability is unknown.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the HardwareDiversity property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a764accd8bf8788a5c53bf3c2f0260b04">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -815,7 +839,8 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The confidence that the IP address is a human user versus associated with hosting. </p>
-<p>A 0-10 value where; 0-3: Low confidence the user is human, 4-6: Medium confidence, 7-10: High confidence. A -1 value indicates that the probability is unknown. </p>
+<p>A 0-10 value where; 0-3: Low confidence the user is human, 4-6: Medium confidence, 7-10: High confidence. A -1 value indicates that the probability is unknown.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the HumanProbability property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a716dfb61850275531d22419e89e03550">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -841,6 +866,7 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The IPv4 address of the request. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the Ip property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#accef1adde5de6928d0f56f07ef3bdda1">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -866,6 +892,7 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>End of the IP range to which the evidence IP belongs. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the IpRangeEnd property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a315cb8d0776674643375be578329e289">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -891,6 +918,7 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Start of the IP range to which the evidence IP belongs. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the IpRangeStart property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a80283839e42622ecb02f43959d8817f2">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -916,6 +944,7 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The IPv6 address of the request. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the IpV6 property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a8ec386de6d2a4972e8928eaea39b9889">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -941,7 +970,8 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Indicates whether the IP address is associated with a broadband connection. </p>
-<p>Includes DSL, Cable, Fibre, and Satellite connections. </p>
+<p>Includes DSL, Cable, Fibre, and Satellite connections.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the IsBroadband property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a069eb58dbcb6ff6f40733f44d9b6cb3f">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -967,6 +997,7 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Indicates whether the IP address is associated with a cellular network. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the IsCellular property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#ac4336a285db38e4c9e1a186c489cae09">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -992,6 +1023,7 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Indicates whether the country of the supplied location is within the European Union. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the IsEu property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#aad5809793c14cad179b1d7cc25fc2471">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1017,7 +1049,8 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Indicates whether the IP address is associated with hosting. </p>
-<p>Includes both hosting and anonymised connections such as hosting networks, hosting ASNs, VPNs, proxies, TOR networks, and unreachable IP addresses. </p>
+<p>Includes both hosting and anonymised connections such as hosting networks, hosting ASNs, VPNs, proxies, TOR networks, and unreachable IP addresses.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the IsHosted property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#afaebb5d1657acc0048e77ce1f884fcda">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1043,7 +1076,8 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The ISO 3166-2 code for the supplied location. </p>
-<p>This is using the 'ISO3166-2-lvl4' property from OpenStreetMap. </p>
+<p>This is using the 'ISO3166-2-lvl4' property from OpenStreetMap.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the Iso31662Lvl4 property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a96d0ee0e8412519937af6751a7de0f45">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1069,7 +1103,8 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The alphanumeric code representing the subdivision from the ISO 3166-2 code of the supplied location. </p>
-<p>This is using the 'ISO3166-2-lvl4' property from OpenStreetMap. </p>
+<p>This is using the 'ISO3166-2-lvl4' property from OpenStreetMap.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the Iso31662Lvl4SubdivisionOnly property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#ac0e5a13f224113899310596931e334aa">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1095,7 +1130,8 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The ISO 3166-2 code for the supplied location. </p>
-<p>This is using the 'ISO3166-2-lvl8' property from OpenStreetMap. </p>
+<p>This is using the 'ISO3166-2-lvl8' property from OpenStreetMap.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the Iso31662Lvl8 property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a9c8d7895507f1288a76b3545b3d0e6e7">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1121,7 +1157,8 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The alphanumeric code representing the subdivision from the ISO 3166-2 code of the supplied location. </p>
-<p>This is using the 'ISO3166-2-lvl8' property from OpenStreetMap. </p>
+<p>This is using the 'ISO3166-2-lvl8' property from OpenStreetMap.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the Iso31662Lvl8SubdivisionOnly property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#ab2d060750939f1de75fa0dd6bb21c407">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1147,6 +1184,7 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Indicates whether the IP address is associated with a Proxy server. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the IsProxy property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#aa17baa0943c9fcb3b5516475d9786b33">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1172,6 +1210,7 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Indicates whether the IP address is associated with a public router. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the IsPublicRouter property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a75126c7b740835cd321eb1da44f7c6d3">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1197,6 +1236,7 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Indicates whether the IP address is associated with a TOR server. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the IsTor property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a6bbeb0cfa350434cbdddbc9a2aa8bbaf">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1222,6 +1262,7 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Indicates whether the IP address is associated with a VPN server. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the IsVPN property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a2f75f8fd318ad5ef269372644039b1db">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1247,6 +1288,7 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The Alpha-2 ISO 639 Language code associated with the supplied location. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the LanguageCode property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a5bb3a6034c47b94b56c9b67218691fe3">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1272,7 +1314,8 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Average latitude of the IP. </p>
-<p>For privacy, this is randomized within around 1 kilometer of the result. Randomized result will change only once per day. </p>
+<p>For privacy, this is randomized within around 1 kilometer of the result. Randomized result will change only once per day.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the Latitude property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a82c21637250d18df042ead2c3f77c7ad">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1304,7 +1347,8 @@ High      High confidence results can be relied upon and considered useful for a
 Medium    Medium confidence results might be useful where the use case can tolerate a degree of inaccuracy.
 Low       Low confidence results should be discarded when the results might be used to make consequential decisions.
 Unknown   Unknown confidence results should be treated in the same way as Low and discarded when the results might be used to m...
-</pre> 
+</pre><dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the LocationConfidence property </dd></dl>
+
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a2806a72a986392828d134f952bbfb4c2">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
 </div>
@@ -1329,7 +1373,8 @@ Unknown   Unknown confidence results should be treated in the same way as Low an
 </div><div class="c-member__body">
 
 <p>Average longitude of the IP. </p>
-<p>For privacy, this is randomized within around 1 kilometer of the result. Randomized result will change only once per day. </p>
+<p>For privacy, this is randomized within around 1 kilometer of the result. Randomized result will change only once per day.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the Longitude property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a2cfb3fef11c3baaa7dd4ea5e887d0ebe">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1355,6 +1400,7 @@ Unknown   Unknown confidence results should be treated in the same way as Low an
 </div><div class="c-member__body">
 
 <p>The mobile country code of the network the device is connected to. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the Mcc property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a436d29c1395e3a28c4359b233a6fc4c9">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1380,7 +1426,8 @@ Unknown   Unknown confidence results should be treated in the same way as Low an
 </div><div class="c-member__body">
 
 <p>Refers to the diversity of software observed from the IP range. </p>
-<p>An integer between 1-10, a lower value indicates a low number of software seen per IP address, while a higher value indicates a high number of software seen per IP address. A 0 value indicates that the probability is unknown. </p>
+<p>An integer between 1-10, a lower value indicates a low number of software seen per IP address, while a higher value indicates a high number of software seen per IP address. A 0 value indicates that the probability is unknown.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the PlatformDiversity property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a29c4de4403b71e8a166245d2219b339a">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1406,6 +1453,7 @@ Unknown   Unknown confidence results should be treated in the same way as Low an
 </div><div class="c-member__body">
 
 <p>The name of the geographical region that the supplied location is in. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the Region property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a4e85e3906061a8011ea6470431f9ee19">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1431,6 +1479,7 @@ Unknown   Unknown confidence results should be treated in the same way as Low an
 </div><div class="c-member__body">
 
 <p>Country code of the registered range. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the RegisteredCountry property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a84c267377a13419b1596e2b5e4149eb7">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1456,6 +1505,7 @@ Unknown   Unknown confidence results should be treated in the same way as Low an
 </div><div class="c-member__body">
 
 <p>The GeoNames identifier of the country in which the IP address range is registered. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the RegisteredCountryGeoNameId property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#aedb556359f44a883905a6f37503d4a0a">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1481,7 +1531,8 @@ Unknown   Unknown confidence results should be treated in the same way as Low an
 </div><div class="c-member__body">
 
 <p>Name of the IP range. </p>
-<p>This is usually the owner. </p>
+<p>This is usually the owner.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the RegisteredName property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a1ea3a8345e88790371136b088db968fa">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1507,6 +1558,7 @@ Unknown   Unknown confidence results should be treated in the same way as Low an
 </div><div class="c-member__body">
 
 <p>Registered owner of the range. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the RegisteredOwner property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a1fa8c3f6a8803498112445e217e9d656">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1532,6 +1584,7 @@ Unknown   Unknown confidence results should be treated in the same way as Low an
 </div><div class="c-member__body">
 
 <p>The name of the state that the supplied location is in. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the State property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a0f1dba951c7226e547750816fc9ed853">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1557,7 +1610,8 @@ Unknown   Unknown confidence results should be treated in the same way as Low an
 </div><div class="c-member__body">
 
 <p>The GeoNames database identifier for the state (first-level administrative subdivision, admin1) that the supplied location is in. </p>
-<p>Unknown where the nearest subdivision lies in a different country from the location. </p>
+<p>Unknown where the nearest subdivision lies in a different country from the location.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the StateGeoNameId property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a237c18197afb126adc24d75667357f3e">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1583,7 +1637,8 @@ Unknown   Unknown confidence results should be treated in the same way as Low an
 </div><div class="c-member__body">
 
 <p>GeoNames identifiers of the first-level administrative subdivisions (admin1) of the location's country that overlap the area associated with the supplied evidence, weighted and ordered by each subdivision's share of that area. </p>
-<p>Subdivisions covering less than 1% of the area are omitted, at most the 20 largest are returned, and the weights of those returned are scaled to sum to 100%. </p>
+<p>Subdivisions covering less than 1% of the area are omitted, at most the 20 largest are returned, and the weights of those returned are scaled to sum to 100%.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the StateGeoNameIdsGeographical property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a0f085f938be9390b2b39b30783187cff">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1609,6 +1664,7 @@ Unknown   Unknown confidence results should be treated in the same way as Low an
 </div><div class="c-member__body">
 
 <p>The name of the suburb that the supplied location is in. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the Suburb property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a8174c12aab773896d99658208b961cc8">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1634,6 +1690,7 @@ Unknown   Unknown confidence results should be treated in the same way as Low an
 </div><div class="c-member__body">
 
 <p>The time zone at the supplied location in the IANA Time Zone format. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the TimeZoneIana property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#ac5550a967df0f7b2f34405bbf2706648">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1659,7 +1716,8 @@ Unknown   Unknown confidence results should be treated in the same way as Low an
 </div><div class="c-member__body">
 
 <p>The offset from UTC in minutes in the supplied location, at the time that the value is produced. </p>
-<p>A value of -1 means the offset is unknown and is only returned when no location can be determined for the IP address. Real offsets are whole multiples of 15 minutes, so -1 never collides with a genuine value. </p>
+<p>A value of -1 means the offset is unknown and is only returned when no location can be determined for the IP address. Real offsets are whole multiples of 15 minutes, so -1 never collides with a genuine value.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the TimeZoneOffset property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#ab389ffcaf47d32940c84795fa55fdfc9">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1685,6 +1743,7 @@ Unknown   Unknown confidence results should be treated in the same way as Low an
 </div><div class="c-member__body">
 
 <p>The name of the town that the supplied location is in. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the Town property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a1d71eb917e8c588850e782fd930cfce6">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1710,7 +1769,8 @@ Unknown   Unknown confidence results should be treated in the same way as Low an
 </div><div class="c-member__body">
 
 <p>The GeoNames identifier of the town or populated place nearest to the supplied location. </p>
-<p>Unknown where the nearest populated place lies in a different country from the location. </p>
+<p>Unknown where the nearest populated place lies in a different country from the location.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the TownGeoNameId property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#a2f113c28654ac7ac3f2f0069bf8da7a0">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 
@@ -1736,6 +1796,7 @@ Unknown   Unknown confidence results should be treated in the same way as Low an
 </div><div class="c-member__body">
 
 <p>The zip or postal code that the supplied location falls under. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value of the ZipCode property </dd></dl>
 
 <p>Implements <a class="el" href="interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#acfa5ebd97b398c1323168a80e360856a">fiftyone.ipintelligence.shared.IPIntelligenceData</a>.</p>
 

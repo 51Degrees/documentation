@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/pipeline-php/classfiftyone_1_1pipeline_1_1cloudrequestengine_1_1_cloud_engine.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/pipeline-php/classfiftyone_1_1pipeline_1_1cloudrequestengine_1_1_cloud_engine.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="fiftyone\pipeline\cloudrequestengine\CloudEngine Class Reference - 51Degrees Pipeline for PHP - 51Degrees documentation."/>
-<title>51Degrees Pipeline PHP: fiftyone\pipeline\cloudrequestengine\CloudEngine Class Reference</title>
+<title>fiftyone\pipeline\cloudrequestengine\CloudEngine Class Reference | 51Degrees Pipeline PHP</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Pipeline PHP
-   &#160;<span id="projectnumber">4.4</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -68,11 +68,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classfiftyone_
 <div class="g-docs__primary" id="primary">
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
 <div class="textblock"><p>This is a template for all 51Degrees cloud engines. </p>
-<p>It requires the 51Degrees cloudRequestEngine to be placed in a pipeline before it. It takes that raw JSON response and parses it to extract the device part. It also uses this data to generate a list of properties. It reads no Evidence, so it accepts none. </p>
+<p>It requires the 51Degrees cloudRequestEngine to be placed in a pipeline before it. It takes that raw JSON response and parses it to extract the device part. It also uses this data to generate a list of properties. It reads no Evidence, so it accepts none, and it has no cache of its own. The cache goes on the Cloud Request Engine.</p>
+<dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc"><a href="https://github.com/51Degrees/specifications/blob/main/pipeline-specification/pipeline-elements/cloud-aspect-engine.md">https://github.com/51Degrees/specifications/blob/main/pipeline-specification/pipeline-elements/cloud-aspect-engine.md</a> </dd></dl>
 </div><h2 class="g-docs__section-heading">
 Inheritance diagram for fiftyone\pipeline\cloudrequestengine\CloudEngine:</h2>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfiftyone_1_1pipeline_1_1cloudrequestengine_1_1_cloud_engine__inherit__graph.svg" width="1216" height="264"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfiftyone_1_1pipeline_1_1cloudrequestengine_1_1_cloud_engine__inherit__graph.svg" width="1240" height="334"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <h2 class="g-docs__section-heading">
 Collaboration diagram for fiftyone\pipeline\cloudrequestengine\CloudEngine:</h2>
@@ -84,6 +85,8 @@ Collaboration diagram for fiftyone\pipeline\cloudrequestengine\CloudEngine:</h2>
 Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a92ee402ea2c17164b3479e7ad85db5d4" id="r_a92ee402ea2c17164b3479e7ad85db5d4"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a92ee402ea2c17164b3479e7ad85db5d4">onRegistration</a> (<a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_pipeline.html">Pipeline</a> $pipeline)</td></tr>
 <tr class="c-table__row memdesc:a92ee402ea2c17164b3479e7ad85db5d4"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Callback called when an engine is added to a pipeline.  <br /></td></tr>
+<tr class="c-table__row memitem:a97fe089da4f981dfdce15d560009c429" id="r_a97fe089da4f981dfdce15d560009c429"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a97fe089da4f981dfdce15d560009c429">setCache</a> (<a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_data_keyed_cache.html">DataKeyedCache</a> $cache)</td></tr>
+<tr class="c-table__row memdesc:a97fe089da4f981dfdce15d560009c429"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Ignored with a warning, because this engine uses no Evidence, so a cache would have no key to tell one request from another.  <br /></td></tr>
 <tr class="c-table__row memitem:ac21047354eae51375bb50916cf845723" id="r_ac21047354eae51375bb50916cf845723"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ac21047354eae51375bb50916cf845723">getEvidenceKeyFilter</a> ()</td></tr>
 <tr class="c-table__row memdesc:ac21047354eae51375bb50916cf845723"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A cloud engine reads only the Cloud Request Engine's response, so it accepts no Evidence.  <br /></td></tr>
 <tr class="c-table__row memitem:a35829bf087ebcdcbcad9e0f257017b6b" id="r_a35829bf087ebcdcbcad9e0f257017b6b"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a35829bf087ebcdcbcad9e0f257017b6b">processInternal</a> (<a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_flow_data.html">FlowData</a> $flowData)</td></tr>
@@ -91,8 +94,6 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row inherit_header pub_methods_classfiftyone_1_1pipeline_1_1engines_1_1_engine"><td class="c-table__cell c-table__cell--parent" colspan="2"><h3 class="c-table__heading">Public Member Functions inherited from <a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_engine.html">fiftyone\pipeline\engines\Engine</a></h3></td></tr>
 <tr class="c-table__row memitem:a837399d0c933bb231ca88cd86ff494c0 pub_methods_classfiftyone_1_1pipeline_1_1engines_1_1_engine" id="r_a837399d0c933bb231ca88cd86ff494c0"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_engine.html#a837399d0c933bb231ca88cd86ff494c0">getDataSourceTier</a> ()</td></tr>
 <tr class="c-table__row memdesc:a837399d0c933bb231ca88cd86ff494c0 pub_methods_classfiftyone_1_1pipeline_1_1engines_1_1_engine"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the tier to which the current data source belongs.  <br /></td></tr>
-<tr class="c-table__row memitem:add7cdb46752b5eb41f186be14e9614aa pub_methods_classfiftyone_1_1pipeline_1_1engines_1_1_engine" id="r_add7cdb46752b5eb41f186be14e9614aa"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_engine.html#add7cdb46752b5eb41f186be14e9614aa">setCache</a> (<a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_data_keyed_cache.html">DataKeyedCache</a> $cache)</td></tr>
-<tr class="c-table__row memdesc:add7cdb46752b5eb41f186be14e9614aa pub_methods_classfiftyone_1_1pipeline_1_1engines_1_1_engine"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Add a cache to an engine.  <br /></td></tr>
 <tr class="c-table__row memitem:a19890faaa7546e128dd1b1f8da975a82 pub_methods_classfiftyone_1_1pipeline_1_1engines_1_1_engine" id="r_a19890faaa7546e128dd1b1f8da975a82"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_engine.html#a19890faaa7546e128dd1b1f8da975a82">setRestrictedProperties</a> (array $propertiesList)</td></tr>
 <tr class="c-table__row memdesc:a19890faaa7546e128dd1b1f8da975a82 pub_methods_classfiftyone_1_1pipeline_1_1engines_1_1_engine"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Add a subset of properties.  <br /></td></tr>
 <tr class="c-table__row memitem:ac1c0a0beb8ef969333edeb94e1bf858b pub_methods_classfiftyone_1_1pipeline_1_1engines_1_1_engine" id="r_ac1c0a0beb8ef969333edeb94e1bf858b"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_engine.html#ac1c0a0beb8ef969333edeb94e1bf858b">inCache</a> (<a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_flow_data.html">FlowData</a> $flowData)</td></tr>
@@ -119,6 +120,15 @@ Data Fields</h2></td></tr>
 string&#160;</td><td class="c-table__cell"><b>$dataKey</b> = '<a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_cloud_engine_base.html">CloudEngineBase</a>'</td></tr>
 <tr class="c-table__row memitem:a7ff4d778099126624c4416ea9919aefd" id="r_a7ff4d778099126624c4416ea9919aefd"><td class="c-table__cell"><a id="a7ff4d778099126624c4416ea9919aefd" name="a7ff4d778099126624c4416ea9919aefd"></a>
 array&#160;</td><td class="c-table__cell"><b>$aspectProperties</b></td></tr>
+<tr class="c-table__row memitem:a1aa03ab9ca8db2f4d651e3e98e1822e1" id="r_a1aa03ab9ca8db2f4d651e3e98e1822e1"><td class="c-table__cell"><a id="a1aa03ab9ca8db2f4d651e3e98e1822e1" name="a1aa03ab9ca8db2f4d651e3e98e1822e1"></a>
+bool&#160;</td><td class="c-table__cell"><b>$propertyMetadataLoaded</b> = false</td></tr>
+<tr class="c-table__row memdesc:a1aa03ab9ca8db2f4d651e3e98e1822e1"><td class="c-table__cell">&#160;</td><td class="c-table__cell">False until the engine is added to a pipeline whose Cloud Request Engine has read the property list. <br /></td></tr>
+<tr class="c-table__row inherit_header pub_attribs_classfiftyone_1_1pipeline_1_1engines_1_1_cloud_engine_base"><td class="c-table__cell c-table__cell--parent" colspan="2"><h3 class="c-table__heading">Data Fields inherited from <a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_cloud_engine_base.html">fiftyone\pipeline\engines\CloudEngineBase</a></h3></td></tr>
+<tr class="c-table__row memitem:a07109d0715f4b96b0a105a758ce2146c pub_attribs_classfiftyone_1_1pipeline_1_1engines_1_1_cloud_engine_base" id="r_a07109d0715f4b96b0a105a758ce2146c"><td class="c-table__cell">bool&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_cloud_engine_base.html#a07109d0715f4b96b0a105a758ce2146c">$propertyMetadataLoaded</a> = true</td></tr>
+<tr class="c-table__row memdesc:a07109d0715f4b96b0a105a758ce2146c pub_attribs_classfiftyone_1_1pipeline_1_1engines_1_1_cloud_engine_base"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Whether the engine has loaded its property metadata, being the properties the Resource Key gives it, which is an empty list where the key includes no product for the engine.  <br /></td></tr>
+<tr class="c-table__row memitem:a98bdfd0fe4a6cd63a1147d69a40a7222 pub_attribs_classfiftyone_1_1pipeline_1_1engines_1_1_cloud_engine_base" id="r_a98bdfd0fe4a6cd63a1147d69a40a7222"><td class="c-table__cell">
+bool&#160;</td><td class="c-table__cell"><b>$propertyListRequestFailed</b> = false</td></tr>
+<tr class="c-table__row memdesc:a98bdfd0fe4a6cd63a1147d69a40a7222 pub_attribs_classfiftyone_1_1pipeline_1_1engines_1_1_cloud_engine_base"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Whether the request for the property list failed, so that the engine has not loaded its property metadata because of a failed request. <br /></td></tr>
 <tr class="c-table__row inherit_header pub_attribs_classfiftyone_1_1pipeline_1_1engines_1_1_engine"><td class="c-table__cell c-table__cell--parent" colspan="2"><h3 class="c-table__heading">Data Fields inherited from <a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_engine.html">fiftyone\pipeline\engines\Engine</a></h3></td></tr>
 <tr class="c-table__row memitem:ab3ad885da0a70f8e06c28cd7e1a123d2 pub_attribs_classfiftyone_1_1pipeline_1_1engines_1_1_engine" id="r_ab3ad885da0a70f8e06c28cd7e1a123d2"><td class="c-table__cell">
 array&#160;</td><td class="c-table__cell"><b>$restrictedProperties</b></td></tr>
@@ -129,16 +139,99 @@ string&#160;</td><td class="c-table__cell"><b>$dataKey</b></td></tr>
 array&#160;</td><td class="c-table__cell"><b>$properties</b> = []</td></tr>
 <tr class="c-table__row memitem:adb5dde466127681437071f5b5804da59 pub_attribs_classfiftyone_1_1pipeline_1_1core_1_1_flow_element" id="r_adb5dde466127681437071f5b5804da59"><td class="c-table__cell">
 array&#160;</td><td class="c-table__cell"><b>$pipelines</b> = []</td></tr>
+<tr class="c-table__row memitem:acc4448573bebb6230ccc26f6fee4aea0 pub_attribs_classfiftyone_1_1pipeline_1_1core_1_1_flow_element" id="r_acc4448573bebb6230ccc26f6fee4aea0"><td class="c-table__cell">
+array&#160;</td><td class="c-table__cell"><b>$deprecatedDataKeys</b> = []</td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pro-methods" class="g-docs__section-heading"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
+<tr class="c-table__row memitem:aae3b10a9c3fbb3302a3f9fa4fb34c5cb" id="r_aae3b10a9c3fbb3302a3f9fa4fb34c5cb"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#aae3b10a9c3fbb3302a3f9fa4fb34c5cb">readMetadataState</a> (<a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_flow_element.html">FlowElement</a> $<a class="el" href="#a61ae64229c30534c8ab5cd2808a74b69">cloudRequestEngine</a>)</td></tr>
+<tr class="c-table__row memdesc:aae3b10a9c3fbb3302a3f9fa4fb34c5cb"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Whether this engine has its property metadata, which it has once the Cloud Request Engine has read the property list, and whether the request for the list failed, as the missing property reasons need.  <br /></td></tr>
 <tr class="c-table__row memitem:a32e47627e1417cc8a83b79cc92d5996a" id="r_a32e47627e1417cc8a83b79cc92d5996a"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a32e47627e1417cc8a83b79cc92d5996a">logMissingProduct</a> (<a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_flow_data.html">FlowData</a> $flowData)</td></tr>
 <tr class="c-table__row memdesc:a32e47627e1417cc8a83b79cc92d5996a"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Log once, at warning level, when the products the Cloud Request Engine found hold nothing for this engine's Data Key.  <br /></td></tr>
-<tr class="c-table__row inherit_header pro_methods_classfiftyone_1_1pipeline_1_1engines_1_1_engine"><td class="c-table__cell c-table__cell--parent" colspan="2"><h3 class="c-table__heading">Protected Member Functions inherited from <a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_engine.html">fiftyone\pipeline\engines\Engine</a></h3></td></tr>
-<tr class="c-table__row memitem:a6f78f12550fa666b15a3637399c5edf2 pro_methods_classfiftyone_1_1pipeline_1_1engines_1_1_engine" id="r_a6f78f12550fa666b15a3637399c5edf2"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_engine.html#a6f78f12550fa666b15a3637399c5edf2">holdsValueForOneRequest</a> (<a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_element_data.html">ElementData</a> $data)</td></tr>
-<tr class="c-table__row memdesc:a6f78f12550fa666b15a3637399c5edf2 pro_methods_classfiftyone_1_1pipeline_1_1engines_1_1_engine"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Whether a result holds a value created for the one request that asked for it, such as a 51Did.  <br /></td></tr>
+<tr class="c-table__row memitem:a12417e397f92e84e75204295653c6a6c" id="r_a12417e397f92e84e75204295653c6a6c"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a12417e397f92e84e75204295653c6a6c">setDataForFailedRequest</a> (<a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_flow_data.html">FlowData</a> $flowData)</td></tr>
+<tr class="c-table__row memdesc:a12417e397f92e84e75204295653c6a6c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Where the Cloud Request Engine's request for the FlowData failed, so that it has an error and no response, sets Element Data with no values whose every property gives the CloudRequestFailed reason, and returns true.  <br /></td></tr>
+<tr class="c-table__row memitem:a7259b0b46dae8a7924cfdb1f90b6e2a9" id="r_a7259b0b46dae8a7924cfdb1f90b6e2a9"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a7259b0b46dae8a7924cfdb1f90b6e2a9">holdsValueForOneRequest</a> (<a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_element_data.html">ElementData</a> $data)</td></tr>
+<tr class="c-table__row memdesc:a7259b0b46dae8a7924cfdb1f90b6e2a9"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Element Data set for a failed cloud request is not cached, so that the next request with the same Evidence asks the cloud service again.  <br /></td></tr>
+</table><table class="c-table c-table--directory">
+<tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pro-static-methods" class="g-docs__section-heading"><a id="pro-static-methods" name="pro-static-methods"></a>
+Static Protected Member Functions</h2></td></tr>
+<tr class="c-table__row memitem:a61ae64229c30534c8ab5cd2808a74b69" id="r_a61ae64229c30534c8ab5cd2808a74b69"><td class="c-table__cell">static&#160;</td><td class="c-table__cell"><a class="el" href="#a61ae64229c30534c8ab5cd2808a74b69">cloudRequestEngine</a> (<a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_pipeline.html">Pipeline</a> $pipeline)</td></tr>
+<tr class="c-table__row memdesc:a61ae64229c30534c8ab5cd2808a74b69"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The Cloud Request Engine in a pipeline, found by its Data Key, or by the deprecated key for an element still registered under that one.  <br /></td></tr>
+<tr class="c-table__row memitem:a79a0e86a7fbae9b3880b542e11329111" id="r_a79a0e86a7fbae9b3880b542e11329111"><td class="c-table__cell">static&#160;</td><td class="c-table__cell"><a class="el" href="#a79a0e86a7fbae9b3880b542e11329111">cloudResponse</a> (<a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_flow_data.html">FlowData</a> $flowData)</td></tr>
+<tr class="c-table__row memdesc:a79a0e86a7fbae9b3880b542e11329111"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The raw JSON response the Cloud Request Engine got for the FlowData.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
+<a id="a61ae64229c30534c8ab5cd2808a74b69" name="a61ae64229c30534c8ab5cd2808a74b69"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a61ae64229c30534c8ab5cd2808a74b69">&#9670;&#160;</a></span>cloudRequestEngine()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\cloudrequestengine\CloudEngine::cloudRequestEngine </td>
+          <td>(</td>
+          <td class="c-table__cell"><a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_pipeline.html">Pipeline</a></td>          <td class="c-table__cell"><span class="paramname"><em>$pipeline</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The Cloud Request Engine in a pipeline, found by its Data Key, or by the deprecated key for an element still registered under that one. </p>
+<p>Its data is read by its own Data Key, so neither logs a deprecation. </p>
+
+</div>
+</div>
+<a id="a79a0e86a7fbae9b3880b542e11329111" name="a79a0e86a7fbae9b3880b542e11329111"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a79a0e86a7fbae9b3880b542e11329111">&#9670;&#160;</a></span>cloudResponse()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\cloudrequestengine\CloudEngine::cloudResponse </td>
+          <td>(</td>
+          <td class="c-table__cell"><a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_flow_data.html">FlowData</a></td>          <td class="c-table__cell"><span class="paramname"><em>$flowData</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The raw JSON response the Cloud Request Engine got for the FlowData. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">mixed </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"></td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Exception when the FlowData holds no response </p>
+
+</div>
+</div>
 <a id="ac21047354eae51375bb50916cf845723" name="ac21047354eae51375bb50916cf845723"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#ac21047354eae51375bb50916cf845723">&#9670;&#160;</a></span>getEvidenceKeyFilter()</h2>
 
@@ -161,6 +254,39 @@ Protected Member Functions</h2></td></tr>
 <p>A cloud engine reads only the Cloud Request Engine's response, so it accepts no Evidence. </p>
 
 <p>Reimplemented from <a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_flow_element.html#a2c484d74a791319d03ad077006c1c5ad">fiftyone\pipeline\core\FlowElement</a>.</p>
+
+</div>
+</div>
+<a id="a7259b0b46dae8a7924cfdb1f90b6e2a9" name="a7259b0b46dae8a7924cfdb1f90b6e2a9"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a7259b0b46dae8a7924cfdb1f90b6e2a9">&#9670;&#160;</a></span>holdsValueForOneRequest()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\cloudrequestengine\CloudEngine::holdsValueForOneRequest </td>
+          <td>(</td>
+          <td class="c-table__cell"><a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_element_data.html">ElementData</a></td>          <td class="c-table__cell"><span class="paramname"><em>$data</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Element Data set for a failed cloud request is not cached, so that the next request with the same Evidence asks the cloud service again. </p>
+
+<p>Reimplemented from <a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_engine.html#a6f78f12550fa666b15a3637399c5edf2">fiftyone\pipeline\engines\Engine</a>.</p>
 
 </div>
 </div>
@@ -216,15 +342,18 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Callback called when an engine is added to a pipeline. </p>
+<p>The engine takes its properties from the Cloud Request Engine, which normally has them once it is built, and logs a missing product then. Where it has none yet, processInternal does both on first use.</p>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"></td><td></td></tr>
   </table>
   </dd>
 </dl>
-<p>Exception </p>
+<p>Exception when the pipeline has no Cloud Request Engine </p>
 
 <p>Reimplemented from <a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_flow_element.html#ac07908fe8937c430f073503f29d34ece">fiftyone\pipeline\core\FlowElement</a>.</p>
+
+<p>Reimplemented in <a class="el" href="classfiftyone_1_1pipeline_1_1cloudrequestengine_1_1_derived_cloud_engine.html#a339a1baf6fc57cd989c32b2aa94a4f81">fiftyone\pipeline\cloudrequestengine\DerivedCloudEngine</a>.</p>
 
 </div>
 </div>
@@ -251,7 +380,98 @@ Protected Member Functions</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_flow_element.html#aaee01c777a74e29bc51bd507389752b8">fiftyone\pipeline\core\FlowElement</a>.</p>
 
-<p>Reimplemented in <a class="el" href="classfiftyone_1_1pipeline_1_1devicedetection_1_1_hardware_profile_cloud.html#a2f6e03168b8b92da5ed16c75082e68ee">fiftyone\pipeline\devicedetection\HardwareProfileCloud</a>, and <a class="el" href="classfiftyone_1_1pipeline_1_1ipintelligence_1_1_ip_intelligence_cloud.html#ac888baf41603670dc6276dcc96217d4b">fiftyone\pipeline\ipintelligence\IpIntelligenceCloud</a>.</p>
+<p>Reimplemented in <a class="el" href="classfiftyone_1_1pipeline_1_1cloudrequestengine_1_1_derived_cloud_engine.html#aa1a27ec5903825e5ede23b5cac01c20b">fiftyone\pipeline\cloudrequestengine\DerivedCloudEngine</a>, <a class="el" href="classfiftyone_1_1pipeline_1_1devicedetection_1_1_hardware_profile_cloud.html#a2f6e03168b8b92da5ed16c75082e68ee">fiftyone\pipeline\devicedetection\HardwareProfileCloud</a>, and <a class="el" href="classfiftyone_1_1pipeline_1_1ipintelligence_1_1_ip_intelligence_cloud.html#ac888baf41603670dc6276dcc96217d4b">fiftyone\pipeline\ipintelligence\IpIntelligenceCloud</a>.</p>
+
+</div>
+</div>
+<a id="aae3b10a9c3fbb3302a3f9fa4fb34c5cb" name="aae3b10a9c3fbb3302a3f9fa4fb34c5cb"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aae3b10a9c3fbb3302a3f9fa4fb34c5cb">&#9670;&#160;</a></span>readMetadataState()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\cloudrequestengine\CloudEngine::readMetadataState </td>
+          <td>(</td>
+          <td class="c-table__cell"><a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_flow_element.html">FlowElement</a></td>          <td class="c-table__cell"><span class="paramname"><em>$cloudRequestEngine</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Whether this engine has its property metadata, which it has once the Cloud Request Engine has read the property list, and whether the request for the list failed, as the missing property reasons need. </p>
+<p>Until the engine is added to a pipeline it has read no list. An engine whose product is in the list has its metadata however the list was read. </p>
+
+</div>
+</div>
+<a id="a97fe089da4f981dfdce15d560009c429" name="a97fe089da4f981dfdce15d560009c429"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a97fe089da4f981dfdce15d560009c429">&#9670;&#160;</a></span>setCache()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\cloudrequestengine\CloudEngine::setCache </td>
+          <td>(</td>
+          <td class="c-table__cell"><a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_data_keyed_cache.html">DataKeyedCache</a></td>          <td class="c-table__cell"><span class="paramname"><em>$cache</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Ignored with a warning, because this engine uses no Evidence, so a cache would have no key to tell one request from another. </p>
+<p>The engine never reads from or stores in the cache. The warning is logged once for the engine, to the Pipeline it is in, or when it is added to one. The cache goes on the Cloud Request Engine instead, which caches the cloud service's responses.</p>
+<dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc"><a href="https://github.com/51Degrees/specifications/blob/main/pipeline-specification/pipeline-elements/cloud-aspect-engine.md#configuration-options">https://github.com/51Degrees/specifications/blob/main/pipeline-specification/pipeline-elements/cloud-aspect-engine.md#configuration-options</a> </dd></dl>
+
+<p>Reimplemented from <a class="el" href="classfiftyone_1_1pipeline_1_1engines_1_1_engine.html#add7cdb46752b5eb41f186be14e9614aa">fiftyone\pipeline\engines\Engine</a>.</p>
+
+</div>
+</div>
+<a id="a12417e397f92e84e75204295653c6a6c" name="a12417e397f92e84e75204295653c6a6c"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a12417e397f92e84e75204295653c6a6c">&#9670;&#160;</a></span>setDataForFailedRequest()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\cloudrequestengine\CloudEngine::setDataForFailedRequest </td>
+          <td>(</td>
+          <td class="c-table__cell"><a class="el" href="classfiftyone_1_1pipeline_1_1core_1_1_flow_data.html">FlowData</a></td>          <td class="c-table__cell"><span class="paramname"><em>$flowData</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Where the Cloud Request Engine's request for the FlowData failed, so that it has an error and no response, sets Element Data with no values whose every property gives the CloudRequestFailed reason, and returns true. </p>
+<p>The Cloud Request Engine's error stays the FlowData's error. </p>
 
 </div>
 </div>

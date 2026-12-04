@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/ip-intelligence-java/web_2_getting_started_api_8java-example.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/ip-intelligence-java/web_2_getting_started_api_8java-example.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="web/GettingStartedApi.java - IP Intelligence services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>51Degrees IP Intelligence Java: web/GettingStartedApi.java</title>
+<title>web/GettingStartedApi.java | 51Degrees IP Intelligence Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees IP Intelligence Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -108,6 +108,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('web_2_getting_
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.engine.onpremise.flowelements.IPIntelligenceOnPremiseEngine;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.engine.onpremise.flowelements.IPIntelligenceOnPremiseEngineBuilder;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.examples.shared.DataFileHelper;</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.examples.shared.FindOutMore;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.pipeline.core.data.EvidenceKeyFilterWhitelist;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.pipeline.core.data.FlowData;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.pipeline.core.flowelements.FlowElement;</div>
@@ -132,6 +133,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('web_2_getting_
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.io.IOException;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.io.InputStream;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.io.OutputStream;</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> java.io.PrintStream;</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> java.io.PrintWriter;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.nio.file.Files;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.nio.file.Paths;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.security.MessageDigest;</div>
@@ -148,12 +151,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('web_2_getting_
 <div class="c-code__line"></div>
 <div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>GettingStartedApi <span class="c-code__keyword">extends</span> HttpServlet {</div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> <span class="c-code__keywordtype">long</span> serialVersionUID = 1734154705981153543L;</div>
+<div class="c-code__line">    <span class="c-code__comment">// A local stand-in for the cloud service, not a web page, so it keeps</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// 5225, as the .NET version does: a cloud example pointed at it can run</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// beside a web example on 5151.</span></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> <span class="c-code__keywordtype">int</span> DEFAULT_PORT = 5225;</div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> String DATA_FILE_INIT_PARAM = <span class="c-code__stringliteral">&quot;dataFile&quot;</span>;</div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> Logger logger = LoggerFactory.getLogger(GettingStartedApi.class);</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> String EXAMPLE_TAG =</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;web-getting-started.api-src-main-java-fiftyone-ipintelligence-examples-web-gettingstartedapi.java&quot;</span>;</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__keyword">private</span> Pipeline pipeline;</div>
-<div class="c-code__line">    <span class="c-code__keyword">private</span> IPIntelligenceOnPremiseEngine engine;</div>
+<div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> String CONTACT_US = <span class="c-code__stringliteral">&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-java&amp;utm_content=web-getting-started.api-src-main-java-fiftyone-ipintelligence-examples-web-gettingstartedapi.java&amp;utm_term=enterprise-data-file&quot;</span>;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__comment">// HttpServlet is Serializable, but this servlet is never serialized.</span></div>
+<div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">transient</span> Pipeline pipeline;</div>
+<div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">transient</span> IPIntelligenceOnPremiseEngine engine;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> main(String[] args) <span class="c-code__keywordflow">throws</span> Exception {</div>
 <div class="c-code__line">        configureLogback(getFilePath(<span class="c-code__stringliteral">&quot;logback.xml&quot;</span>));</div>
@@ -200,6 +212,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('web_2_getting_
 <div class="c-code__line">            <span class="c-code__keywordflow">throw</span> <span class="c-code__keyword">new</span> ServletException(<span class="c-code__stringliteral">&quot;Failed to create pipeline from data file &#39;&quot;</span> +</div>
 <div class="c-code__line">                    dataFileLocation + <span class="c-code__stringliteral">&quot;&#39;&quot;</span>, e);</div>
 <div class="c-code__line">        }</div>
+<div class="c-code__line">        writeStartupNotes(System.out, engine);</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">    <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> writeStartupNotes(</div>
+<div class="c-code__line">            PrintStream output,</div>
+<div class="c-code__line">            IPIntelligenceOnPremiseEngine engine) {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> (DataFileHelper.isFreeDataFile(engine)) {</div>
+<div class="c-code__line">            DataFileHelper.writeEnterpriseOffer(</div>
+<div class="c-code__line">                    <span class="c-code__keyword">new</span> PrintWriter(output), CONTACT_US);</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        FindOutMore.write(output, EXAMPLE_TAG,</div>
+<div class="c-code__line">                FindOutMore.ON_PREMISE_REPOSITORIES);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    @Override</div>
@@ -270,7 +294,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('web_2_getting_
 <div class="c-code__line">            }</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        <span class="c-code__keywordflow">try</span> (FlowData flowData = pipeline.createFlowData()) {</div>
+<div class="c-code__line">        <span class="c-code__comment">// A Flow Data cannot be used by two threads at once. Work handed to</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// another thread or task gets the values it needs, read here on the</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// request&#39;s thread, not the Flow Data.</span></div>
+<div class="c-code__line">        FlowData flowData = pipeline.createFlowData();</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line">            flowData.addEvidence(evidence);</div>
 <div class="c-code__line">            flowData.process();</div>
 <div class="c-code__line"> </div>
@@ -283,6 +311,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('web_2_getting_
 <div class="c-code__line">            }</div>
 <div class="c-code__line">            response.setContentType(<span class="c-code__stringliteral">&quot;application/json&quot;</span>);</div>
 <div class="c-code__line">            response.getWriter().write(jsonData.getJson());</div>
+<div class="c-code__line">        } <span class="c-code__keywordflow">finally</span> {</div>
+<div class="c-code__line">            flowData.close();</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"></div>

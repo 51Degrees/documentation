@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/device-detection-java/classfiftyone_1_1devicedetection_1_1hash_1_1engine_1_1onpremise_1_1flowelements_1_1_device_detection_hash_engine.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/device-detection-java/classfiftyone_1_1devicedetection_1_1hash_1_1engine_1_1onpremise_1_1flowelements_1_1_device_detection_hash_engine.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="fiftyone.devicedetection.hash.engine.onpremise.flowelements.DeviceDetectionHashEngine Class Reference - Device detection services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>51Degrees Device Detection Java: fiftyone.devicedetection.hash.engine.onpremise.flowelements.DeviceDetectionHashEngine Class Reference</title>
+<title>fiftyone.devicedetection.hash.engine.onpremise.flowelements.DeviceDetectionHashEngine Class Reference | 51Degrees Device Detection Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees Device Detection Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -94,6 +94,8 @@ List&lt;&#160;<a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1
 <a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1fiftyone_1_1data_1_1_closeable_iterable.html">CloseableIterable</a>&lt;&#160;<a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1fiftyone_1_1data_1_1_profile_meta_data.html">ProfileMetaData</a>&#160;&gt;&#160;</td><td class="c-table__cell"><b>getProfiles</b> ()</td></tr>
 <tr class="c-table__row memitem:ac4bc2e5b6341ccd2e2d82712235935d8" id="r_ac4bc2e5b6341ccd2e2d82712235935d8"><td class="c-table__cell"><a id="ac4bc2e5b6341ccd2e2d82712235935d8" name="ac4bc2e5b6341ccd2e2d82712235935d8"></a>
 <a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1fiftyone_1_1data_1_1_profile_meta_data.html">ProfileMetaData</a>&#160;</td><td class="c-table__cell"><b>getProfile</b> (int profileId)</td></tr>
+<tr class="c-table__row memitem:aad194957ac42771fbe5d01a0c0e75ced" id="r_aad194957ac42771fbe5d01a0c0e75ced"><td class="c-table__cell">List&lt;&#160;Long&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#aad194957ac42771fbe5d01a0c0e75ced">getProfileIdsForPropertyValue</a> (String propertyName, String valueName)</td></tr>
+<tr class="c-table__row memdesc:aad194957ac42771fbe5d01a0c0e75ced"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the ids of the profiles that hold a value of a property, such as a TAC or a native model name, from the native engine.  <br /></td></tr>
 <tr class="c-table__row memitem:a7627e65ab52c34a2bed40637d70be105" id="r_a7627e65ab52c34a2bed40637d70be105"><td class="c-table__cell"><a id="a7627e65ab52c34a2bed40637d70be105" name="a7627e65ab52c34a2bed40637d70be105"></a>
 <a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1fiftyone_1_1data_1_1_closeable_iterable.html">CloseableIterable</a>&lt;&#160;<a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1fiftyone_1_1data_1_1_component_meta_data.html">ComponentMetaData</a>&#160;&gt;&#160;</td><td class="c-table__cell"><b>getComponents</b> ()</td></tr>
 <tr class="c-table__row memitem:ab12a0da84b6437e2ceb78e1b648e1bef" id="r_ab12a0da84b6437e2ceb78e1b648e1bef"><td class="c-table__cell"><a id="ab12a0da84b6437e2ceb78e1b648e1bef" name="ab12a0da84b6437e2ceb78e1b648e1bef"></a>
@@ -108,10 +110,11 @@ java.util.Date&#160;</td><td class="c-table__cell"><b>getDataFileUpdateAvailable
 String&#160;</td><td class="c-table__cell"><b>getDataSourceTier</b> ()</td></tr>
 <tr class="c-table__row memitem:aceada30afd33d4cb2021cab025abd49d" id="r_aceada30afd33d4cb2021cab025abd49d"><td class="c-table__cell"><a id="aceada30afd33d4cb2021cab025abd49d" name="aceada30afd33d4cb2021cab025abd49d"></a>
 <a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_evidence_key_filter.html">EvidenceKeyFilter</a>&#160;</td><td class="c-table__cell"><b>getEvidenceKeyFilter</b> ()</td></tr>
-<tr class="c-table__row memitem:a12e3cffb990f1d771df92fed08c53367" id="r_a12e3cffb990f1d771df92fed08c53367"><td class="c-table__cell"><a id="a12e3cffb990f1d771df92fed08c53367" name="a12e3cffb990f1d771df92fed08c53367"></a>
-void&#160;</td><td class="c-table__cell"><b>refreshData</b> (String dataFileIdentifier)</td></tr>
+<tr class="c-table__row memitem:a12e3cffb990f1d771df92fed08c53367" id="r_a12e3cffb990f1d771df92fed08c53367"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="#a12e3cffb990f1d771df92fed08c53367">refreshData</a> (String dataFileIdentifier)</td></tr>
+<tr class="c-table__row memdesc:a12e3cffb990f1d771df92fed08c53367"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Only one refresh of this engine runs at a time, from either overload, whichever route calls it.  <br /></td></tr>
 <tr class="c-table__row memitem:a13a0d9eb9fb6438d71137a798c6ef002" id="r_a13a0d9eb9fb6438d71137a798c6ef002"><td class="c-table__cell"><a id="a13a0d9eb9fb6438d71137a798c6ef002" name="a13a0d9eb9fb6438d71137a798c6ef002"></a>
 void&#160;</td><td class="c-table__cell"><b>refreshData</b> (String dataFileIdentifier, byte[] data)</td></tr>
+<tr class="c-table__row memdesc:a13a0d9eb9fb6438d71137a798c6ef002"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Only one refresh of this engine runs at a time, as <code><a class="el" href="#a12e3cffb990f1d771df92fed08c53367">refreshData(String)</a></code> describes. <br /></td></tr>
 <tr class="c-table__row memitem:a7d0fab4f0533da094953dec1d81aec25" id="r_a7d0fab4f0533da094953dec1d81aec25"><td class="c-table__cell"><a id="a7d0fab4f0533da094953dec1d81aec25" name="a7d0fab4f0533da094953dec1d81aec25"></a>
 void&#160;</td><td class="c-table__cell"><b>addDataFile</b> (<a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_engine_data_file.html">AspectEngineDataFile</a> dataFile)</td></tr>
 <tr class="c-table__row memitem:ac575d41c4ae2c7be1c877829dee63756" id="r_ac575d41c4ae2c7be1c877829dee63756"><td class="c-table__cell"><a id="ac575d41c4ae2c7be1c877829dee63756" name="ac575d41c4ae2c7be1c877829dee63756"></a>
@@ -122,6 +125,8 @@ void&#160;</td><td class="c-table__cell"><b>setCache</b> (<a class="elRef" href=
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pro-methods" class="g-docs__section-heading"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
+<tr class="c-table__row memitem:a83783ef948905d4672d4fbc96e39fc97" id="r_a83783ef948905d4672d4fbc96e39fc97"><td class="c-table__cell"><a id="a83783ef948905d4672d4fbc96e39fc97" name="a83783ef948905d4672d4fbc96e39fc97"></a>
+Class&lt;&#160;<a class="el" href="interfacefiftyone_1_1devicedetection_1_1hash_1_1engine_1_1onpremise_1_1data_1_1_device_data_hash.html">DeviceDataHash</a>&#160;&gt;&#160;</td><td class="c-table__cell"><b>getDataType</b> ()</td></tr>
 <tr class="c-table__row memitem:af7e7b49bf8db325b8c4b99a626afa69c" id="r_af7e7b49bf8db325b8c4b99a626afa69c"><td class="c-table__cell"><a id="af7e7b49bf8db325b8c4b99a626afa69c" name="af7e7b49bf8db325b8c4b99a626afa69c"></a>
 void&#160;</td><td class="c-table__cell"><b>processEngine</b> (<a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html">FlowData</a> flowData, <a class="el" href="interfacefiftyone_1_1devicedetection_1_1hash_1_1engine_1_1onpremise_1_1data_1_1_device_data_hash.html">DeviceDataHash</a> deviceData)</td></tr>
 <tr class="c-table__row memitem:a12891b7abdd7e7be5ab1a2166d85e5e5" id="r_a12891b7abdd7e7be5ab1a2166d85e5e5"><td class="c-table__cell"><a id="a12891b7abdd7e7be5ab1a2166d85e5e5" name="a12891b7abdd7e7be5ab1a2166d85e5e5"></a>
@@ -148,7 +153,74 @@ void&#160;</td><td class="c-table__cell"><b>unmanagedResourcesCleanup</b> ()</td
 </div><div class="c-member__body">
 
 <p>Get the native meta data instance for this engine. </p>
-<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">native meta data </dd></dl>
+<p>The native meta data belongs to the native engine, which frees it when this engine is closed, so each method of the instance returned throws IllegalStateException once this engine is closed, and closing waits for a call on it that is running. </p><dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">native meta data </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalStateException</td><td>if the engine has been closed </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aad194957ac42771fbe5d01a0c0e75ced" name="aad194957ac42771fbe5d01a0c0e75ced"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aad194957ac42771fbe5d01a0c0e75ced">&#9670;&#160;</a></span>getProfileIdsForPropertyValue()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">List&lt; Long &gt; fiftyone.devicedetection.hash.engine.onpremise.flowelements.DeviceDetectionHashEngine.getProfileIdsForPropertyValue </td>
+          <td>(</td>
+          <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>propertyName</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>valueName</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Get the ids of the profiles that hold a value of a property, such as a TAC or a native model name, from the native engine. </p>
+<p>The property name and the value are both matched exactly, as the data file holds them, so a value in another case does not match. The ids are in ascending order and each appears once. A property named with <code><a class="el" href="">DeviceDetectionHashEngineBuilder#setIndexedProperties(List)</a></code> is found through the native index, and any other by reading every profile, which gives the same ids more slowly. </p><dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc"><a href="https://github.com/51Degrees/specifications/blob/main/device-detection-specification/pipeline-elements/device-detection-on-premise.md#profiles-for-a-property-value">Specification</a> </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">propertyName</td><td>name of the property, such as TAC or NativeModel </td></tr>
+    <tr><td class="paramname">valueName</td><td>the value of the property </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">ids of the profiles holding the value, empty when none do </dd></dl>
+
+</div>
+</div>
+<a id="a12e3cffb990f1d771df92fed08c53367" name="a12e3cffb990f1d771df92fed08c53367"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a12e3cffb990f1d771df92fed08c53367">&#9670;&#160;</a></span>refreshData()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">void fiftyone.devicedetection.hash.engine.onpremise.flowelements.DeviceDetectionHashEngine.refreshData </td>
+          <td>(</td>
+          <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>dataFileIdentifier</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Only one refresh of this engine runs at a time, from either overload, whichever route calls it. </p>
+<p>A second refresh waits for the first to finish. Processing takes no part in this and never waits for a refresh. </p>
+<p>The lock is this engine's own monitor, held for the whole refresh. Closing the engine takes it too, so the native objects are freed only once a refresh that is running has finished. Nothing else in the engine or the <a class="elRef" href="../../pipeline-java/4.4/interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_pipeline.html">Pipeline</a> takes it, and no other lock is taken while it is held, so it cannot deadlock. It is not a field, so an engine built by a mock that skips field initializers still has it. </p>
 
 </div>
 </div>

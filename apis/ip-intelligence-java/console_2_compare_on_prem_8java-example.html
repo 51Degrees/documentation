@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/ip-intelligence-java/console_2_compare_on_prem_8java-example.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/ip-intelligence-java/console_2_compare_on_prem_8java-example.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="console/CompareOnPrem.java - IP Intelligence services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>51Degrees IP Intelligence Java: console/CompareOnPrem.java</title>
+<title>console/CompareOnPrem.java | 51Degrees IP Intelligence Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees IP Intelligence Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -105,6 +105,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_comp
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">package </span>fiftyone.ipintelligence.examples.console;</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.examples.shared.FindOutMore;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.IPIntelligenceOnPremisePipelineBuilder;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.IPIntelligencePipelineBuilder;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.engine.onpremise.flowelements.IPIntelligenceOnPremiseEngine;</div>
@@ -129,6 +130,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_comp
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.util.Arrays;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.util.HashSet;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.util.List;</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> java.util.Locale;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.util.Set;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.util.concurrent.ExecutorService;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.util.concurrent.Executors;</div>
@@ -141,6 +143,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_comp
 <div class="c-code__line"><span class="c-code__keyword">import</span> <span class="c-code__keyword">static</span> fiftyone.pipeline.util.FileFinder.getFilePath;</div>
 <div class="c-code__line"></div>
 <div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>CompareOnPrem {</div>
+<div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> String EXAMPLE_TAG =</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;console-src-main-java-fiftyone-ipintelligence-examples-console-compareonprem.java&quot;</span>;</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> Logger logger = LoggerFactory.getLogger(CompareOnPrem.class);</div>
 <div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> String <a id="a0" name="a0"></a><a class="code hl_variable" href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem.html#ad19f3913f27c2d137af9bda9513ba1b6">GEOIP_COMPARISON_EVIDENCE_REL_PATH</a> =</div>
@@ -201,6 +206,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_comp
 <div class="c-code__line">                        args[3], <span class="c-code__keyword">new</span> PrintWriter(System.out)) :</div>
 <div class="c-code__line">                <a class="code hl_variable" href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem.html#ad0db173f0775c504b6edd2052756cc5a">DEFAULT_PERFORMANCE_PROFILE</a>;</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">if</span> (profile == <span class="c-code__keyword">null</span>) {</div>
+<div class="c-code__line">            FindOutMore.write(System.out, EXAMPLE_TAG,</div>
+<div class="c-code__line">                    FindOutMore.ON_PREMISE_REPOSITORIES);</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">return</span>;</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line"> </div>
@@ -210,6 +217,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_comp
 <div class="c-code__line">                <a class="code hl_variable" href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem.html#a0b62c3366fa86f33fd076db95a46fd21">LOCATION_PROPERTIES</a>,</div>
 <div class="c-code__line">                <span class="c-code__keyword">new</span> PrintWriter(System.out),</div>
 <div class="c-code__line">                CONTACT_US)) {</div>
+<div class="c-code__line">            FindOutMore.write(System.out, EXAMPLE_TAG,</div>
+<div class="c-code__line">                    FindOutMore.ON_PREMISE_REPOSITORIES);</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">return</span>;</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line"> </div>
@@ -217,6 +226,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_comp
 <div class="c-code__line">            <a id="a4" name="a4"></a><a class="code hl_function" href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem.html#a74624efcdb53a717cfc03effb352015f">run</a>(dataFile, csvTruthFile, profile, writer);</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">        logger.info(<span class="c-code__stringliteral">&quot;Output written to &#39;{}&#39;&quot;</span>, outputFile);</div>
+<div class="c-code__line">        FindOutMore.write(System.out, EXAMPLE_TAG,</div>
+<div class="c-code__line">                FindOutMore.ON_PREMISE_REPOSITORIES);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> <a class="code hl_function" href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem.html#a74624efcdb53a717cfc03effb352015f">run</a>(String dataFile,</div>
@@ -254,7 +265,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_comp
 <div class="c-code__line">                <span class="c-code__comment">// for more detail on this and other configuration options.</span></div>
 <div class="c-code__line">                <span class="c-code__comment">// https://51degrees.com/documentation/_pipeline_api__features__automatic_datafile_updates.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-java&amp;utm_content=console-src-main-java-fiftyone-ipintelligence-examples-console-compareonprem.java&amp;utm_term=automatic-datafile-updates</span></div>
 <div class="c-code__line">                .setPerformanceProfile(profile)</div>
-<div class="c-code__line">                <span class="c-code__comment">// inhibit sharing usage for this example</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// Usage sharing is off because this example&#39;s evidence is already</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// known to 51Degrees. In production, leave usage sharing on, which adds</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// a Usage Sharing Element to the Pipeline and helps improve the service.</span></div>
 <div class="c-code__line">                .setShareUsage(<span class="c-code__keyword">false</span>)</div>
 <div class="c-code__line">                <span class="c-code__comment">// inhibit auto-update of the data file for this example</span></div>
 <div class="c-code__line">                .setAutoUpdate(<span class="c-code__keyword">false</span>)</div>
@@ -266,7 +279,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_comp
 <div class="c-code__line">        <span class="c-code__keywordflow">for</span> (String property : <a class="code hl_variable" href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem.html#a0b62c3366fa86f33fd076db95a46fd21">LOCATION_PROPERTIES</a>) {</div>
 <div class="c-code__line">            builder.setProperty(property);</div>
 <div class="c-code__line">        }</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">try</span> (Pipeline pipeline = builder.build()) {</div>
+<div class="c-code__line">        Pipeline pipeline = builder.build();</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__comment">// Read the truth records, skipping duplicate IP addresses.</span></div>
 <div class="c-code__line">            List&lt;Truth&gt; truths = readTruths(truthFile);</div>
@@ -308,6 +322,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_comp
 <div class="c-code__line">            IPIntelligenceOnPremiseEngine engine =</div>
 <div class="c-code__line">                    pipeline.getElement(IPIntelligenceOnPremiseEngine.class);</div>
 <div class="c-code__line">            DataFileHelper.logDataFileInfo(engine);</div>
+<div class="c-code__line">        } <span class="c-code__keywordflow">finally</span> {</div>
+<div class="c-code__line">            pipeline.close();</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"></div>
@@ -348,16 +364,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_comp
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> String processTruth(Pipeline pipeline, Truth truth)</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">throws</span> Exception {</div>
 <div class="c-code__line">        <span class="c-code__comment">// Get the data for the IP address.</span></div>
-<div class="c-code__line">        <span class="c-code__keywordflow">try</span> (FlowData flowData = pipeline.createFlowData()) {</div>
+<div class="c-code__line">        FlowData flowData = pipeline.createFlowData();</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line">            flowData.addEvidence(<span class="c-code__stringliteral">&quot;query.client-ip&quot;</span>, truth.ip);</div>
 <div class="c-code__line">            flowData.process();</div>
 <div class="c-code__line">            IPIntelligenceData data = flowData.get(IPIntelligenceData.class);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__comment">// Check if the required properties have values. If not, skip this</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// record as the IP address was not found in the database.</span></div>
-<div class="c-code__line">            Float latitude = firstValue(tryGet(data::getLatitude));</div>
-<div class="c-code__line">            Float longitude = firstValue(tryGet(data::getLongitude));</div>
-<div class="c-code__line">            Object areas = firstValue(tryGet(data::getAreas));</div>
+<div class="c-code__line">            Float latitude = firstValue(tryGet(data::getLatitude), Float.class);</div>
+<div class="c-code__line">            Float longitude = firstValue(tryGet(data::getLongitude), Float.class);</div>
+<div class="c-code__line">            Object areas = firstValue(tryGet(data::getAreas), Object.class);</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> (latitude == <span class="c-code__keyword">null</span> || longitude == <span class="c-code__keyword">null</span> || areas == <span class="c-code__keyword">null</span>) {</div>
 <div class="c-code__line">                <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">null</span>;</div>
 <div class="c-code__line">            }</div>
@@ -370,7 +387,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_comp
 <div class="c-code__line">                        <span class="c-code__stringliteral">&quot;InterNetworkV6&quot;</span> : <span class="c-code__stringliteral">&quot;InterNetwork&quot;</span>;</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">            String confidence = firstValue(tryGet(data::getLocationConfidence));</div>
+<div class="c-code__line">            String confidence = firstValue(tryGet(data::getLocationConfidence), String.class);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__comment">// Get the distance in kilometers between the result and the truth.</span></div>
 <div class="c-code__line">            <span class="c-code__keywordtype">double</span> distanceKms = haversineKms(</div>
@@ -394,11 +411,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_comp
 <div class="c-code__line">                    latitude + <span class="c-code__stringliteral">&quot;,&quot;</span> +</div>
 <div class="c-code__line">                    longitude + <span class="c-code__stringliteral">&quot;,&quot;</span> +</div>
 <div class="c-code__line">                    (confidence != <span class="c-code__keyword">null</span> ? confidence : <span class="c-code__stringliteral">&quot;&quot;</span>) + <span class="c-code__stringliteral">&quot;,&quot;</span> +</div>
-<div class="c-code__line">                    String.format(<span class="c-code__stringliteral">&quot;%.3f&quot;</span>, distanceKms) + <span class="c-code__stringliteral">&quot;,&quot;</span> +</div>
+<div class="c-code__line">                    kilometres(distanceKms) + <span class="c-code__stringliteral">&quot;,&quot;</span> +</div>
 <div class="c-code__line">                    area.getSquareKms() + <span class="c-code__stringliteral">&quot;,&quot;</span> +</div>
 <div class="c-code__line">                    area.getGeometries() + <span class="c-code__stringliteral">&quot;,&quot;</span> +</div>
 <div class="c-code__line">                    area.getContains();</div>
+<div class="c-code__line">        } <span class="c-code__keywordflow">finally</span> {</div>
+<div class="c-code__line">            flowData.close();</div>
 <div class="c-code__line">        }</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">    <span class="c-code__keyword">static</span> String kilometres(<span class="c-code__keywordtype">double</span> distanceKms) {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> String.format(Locale.ROOT, <span class="c-code__stringliteral">&quot;%.3f&quot;</span>, distanceKms);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">double</span> haversineKms(<span class="c-code__keywordtype">double</span> lat1, <span class="c-code__keywordtype">double</span> lon1,</div>
@@ -420,11 +443,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_comp
 <div class="c-code__line">        writer.flush();</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
-<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem_html_a0b62c3366fa86f33fd076db95a46fd21"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem.html#a0b62c3366fa86f33fd076db95a46fd21">fiftyone.ipintelligence.examples.console.CompareOnPrem.LOCATION_PROPERTIES</a></div><div class="ttdeci">static final List&lt; String &gt; LOCATION_PROPERTIES</div><div class="ttdoc">The properties the comparison asks the engine for, which only the Enterprise data file has.</div><div class="ttdef"><b>Definition</b> CompareOnPrem.java:148</div></div>
-<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem_html_a12d7f99ac164982d8c1236ff47dabf47"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem.html#a12d7f99ac164982d8c1236ff47dabf47">fiftyone.ipintelligence.examples.console.CompareOnPrem.DEFAULT_OUTPUT_FILE</a></div><div class="ttdeci">static final String DEFAULT_OUTPUT_FILE</div><div class="ttdoc">Default name of the output file written to the working directory.</div><div class="ttdef"><b>Definition</b> CompareOnPrem.java:130</div></div>
-<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem_html_a74624efcdb53a717cfc03effb352015f"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem.html#a74624efcdb53a717cfc03effb352015f">fiftyone.ipintelligence.examples.console.CompareOnPrem.run</a></div><div class="ttdeci">static void run(String dataFile, String csvTruthFile, PrintWriter output)</div><div class="ttdoc">Run the example.</div><div class="ttdef"><b>Definition</b> CompareOnPrem.java:234</div></div>
-<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem_html_ad0db173f0775c504b6edd2052756cc5a"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem.html#ad0db173f0775c504b6edd2052756cc5a">fiftyone.ipintelligence.examples.console.CompareOnPrem.DEFAULT_PERFORMANCE_PROFILE</a></div><div class="ttdeci">static final Constants.PerformanceProfiles DEFAULT_PERFORMANCE_PROFILE</div><div class="ttdoc">The performance profile used unless one is given as the fourth argument.</div><div class="ttdef"><b>Definition</b> CompareOnPrem.java:141</div></div>
-<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem_html_ad19f3913f27c2d137af9bda9513ba1b6"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem.html#ad19f3913f27c2d137af9bda9513ba1b6">fiftyone.ipintelligence.examples.console.CompareOnPrem.GEOIP_COMPARISON_EVIDENCE_REL_PATH</a></div><div class="ttdeci">static final String GEOIP_COMPARISON_EVIDENCE_REL_PATH</div><div class="ttdoc">Relative path to the CSV file of truth records distributed with the data repository,...</div><div class="ttdef"><b>Definition</b> CompareOnPrem.java:124</div></div>
+<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem_html_a0b62c3366fa86f33fd076db95a46fd21"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem.html#a0b62c3366fa86f33fd076db95a46fd21">fiftyone.ipintelligence.examples.console.CompareOnPrem.LOCATION_PROPERTIES</a></div><div class="ttdeci">static final List&lt; String &gt; LOCATION_PROPERTIES</div><div class="ttdoc">The properties the comparison asks the engine for, which only the Enterprise data file has.</div><div class="ttdef"><b>Definition</b> CompareOnPrem.java:156</div></div>
+<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem_html_a12d7f99ac164982d8c1236ff47dabf47"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem.html#a12d7f99ac164982d8c1236ff47dabf47">fiftyone.ipintelligence.examples.console.CompareOnPrem.DEFAULT_OUTPUT_FILE</a></div><div class="ttdeci">static final String DEFAULT_OUTPUT_FILE</div><div class="ttdoc">Default name of the output file written to the working directory.</div><div class="ttdef"><b>Definition</b> CompareOnPrem.java:138</div></div>
+<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem_html_a74624efcdb53a717cfc03effb352015f"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem.html#a74624efcdb53a717cfc03effb352015f">fiftyone.ipintelligence.examples.console.CompareOnPrem.run</a></div><div class="ttdeci">static void run(String dataFile, String csvTruthFile, PrintWriter output)</div><div class="ttdoc">Run the example.</div><div class="ttdef"><b>Definition</b> CompareOnPrem.java:248</div></div>
+<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem_html_ad0db173f0775c504b6edd2052756cc5a"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem.html#ad0db173f0775c504b6edd2052756cc5a">fiftyone.ipintelligence.examples.console.CompareOnPrem.DEFAULT_PERFORMANCE_PROFILE</a></div><div class="ttdeci">static final Constants.PerformanceProfiles DEFAULT_PERFORMANCE_PROFILE</div><div class="ttdoc">The performance profile used unless one is given as the fourth argument.</div><div class="ttdef"><b>Definition</b> CompareOnPrem.java:149</div></div>
+<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem_html_ad19f3913f27c2d137af9bda9513ba1b6"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_compare_on_prem.html#ad19f3913f27c2d137af9bda9513ba1b6">fiftyone.ipintelligence.examples.console.CompareOnPrem.GEOIP_COMPARISON_EVIDENCE_REL_PATH</a></div><div class="ttdeci">static final String GEOIP_COMPARISON_EVIDENCE_REL_PATH</div><div class="ttdoc">Relative path to the CSV file of truth records distributed with the data repository,...</div><div class="ttdef"><b>Definition</b> CompareOnPrem.java:132</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

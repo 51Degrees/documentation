@@ -1,15 +1,15 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/_pipeline_api__examples__custom_element__client_side_evidence.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/_pipeline_api__examples__custom_element__client_side_evidence.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="Custom engine using client-side evidence - 51Degrees API Documentation documentation."/>
-<title>51Degrees API Documentation: Custom engine using client-side evidence</title>
+<meta name="description" content="Custom engine using client-side evidence - 51Degrees documentation."/>
+<title>Custom engine using client-side evidence | 51Degrees</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees API Documentation
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -120,9 +120,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">    }</div>
 </div><!-- fragment --><p> </div>   <div class="c-tabgroup__main" data-lang="java" style="display:none;">  Java supports interfaces, so the <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> should have a public interface and a package private concrete implementation with easy 'setters'.</p>
 <p>In this example, values for star sign and JavaScript are populated. So an interface <code>StarSignData</code> will extend <code>ElementData</code> to add a 'getter' for it.</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">interface </span>StarSignData <span class="c-code__keyword">extends</span> ElementData {</div>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
+<div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">interface </span>StarSignData <span class="c-code__keyword">extends</span> ElementData {</div>
 <div class="c-code__line">    String getStarSign();</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    JavaScript getDobJavaScript();</div>
 <div class="c-code__line">}</div>
 </div><!-- fragment --><p>Now the internal implementation of it will implement this 'getter' and add a 'setter' for the <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a> to use.</p>
@@ -334,6 +335,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <p>This needs a constructor matching the <code>FlowElementBase</code> class. So it takes a logger, and an <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> factory which will be used to construct a <code>StarSignData</code>:</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleClientSideElement <span class="c-code__keyword">extends</span> FlowElementBase&lt;StarSignData, ElementPropertyMetaData&gt; {</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">    @Override</div>
+<div class="c-code__line">    <span class="c-code__keyword">protected</span> Class&lt;StarSignData&gt; getDataType() {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> StarSignData.class;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> SimpleClientSideElement(</div>
 <div class="c-code__line">        Logger logger,</div>
 <div class="c-code__line">        ElementDataFactory&lt;StarSignData&gt; elementDataFactory) {</div>
@@ -341,35 +347,46 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">        init();</div>
 <div class="c-code__line">    }</div>
 </div><!-- fragment --><p>The <code>init</code> method in this example will simply initialize a list of star signs with the start and end dates of each star sign and add each to a list of a new class named <code>StarSign</code> which has the following simple implementation:</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>StarSign {</div>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
+<div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>StarSign {</div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">final</span> Calendar end;</div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">final</span> Calendar start;</div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">final</span> String name;</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> StarSign(String name, String start, String end) {</div>
 <div class="c-code__line">        this.name = name;</div>
-<div class="c-code__line">        this.start = Calendar.getInstance();</div>
-<div class="c-code__line">        String[] startDate = start.split(<span class="c-code__stringliteral">&quot;/&quot;</span>);</div>
-<div class="c-code__line">        this.start.set(</div>
-<div class="c-code__line">            0,</div>
-<div class="c-code__line">            Integer.parseInt(startDate[1]) - 1,</div>
-<div class="c-code__line">            Integer.parseInt(startDate[0]));</div>
-<div class="c-code__line">        this.end = Calendar.getInstance();</div>
-<div class="c-code__line">        String[] endDate = end.split(<span class="c-code__stringliteral">&quot;/&quot;</span>);</div>
-<div class="c-code__line">        this.end.set(</div>
-<div class="c-code__line">            0,</div>
-<div class="c-code__line">            Integer.parseInt(endDate[1]) - 1,</div>
-<div class="c-code__line">            Integer.parseInt(endDate[0]));</div>
+<div class="c-code__line">        this.start = dayOfYear(start);</div>
+<div class="c-code__line">        this.end = dayOfYear(end);</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
+<div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> Calendar dayOfYear(String date) {</div>
+<div class="c-code__line">        String[] sections = date.split(<span class="c-code__stringliteral">&quot;/&quot;</span>);</div>
+<div class="c-code__line">        Calendar calendar = Calendar.getInstance();</div>
+<div class="c-code__line">        <span class="c-code__comment">// Clear the time of day the calendar was made with, which would</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// otherwise decide the comparison of two dates on the same day.</span></div>
+<div class="c-code__line">        calendar.clear();</div>
+<div class="c-code__line">        calendar.set(</div>
+<div class="c-code__line">            0,</div>
+<div class="c-code__line">            Integer.parseInt(sections[1]) - 1,</div>
+<div class="c-code__line">            Integer.parseInt(sections[0]));</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> calendar;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keywordtype">boolean</span> contains(Calendar day) {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> (start.compareTo(end) &lt;= 0) {</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span> day.compareTo(start) &gt;= 0 &amp;&amp; day.compareTo(end) &lt;= 0;</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> day.compareTo(start) &gt;= 0 || day.compareTo(end) &lt;= 0;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> String getName() {</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> name;</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> Calendar getStart() {</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> start;</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> Calendar getEnd() {</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> end;</div>
 <div class="c-code__line">    }</div>
@@ -389,6 +406,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 </div><!-- fragment --><p>Now the abstract methods can be implemented to create a functional <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a>.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleClientSideElement <span class="c-code__keyword">extends</span> FlowElementBase&lt;StarSignData, ElementPropertyMetaData&gt; {</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">    @Override</div>
+<div class="c-code__line">    <span class="c-code__keyword">protected</span> Class&lt;StarSignData&gt; getDataType() {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> StarSignData.class;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> SimpleClientSideElement(</div>
 <div class="c-code__line">        Logger logger,</div>
 <div class="c-code__line">        ElementDataFactory&lt;StarSignData&gt; elementDataFactory) {</div>
@@ -432,16 +454,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">        <span class="c-code__keywordtype">boolean</span> validDateOfBirth = <span class="c-code__keyword">false</span>;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        TryGetResult&lt;String&gt; dateString = data.tryGetEvidence(<span class="c-code__stringliteral">&quot;cookie.date-of-birth&quot;</span>, String.class);</div>
-<div class="c-code__line">        Calendar monthAndDay = Calendar.getInstance();</div>
+<div class="c-code__line">        Calendar monthAndDay = <span class="c-code__keyword">null</span>;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__keywordflow">if</span> (dateString.hasValue()) {</div>
-<div class="c-code__line">            <span class="c-code__comment">// &quot;date-of-birth&quot; is there, so parse it.</span></div>
-<div class="c-code__line">            String[] dateSections = dateString.getValue().split(<span class="c-code__stringliteral">&quot;/&quot;</span>);</div>
+<div class="c-code__line">            <span class="c-code__comment">// &quot;date-of-birth&quot; is there, so parse its day and month.</span></div>
 <div class="c-code__line">            <span class="c-code__keywordflow">try</span> {</div>
-<div class="c-code__line">                monthAndDay.set(</div>
-<div class="c-code__line">                    0,</div>
-<div class="c-code__line">                    Integer.parseInt(dateSections[1]) - 1,</div>
-<div class="c-code__line">                    Integer.parseInt(dateSections[0]));</div>
+<div class="c-code__line">                monthAndDay = StarSign.dayOfYear(dateString.getValue());</div>
 <div class="c-code__line">                validDateOfBirth = <span class="c-code__keyword">true</span>;</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">catch</span> (Exception e) {</div>
@@ -451,8 +469,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">        <span class="c-code__keywordflow">if</span> (validDateOfBirth) {</div>
 <div class="c-code__line">            <span class="c-code__comment">// &quot;date-of-birth&quot; is valid, so set the star sign.</span></div>
 <div class="c-code__line">            <span class="c-code__keywordflow">for</span> (StarSign starSign : starSigns) {</div>
-<div class="c-code__line">                <span class="c-code__keywordflow">if</span> (monthAndDay.compareTo(starSign.getStart()) &gt;= 0 &amp;&amp;</div>
-<div class="c-code__line">                    monthAndDay.compareTo(starSign.getEnd()) &lt;= 0) {</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">if</span> (starSign.contains(monthAndDay)) {</div>
 <div class="c-code__line">                    elementData.setStarSign(starSign.getName());</div>
 <div class="c-code__line">                    <span class="c-code__keywordflow">break</span>;</div>
 <div class="c-code__line">                }</div>
@@ -683,14 +700,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">    }</div>
 </div><!-- fragment --><p> </div>   <div class="c-tabgroup__main" data-lang="java" style="display:none;">  The <a class="el" href="_pipeline_api__concepts__configuration__builders__element_builder.html" title="Element builder">element builder</a> has one important method, and that is <code>build</code>. This returns a new <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a> which the <a class="el" href="_pipeline_api__concepts__configuration__builders__element_builder.html" title="Element builder">element builder</a> provides with a logger and an <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> factory.</p>
 <p>The <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> factory is implemented in the <a class="el" href="_pipeline_api__concepts__configuration__builders__element_builder.html" title="Element builder">element builder</a> class to make use of the same logger factory.</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line">@ElementBuilder(alternateName = <span class="c-code__stringliteral">&quot;SimpleClientSideElement&quot;</span>)</div>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
+<div class="c-code__line">@ElementBuilder(alternateName = <span class="c-code__stringliteral">&quot;SimpleClientSideElement&quot;</span>)</div>
 <div class="c-code__line">public class SimpleClientSideElementBuilder {</div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">final</span> ILoggerFactory loggerFactory;</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> SimpleClientSideElementBuilder(ILoggerFactory loggerFactory) {</div>
 <div class="c-code__line">        this.loggerFactory = loggerFactory;</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> SimpleClientSideElement build() {</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">new</span> SimpleClientSideElement(</div>
 <div class="c-code__line">            loggerFactory.getLogger(SimpleClientSideElement.class.getName()),</div>
@@ -784,22 +802,26 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">&lt;/body&gt;</div>
 <div class="c-code__line">&lt;/html&gt;</div>
 </div><!-- fragment --><p> The message is constructed in the controller in the same way as in the <a class="el" href="_pipeline_api__examples__custom_element__flow_element.html" title="Simple custom flow element">previous example</a>:</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line">@Controller</div>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
+<div class="c-code__line">@Controller</div>
 <div class="c-code__line">@RequestMapping(<span class="c-code__stringliteral">&quot;/&quot;</span>)</div>
 <div class="c-code__line">public class ExampleController {</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">final</span> FlowDataProvider flowDataProvider;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">final</span> Random rand = <span class="c-code__keyword">new</span> Random();</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    @Autowired</div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> ExampleController(FlowDataProvider flowDataProvider) {</div>
 <div class="c-code__line">        this.flowDataProvider = flowDataProvider;</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line"></div>
 <div class="c-code__line">    @RequestMapping(method = RequestMethod.GET)</div>
 <div class="c-code__line">    public String get(ModelMap model, HttpServletRequest request) {</div>
 <div class="c-code__line">        String message = <span class="c-code__stringliteral">&quot;&quot;</span>;</div>
+<div class="c-code__line">        <span class="c-code__comment">// A Flow Data cannot be used by two threads at once. Work handed to</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// another thread or task gets the values it needs, read here on the</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// request&#39;s thread, not the Flow Data.</span></div>
 <div class="c-code__line">        <span class="c-code__keywordflow">try</span> (FlowData data = flowDataProvider.getFlowData(request)) {</div>
 <div class="c-code__line">            message = <span class="c-code__stringliteral">&quot;With a date of birth of &quot;</span> +</div>
 <div class="c-code__line">                data.getEvidence().get(<span class="c-code__stringliteral">&quot;cookie.date-of-birth&quot;</span>) +</div>

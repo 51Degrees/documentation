@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/ip-intelligence-java/console_2_offline_processing_8java-example.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/ip-intelligence-java/console_2_offline_processing_8java-example.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="console/OfflineProcessing.java - IP Intelligence services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>51Degrees IP Intelligence Java: console/OfflineProcessing.java</title>
+<title>console/OfflineProcessing.java | 51Degrees IP Intelligence Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees IP Intelligence Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -101,6 +101,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_offl
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">package </span>fiftyone.ipintelligence.examples.console;</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.examples.shared.FindOutMore;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.IPIntelligencePipelineBuilder;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.examples.shared.DataFileHelper;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.engine.onpremise.flowelements.IPIntelligenceOnPremiseEngine;</div>
@@ -128,6 +129,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_offl
 <div class="c-code__line"><span class="c-code__keyword">import</span> <span class="c-code__keyword">static</span> fiftyone.pipeline.util.FileFinder.getFilePath;</div>
 <div class="c-code__line"></div>
 <div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>OfflineProcessing {</div>
+<div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> String EXAMPLE_TAG =</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;console-src-main-java-fiftyone-ipintelligence-examples-console-offlineprocessing.java&quot;</span>;</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> Logger logger = LoggerFactory.getLogger(OfflineProcessing.class);</div>
 <div class="c-code__line">    <span class="c-code__comment">// By default the free 51degrees Lite IP Intelligence data file is used from</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// the data repository in cxx/data, and is downloaded if it is missing.</span></div>
@@ -152,7 +156,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_offl
 <div class="c-code__line">        <a id="a0" name="a0"></a><a class="code hl_function" href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_offline_processing.html#a681ca39e099041f9a333f9258584f570">run</a>(dataFile, Files.newInputStream(evidenceFile.toPath()), System.out);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"></div>
-<div class="c-code__line">    @SuppressWarnings(<span class="c-code__stringliteral">&quot;unchecked&quot;</span>)</div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> <a class="code hl_function" href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_offline_processing.html#a681ca39e099041f9a333f9258584f570">run</a>(String dataFile, InputStream is, OutputStream os) <span class="c-code__keywordflow">throws</span> Exception {</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        String dataFileLocation;</div>
@@ -185,12 +188,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_offl
 <div class="c-code__line"> </div>
 <div class="c-code__line">        logger.info(<span class="c-code__stringliteral">&quot;Constructing pipeline with on-premise IP Intelligence &quot;</span> +</div>
 <div class="c-code__line">                <span class="c-code__stringliteral">&quot;engine from file &quot;</span> + dataFile);</div>
-<div class="c-code__line">        <span class="c-code__comment">// Build a new on-premise IP Intelligence engine in a try/resources so</span></div>
-<div class="c-code__line">        <span class="c-code__comment">// that the pipeline is disposed when done</span></div>
-<div class="c-code__line">        <span class="c-code__keywordflow">try</span> (Pipeline pipeline = <span class="c-code__keyword">new</span> IPIntelligencePipelineBuilder()</div>
+<div class="c-code__line">        <span class="c-code__comment">// Build a new on-premise IP Intelligence engine and close it in a finally</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// block so that the pipeline is disposed when done</span></div>
+<div class="c-code__line">        Pipeline pipeline = <span class="c-code__keyword">new</span> IPIntelligencePipelineBuilder()</div>
 <div class="c-code__line">                .useOnPremise(dataFileLocation, <span class="c-code__keyword">false</span>)</div>
-<div class="c-code__line">                <span class="c-code__comment">// inhibit sharing usage for this test, usually</span></div>
-<div class="c-code__line">                <span class="c-code__comment">// this should be set &quot;true&quot;</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// Usage sharing is off because this example&#39;s evidence is already</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// known to 51Degrees. In production, leave usage sharing on, which adds</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// a Usage Sharing Element to the Pipeline and helps improve the service.</span></div>
 <div class="c-code__line">                .setShareUsage(<span class="c-code__keyword">false</span>)</div>
 <div class="c-code__line">                <span class="c-code__comment">// inhibit auto-update of the data file for this test</span></div>
 <div class="c-code__line">                .setAutoUpdate(<span class="c-code__keyword">false</span>)</div>
@@ -207,7 +211,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_offl
 <div class="c-code__line">                <span class="c-code__comment">// loads the whole data file into memory, which makes each</span></div>
 <div class="c-code__line">                <span class="c-code__comment">// lookup faster where there is memory to hold it.</span></div>
 <div class="c-code__line">                .setPerformanceProfile(Constants.PerformanceProfiles.LowMemory)</div>
-<div class="c-code__line">                .build()) {</div>
+<div class="c-code__line">                .build();</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__comment">// get the details of the IP Intelligence engine from the pipeline,</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// to find out what data file we are using</span></div>
@@ -227,13 +232,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_offl
 <div class="c-code__line">                    <span class="c-code__comment">// Flow data is the container for inputs and outputs that</span></div>
 <div class="c-code__line">                    <span class="c-code__comment">// flow through the pipeline a flowdata instance is</span></div>
 <div class="c-code__line">                    <span class="c-code__comment">// created by the pipeline factory method it&#39;s important</span></div>
-<div class="c-code__line">                    <span class="c-code__comment">// to dispose flowdata - so wrap in a try/resources</span></div>
-<div class="c-code__line">                    <span class="c-code__keywordflow">try</span> (FlowData flowData = pipeline.createFlowData()) {</div>
+<div class="c-code__line">                    <span class="c-code__comment">// to dispose flowdata - so close it in a finally block</span></div>
+<div class="c-code__line">                    FlowData flowData = pipeline.createFlowData();</div>
+<div class="c-code__line">                    <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line">                        <span class="c-code__comment">// the evidence values in the test YAML data are read</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// as a Map&lt;String, String&gt; - add the evidence to the</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// flowData</span></div>
 <div class="c-code__line">                        flowData.addEvidence(</div>
-<div class="c-code__line">                                filterEvidence((Map&lt;String, String&gt;) evidenceIterator.next(),</div>
+<div class="c-code__line">                                filterEvidence((Map&lt;?, ?&gt;) evidenceIterator.next(),</div>
 <div class="c-code__line">                                        <span class="c-code__stringliteral">&quot;server.&quot;</span>));</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">                        <span class="c-code__comment">/*</span></div>
@@ -277,6 +283,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_offl
 <div class="c-code__line">                        yaml.dump(flowData.getEvidence().asKeyMap(), writer);</div>
 <div class="c-code__line">                        yaml.dump(resultMap, writer);</div>
 <div class="c-code__line">                        writer.flush();</div>
+<div class="c-code__line">                    } <span class="c-code__keywordflow">finally</span> {</div>
+<div class="c-code__line">                        flowData.close();</div>
 <div class="c-code__line">                    }</div>
 <div class="c-code__line">                    count++;</div>
 <div class="c-code__line">                }</div>
@@ -288,22 +296,29 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_offl
 <div class="c-code__line">                }</div>
 <div class="c-code__line">                <span class="c-code__comment">// finish the last YAML document</span></div>
 <div class="c-code__line">                writer.write(<span class="c-code__stringliteral">&quot;...\n&quot;</span>);</div>
+<div class="c-code__line">                <span class="c-code__comment">// The section is written as comments, so the output stays a</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// valid YAML stream.</span></div>
+<div class="c-code__line">                FindOutMore.writeCommented(<span class="c-code__keyword">new</span> PrintWriter(writer), <span class="c-code__stringliteral">&quot;# &quot;</span>,</div>
+<div class="c-code__line">                        EXAMPLE_TAG, FindOutMore.ON_PREMISE_REPOSITORIES);</div>
 <div class="c-code__line">                writer.flush();</div>
 <div class="c-code__line">                logger.info(<span class="c-code__stringliteral">&quot;Finished processing {} records&quot;</span>, count);</div>
 <div class="c-code__line">            }</div>
+<div class="c-code__line">        } <span class="c-code__keywordflow">finally</span> {</div>
+<div class="c-code__line">            pipeline.close();</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">    </div>
-<div class="c-code__line">    @SuppressWarnings(<span class="c-code__stringliteral">&quot;SameParameterValue&quot;</span>)</div>
-<div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> Map&lt;String, String&gt; filterEvidence(Map&lt;String, String&gt; evidence, String prefix) {</div>
+<div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> Map&lt;String, String&gt; filterEvidence(Map&lt;?, ?&gt; evidence, String prefix) {</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> evidence.entrySet()</div>
 <div class="c-code__line">                .stream()</div>
-<div class="c-code__line">                .filter(e -&gt; e.getKey().startsWith(prefix))</div>
-<div class="c-code__line">                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));</div>
+<div class="c-code__line">                .filter(e -&gt; e.getKey() != <span class="c-code__keyword">null</span> &amp;&amp; e.getValue() != <span class="c-code__keyword">null</span>)</div>
+<div class="c-code__line">                .filter(e -&gt; e.getKey().toString().startsWith(prefix))</div>
+<div class="c-code__line">                .collect(Collectors.toMap(</div>
+<div class="c-code__line">                        e -&gt; e.getKey().toString(),</div>
+<div class="c-code__line">                        e -&gt; e.getValue().toString()));</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"></div>
-<div class="c-code__line">    @SuppressWarnings({<span class="c-code__stringliteral">&quot;SameParameterValue&quot;</span>, <span class="c-code__stringliteral">&quot;unused&quot;</span>})</div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> Map&lt;String, Object&gt; getPopulatedProperties(IPIntelligenceData data, String prefix) {</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> data.asKeyMap().entrySet()</div>
@@ -313,7 +328,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_offl
 <div class="c-code__line">                        e -&gt; ((AspectPropertyValue&lt;?&gt;)e.getValue()).getValue()));</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
-<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_offline_processing_html_a681ca39e099041f9a333f9258584f570"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_offline_processing.html#a681ca39e099041f9a333f9258584f570">fiftyone.ipintelligence.examples.console.OfflineProcessing.run</a></div><div class="ttdeci">static void run(String dataFile, InputStream is, OutputStream os)</div><div class="ttdoc">Process a YAML representation of evidence - and create a YAML output containing the processed evidenc...</div><div class="ttdef"><b>Definition</b> OfflineProcessing.java:137</div></div>
+<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_offline_processing_html_a681ca39e099041f9a333f9258584f570"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_offline_processing.html#a681ca39e099041f9a333f9258584f570">fiftyone.ipintelligence.examples.console.OfflineProcessing.run</a></div><div class="ttdeci">static void run(String dataFile, InputStream is, OutputStream os)</div><div class="ttdoc">Process a YAML representation of evidence - and create a YAML output containing the processed evidenc...</div><div class="ttdef"><b>Definition</b> OfflineProcessing.java:143</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

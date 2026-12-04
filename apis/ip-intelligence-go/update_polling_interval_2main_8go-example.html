@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/ip-intelligence-go/update_polling_interval_2main_8go-example.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/ip-intelligence-go/update_polling_interval_2main_8go-example.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="update_polling_interval/main.go - IP Intelligence services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>51Degrees IP Intelligence Go: update_polling_interval/main.go</title>
+<title>update_polling_interval/main.go | 51Degrees IP Intelligence Go</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees IP Intelligence Go
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -84,7 +84,9 @@ for illustration. The Enterprise data file has every property, including the loc
 and connection properties. <a href="https://51degrees.com/contact-us">Contact us</a> about a copy.
 </p>
   </p>
-<h2>In detail, the example shows how to</h2>
+<p>When the License Key holds several products, the engine asks for the product of the data file it has loaded. To ask for another product, such as IPIV4Enterprise, give its name with -product. The example downloads from the 51Degrees Distributor. To download from another address that answers as the Distributor does, such as a copy you host, give it with -url.</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">go run ./update_polling_interval -product IPIV4Enterprise -url https:<span class="c-code__comment">//example.com/api/v2/download</span></div>
+</div><!-- fragment --><h2>In detail, the example shows how to</h2>
 <h3>1. Specify config for engine:</h3>
 <p>This setting specifies the performance profile that will be used when initializing the C library. LowMemory reads the data file as it is needed, because updates download the Enterprise data file, which is several gigabytes.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">config := ipi_interop.NewConfigIpi(ipi_interop.LowMemory)</div>
@@ -97,14 +99,15 @@ and connection properties. <a href="https://51degrees.com/contact-us">Contact us
 <div class="c-code__line">    <span class="c-code__comment">// Path to your data file</span></div>
 <div class="c-code__line">    ipi_onpremise.WithDataFile(params.DataFile),</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__comment">// To test this example, you need to:</span></div>
-<div class="c-code__line">    <span class="c-code__comment">// 1. Host an IP Intelligence data file (.ipi) at a custom URL accessible to this application</span></div>
-<div class="c-code__line">    <span class="c-code__comment">// 2. Provide that custom URL using WithDataUpdateUrl parameter</span></div>
-<div class="c-code__line">    <span class="c-code__comment">// 3. No license key is required when using a custom URL</span></div>
-<div class="c-code__line">    <span class="c-code__comment">// For production use, you will eventually need to use a Distributor service and</span></div>
-<div class="c-code__line">    <span class="c-code__comment">// license key to keep your data file updated.</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// Updates download the Enterprise data file from the Distributor</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// with the license key, which _51DEGREES_LICENSE_KEY gives.</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// To obtain access to enterprise data files for hosting, please contact us at https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-go&amp;utm_content=examples-update_polling_interval-main.go&amp;utm_term=top</span></div>
 <div class="c-code__line">    ipi_onpremise.WithLicenseKey(params.LicenseKey),</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__comment">// Ask for the product -product names, as the Distributor spells</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// it, such as IPIV4Enterprise. When none is given, no product is</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// named.</span></div>
+<div class="c-code__line">    ipi_onpremise.WithProduct(*product),</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment">// WithAutoUpdate enables or disables auto update</span></div>
 <div class="c-code__line">    ipi_onpremise.WithAutoUpdate(<span class="c-code__keyword">true</span>),</div>
@@ -128,9 +131,6 @@ and connection properties. <a href="https://51degrees.com/contact-us">Contact us
 <div class="c-code__line">    <span class="c-code__comment">// will be used to check for an update before the</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// IP intelligence engine is created.</span></div>
 <div class="c-code__line">    ipi_onpremise.WithUpdateOnStart(<span class="c-code__keyword">false</span>),</div>
-<div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__comment">// Optionally provide your own file URL</span></div>
-<div class="c-code__line">    ipi_onpremise.WithDataUpdateUrl(<span class="c-code__stringliteral">&quot;&lt;custom URL&gt;&quot;</span>),</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment">// LowMemory keeps the data file open, so the engine reads a</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// temp copy and an update can replace the original.</span></div>
@@ -174,8 +174,10 @@ and connection properties. <a href="https://51degrees.com/contact-us">Contact us
 <div class="c-code__line"><span class="c-code__keyword">package </span>main</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">import (</div>
+<div class="c-code__line">    &quot;flag&quot;</div>
 <div class="c-code__line">    &quot;fmt&quot;</div>
 <div class="c-code__line">    &quot;log&quot;</div>
+<div class="c-code__line">    &quot;net/url&quot;</div>
 <div class="c-code__line">    &quot;time&quot;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    &quot;github.com/51Degrees/51degrees-go/examples/ip-intelligence/common&quot;</div>
@@ -186,6 +188,37 @@ and connection properties. <a href="https://51degrees.com/contact-us">Contact us
 <div class="c-code__line"><span class="c-code__comment">// contactUs is where to ask for a licence key and a copy of the Enterprise</span></div>
 <div class="c-code__line"><span class="c-code__comment">// data file, which automatic updates download.</span></div>
 <div class="c-code__line">const contactUs = &quot;https:<span class="c-code__comment">//51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-go&amp;utm_content=examples-ip-intelligence-update_polling_interval-main.go&amp;utm_term=licence-key&quot;</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">var (</div>
+<div class="c-code__line">    product = flag.String(&quot;product&quot;, &quot;&quot;,</div>
+<div class="c-code__line">        &quot;the product to download, such as IPIV4Enterprise, in place of the &quot;+</div>
+<div class="c-code__line">            &quot;product of the data file&quot;)</div>
+<div class="c-code__line">    dataUpdateUrl = flag.String(&quot;url&quot;, &quot;&quot;,</div>
+<div class="c-code__line">        &quot;the address to download updates from, in place of the &quot;+</div>
+<div class="c-code__line">            &quot;Distributor&#39;s&quot;)</div>
+<div class="c-code__line">)</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// updateUrl gives the address with what the Distributor reads from the</span></div>
+<div class="c-code__line"><span class="c-code__comment">// query added to it, being the License Key, the type of data file and</span></div>
+<div class="c-code__line"><span class="c-code__comment">// Download=True. A value the address has already is kept.</span></div>
+<div class="c-code__line">func updateUrl(address, licenseKey string) (string, error) {</div>
+<div class="c-code__line">    parsed, err := url.Parse(address)</div>
+<div class="c-code__line">    if err != nil {</div>
+<div class="c-code__line">        return &quot;&quot;, err</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    query := parsed.Query()</div>
+<div class="c-code__line">    for _, parameter := range [][2]string{</div>
+<div class="c-code__line">        {&quot;LicenseKeys&quot;, licenseKey},</div>
+<div class="c-code__line">        {&quot;Type&quot;, &quot;IPIV41&quot;},</div>
+<div class="c-code__line">        {&quot;Download&quot;, &quot;True&quot;},</div>
+<div class="c-code__line">    } {</div>
+<div class="c-code__line">        if query.Get(parameter[0]) == &quot;&quot; {</div>
+<div class="c-code__line">            query.Set(parameter[0], parameter[1])</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    parsed.RawQuery = query.Encode()</div>
+<div class="c-code__line">    return parsed.String(), nil</div>
+<div class="c-code__line">}</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// processEvidence logs each property&#39;s value for the address. With a free</span></div>
 <div class="c-code__line"><span class="c-code__comment">// data file, a property that only the Enterprise data file has values for is</span></div>
@@ -222,7 +255,7 @@ and connection properties. <a href="https://51degrees.com/contact-us">Contact us
 <div class="c-code__line">}</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// runWithoutUpdates shows the data file the example has, once, when there is</span></div>
-<div class="c-code__line"><span class="c-code__comment">// neither a licence key nor an address to download updates from.</span></div>
+<div class="c-code__line"><span class="c-code__comment">// no license key to download updates with.</span></div>
 <div class="c-code__line">func runWithoutUpdates(params *common.ExampleParams) {</div>
 <div class="c-code__line">    engine, err := ipi_onpremise.New(</div>
 <div class="c-code__line">        ipi_onpremise.WithConfigIpi(ipi_interop.NewConfigIpi(ipi_interop.InMemory)),</div>
@@ -240,18 +273,34 @@ and connection properties. <a href="https://51degrees.com/contact-us">Contact us
 <div class="c-code__line">    processEvidence(engine, free, evidences[0])</div>
 <div class="c-code__line">    processEvidence(engine, free, evidences[1])</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    fmt.Printf(&quot;\nAutomatic updates download the Enterprise data file with a &quot;+</div>
-<div class="c-code__line">        &quot;licence key, which _51DEGREES_LICENSE_KEY gives, or from a copy &quot;+</div>
-<div class="c-code__line">        &quot;you host, whose address _51DEGREES_IPI_DATA_FILE_URL gives. &quot;+</div>
-<div class="c-code__line">        &quot;Contact us for a key and a copy at %s\n&quot;, contactUs)</div>
+<div class="c-code__line">    fmt.Printf(&quot;\nAutomatic updates download the Enterprise data file from &quot;+</div>
+<div class="c-code__line">        &quot;the Distributor with a license key, which _51DEGREES_LICENSE_KEY &quot;+</div>
+<div class="c-code__line">        &quot;gives. Contact us for a key at %s\n&quot;, contactUs)</div>
 <div class="c-code__line">}</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">func main() {</div>
+<div class="c-code__line">    flag.Parse()</div>
 <div class="c-code__line">    common.RunExampleWithDataFile(common.AsnDataFile,</div>
 <div class="c-code__line">        func(params *common.ExampleParams) error {</div>
-<div class="c-code__line">            if params.LicenseKey == &quot;&quot; &amp;&amp; params.DataFileUrl == &quot;&quot; {</div>
+<div class="c-code__line">            if params.LicenseKey == &quot;&quot; {</div>
 <div class="c-code__line">                runWithoutUpdates(params)</div>
 <div class="c-code__line">                return nil</div>
+<div class="c-code__line">            }</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">            <span class="c-code__comment">// Updates download the Enterprise data file from the</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// Distributor with the license key, which</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// _51DEGREES_LICENSE_KEY gives.</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// To obtain access to enterprise data files for hosting, please contact us at https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-go&amp;utm_content=examples-update_polling_interval-main.go&amp;utm_term=main</span></div>
+<div class="c-code__line">            updates := ipi_onpremise.WithLicenseKey(params.LicenseKey)</div>
+<div class="c-code__line">            if *dataUpdateUrl != &quot;&quot; {</div>
+<div class="c-code__line">                <span class="c-code__comment">// Download from the address -url gives in place of the</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// Distributor&#39;s. The license key is only added to the</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// Distributor&#39;s address, so it goes in this one&#39;s query.</span></div>
+<div class="c-code__line">                address, err := updateUrl(*dataUpdateUrl, params.LicenseKey)</div>
+<div class="c-code__line">                if err != nil {</div>
+<div class="c-code__line">                    return err</div>
+<div class="c-code__line">                }</div>
+<div class="c-code__line">                updates = ipi_onpremise.WithDataUpdateUrl(address)</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__comment">// LowMemory reads the data file as it is needed rather than</span></div>
@@ -266,14 +315,17 @@ and connection properties. <a href="https://51degrees.com/contact-us">Contact us
 <div class="c-code__line">                <span class="c-code__comment">// Path to your data file</span></div>
 <div class="c-code__line">                ipi_onpremise.WithDataFile(params.DataFile),</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">                <span class="c-code__comment">// To test this example, you need to:</span></div>
-<div class="c-code__line">                <span class="c-code__comment">// 1. Host an IP Intelligence data file (.ipi) at a custom URL accessible to this application</span></div>
-<div class="c-code__line">                <span class="c-code__comment">// 2. Provide that custom URL using WithDataUpdateUrl parameter</span></div>
-<div class="c-code__line">                <span class="c-code__comment">// 3. No license key is required when using a custom URL</span></div>
-<div class="c-code__line">                <span class="c-code__comment">// For production use, you will eventually need to use a Distributor service and</span></div>
-<div class="c-code__line">                <span class="c-code__comment">// license key to keep your data file updated.</span></div>
-<div class="c-code__line">                <span class="c-code__comment">// To obtain access to enterprise data files for hosting, please contact us at https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-go&amp;utm_content=examples-update_polling_interval-main.go&amp;utm_term=main</span></div>
-<div class="c-code__line">                ipi_onpremise.WithLicenseKey(params.LicenseKey),</div>
+<div class="c-code__line">                <span class="c-code__comment">// The license key, which the engine adds to the</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// Distributor&#39;s address, or the address -url gives.</span></div>
+<div class="c-code__line">                updates,</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">                <span class="c-code__comment">// Ask for the product -product names, as the Distributor</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// spells it, such as IPIV4Enterprise. When none is given,</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// no product is named. The first request then names no</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// product, and when the License Key holds several products</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// the engine asks for the product of the data file it has</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// loaded.</span></div>
+<div class="c-code__line">                ipi_onpremise.WithProduct(*product),</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">                <span class="c-code__comment">// Enable automatic updates.</span></div>
 <div class="c-code__line">                ipi_onpremise.WithAutoUpdate(true),</div>
@@ -297,9 +349,6 @@ and connection properties. <a href="https://51degrees.com/contact-us">Contact us
 <div class="c-code__line">                <span class="c-code__comment">// will be used to check for an update before the</span></div>
 <div class="c-code__line">                <span class="c-code__comment">// IP intelligence engine is created.</span></div>
 <div class="c-code__line">                ipi_onpremise.WithUpdateOnStart(false),</div>
-<div class="c-code__line"> </div>
-<div class="c-code__line">                <span class="c-code__comment">// Optionally provide your own file URL</span></div>
-<div class="c-code__line">                ipi_onpremise.WithDataUpdateUrl(params.DataFileUrl),</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">                <span class="c-code__comment">// LowMemory keeps the data file open, so the engine reads a</span></div>
 <div class="c-code__line">                <span class="c-code__comment">// temp copy and an update can replace the original.</span></div>

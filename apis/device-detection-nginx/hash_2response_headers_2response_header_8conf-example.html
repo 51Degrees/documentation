@@ -1,15 +1,15 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/device-detection-nginx/hash_2response_headers_2response_header_8conf-example.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/device-detection-nginx/hash_2response_headers_2response_header_8conf-example.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="hash/responseHeaders/responseHeader.conf - A device detection module for Nginx - 51Degrees documentation."/>
-<title>51Degrees Device Detection Nginx: hash/responseHeaders/responseHeader.conf</title>
+<meta name="description" content="hash/responseHeaders/responseHeader.conf - Device detection and IP intelligence for Nginx - 51Degrees documentation."/>
+<title>hash/responseHeaders/responseHeader.conf | 51Degrees Nginx</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -28,12 +28,12 @@
 <div id="titlearea" class="g-header g-header--docs">
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
-  <span class="c-tagline">51Degrees Device Detection Nginx
-   &#160;<span id="projectnumber">4.5</span>
+  <span class="c-tagline">51Degrees Nginx
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
-   <div id="projectbrief">A device detection module for Nginx</div>
+   <div id="projectbrief">Device detection and IP intelligence for Nginx</div>
   </div>
   <div id="main-nav"></div>
   <section class="g-search" hidden="hidden">
@@ -84,7 +84,7 @@ The Enterprise data file has every property.
 </p>
   </p>
 <p>Make sure to include the 'BrowserName','BrowserVendor', 'BrowserVersion','HardwareName','HardwareVendor', 'PlatformName','PlatformVendor','PlatformVersion' properties.</p>
-<p>Before using the example, update the followings:</p><ul>
+<p><code>make install _51DEGREES_EXAMPLE=responseHeaders/responseHeader</code> writes this example as <code>build/nginx.conf</code> with the values below filled in, and creates the file it serves. To use it some other way, first update the followings:</p><ul>
 <li>Remove this 'how to' guide block.</li>
 <li>Update the %%DAEMON_MODE%% to 'on' or 'off'.</li>
 <li>Remove the %%TEST_GLOBALS%%.</li>
@@ -94,17 +94,17 @@ The Enterprise data file has every property.
 <li>Replace the nginx.conf with this file or run Nginx with <code>-c</code> option pointing to this file.</li>
 <li>Added the included response.html to the Nginx <code>document_root</code>.</li>
 </ul>
-<p>Once Nginx has started, run the following command: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">curl -H <span class="c-code__stringliteral">&quot;sec-ch-ua: \&quot; Not A;Brand\&quot;;v=\&quot;99\&quot;, \&quot;Chromium\&quot;;v=\&quot;90\&quot;, \&quot;Google Chrome\&quot;;v=\&quot;90\&quot;&quot;</span> http:<span class="c-code__comment">//localhost:8080/response.html</span></div>
-</div><!-- fragment --><p> Expected output: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">...</div>
-<div class="c-code__line">&lt;strong&gt;Hardware Vendor: &lt;/strong&gt; Unknown</div>
+<p>Once Nginx has started, run the following command, which sends the User-Agent of Chrome 90 on Linux: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">curl -A <span class="c-code__stringliteral">&quot;Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.85 Safari/537.36&quot;</span> http:<span class="c-code__comment">//localhost:8080/response.html</span></div>
+</div><!-- fragment --><p> Expected output with the free Lite data file: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">...</div>
+<div class="c-code__line">&lt;strong&gt;Hardware Vendor: &lt;/strong&gt; NoMatch</div>
 <div class="c-code__line">&lt;br /&gt;</div>
-<div class="c-code__line">&lt;strong&gt;Hardware Name: &lt;/strong&gt; Desktop|Emulator</div>
+<div class="c-code__line">&lt;strong&gt;Hardware Name: &lt;/strong&gt; NoMatch</div>
 <div class="c-code__line">&lt;br /&gt;</div>
-<div class="c-code__line">&lt;strong&gt;Device Type: &lt;/strong&gt; Desktop</div>
+<div class="c-code__line">&lt;strong&gt;Device Type: &lt;/strong&gt; NoMatch</div>
 <div class="c-code__line">&lt;br /&gt;</div>
 <div class="c-code__line">&lt;strong&gt;Platform Vendor: &lt;/strong&gt; Unknown</div>
 <div class="c-code__line">&lt;br /&gt;</div>
-<div class="c-code__line">&lt;strong&gt;Platform Name: &lt;/strong&gt; Unknown</div>
+<div class="c-code__line">&lt;strong&gt;Platform Name: &lt;/strong&gt; Linux</div>
 <div class="c-code__line">&lt;br /&gt;</div>
 <div class="c-code__line">&lt;strong&gt;Platform Version: &lt;/strong&gt; Unknown</div>
 <div class="c-code__line">&lt;br /&gt;</div>
@@ -114,12 +114,19 @@ The Enterprise data file has every property.
 <div class="c-code__line">&lt;br /&gt;</div>
 <div class="c-code__line">&lt;strong&gt;Browser Version: &lt;/strong&gt; 90</div>
 <div class="c-code__line">...</div>
-</div><!-- fragment --><p> This shows that 51Degrees module can perform detection on Client Hints without User-Agent. <br  />
+<div class="c-code__line">&lt;p&gt;Some of these properties need the Enterprise data file. &lt;a href=<span class="c-code__stringliteral">&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-nginx&amp;utm_content=examples-hash-responseheaders-responseheader.conf&amp;utm_term=enterprise-data-file&quot;</span>&gt;Contact us&lt;/a&gt; <span class="c-code__keywordflow">for</span> a copy.&lt;/p&gt;</div>
+<div class="c-code__line">...</div>
+</div><!-- fragment --><p> Hardware Vendor, Hardware Name and Device Type are only in the Enterprise data file, so the Lite data file gives NoMatch for them, and the page says where to ask for a copy. <br  />
 </p>
-<p>Run the command again with <code>-I</code> flag: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">curl -H <span class="c-code__stringliteral">&quot;sec-ch-ua: \&quot; Not A;Brand\&quot;;v=\&quot;99\&quot;, \&quot;Chromium\&quot;;v=\&quot;90\&quot;, \&quot;Google Chrome\&quot;;v=\&quot;90\&quot;&quot;</span> http:<span class="c-code__comment">//localhost:8080/response.html -I</span></div>
-</div><!-- fragment --><p> Expected output: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">Accept-CH: SEC-CH-UA,SEC-CH-UA-Full-Version,SEC-CH-UA-Model,SEC-CH-UA-Mobile,SEC-CH-UA-Arch,SEC-CH-UA-Platform,SEC-CH-UA-Platform-Version</div>
-</div><!-- fragment --><p> This shows that after a detection, 51Degrees module will construct response headers, indicating the Client Hints that it needs in order to perform more detection where is applicable..</p>
-<p>User agents that support Client Hints will process the response headers and send further Client Hints in the subsequent requests. With further Client Hints, 51Degrees module will be able to detect more properties of the sending device. <br  />
+<p>Run the command again with the <code>-I</code> flag: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">curl -A <span class="c-code__stringliteral">&quot;Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.85 Safari/537.36&quot;</span> http:<span class="c-code__comment">//localhost:8080/response.html -I</span></div>
+</div><!-- fragment --><p> Expected output with the free Lite data file: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">...</div>
+<div class="c-code__line">Accept-CH: Sec-CH-UA,Sec-CH-UA-Full-Version-List,Sec-CH-UA-Mobile,Sec-CH-UA-Platform,Sec-CH-UA-Model,Sec-CH-UA-Platform-Version</div>
+<div class="c-code__line">...</div>
+</div><!-- fragment --><p> This shows that the module adds an Accept-CH response header, which lists the Client Hints it can use for the browser that sent the request. <br  />
+</p>
+<p>The module also detects from Client Hints with no User-Agent. Chrome sends Sec-CH-UA, Sec-CH-UA-Mobile and Sec-CH-UA-Platform with every request, and the three together are enough. <code>-A ''</code> stops curl sending its own User-Agent: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">curl -A <span class="c-code__stringliteral">&#39;&#39;</span> -H <span class="c-code__stringliteral">&quot;sec-ch-ua: \&quot; Not A;Brand\&quot;;v=\&quot;99\&quot;, \&quot;Chromium\&quot;;v=\&quot;90\&quot;, \&quot;Google Chrome\&quot;;v=\&quot;90\&quot;&quot;</span> -H <span class="c-code__stringliteral">&quot;sec-ch-ua-mobile: ?0&quot;</span> -H <span class="c-code__stringliteral">&quot;sec-ch-ua-platform: \&quot;Linux\&quot;&quot;</span> http:<span class="c-code__comment">//localhost:8080/response.html</span></div>
+</div><!-- fragment --><p> Expected output with the free Lite data file is the same page as for the User-Agent above, with Platform Name Linux, Browser Vendor Google, Browser Name Chrome and Browser Version 90, and the same Accept-CH header. Sec-CH-UA alone is not enough, and gives NoMatch.</p>
+<p>A browser that supports Client Hints reads the Accept-CH header and sends those Client Hints in its later requests, together with its User-Agent. The module then uses them for a more precise detection. For example, Chrome on Windows 11 sends a User-Agent that reads as Windows 10, and its Sec-CH-UA-Platform and Sec-CH-UA-Platform-Version headers then give Platform Version 11.0. <br  />
 </p>
 <p>User can also open the following url in a browser that supports Client Hints and follows the displayed instructions.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">http:<span class="c-code__comment">//localhost:8080/response.html</span></div>
@@ -148,6 +155,14 @@ The Enterprise data file has every property.
 <div class="c-code__line"><span class="c-code__preprocessor">    ## Set the data file for the 51Degrees module to use ##</span></div>
 <div class="c-code__line"><span class="c-code__preprocessor">    ## Update the FILE_PATH before running with Nginx ##</span></div>
 <div class="c-code__line">    51D_file_path %%FILE_PATH%%;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__preprocessor">    ## HardwareVendor, HardwareName and DeviceType are only in the ##</span></div>
+<div class="c-code__line"><span class="c-code__preprocessor">    ## Enterprise data file, and read NoMatch on a free one. Then the ##</span></div>
+<div class="c-code__line"><span class="c-code__preprocessor">    ## page says where to ask for a copy. ##</span></div>
+<div class="c-code__line">    map <span class="c-code__stringliteral">&quot;$http_x_hardwarevendor,$http_x_hardwarename,$http_x_devicetype&quot;</span> $enterprise_note {</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&quot;~NoMatch&quot;</span> <span class="c-code__stringliteral">&#39;Some of these properties need the Enterprise data file. &lt;a href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-nginx&amp;utm_content=examples-hash-responseheaders-responseheader.conf&amp;utm_term=enterprise-data-file&quot;&gt;Contact us&lt;/a&gt; for a copy.&#39;</span>;</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">default</span> <span class="c-code__stringliteral">&quot;&quot;</span>;</div>
+<div class="c-code__line">    }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    server {</div>
 <div class="c-code__line">        listen 127.0.0.1:8080;</div>
@@ -178,6 +193,7 @@ The Enterprise data file has every property.
 <div class="c-code__line">            sub_filter <span class="c-code__stringliteral">&#39;BrowserVendor&#39;</span> $http_x_browservendor;</div>
 <div class="c-code__line">            sub_filter <span class="c-code__stringliteral">&#39;BrowserName&#39;</span> $http_x_browsername;</div>
 <div class="c-code__line">            sub_filter <span class="c-code__stringliteral">&#39;BrowserVersion&#39;</span> $http_x_browserversion;</div>
+<div class="c-code__line">            sub_filter <span class="c-code__stringliteral">&#39;EnterpriseNote&#39;</span> $enterprise_note;</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>

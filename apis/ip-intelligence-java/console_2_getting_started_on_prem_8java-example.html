@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-  <base href="/documentation/4.5/">
+  <base href="/documentation/4.6/">
   <link rel="canonical" href="https://51degrees.com/documentation/apis/ip-intelligence-java/console_2_getting_started_on_prem_8java-example.html">
   <link rel="alternate" hreflang="en-US" href="https://51degrees.com/documentation/apis/ip-intelligence-java/console_2_getting_started_on_prem_8java-example.html" />
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
@@ -9,7 +9,7 @@
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="console/GettingStartedOnPrem.java - IP Intelligence services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>51Degrees IP Intelligence Java: console/GettingStartedOnPrem.java</title>
+<title>console/GettingStartedOnPrem.java | 51Degrees IP Intelligence Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -29,7 +29,7 @@
   <div class="c-brand" role="banner">
   <a id="projectlogo" href="https://51degrees.com/" class="c-brand__link"><img class="c-brand__image" alt="51Degrees" src="https://51degrees.com/img/logo.png" width="360" height="67" style="width:172px;height:auto;"/></a>
   <span class="c-tagline">51Degrees IP Intelligence Java
-   &#160;<span id="projectnumber">4.5</span>
+   &#160;<span id="projectnumber">4.6</span>
   </span>
   </div>
   <div id="projectalign" style="padding-left: 0.5em;">
@@ -103,6 +103,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_gett
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">package </span>fiftyone.ipintelligence.examples.console;</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.examples.shared.FindOutMore;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.engine.onpremise.interop.swig.WeightedStringListValueSwig;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.examples.shared.DataFileHelper;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.examples.shared.EvidenceHelper;</div>
@@ -123,14 +124,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_gett
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.io.PrintWriter;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.util.List;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> java.util.Map;</div>
-<div class="c-code__line"><span class="c-code__keyword">import</span> java.util.function.Supplier;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> <span class="c-code__keyword">static</span> fiftyone.common.testhelpers.LogbackHelper.configureLogback;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> <span class="c-code__keyword">static</span> fiftyone.ipintelligence.examples.shared.PropertyHelper.asString;</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> <span class="c-code__keyword">static</span> fiftyone.ipintelligence.examples.shared.PropertyHelper.asWeightedString;</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> <span class="c-code__keyword">static</span> fiftyone.ipintelligence.examples.shared.PropertyHelper.weightedValues;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> <span class="c-code__keyword">static</span> fiftyone.pipeline.util.FileFinder.getFilePath;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> <span class="c-code__keyword">static</span> fiftyone.ipintelligence.examples.shared.DataFileHelper.LITE_DATA_FILE_REL_PATH;</div>
 <div class="c-code__line"></div>
 <div class="c-code__line"><span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>GettingStartedOnPrem {</div>
+<div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> String EXAMPLE_TAG =</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;console-src-main-java-fiftyone-ipintelligence-examples-console-gettingstartedonprem.java&quot;</span>;</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> Logger logger = LoggerFactory.getLogger(GettingStartedOnPrem.class);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment">/* In this example, by default, the free 51degrees Lite IP Intelligence data file is used from</span></div>
@@ -149,6 +154,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_gett
 <div class="c-code__line">        <span class="c-code__comment">// prepare &#39;evidence&#39; for use in pipeline (see below)</span></div>
 <div class="c-code__line">        List&lt;Map&lt;String, String&gt;&gt; evidence = EvidenceHelper.setUpEvidence();</div>
 <div class="c-code__line">        <a id="a0" name="a0"></a><a class="code hl_function" href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_getting_started_on_prem.html#a4ef6546bbabb814d1c7208ab9aca2918">run</a>(dataFile, evidence, System.out);</div>
+<div class="c-code__line">        FindOutMore.write(System.out, EXAMPLE_TAG,</div>
+<div class="c-code__line">                FindOutMore.ON_PREMISE_REPOSITORIES);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> <a class="code hl_function" href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_getting_started_on_prem.html#a4ef6546bbabb814d1c7208ab9aca2918">run</a>(String dataFile,</div>
@@ -159,9 +166,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_gett
 <div class="c-code__line">        String dataFileLocation;</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line">            dataFileLocation = DataFileHelper.getDataFileLocation(dataFile);</div>
-<div class="c-code__line">            <span class="c-code__comment">// the location of the test data file is interpolated in the pipeline</span></div>
-<div class="c-code__line">            <span class="c-code__comment">// configuration file</span></div>
-<div class="c-code__line">            System.setProperty(<span class="c-code__stringliteral">&quot;TestDataFile&quot;</span>, dataFileLocation);</div>
 <div class="c-code__line">        } <span class="c-code__keywordflow">catch</span> (Exception e) {</div>
 <div class="c-code__line">            logger.error(<span class="c-code__stringliteral">&quot;Failed to find IP Intelligence data file at &#39;{}&#39;. &quot;</span> +</div>
 <div class="c-code__line">                    <span class="c-code__stringliteral">&quot;Please provide a valid path to an IP Intelligence data file (.ipi). &quot;</span> +</div>
@@ -178,16 +182,24 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_gett
 <div class="c-code__line"><span class="c-code__comment">        For more information about pipelines in general see the documentation at</span></div>
 <div class="c-code__line"><span class="c-code__comment">        https://51degrees.com/documentation/_pipeline_api__concepts__configuration__builders__index.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-java&amp;utm_content=console-src-main-java-fiftyone-ipintelligence-examples-console-gettingstartedonprem.java&amp;utm_term=run</span></div>
 <div class="c-code__line"><span class="c-code__comment"></span> </div>
-<div class="c-code__line"><span class="c-code__comment">        Note that we wrap the creation of a pipeline in a try/resources to control its lifecycle */</span></div>
+<div class="c-code__line"><span class="c-code__comment">        Note that we close the pipeline in a finally block to control its lifecycle */</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// the configuration file is in the resources directory</span></div>
 <div class="c-code__line">        File optionsFile = getFilePath(<span class="c-code__stringliteral">&quot;examples/ip-intelligence/console/src/main/resources/gettingStartedOnPrem.xml&quot;</span>);</div>
 <div class="c-code__line">        <span class="c-code__comment">// load the options and if no resource key has been set in the file</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// use the one supplied to this method</span></div>
 <div class="c-code__line">        PipelineOptions pipelineOptions = PipelineOptionsFactory.getOptionsFromFile(optionsFile);</div>
+<div class="c-code__line">        <span class="c-code__comment">// The data file this method was given is the one the pipeline uses,</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// in place of the one the options file names.</span></div>
+<div class="c-code__line">        DataFileHelper.useDataFile(</div>
+<div class="c-code__line">                pipelineOptions, <span class="c-code__stringliteral">&quot;IPIntelligenceOnPremiseEngine&quot;</span>, dataFileLocation);</div>
 <div class="c-code__line">        <span class="c-code__comment">// Build a new Pipeline from the configuration.</span></div>
-<div class="c-code__line">        <span class="c-code__keywordflow">try</span> (Pipeline pipeline = <span class="c-code__keyword">new</span> FiftyOnePipelineBuilder()</div>
-<div class="c-code__line">                .buildFromConfiguration(pipelineOptions)) {</div>
-<div class="c-code__line"> </div>
+<div class="c-code__line">        Pipeline pipeline = <span class="c-code__keyword">new</span> FiftyOnePipelineBuilder()</div>
+<div class="c-code__line">                <span class="c-code__comment">// Usage sharing is off because this example&#39;s evidence is already</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// known to 51Degrees. In production, leave usage sharing on, which adds</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// a Usage Sharing Element to the Pipeline and helps improve the service.</span></div>
+<div class="c-code__line">                .setShareUsage(<span class="c-code__keyword">false</span>)</div>
+<div class="c-code__line">                .buildFromConfiguration(pipelineOptions);</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__comment">/* Get the &#39;engine&#39; element within the pipeline that performs IP Intelligence. We</span></div>
 <div class="c-code__line"><span class="c-code__comment">            can use this to get details about the data file as well as meta-data describing</span></div>
@@ -206,6 +218,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_gett
 <div class="c-code__line">            DataFileHelper.logDataFileInfo(engine);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            logger.info(<span class="c-code__stringliteral">&quot;All done&quot;</span>);</div>
+<div class="c-code__line">        } <span class="c-code__keywordflow">finally</span> {</div>
+<div class="c-code__line">            pipeline.close();</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"></div>
@@ -220,9 +234,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_gett
 <div class="c-code__line"><span class="c-code__comment">        a lookup is called &quot;evidence&quot;, for IP Intelligence this is an IP address, in this</span></div>
 <div class="c-code__line"><span class="c-code__comment">        case represented by a Map&lt;String, String&gt; of evidence key/value entries.</span></div>
 <div class="c-code__line"><span class="c-code__comment"></span> </div>
-<div class="c-code__line"><span class="c-code__comment">        FlowData is wrapped in a try/resources block in order to ensure that the unmanaged</span></div>
+<div class="c-code__line"><span class="c-code__comment">        FlowData is closed in a finally block in order to ensure that the unmanaged</span></div>
 <div class="c-code__line"><span class="c-code__comment">        resources allocated by the native IP Intelligence library are freed */</span></div>
-<div class="c-code__line">        <span class="c-code__keywordflow">try</span> (FlowData data = pipeline.createFlowData()) {</div>
+<div class="c-code__line">        FlowData data = pipeline.createFlowData();</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__comment">// list the evidence</span></div>
 <div class="c-code__line">            writer.println(<span class="c-code__stringliteral">&quot;Input values:&quot;</span>);</div>
@@ -248,23 +263,26 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_gett
 <div class="c-code__line"><span class="c-code__comment">            details of all available properties. */</span></div>
 <div class="c-code__line">            </div>
 <div class="c-code__line">            <span class="c-code__comment">// The free Lite data file has the registration properties, and</span></div>
-<div class="c-code__line">            <span class="c-code__comment">// only the Enterprise data file has the others.</span></div>
-<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, <span class="c-code__stringliteral">&quot;RegisteredName&quot;</span>, ipData::getRegisteredName);</div>
-<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, <span class="c-code__stringliteral">&quot;RegisteredOwner&quot;</span>, ipData::getRegisteredOwner);</div>
-<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, <span class="c-code__stringliteral">&quot;RegisteredCountry&quot;</span>, ipData::getRegisteredCountry);</div>
-<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, <span class="c-code__stringliteral">&quot;IpRangeStart&quot;</span>, ipData::getIpRangeStart);</div>
-<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, <span class="c-code__stringliteral">&quot;IpRangeEnd&quot;</span>, ipData::getIpRangeEnd);</div>
-<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, <span class="c-code__stringliteral">&quot;Country&quot;</span>, ipData::getCountry);</div>
-<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, <span class="c-code__stringliteral">&quot;CountryCode&quot;</span>, ipData::getCountryCode);</div>
-<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, <span class="c-code__stringliteral">&quot;CountryCode3&quot;</span>, ipData::getCountryCode3);</div>
-<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, <span class="c-code__stringliteral">&quot;Region&quot;</span>, ipData::getRegion);</div>
-<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, <span class="c-code__stringliteral">&quot;State&quot;</span>, ipData::getState);</div>
-<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, <span class="c-code__stringliteral">&quot;Town&quot;</span>, ipData::getTown);</div>
-<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, <span class="c-code__stringliteral">&quot;Latitude&quot;</span>, ipData::getLatitude);</div>
-<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, <span class="c-code__stringliteral">&quot;Longitude&quot;</span>, ipData::getLongitude);</div>
-<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, <span class="c-code__stringliteral">&quot;Areas&quot;</span>, ipData::getAreas);</div>
-<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, <span class="c-code__stringliteral">&quot;AccuracyRadiusMin&quot;</span>, ipData::getAccuracyRadiusMin);</div>
-<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, <span class="c-code__stringliteral">&quot;TimeZoneOffset&quot;</span>, ipData::getTimeZoneOffset);</div>
+<div class="c-code__line">            <span class="c-code__comment">// only the Enterprise data file has the others. Each value is</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// read by name, which gives it with its weighting.</span></div>
+<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, ipData, <span class="c-code__stringliteral">&quot;RegisteredName&quot;</span>);</div>
+<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, ipData, <span class="c-code__stringliteral">&quot;RegisteredOwner&quot;</span>);</div>
+<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, ipData, <span class="c-code__stringliteral">&quot;RegisteredCountry&quot;</span>);</div>
+<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, ipData, <span class="c-code__stringliteral">&quot;IpRangeStart&quot;</span>);</div>
+<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, ipData, <span class="c-code__stringliteral">&quot;IpRangeEnd&quot;</span>);</div>
+<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, ipData, <span class="c-code__stringliteral">&quot;Country&quot;</span>);</div>
+<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, ipData, <span class="c-code__stringliteral">&quot;CountryCode&quot;</span>);</div>
+<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, ipData, <span class="c-code__stringliteral">&quot;CountryCode3&quot;</span>);</div>
+<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, ipData, <span class="c-code__stringliteral">&quot;Region&quot;</span>);</div>
+<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, ipData, <span class="c-code__stringliteral">&quot;State&quot;</span>);</div>
+<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, ipData, <span class="c-code__stringliteral">&quot;Town&quot;</span>);</div>
+<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, ipData, <span class="c-code__stringliteral">&quot;Latitude&quot;</span>);</div>
+<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, ipData, <span class="c-code__stringliteral">&quot;Longitude&quot;</span>);</div>
+<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, ipData, <span class="c-code__stringliteral">&quot;Areas&quot;</span>);</div>
+<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, ipData, <span class="c-code__stringliteral">&quot;AccuracyRadiusMin&quot;</span>);</div>
+<div class="c-code__line">            needsEnterprise |= writeValue(writer, engine, ipData, <span class="c-code__stringliteral">&quot;TimeZoneOffset&quot;</span>);</div>
+<div class="c-code__line">        } <span class="c-code__keywordflow">finally</span> {</div>
+<div class="c-code__line">            data.close();</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">        writer.println();</div>
 <div class="c-code__line">        writer.flush();</div>
@@ -273,17 +291,34 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_gett
 <div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">boolean</span> writeValue(PrintWriter writer,</div>
 <div class="c-code__line">                                      IPIntelligenceOnPremiseEngine engine,</div>
-<div class="c-code__line">                                      String property,</div>
-<div class="c-code__line">                                      Supplier&lt;AspectPropertyValue&lt;?&gt;&gt; value) {</div>
+<div class="c-code__line">                                      IPIntelligenceData ipData,</div>
+<div class="c-code__line">                                      String property) {</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">if</span> (DataFileHelper.hasProperty(engine, property)) {</div>
-<div class="c-code__line">            writer.println(<span class="c-code__stringliteral">&quot;\t&quot;</span> + property + <span class="c-code__stringliteral">&quot;: &quot;</span> + asString(value.get()));</div>
+<div class="c-code__line">            AspectPropertyValue&lt;?&gt; value =</div>
+<div class="c-code__line">                    (AspectPropertyValue&lt;?&gt;) ipData.get(property);</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">if</span> (value.hasValue() == <span class="c-code__keyword">false</span>) {</div>
+<div class="c-code__line">                writer.println(<span class="c-code__stringliteral">&quot;\t&quot;</span> + property + <span class="c-code__stringliteral">&quot;: &quot;</span> + asString(value));</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">false</span>;</div>
+<div class="c-code__line">            }</div>
+<div class="c-code__line">            <span class="c-code__comment">// Each value comes with a weighting between 0 and 1, which says</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// how much of the IP range the value applies to.</span></div>
+<div class="c-code__line">            StringBuilder line = <span class="c-code__keyword">new</span> StringBuilder();</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">for</span> (IWeightedValue&lt;?&gt; weighted : weightedValues(value)) {</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">if</span> (line.length() &gt; 0) {</div>
+<div class="c-code__line">                    line.append(<span class="c-code__stringliteral">&quot;, &quot;</span>);</div>
+<div class="c-code__line">                }</div>
+<div class="c-code__line">                line.append(asWeightedString(</div>
+<div class="c-code__line">                        weighted.getValue(),</div>
+<div class="c-code__line">                        weighted.getWeighting()));</div>
+<div class="c-code__line">            }</div>
+<div class="c-code__line">            writer.println(<span class="c-code__stringliteral">&quot;\t&quot;</span> + property + <span class="c-code__stringliteral">&quot;: &quot;</span> + line);</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">false</span>;</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">        writer.println(<span class="c-code__stringliteral">&quot;\t&quot;</span> + property + <span class="c-code__stringliteral">&quot;: &quot;</span> + DataFileHelper.NEEDS_ENTERPRISE);</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">true</span>;</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
-<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_getting_started_on_prem_html_a4ef6546bbabb814d1c7208ab9aca2918"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_getting_started_on_prem.html#a4ef6546bbabb814d1c7208ab9aca2918">fiftyone.ipintelligence.examples.console.GettingStartedOnPrem.run</a></div><div class="ttdeci">static void run(String dataFile, List&lt; Map&lt; String, String &gt; &gt; evidenceList, OutputStream outputStream)</div><div class="ttdoc">Run the example.</div><div class="ttdef"><b>Definition</b> GettingStartedOnPrem.java:115</div></div>
+<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_getting_started_on_prem_html_a4ef6546bbabb814d1c7208ab9aca2918"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_getting_started_on_prem.html#a4ef6546bbabb814d1c7208ab9aca2918">fiftyone.ipintelligence.examples.console.GettingStartedOnPrem.run</a></div><div class="ttdeci">static void run(String dataFile, List&lt; Map&lt; String, String &gt; &gt; evidenceList, OutputStream outputStream)</div><div class="ttdoc">Run the example.</div><div class="ttdef"><b>Definition</b> GettingStartedOnPrem.java:125</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->
