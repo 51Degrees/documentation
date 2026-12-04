@@ -203,6 +203,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Add required elements to an existing <a class="el" href="class_flow_element.html" title="A FlowElement is placed inside a pipeline It receives Evidence via a FlowData object It uses this to ...">FlowElement</a> array. </p>
+<p>Each web integration element is added only where the array has no element with its key, compared ignoring case, so one the caller added is the one used and building twice adds nothing more. A JSON Builder goes immediately before a JavaScript Builder the caller added, which reads what it writes. The usage sharing element is always last, so it shares the <a class="el" href="class_evidence.html" title="Storage of evidence on a flowData object.">Evidence</a> every other element has added. One placed anywhere else, or in a parallel group, is moved there with a warning.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">{FlowElement[]}</td><td>flowElements array of elements to add to </td></tr>
@@ -280,6 +281,12 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{<a class="el" href="class_pipeline.html" title="Pipeline holding a list of flowElements for processing, can create flowData that will be passed throu...">Pipeline</a>} the constructed pipeline </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">{Error}</td><td>"Can't find" and the name, when an element the configuration names cannot be required by that name or as a path from the working folder, and the error an element's constructor throws </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -318,6 +325,12 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{<a class="el" href="class_pipeline.html" title="Pipeline holding a list of flowElements for processing, can create flowData that will be passed throu...">Pipeline</a>} the constructed pipeline </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">{Error|string}</td><td>an Error when the file cannot be read or does not hold JSON, and whatever buildFromConfiguration throws </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -364,6 +377,8 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <p>@type {<a class="el" href="class_flow_element.html" title="A FlowElement is placed inside a pipeline It receives Evidence via a FlowData object It uses this to ...">FlowElement</a>[]}</p>
+<p>A usage sharing element the builder adds after every other Flow Element when it builds, as the product builders do.</p>
+<p>@type {FlowElement|undefined}</p>
 
 </div>
 </div>

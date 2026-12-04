@@ -173,6 +173,8 @@ Public Member Functions</h2></td></tr>
 Protected Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a60af44cc33a0bb07965570efa158732a" id="r_a60af44cc33a0bb07965570efa158732a"><td class="c-table__cell">override&#160;<a class="el" href="class_fifty_one_1_1_pipeline_1_1_engines_1_1_data_1_1_aspect_engine_data_file.html">AspectEngineDataFile</a>&#160;</td><td class="c-table__cell"><a class="el" href="#a60af44cc33a0bb07965570efa158732a">NewAspectEngineDataFile</a> ()</td></tr>
 <tr class="c-table__row memdesc:a60af44cc33a0bb07965570efa158732a"><td class="c-table__cell">&#160;</td><td class="c-table__cell">This method is called when the builder needs to create a new AspectEngineDataFile instance.  <br /></td></tr>
+<tr class="c-table__row memitem:a058a8b823e2042edcbbee602ecba31aa" id="r_a058a8b823e2042edcbbee602ecba31aa"><td class="c-table__cell">virtual&#160;string&#160;</td><td class="c-table__cell"><a class="el" href="#a058a8b823e2042edcbbee602ecba31aa">GetProductFromFile</a> (string fileName)</td></tr>
+<tr class="c-table__row memdesc:a058a8b823e2042edcbbee602ecba31aa"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Reads the product name from the header of a data file without loading it, so the data update service can ask for the product of a data file before the engine has loaded one.  <br /></td></tr>
 <tr class="c-table__row inherit_header pro_methods_class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_single_file_aspect_engine_builder_base-2-g"><td class="c-table__cell c-table__cell--parent" colspan="2"><h3 class="c-table__heading">Protected Member Functions inherited from <a class="el" href="class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_single_file_aspect_engine_builder_base-2-g.html">FiftyOne.Pipeline.Engines.FlowElements.SingleFileAspectEngineBuilderBase&lt; TBuilder, TEngine &gt;</a></h3></td></tr>
 <tr class="c-table__row memitem:ac04ec383408fe038218b0f51311c6f8c pro_methods_class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_single_file_aspect_engine_builder_base-2-g" id="r_ac04ec383408fe038218b0f51311c6f8c"><td class="c-table__cell">virtual&#160;TEngine&#160;</td><td class="c-table__cell"><a class="el" href="class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_single_file_aspect_engine_builder_base-2-g.html#ac04ec383408fe038218b0f51311c6f8c">Build</a> ()</td></tr>
 <tr class="c-table__row memdesc:ac04ec383408fe038218b0f51311c6f8c pro_methods_class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_single_file_aspect_engine_builder_base-2-g"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Build an engine using the configured options.  <br /></td></tr>
@@ -233,6 +235,45 @@ string&#160;</td><td class="c-table__cell"><b>TempDir</b> = Path.GetTempPath()<c
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a058a8b823e2042edcbbee602ecba31aa" name="a058a8b823e2042edcbbee602ecba31aa"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a058a8b823e2042edcbbee602ecba31aa">&#9670;&#160;</a></span>GetProductFromFile()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">virtual string FiftyOne.Pipeline.Engines.FiftyOne.FlowElements.FiftyOneOnPremiseAspectEngineBuilderBase&lt; TBuilder, TEngine &gt;.GetProductFromFile </td>
+          <td>(</td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>fileName</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Reads the product name from the header of a data file without loading it, so the data update service can ask for the product of a data file before the engine has loaded one. </p>
+<p>An engine that cannot read it leaves this returning null.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fileName</td><td>The path of the data file. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">The product name the Distributor knows the file by, such as 'V4TAC', or null. </dd></dl>
 
 </div>
 </div>

@@ -781,14 +781,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">// Create the flowData object used to set evidence on and get results from</div>
 <div class="c-code__line">const flowData = pipeline.createFlowData();</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">// Add the date of birth evidence</div>
-<div class="c-code__line">flowData.evidence.add(&#39;query.dateOfBirth&#39;, &#39;2019-09-26&#39;);</div>
+<div class="c-code__line">// Add the date of birth evidence, the one given as YYYY-MM-DD on the command</div>
+<div class="c-code__line">// line, or 26 September 2019 when none is given</div>
+<div class="c-code__line">flowData.evidence.add(&#39;query.dateOfBirth&#39;, process.argv[2] || &#39;2019-09-26&#39;);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">// Process the flowData</div>
 <div class="c-code__line">flowData.process().then(function () {</div>
 <div class="c-code__line">  // Get the starsign from the results</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">  console.log(flowData.astrology.starSign);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">  console.log(FIND_OUT_MORE);</div>
 <div class="c-code__line">});</div>
 <div class="c-code__line"> </div>
 </div><!-- fragment --><p>To print the star sign of the user.  </div>   </div> </p>

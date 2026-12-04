@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_getti
 <li>How to retrieve the results</li>
 </ol>
 <p>This example is available in full on <a href="https://github.com/51Degrees/51degrees-dotnet/blob/main/examples/ip-intelligence/Cloud/GettingStarted-Console/Program.cs">GitHub</a>.</p>
-<p>To run this example, create a Resource Key for free at <a href="https://configure.51degrees.com?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-cloud-gettingstarted-console-program.cs&amp;amp;utm_term=header">https://configure.51degrees.com?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-cloud-gettingstarted-console-program.cs&amp;amp;utm_term=header</a> and supply it via the appsettings.json file or the _51DEGREES_RESOURCE_KEY environment variable. By default the pipeline talks to cloud.51degrees.com; set _51DEGREES_CLOUD_ENDPOINT to point at a self-hosted Cloud service instead.</p>
+<p>To run this example, create a Resource Key for free at <a href="https://51degrees.com/configure?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-cloud-gettingstarted-console-program.cs&amp;amp;utm_term=header">https://51degrees.com/configure?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-cloud-gettingstarted-console-program.cs&amp;amp;utm_term=header</a> and supply it via the appsettings.json file or the _51DEGREES_RESOURCE_KEY environment variable. By default the pipeline talks to cloud.51degrees.com; set _51DEGREES_CLOUD_ENDPOINT to point at a self-hosted Cloud service instead.</p>
 <p>Required NuGet Dependencies:</p><ul>
 <li><a href="https://www.nuget.org/packages/FiftyOne.IpIntelligence/">FiftyOne.IpIntelligence</a></li>
 <li><a href="https://www.nuget.org/packages/Microsoft.Extensions.Configuration.Json/">Microsoft.Extensions.Configuration.Json</a></li>
@@ -245,7 +245,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_getti
 <div class="c-code__line">                    <span class="c-code__comment">// If we don&#39;t have a resource key then log an error.</span></div>
 <div class="c-code__line">                    <span class="c-code__keywordflow">if</span> (<span class="c-code__keywordtype">string</span>.IsNullOrWhiteSpace(resourceKey))</div>
 <div class="c-code__line">                    {</div>
-<div class="c-code__line">                        serviceProvider.GetRequiredService&lt;ILogger&lt;Program&gt;&gt;().LogError(</div>
+<div class="c-code__line">                        serviceProvider.GetRequiredService&lt;ILogger&lt;Program&gt;&gt;().LogWarning(</div>
 <div class="c-code__line">                            $<span class="c-code__stringliteral">&quot;No resource key specified in the configuration file &quot;</span> +</div>
 <div class="c-code__line">                            $<span class="c-code__stringliteral">&quot;&#39;appsettings.json&#39; or the environment variable &quot;</span> +</div>
 <div class="c-code__line">                            $<span class="c-code__stringliteral">&quot;&#39;{ExampleUtils.RESOURCE_KEY_ENV_VAR}&#39;. The 51Degrees Cloud &quot;</span> +</div>
@@ -253,7 +253,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_getti
 <div class="c-code__line">                            $<span class="c-code__stringliteral">&quot;see &quot;</span> +</div>
 <div class="c-code__line">                            $<span class="c-code__stringliteral">&quot;https://51degrees.com/documentation/_services__cloud__resource_keys.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-cloud-gettingstarted-console-program.cs&amp;utm_term=resource-key-required. &quot;</span> +</div>
 <div class="c-code__line">                            $<span class="c-code__stringliteral">&quot;A resource key with the properties required by this example can be &quot;</span> +</div>
-<div class="c-code__line">                            $<span class="c-code__stringliteral">&quot;created for free at https://configure.51degrees.com/1QWJwHxl?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-cloud-gettingstarted-console-program.cs&amp;utm_term=resource-key-required. &quot;</span> +</div>
+<div class="c-code__line">                            $<span class="c-code__stringliteral">&quot;created for free at https://51degrees.com/configure/1QWJwHxl?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-cloud-gettingstarted-console-program.cs&amp;utm_term=resource-key-required. &quot;</span> +</div>
 <div class="c-code__line">                            $<span class="c-code__stringliteral">&quot;Once complete, populate the config file or environment variable &quot;</span> +</div>
 <div class="c-code__line">                            $<span class="c-code__stringliteral">&quot;mentioned at the start of this message with the key.&quot;</span>);</div>
 <div class="c-code__line">                    }</div>
@@ -297,10 +297,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_getti
 <div class="c-code__line">            }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__keyword">new</span> Example().Run(options, Console.Out);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">            ExampleUtils.WriteFindOutMore(</div>
+<div class="c-code__line">                Console.Out, ContentSlug, onPremise: <span class="c-code__keyword">false</span>);</div>
 <div class="c-code__line">        }</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">        <span class="c-code__keyword">private</span> <span class="c-code__keyword">const</span> <span class="c-code__keywordtype">string</span> ContentSlug =</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;examples-cloud-gettingstarted-console-program.cs&quot;</span>;</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_cloud_1_1_flow_elements_1_1_ipi_cloud_engine_builder_html"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_cloud_1_1_flow_elements_1_1_ipi_cloud_engine_builder.html">FiftyOne.IpIntelligence.Cloud.FlowElements.IpiCloudEngineBuilder</a></div><div class="ttdoc">Fluent builder used to create a cloud-based IP intelligence engine.</div><div class="ttdef"><b>Definition</b> IpiCloudEngineBuilder.cs:39</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_cloud_1_1_flow_elements_1_1_ipi_cloud_engine_builder_html"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_cloud_1_1_flow_elements_1_1_ipi_cloud_engine_builder.html">FiftyOne.IpIntelligence.Cloud.FlowElements.IpiCloudEngineBuilder</a></div><div class="ttdoc">Fluent builder used to create a cloud-based IP intelligence engine.</div><div class="ttdef"><b>Definition</b> IpiCloudEngineBuilder.cs:40</div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_cloud_1_1_flow_elements_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_cloud_1_1_flow_elements.html">FiftyOne.IpIntelligence.Cloud.FlowElements</a></div><div class="ttdef"><b>Definition</b> CloudCountriesTranslationEngine.cs:40</div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_cloud_1_1_getting_started_console_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_cloud_1_1_getting_started_console.html">FiftyOne.IpIntelligence.Examples.Cloud.GettingStartedConsole</a></div><div class="ttdef"><b>Definition</b> Cloud/GettingStarted-Console/Program.cs:60</div></div>
 </div><!-- fragment --> </div><!-- primary -->

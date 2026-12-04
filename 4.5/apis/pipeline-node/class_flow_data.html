@@ -66,6 +66,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_flow_dat
 <div class="g-docs__primary" id="primary">
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
 <div class="textblock"><p><a class="el" href="class_flow_data.html" title="FlowData is created by a specific pipeline It collects evidence set by the user It passes evidence to...">FlowData</a> is created by a specific pipeline It collects evidence set by the user It passes evidence to flowElements in the pipeline These elements can return <a class="el" href="class_element_data.html" title="Stores information created by a flowElement based on flowData.">ElementData</a> or populate an errors object. </p>
+<p>A flow data is not safe to use from several threads at once. Create one for each request and use it from one task at a time. A caller that shares one between asynchronous tasks or worker threads is responsible for any locking. </p>
 </div><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-methods" class="g-docs__section-heading"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -80,8 +81,18 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:ab10b7290e0ca7e09c9deeb7f3bff6963"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Set an error on the flowData (usually triggered by something going wrong in a flowElement's process function).  <br /></td></tr>
 <tr class="c-table__row memitem:a90e06ef6d0e85ea9d8dc5b3408738935" id="r_a90e06ef6d0e85ea9d8dc5b3408738935"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a90e06ef6d0e85ea9d8dc5b3408738935">process</a> ()</td></tr>
 <tr class="c-table__row memdesc:a90e06ef6d0e85ea9d8dc5b3408738935"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Processes the flowData (running the process methods on all connected).  <br /></td></tr>
+<tr class="c-table__row memitem:adef78b331bb90831ea7f7f16e9f8e043" id="r_adef78b331bb90831ea7f7f16e9f8e043"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#adef78b331bb90831ea7f7f16e9f8e043">dispose</a> ()</td></tr>
+<tr class="c-table__row memdesc:adef78b331bb90831ea7f7f16e9f8e043"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Disposes the flow data once the caller has finished with it, giving its element data back to the pools it came from.  <br /></td></tr>
+<tr class="c-table__row memitem:ac45c76048590190fc2a3d3d22a22a153" id="r_ac45c76048590190fc2a3d3d22a22a153"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ac45c76048590190fc2a3d3d22a22a153">checkNotFinished</a> (what)</td></tr>
+<tr class="c-table__row memdesc:ac45c76048590190fc2a3d3d22a22a153"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Throws once processing has finished, because a finished flow data is read only.  <br /></td></tr>
 <tr class="c-table__row memitem:ab7aefe67a19fa63d5abe23b909ae11f8" id="r_ab7aefe67a19fa63d5abe23b909ae11f8"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ab7aefe67a19fa63d5abe23b909ae11f8">setElementData</a> (data)</td></tr>
 <tr class="c-table__row memdesc:ab7aefe67a19fa63d5abe23b909ae11f8"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Add to the flowData object with a class derived from <a class="el" href="class_element_data.html" title="Stores information created by a flowElement based on flowData.">ElementData</a>.  <br /></td></tr>
+<tr class="c-table__row memitem:addf77cf6901c3386a1c43f8a6c18b249" id="r_addf77cf6901c3386a1c43f8a6c18b249"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#addf77cf6901c3386a1c43f8a6c18b249">tryGet</a> (flowElementDataKey)</td></tr>
+<tr class="c-table__row memdesc:addf77cf6901c3386a1c43f8a6c18b249"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The <a class="el" href="class_element_data.html" title="Stores information created by a flowElement based on flowData.">ElementData</a> under a <a class="el" href="class_flow_element.html" title="A FlowElement is placed inside a pipeline It receives Evidence via a FlowData object It uses this to ...">FlowElement</a>'s data key, or undefined if there is none.  <br /></td></tr>
+<tr class="c-table__row memitem:a11f67604dc2358bd71e714f7744c3593" id="r_a11f67604dc2358bd71e714f7744c3593"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a11f67604dc2358bd71e714f7744c3593">listElementData</a> ()</td></tr>
+<tr class="c-table__row memdesc:a11f67604dc2358bd71e714f7744c3593"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Every <a class="el" href="class_element_data.html" title="Stores information created by a flowElement based on flowData.">ElementData</a> in the <a class="el" href="class_flow_data.html" title="FlowData is created by a specific pipeline It collects evidence set by the user It passes evidence to...">FlowData</a>, in <a class="el" href="class_pipeline.html" title="Pipeline holding a list of flowElements for processing, can create flowData that will be passed throu...">Pipeline</a> order, being the order the FlowElements were added to the <a class="el" href="class_pipeline.html" title="Pipeline holding a list of flowElements for processing, can create flowData that will be passed throu...">Pipeline</a>, with the members of a parallel group in the group's place.  <br /></td></tr>
+<tr class="c-table__row memitem:a62e3939af804ca471219635200b11b60" id="r_a62e3939af804ca471219635200b11b60"><td class="c-table__cell"><a class="el" href="#a3005bbffe48e1cfd8dbb9a9462a443df">get</a>&#160;</td><td class="c-table__cell"><a class="el" href="#a62e3939af804ca471219635200b11b60">data</a> ()</td></tr>
+<tr class="c-table__row memdesc:a62e3939af804ca471219635200b11b60"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The <a class="el" href="class_element_data.html" title="Stores information created by a flowElement based on flowData.">ElementData</a> by data key, in <a class="el" href="class_pipeline.html" title="Pipeline holding a list of flowElements for processing, can create flowData that will be passed throu...">Pipeline</a> order.  <br /></td></tr>
 <tr class="c-table__row memitem:a3005bbffe48e1cfd8dbb9a9462a443df" id="r_a3005bbffe48e1cfd8dbb9a9462a443df"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a3005bbffe48e1cfd8dbb9a9462a443df">get</a> (flowElementDataKey)</td></tr>
 <tr class="c-table__row memdesc:a3005bbffe48e1cfd8dbb9a9462a443df"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get <a class="el" href="class_element_data.html" title="Stores information created by a flowElement based on flowData.">ElementData</a> by a flowElement's data key.  <br /></td></tr>
 <tr class="c-table__row memitem:a47b0649c1afcb613db0df3c9361788d7" id="r_a47b0649c1afcb613db0df3c9361788d7"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a47b0649c1afcb613db0df3c9361788d7">getFromElement</a> (flowElement)</td></tr>
@@ -90,6 +101,50 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a3f5ac367f834ae36692adb7efec27855"><td class="c-table__cell">&#160;</td><td class="c-table__cell">get an object ({key:value} store) of elementData based on a metadata key and value, alternatively pass in a filtering function to manually filter available propeties  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
+<a id="ac45c76048590190fc2a3d3d22a22a153" name="ac45c76048590190fc2a3d3d22a22a153"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ac45c76048590190fc2a3d3d22a22a153">&#9670;&#160;</a></span>checkNotFinished()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">FlowData::checkNotFinished </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>what</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Throws once processing has finished, because a finished flow data is read only. </p>
+<p>Every method that writes to the flow data calls this first.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">{string}</td><td>what what is being added, for the message </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">{Error}</td><td>once processing has finished </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="aa39d6ed9666b7be3de9bb6852b5cde0c" name="aa39d6ed9666b7be3de9bb6852b5cde0c"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#aa39d6ed9666b7be3de9bb6852b5cde0c">&#9670;&#160;</a></span>constructor()</h2>
 
@@ -128,6 +183,72 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a62e3939af804ca471219635200b11b60" name="a62e3939af804ca471219635200b11b60"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a62e3939af804ca471219635200b11b60">&#9670;&#160;</a></span>data()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell"><a class="el" href="#a3005bbffe48e1cfd8dbb9a9462a443df">get</a> FlowData::data </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The <a class="el" href="class_element_data.html" title="Stores information created by a flowElement based on flowData.">ElementData</a> by data key, in <a class="el" href="class_pipeline.html" title="Pipeline holding a list of flowElements for processing, can create flowData that will be passed throu...">Pipeline</a> order. </p>
+<p>Deprecated, as the <a class="el" href="class_flow_data.html" title="FlowData is created by a specific pipeline It collects evidence set by the user It passes evidence to...">FlowData</a> keeps its <a class="el" href="class_element_data.html" title="Stores information created by a flowElement based on flowData.">ElementData</a> in a list, and this object is made from the list each time it is read. Use get, tryGet or listElementData instead.</p>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000001">Deprecated</a></b></dt><dd></dd></dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{object} the <a class="el" href="class_element_data.html" title="Stores information created by a flowElement based on flowData.">ElementData</a> by data key </dd></dl>
+
+</div>
+</div>
+<a id="adef78b331bb90831ea7f7f16e9f8e043" name="adef78b331bb90831ea7f7f16e9f8e043"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#adef78b331bb90831ea7f7f16e9f8e043">&#9670;&#160;</a></span>dispose()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">FlowData::dispose </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Disposes the flow data once the caller has finished with it, giving its element data back to the pools it came from. </p>
+<p>Element data a cache holds stays with the cache. A flow data disposed while it processes gives its element data back once processing has finished. After that the flow data holds no element data, and a reference to element data from a pool, kept from before, throws when read. A flow data that is never disposed is collected as garbage, and its element data goes back to no pool. </p>
+
+</div>
+</div>
 <a id="a3005bbffe48e1cfd8dbb9a9462a443df" name="a3005bbffe48e1cfd8dbb9a9462a443df"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a3005bbffe48e1cfd8dbb9a9462a443df">&#9670;&#160;</a></span>get()</h2>
 
@@ -163,6 +284,12 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{<a class="el" href="class_element_data.html" title="Stores information created by a flowElement based on flowData.">ElementData</a>} data from the <a class="el" href="class_flow_element.html" title="A FlowElement is placed inside a pipeline It receives Evidence via a FlowData object It uses this to ...">FlowElement</a> </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">{Error}</td><td>a message naming the data key and the data keys there are, when no element has given data under the key in any case </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -279,6 +406,39 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a11f67604dc2358bd71e714f7744c3593" name="a11f67604dc2358bd71e714f7744c3593"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a11f67604dc2358bd71e714f7744c3593">&#9670;&#160;</a></span>listElementData()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">FlowData::listElementData </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Every <a class="el" href="class_element_data.html" title="Stores information created by a flowElement based on flowData.">ElementData</a> in the <a class="el" href="class_flow_data.html" title="FlowData is created by a specific pipeline It collects evidence set by the user It passes evidence to...">FlowData</a>, in <a class="el" href="class_pipeline.html" title="Pipeline holding a list of flowElements for processing, can create flowData that will be passed throu...">Pipeline</a> order, being the order the FlowElements were added to the <a class="el" href="class_pipeline.html" title="Pipeline holding a list of flowElements for processing, can create flowData that will be passed throu...">Pipeline</a>, with the members of a parallel group in the group's place. </p>
+<p>Data under a key no <a class="el" href="class_flow_element.html" title="A FlowElement is placed inside a pipeline It receives Evidence via a FlowData object It uses this to ...">FlowElement</a> of the <a class="el" href="class_pipeline.html" title="Pipeline holding a list of flowElements for processing, can create flowData that will be passed throu...">Pipeline</a> has comes last, in the order it was added.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{<a class="el" href="class_element_data.html" title="Stores information created by a flowElement based on flowData.">ElementData</a>[]} the <a class="el" href="class_element_data.html" title="Stores information created by a flowElement based on flowData.">ElementData</a> </dd></dl>
+
+</div>
+</div>
 <a id="a90e06ef6d0e85ea9d8dc5b3408738935" name="a90e06ef6d0e85ea9d8dc5b3408738935"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a90e06ef6d0e85ea9d8dc5b3408738935">&#9670;&#160;</a></span>process()</h2>
 
@@ -346,6 +506,12 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{<a class="el" href="class_flow_data.html" title="FlowData is created by a specific pipeline It collects evidence set by the user It passes evidence to...">FlowData</a>} the <a class="el" href="class_flow_data.html" title="FlowData is created by a specific pipeline It collects evidence set by the user It passes evidence to...">FlowData</a> object </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">{Error}</td><td>once the flow data has finished processing </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -388,6 +554,51 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">{Error}</td><td>once the flow data has finished processing </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="addf77cf6901c3386a1c43f8a6c18b249" name="addf77cf6901c3386a1c43f8a6c18b249"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#addf77cf6901c3386a1c43f8a6c18b249">&#9670;&#160;</a></span>tryGet()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">FlowData::tryGet </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>flowElementDataKey</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The <a class="el" href="class_element_data.html" title="Stores information created by a flowElement based on flowData.">ElementData</a> under a <a class="el" href="class_flow_element.html" title="A FlowElement is placed inside a pipeline It receives Evidence via a FlowData object It uses this to ...">FlowElement</a>'s data key, or undefined if there is none. </p>
+<p>Data added later under the same key replaces the earlier, and a key that finds nothing as given is looked for again ignoring its letter case. Ignoring case, the key added first that matches is used.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">{string}</td><td>flowElementDataKey the datakey of a <a class="el" href="class_flow_element.html" title="A FlowElement is placed inside a pipeline It receives Evidence via a FlowData object It uses this to ...">FlowElement</a> </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{ElementData|undefined} data from the <a class="el" href="class_flow_element.html" title="A FlowElement is placed inside a pipeline It receives Evidence via a FlowData object It uses this to ...">FlowElement</a> </dd></dl>
 
 </div>
 </div>

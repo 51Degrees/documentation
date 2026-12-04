@@ -90,10 +90,10 @@ Directories</h2></td></tr>
 <h2>Mixed <a class="el" href="namespace_examples.html">Examples</a> Data Files</h2>
 <p>For the <b>Mixed examples</b> that combine Device Detection and IP Intelligence:</p>
 <ol type="1">
-<li><b>IP Intelligence data file</b>: Place <code>51Degrees-EnterpriseIpiV41.ipi</code> in the <code>cxx/data/ip-intelligence/</code> directory, or use the free <code>51Degrees-LiteV41.ipi</code>, which the data repository's scripts download there.</li>
-<li><b>Device Detection data file</b>: Place <code>51Degrees-EnterpriseV41.hash</code> in the <code>cxx/data/ip-intelligence/</code> directory, or use the free <code>51Degrees-LiteV4.1.hash</code>, which the data repository's scripts download into <code>cxx/data/device-detection/</code>.</li>
+<li><b>IP Intelligence data file</b>: The examples use the free <code>51Degrees-LiteV41.ipi</code>, which the data repository's scripts download into <code>cxx/data/ip-intelligence/</code>. To use another file, such as the Enterprise file <code>51Degrees-EnterpriseIpiV41.ipi</code>, give its path in the <code>_51DEGREES_IPI_PATH</code> environment variable.</li>
+<li><b>Device Detection data file</b>: The examples use the free <code>51Degrees-LiteV4.1.hash</code>, which the data repository's scripts download into <code>cxx/data/device-detection/</code>. To use another file, give its path in the <code>_51DEGREES_DD_PATH</code> environment variable.</li>
 </ol>
-<p>The console example downloads the free files itself when it needs them and they are missing.</p>
+<p>Each mixed example downloads the free files itself when it needs them and they are missing. With a free file, an example shows the properties that only the Enterprise file has as needing it, and says where to ask for a copy.</p>
 <h1>On-premise data file</h1>
 <p>The on-premise examples need an IP Intelligence data file. The examples locate the file in the following order:</p>
 <ol type="1">
@@ -101,7 +101,7 @@ Directories</h2></td></tr>
 <li>The data submodule of this repository, <code>cxx/data</code>. When an example asks for a free 'Lite' file that is missing, it downloads the file there with the data repository's script, and prints the command it runs.</li>
 <li>A search of the folder hierarchy, walking up from the working directory, for the expected data file name.</li>
 </ol>
-<p>Most of the examples ask for the Enterprise file, <code>51Degrees-EnterpriseIpiV41.ipi</code>, which is not free and has to be supplied. See the Required files section above on how to download and generate the free files.</p>
+<p>The examples ask for a free file, which is <code>51Degrees-LiteV41.ipi</code> for most of them. The Enterprise file, <code>51Degrees-EnterpriseIpiV41.ipi</code>, is not free and has to be supplied through the environment variable. An example that runs on a free file says which of the properties it shows need the Enterprise file, and where to ask for a copy.</p>
 <h1>📦 NuGet Package</h1>
 <p><a class="el" href="namespace_examples.html">Examples</a> currently depend on a pre-release version of the <a href="https://www.nuget.org/packages/FiftyOne.IpIntelligence">FiftyOne.IpIntelligence</a> package. <br  />
 </p>
@@ -164,7 +164,7 @@ Directories</h2></td></tr>
 <p><code>LowMemory</code>, the default, pages the data file from disk, so the example runs on a machine with less free RAM than the data file is large. <code>MaxPerformance</code> holds the data file in memory instead. Reading a profile's values measured 166 a second under <code>LowMemory</code> against 2,013 under <code>MaxPerformance</code>, so the scan is far more sensitive to the profile than detection is. Pass <code>MaxPerformance</code> for speed where the machine has as much free RAM as the data file is large.</p>
 <p>Lower the range percentage on top of these when an approximate analysis is enough. Discarding a range before its values are read takes almost all of its cost with it.</p>
 <h1>Cloud</h1>
-<p>A resource key configured with the properties needed to run the cloud examples can be created for free <a href="https://configure.51degrees.com/1QWJwHxl?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-dotnet&amp;utm_content=readme.md&amp;utm_term=cloud">here</a>. To use the resource key in the examples it can be supplied as an environment variable called "_51DEGREES_RESOURCE_KEY".</p>
+<p>A resource key configured with the properties needed to run the cloud examples can be created for free <a href="https://51degrees.com/configure/1QWJwHxl?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-dotnet&amp;utm_content=readme.md&amp;utm_term=cloud">here</a>. To use the resource key in the examples it can be supplied as an environment variable called "_51DEGREES_RESOURCE_KEY".</p>
 <ul>
 <li>In order to test cloud examples against a custom endpoint - you need to launch <code>OnPremise/Mixed/GettingStarted-API</code> example and keep it running while launching other examples. Depending on the IDE you use this can be either done conveniently from the IDE, or just using <code>dotnet run</code> in the <code>OnPremise/Mixed/GettingStarted-API</code> directory from the command line. <br  />
 </li>
@@ -200,6 +200,8 @@ Directories</h2></td></tr>
 </ul>
 </li>
 </ul>
+<h1>Flow Data and threads</h1>
+<p>A Flow Data cannot be used by two threads at once. The web examples handle each request one step at a time, and read the Flow Data there. An application that hands work from a request to another thread or task reads the values that work needs from the Flow Data on the request's thread, into its own variables, and passes those values, not the Flow Data. The Flow Data is disposed of when the request ends, so work that outlives the request must not keep it either. The <a href="../../pipeline/README.md#flow-data-and-threads">pipeline README</a> shows such a hand-off.</p>
 <h1>Testing</h1>
 <p>Automated tests live in the <code>Tests/</code> folder and run as part of CI:</p>
 <table class="c-table">
@@ -210,20 +212,22 @@ Directories</h2></td></tr>
 <tr class="c-table__row">
 <td class="c-table__cell"><code><a class="el" href="namespace_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_on_premise.html">FiftyOne.IpIntelligence.Example.Tests.OnPremise</a></code>  </td><td class="c-table__cell">The on-premise console examples  </td></tr>
 <tr class="c-table__row">
+<td class="c-table__cell"><code><a class="el" href="namespace_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_web_1_1_on_premise.html">FiftyOne.IpIntelligence.Example.Tests.Web.OnPremise</a></code>  </td><td class="c-table__cell">The on-premise web examples, with no settings  </td></tr>
+<tr class="c-table__row">
 <td class="c-table__cell"><code><a class="el" href="namespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_tests.html">FiftyOne.IpIntelligence.Examples.OnPremise.GettingStartedAPI.Tests</a></code>  </td><td class="c-table__cell">The on-premise <code>Mixed/GettingStarted-API</code> example  </td></tr>
 </table>
 <p>Most runnable examples have an associated test. The exceptions, and why:</p>
 <ul>
 <li><b><code>Cloud/Framework-Web</code> and <code>OnPremise/Framework-Web</code></b> are legacy <b>.NET Framework 4.6.2</b> ASP.NET (MVC / full-framework) applications. They are excluded from the cross-platform <code>net10.0</code> solution filter (<code>FiftyOne.IpIntelligence.Examples.Core.slnf</code>) and from the CI test run (which targets .NET on Linux, macOS and Windows), cannot be hosted in-process by the <code>net10.0</code> test harness, and are therefore verified by compilation only.</li>
-<li><b><code>OnPremise/GettingStarted-Web</code> and <code>OnPremise/Mixed/GettingStarted-Web</code></b> are exercised manually rather than by an automated test. Unlike the Cloud web examples (which are tested in-process), these resolve their on-premise data file through a relative-path configuration override; hosting them in-process from the test project corrupts the pipeline element configuration. They run correctly when launched normally (<code>dotnet run</code>), which is how they should be verified until the in-process hosting issue is addressed.</li>
+<li><b><code>OnPremise/GettingStarted-Web</code> and <code>OnPremise/Mixed/GettingStarted-Web</code></b> are each started from their own folder with no settings, as a fresh clone runs them, and asked for their page. The tests check that the page is served from the free data files and shows the properties only the Enterprise file has as needing it. They are not tested with the Enterprise file.</li>
 </ul>
 <h2>Test prerequisites</h2>
 <p>The example tests are integration tests and need the same inputs the examples do:</p>
 <ul>
-<li><b>Cloud example tests</b> require a resource key in the <code>_51DEGREES_RESOURCE_KEY</code> environment variable (see the CloudCloud</li>
+<li><b>Cloud example tests</b> require a resource key that carries every property in the <code>_51DEGREES_RESOURCE_KEY_BESPOKE</code> environment variable, and give it to each example the way the example takes a key, as <code>_51DEGREES_RESOURCE_KEY</code> for the examples that read the environment (see the CloudCloud</li>
 </ul>
-<p>section). Without it these tests fail with a message explaining how to obtain one.</p><ul>
-<li><b>On-premise example tests</b> require the enterprise IP Intelligence data file (located automatically, or via <code>_51DEGREES_IPI_PATH</code>) and the <b>Mixed</b> examples additionally require a device detection data file. When a required data file is absent, those tests report <b>inconclusive</b> rather than failing, so the gap is visible without being masked as a regression. </li>
+<p>section). Without it these tests are skipped, naming the variable.</p><ul>
+<li><b>On-premise example tests</b> require the enterprise IP Intelligence data file (located automatically, or via <code>_51DEGREES_IPI_PATH</code>) and the <b>Mixed</b> examples additionally require a device detection data file. When a required data file is absent, those tests report <b>inconclusive</b> rather than failing, so the gap is visible without being masked as a regression. The tests that run an example with no settings need only the free data files, which the examples download when they are missing. </li>
 </ul>
 </div></div><!-- primary -->
 </div><!-- inner -->

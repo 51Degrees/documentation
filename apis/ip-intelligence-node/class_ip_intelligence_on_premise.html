@@ -83,8 +83,8 @@ Collaboration diagram for IpIntelligenceOnPremise:</h2>
 <table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-methods" class="g-docs__section-heading"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="c-table__row memitem:a001a4dc7a640d5e0c2f85b91229ef489" id="r_a001a4dc7a640d5e0c2f85b91229ef489"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a001a4dc7a640d5e0c2f85b91229ef489">constructor</a> ({ dataFilePath, autoUpdate, cache, dataUpdateUrl=constants.dataUpdateUrl, dataUpdateVerifyMd5=true, dataUpdateUseUrlFormatter=true, restrictedProperties, licenceKeys, download, performanceProfile='Balanced', reuseTempFile=false, concurrency=os.cpus().length, fileSystemWatcher, pollingInterval, updateTimeMaximumRandomisation, createTempDataCopy, tempDataDir=os.tmpdir(), updateOnStart=false })</td></tr>
-<tr class="c-table__row memdesc:a001a4dc7a640d5e0c2f85b91229ef489"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Constructor for IP Intelligence On Premise engine.  <br /></td></tr>
+<tr class="c-table__row memitem:a16d697a654882ea1c4d585a6a321dd75" id="r_a16d697a654882ea1c4d585a6a321dd75"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a16d697a654882ea1c4d585a6a321dd75">constructor</a> ({ dataFilePath, autoUpdate, cache, dataUpdateUrl=constants.dataUpdateUrl, dataUpdateVerifyMd5=true, dataUpdateUseUrlFormatter=true, dataUpdateProduct, restrictedProperties, licenceKeys, download, performanceProfile='Balanced', reuseTempFile=false, concurrency=os.cpus().length, fileSystemWatcher, pollingInterval, updateTimeMaximumRandomisation, createTempDataCopy, tempDataDir=os.tmpdir(), updateOnStart=false })</td></tr>
+<tr class="c-table__row memdesc:a16d697a654882ea1c4d585a6a321dd75"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Constructor for IP Intelligence On Premise engine.  <br /></td></tr>
 <tr class="c-table__row memitem:ad196491e692972e53406dbcacc998621" id="r_ad196491e692972e53406dbcacc998621"><td class="c-table__cell"><a id="ad196491e692972e53406dbcacc998621" name="ad196491e692972e53406dbcacc998621"></a>
 *&#160;</td><td class="c-table__cell"><b>profiles</b> ()</td></tr>
 <tr class="c-table__row memitem:a9de7c4bc29bb4fa21529673aa6b1c31f" id="r_a9de7c4bc29bb4fa21529673aa6b1c31f"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a9de7c4bc29bb4fa21529673aa6b1c31f">processInternal</a> (flowData)</td></tr>
@@ -94,8 +94,10 @@ Public Member Functions</h2></td></tr>
 &#160;</td><td class="c-table__cell"><a class="elRef" href="../../pipeline-node/4.5/class_engine.html#a17638e1aae6dc44caf726a38915b697f">constructor</a> ({ cache, restrictedProperties, dataFile }={})</td></tr>
 <tr class="c-table__row memitem:aa9e7ba5fb7dd494714df6d7e8ea5e0d4 pub_methods_class_engine" id="r_aa9e7ba5fb7dd494714df6d7e8ea5e0d4"><td class="c-table__cell">
 &#160;</td><td class="c-table__cell"><a class="elRef" href="../../pipeline-node/4.5/class_engine.html#aa9e7ba5fb7dd494714df6d7e8ea5e0d4">isCacheable</a> (data)</td></tr>
-<tr class="c-table__row memitem:ad9e56adcbf7b457d98d93aa93768d589 pub_methods_class_engine" id="r_ad9e56adcbf7b457d98d93aa93768d589"><td class="c-table__cell">
-&#160;</td><td class="c-table__cell"><a class="elRef" href="../../pipeline-node/4.5/class_engine.html#ad9e56adcbf7b457d98d93aa93768d589">inCache</a> (flowData)</td></tr>
+<tr class="c-table__row memitem:a3c69d4e024619f4c470ec039e504ba32 pub_methods_class_engine" id="r_a3c69d4e024619f4c470ec039e504ba32"><td class="c-table__cell">
+&#160;</td><td class="c-table__cell"><a class="elRef" href="../../pipeline-node/4.5/class_engine.html#a3c69d4e024619f4c470ec039e504ba32">cacheKey</a> (flowData)</td></tr>
+<tr class="c-table__row memitem:a2864428f42bb43e825c66b00e192890a pub_methods_class_engine" id="r_a2864428f42bb43e825c66b00e192890a"><td class="c-table__cell">
+&#160;</td><td class="c-table__cell"><a class="elRef" href="../../pipeline-node/4.5/class_engine.html#a2864428f42bb43e825c66b00e192890a">inCache</a> (flowData, key=this.cacheKey(flowData))</td></tr>
 <tr class="c-table__row memitem:af3c9d9ce99d6310cd5af8ab939ae45b0 pub_methods_class_engine" id="r_af3c9d9ce99d6310cd5af8ab939ae45b0"><td class="c-table__cell">
 &#160;</td><td class="c-table__cell"><a class="elRef" href="../../pipeline-node/4.5/class_engine.html#af3c9d9ce99d6310cd5af8ab939ae45b0">process</a> (flowData)</td></tr>
 <tr class="c-table__row memitem:ac8d087412ce412d4f6ce41545a7bef34 pub_methods_class_engine" id="r_ac8d087412ce412d4f6ce41545a7bef34"><td class="c-table__cell">
@@ -111,6 +113,8 @@ Public Member Functions</h2></td></tr>
 &#160;</td><td class="c-table__cell"><a class="elRef" href="../../pipeline-node/4.5/class_flow_element.html#a67a6943bd9976e1571453b41bcea2f11">ready</a> ()</td></tr>
 <tr class="c-table__row memitem:a227dd46e0e0c51ecf79186a4d7368646 pub_methods_class_flow_element" id="r_a227dd46e0e0c51ecf79186a4d7368646"><td class="c-table__cell">
 &#160;</td><td class="c-table__cell"><a class="elRef" href="../../pipeline-node/4.5/class_flow_element.html#a227dd46e0e0c51ecf79186a4d7368646">processInternal</a> (flowData)</td></tr>
+<tr class="c-table__row memitem:a65d42eea942a01fcdd9d5129d9a0ffce pub_methods_class_flow_element" id="r_a65d42eea942a01fcdd9d5129d9a0ffce"><td class="c-table__cell">
+&#160;</td><td class="c-table__cell"><a class="elRef" href="../../pipeline-node/4.5/class_flow_element.html#a65d42eea942a01fcdd9d5129d9a0ffce">pooledElementData</a> (create)</td></tr>
 <tr class="c-table__row memitem:a2843d370cf69d781d3b1d8a3f97f3c3f pub_methods_class_flow_element" id="r_a2843d370cf69d781d3b1d8a3f97f3c3f"><td class="c-table__cell">
 &#160;</td><td class="c-table__cell"><a class="elRef" href="../../pipeline-node/4.5/class_flow_element.html#a2843d370cf69d781d3b1d8a3f97f3c3f">process</a> (flowData)</td></tr>
 <tr class="c-table__row memitem:afde1148ea28d6360dc79bdcf6b8141a8 pub_methods_class_flow_element" id="r_afde1148ea28d6360dc79bdcf6b8141a8"><td class="c-table__cell">
@@ -121,8 +125,8 @@ Public Member Functions</h2></td></tr>
 &#160;</td><td class="c-table__cell"><a class="elRef" href="../../pipeline-node/4.5/class_flow_element.html#a1207cb30df591c1c22cca1cb585c10ad">_log</a> (type, message)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
-<a id="a001a4dc7a640d5e0c2f85b91229ef489" name="a001a4dc7a640d5e0c2f85b91229ef489"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a001a4dc7a640d5e0c2f85b91229ef489">&#9670;&#160;</a></span>constructor()</h2>
+<a id="a16d697a654882ea1c4d585a6a321dd75" name="a16d697a654882ea1c4d585a6a321dd75"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a16d697a654882ea1c4d585a6a321dd75">&#9670;&#160;</a></span>constructor()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -135,7 +139,7 @@ Public Member Functions</h2></td></tr>
             <tr class="c-table__row">
               <td class="c-table__cell">IpIntelligenceOnPremise::constructor </td>
           <td>(</td>
-          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>{ dataFilePath, autoUpdate, cache, dataUpdateUrl=constants.dataUpdateUrl, dataUpdateVerifyMd5=true, dataUpdateUseUrlFormatter=true, restrictedProperties, licenceKeys, download, performanceProfile='Balanced', reuseTempFile=false, concurrency=os.cpus().length, fileSystemWatcher, pollingInterval, updateTimeMaximumRandomisation, createTempDataCopy, tempDataDir=os.tmpdir(), updateOnStart=false }</em></span></td><td>)</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>{ dataFilePath, autoUpdate, cache, dataUpdateUrl=constants.dataUpdateUrl, dataUpdateVerifyMd5=true, dataUpdateUseUrlFormatter=true, dataUpdateProduct, restrictedProperties, licenceKeys, download, performanceProfile='Balanced', reuseTempFile=false, concurrency=os.cpus().length, fileSystemWatcher, pollingInterval, updateTimeMaximumRandomisation, createTempDataCopy, tempDataDir=os.tmpdir(), updateOnStart=false }</em></span></td><td>)</td>
           <td></td>
         </tr>
           </table>
@@ -160,8 +164,9 @@ Public Member Functions</h2></td></tr>
     <tr><td class="paramname">{string}</td><td>options.dataUpdateUrl base url for the datafile update service </td></tr>
     <tr><td class="paramname">{boolean}</td><td>options.dataUpdateVerifyMd5 whether to check MD5 of datafile </td></tr>
     <tr><td class="paramname">{boolean}</td><td>options.dataUpdateUseUrlFormatter whether to append default URL params for Data File download </td></tr>
-    <tr><td class="paramname">{Array&lt;string&gt;}</td><td>options.restrictedProperties list of properties the engine will be restricted to </td></tr>
-    <tr><td class="paramname">{string}</td><td>options.licenceKeys license key(s) used by the data file update service. A key can be obtained from the 51Degrees website: <a href="https://51degrees.com/pricing?utm_source=code&amp;utm_medium=comment&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.ipintelligence.onpremise-ipintelligenceonpremise.js&amp;utm_term=constructor">https://51degrees.com/pricing?utm_source=code&amp;utm_medium=comment&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.ipintelligence.onpremise-ipintelligenceonpremise.js&amp;utm_term=constructor</a>. If you do not wish to use a key then you can specify an empty string, but this will cause automatic updates to be disabled. </td></tr>
+    <tr><td class="paramname">{string}</td><td>[options.dataUpdateProduct] the product to ask the data update service for, such as IPIV4Enterprise. When it is set, every request for a data file carries it in a Product parameter. With none set, the first request names no product, which is all that license keys holding one product need. License keys that hold several products are then asked again for the product of the loaded data file, which cannot be done before a data file is loaded, so set the product when such keys download the data file on start-up. </td></tr>
+    <tr><td class="paramname">{Array&lt;string&gt;|string}</td><td>options.restrictedProperties list of properties the engine will be restricted to, or one comma separated string of them, as a configuration file gives a list </td></tr>
+    <tr><td class="paramname">{string}</td><td>options.licenceKeys license key(s) used by the data file update service. A key can be obtained from the 51Degrees website: <a href="https://51degrees.com/pricing?utm_source=code&amp;utm_medium=comment&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.ipintelligence.onpremise-ipintelligenceonpremise.js&amp;utm_term=constructor">https://51degrees.com/pricing?utm_source=code&amp;utm_medium=comment&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.ipintelligence.onpremise-ipintelligenceonpremise.js&amp;utm_term=constructor</a>. A key is needed only when autoUpdate or updateOnStart is on with the default dataUpdateUrl. Without one those options are turned off with a warning. The file system watcher needs no key. </td></tr>
     <tr><td class="paramname">{boolean}</td><td>options.download whether to download the datafile or store it in memory </td></tr>
     <tr><td class="paramname">{string}</td><td>options.performanceProfile options are: LowMemory, MaxPerformance, Balanced, BalancedTemp, HighPerformance </td></tr>
     <tr><td class="paramname">{boolean}</td><td>options.fileSystemWatcher whether to monitor the datafile path for changes </td></tr>
@@ -173,6 +178,15 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<p>@type {import('fiftyone.pipeline.core').<a class="elRef" href="../../pipeline-node/4.5/class_evidence_key_filter.html">EvidenceKeyFilter</a>}</p>
+<p>The accepted <a class="elRef" href="../../pipeline-node/4.5/class_evidence.html">Evidence</a> keys the native engine gives for the data it holds, in the order it tries them, read at start-up and after each refresh, because a new data file can accept other keys.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">{object}</td><td>engine the native engine </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{<a class="elRef" href="../../pipeline-node/4.5/class_evidence_key_filter.html">EvidenceKeyFilter</a>} a filter of those keys</dd></dl>
 <p>Function for initialising the engine, wrapped like this so that an engine can be initialised once the datafile is retrieved if updateOnStart is set to true</p>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{void}</dd></dl>
 

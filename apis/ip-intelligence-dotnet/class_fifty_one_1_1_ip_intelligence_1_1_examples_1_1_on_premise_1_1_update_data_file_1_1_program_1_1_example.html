@@ -81,8 +81,8 @@ Collaboration diagram for FiftyOne.IpIntelligence.Examples.OnPremise.UpdateDataF
 Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a0398c7a00636938effa05191bfa761e2" id="r_a0398c7a00636938effa05191bfa761e2"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a0398c7a00636938effa05191bfa761e2">Example</a> (<a class="el" href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_pipeline_builder.html">IpiPipelineBuilder</a> pipelineBuilder, <a class="el" href="class_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine_builder.html">IpiOnPremiseEngineBuilder</a> engineBuilder, <a class="el" href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_completion_listener.html">CompletionListener</a> completionListener, ILogger&lt; Example &gt; logger)</td></tr>
 <tr class="c-table__row memdesc:a0398c7a00636938effa05191bfa761e2"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Constructor.  <br /></td></tr>
-<tr class="c-table__row memitem:a772c252b195512b46c5cb9119586623c" id="r_a772c252b195512b46c5cb9119586623c"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="#a772c252b195512b46c5cb9119586623c">Run</a> (string dataFile, string licenseKey, string? dataUpdateUrl, bool interactive)</td></tr>
-<tr class="c-table__row memdesc:a772c252b195512b46c5cb9119586623c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Run the example.  <br /></td></tr>
+<tr class="c-table__row memitem:a8bb4d6c7f140261306806bec9cd49c7a" id="r_a8bb4d6c7f140261306806bec9cd49c7a"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="#a8bb4d6c7f140261306806bec9cd49c7a">Run</a> (string dataFile, string licenseKey, string? dataUpdateUrl, bool interactive, string? product=null)</td></tr>
+<tr class="c-table__row memdesc:a8bb4d6c7f140261306806bec9cd49c7a"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Run the example.  <br /></td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-properties" class="g-docs__section-heading"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
@@ -157,8 +157,8 @@ static&#160;void&#160;</td><td class="c-table__cell"><b>OutputException</b> (Exc
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
-<a id="a772c252b195512b46c5cb9119586623c" name="a772c252b195512b46c5cb9119586623c"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a772c252b195512b46c5cb9119586623c">&#9670;&#160;</a></span>Run()</h2>
+<a id="a8bb4d6c7f140261306806bec9cd49c7a" name="a8bb4d6c7f140261306806bec9cd49c7a"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a8bb4d6c7f140261306806bec9cd49c7a">&#9670;&#160;</a></span>Run()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -183,7 +183,12 @@ static&#160;void&#160;</td><td class="c-table__cell"><b>OutputException</b> (Exc
         <tr class="c-table__row">
           <td class="c-table__cell"></td>
           <td></td>
-          <td class="c-table__cell">bool</td>          <td class="c-table__cell"><span class="paramname"><em>interactive</em></span>&#160;)</td>
+          <td class="c-table__cell">bool</td>          <td class="c-table__cell"><span class="paramname"><em>interactive</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">string?</td>          <td class="c-table__cell"><span class="paramname"><em>product</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>&#160;)</td>
         </tr>
           </table>
         </div>
@@ -197,10 +202,9 @@ static&#160;void&#160;</td><td class="c-table__cell"><b>OutputException</b> (Exc
     <tr><td class="paramname">licenseKey</td><td>The license key to use when requesting a data file update. </td></tr>
     <tr><td class="paramname">dataUpdateUrl</td><td>Custom URL for data file updates. </td></tr>
     <tr><td class="paramname">interactive</td><td>If this example is being run in an interactive session, set this to true. </td></tr>
+    <tr><td class="paramname">product</td><td>The name of the product to download, such as 'IPIV4Enterprise'. If null, the data update service asks for the product of the data file. </td></tr>
   </table>
   </dd>
-</dl>
-<dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="_on_premise_2_update_data_file-_console_2_program_8cs-example.html#a4">OnPremise/UpdateDataFile-Console/Program.cs</a>.</dd>
 </dl>
 
 </div>

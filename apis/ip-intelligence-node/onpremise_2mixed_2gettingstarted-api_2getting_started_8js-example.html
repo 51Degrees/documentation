@@ -70,11 +70,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2mix
 <p>This example runs a local version of the 51Degrees cloud API using both the device detection and IP intelligence on-premise engines. See the <a href="https://cloud.51degrees.com/api-docs/index.html">cloud API documentation</a> for details of the endpoints provided.</p>
 <p>The cloud examples can be run against this local API by setting the '_51DEGREES_CLOUD_ENDPOINT' environment variable to '<a href="http://localhost:5225/'">http://localhost:5225/'</a>. Any value can be used for the resource key when using the local API.</p>
 <p>This example is available in full on <a href="https://github.com/51Degrees/51degrees-node/blob/main/ip-intelligence/fiftyone.ipintelligence.onpremise/examples/onpremise/mixed/gettingstarted-api/gettingStarted.js">GitHub</a>.</p>
-<p>Required data files:</p><ul>
-<li>Device detection data file (.hash format)</li>
-<li>IP intelligence data file (.ipi format)</li>
-</ul>
-<p>The paths to the data files should be provided as 2 consecutive command line parameters.</p>
+<p>By default the example uses the free Lite device detection and IP intelligence data files, which it downloads when they are missing. Paid data files can be given as 2 consecutive command line parameters, or in the '_51DEGREES_DD_PATH' and '_51DEGREES_IPI_PATH' environment variables.</p>
 <p>Required npm Dependencies:</p><ul>
 <li><a href="https://www.npmjs.com/package/fiftyone.pipeline.core">fiftyone.pipeline.core</a></li>
 <li><a href="https://www.npmjs.com/package/fiftyone.pipeline.engines">fiftyone.pipeline.engines</a></li>
@@ -131,20 +127,39 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2mix
 <div class="c-code__line"><span class="c-code__keyword">const</span> <a id="_a0" name="_a0"></a><a class="code hl_class" href="class_ip_intelligence_on_premise.html">IpIntelligenceOnPremise</a> =</div>
 <div class="c-code__line">  require51(<span class="c-code__stringliteral">&#39;fiftyone.ipintelligence.onpremise&#39;</span>).IpIntelligenceOnPremise;</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__keyword">const</span> <a id="_a1" name="_a1"></a><a class="code hl_class" href="class_example_utils.html">ExampleUtils</a> = require(path.join(__dirname, <span class="c-code__stringliteral">&#39;/../../exampleUtils&#39;</span>)).ExampleUtils;</div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> { <a id="_a1" name="_a1"></a><a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>, NEEDS_ENTERPRISE } =</div>
+<div class="c-code__line">  require(path.join(__dirname, <span class="c-code__stringliteral">&#39;/../../exampleUtils&#39;</span>));</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__comment">// Device detection data file names in priority order.</span></div>
-<div class="c-code__line"><span class="c-code__keyword">const</span> HASH_FILE_NAMES = [</div>
-<div class="c-code__line">  <span class="c-code__stringliteral">&#39;TAC-HashV41.hash&#39;</span>,</div>
-<div class="c-code__line">  <span class="c-code__stringliteral">&#39;51Degrees-EnterpriseV4.1.hash&#39;</span>,</div>
-<div class="c-code__line">  <span class="c-code__stringliteral">&#39;51Degrees-LiteV4.1.hash&#39;</span></div>
-<div class="c-code__line">];</div>
+<div class="c-code__line"><span class="c-code__comment">// Where to go next, printed once the local API is listening, or when it</span></div>
+<div class="c-code__line"><span class="c-code__comment">// cannot start for want of a data file.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> FIND_OUT_MORE = [</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__charliteral">&#39;=&#39;</span>.repeat(79),</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;Find out more:&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tThis API: https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tDevice detection for Node.js: https://github.com/51Degrees/51degrees-node/tree/main/device-detection&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tThe IP Intelligence and device detection engines: https://github.com/51Degrees/51degrees-cxx&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tThe Pipeline API: https://github.com/51Degrees/51degrees-node/tree/main/pipeline&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tIP Intelligence documentation: https://51degrees.com/documentation/_ip_intelligence__overview.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.ipintelligence.onpremise-examples-onpremise-mixed-gettingstarted-api-gettingstarted.js&amp;utm_term=find-out-more-documentation&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tDevice detection documentation: https://51degrees.com/documentation/_device_detection__overview.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.ipintelligence.onpremise-examples-onpremise-mixed-gettingstarted-api-gettingstarted.js&amp;utm_term=find-out-more-device-detection-documentation&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tData files and pricing: https://51degrees.com/pricing?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.ipintelligence.onpremise-examples-onpremise-mixed-gettingstarted-api-gettingstarted.js&amp;utm_term=find-out-more-pricing&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tContact us: https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.ipintelligence.onpremise-examples-onpremise-mixed-gettingstarted-api-gettingstarted.js&amp;utm_term=find-out-more-contact&#39;</span></div>
+<div class="c-code__line">].join(<span class="c-code__charliteral">&#39;\n&#39;</span>);</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__comment">// IP intelligence data file names in priority order.</span></div>
-<div class="c-code__line"><span class="c-code__keyword">const</span> IPI_FILE_NAMES = [</div>
-<div class="c-code__line">  <span class="c-code__stringliteral">&#39;51Degrees-EnterpriseIpiV41.ipi&#39;</span>,</div>
-<div class="c-code__line">  <span class="c-code__stringliteral">&#39;51Degrees-LiteV41.ipi&#39;</span></div>
-<div class="c-code__line">];</div>
+<div class="c-code__line"><span class="c-code__comment">// The free data files the data repository links, which are downloaded</span></div>
+<div class="c-code__line"><span class="c-code__comment">// when they are missing.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> LITE_V_4_1_HASH = <span class="c-code__stringliteral">&#39;51Degrees-LiteV4.1.hash&#39;</span>;</div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> LITE_V_4_1_IPI = <span class="c-code__stringliteral">&#39;51Degrees-LiteV41.ipi&#39;</span>;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Properties the API serves only from the Enterprise data files. Each one</span></div>
+<div class="c-code__line"><span class="c-code__comment">// the data file in use does not have is named when the API starts.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> ENTERPRISE_PROPERTIES = {</div>
+<div class="c-code__line">  device: [<span class="c-code__stringliteral">&#39;HardwareVendor&#39;</span>, <span class="c-code__stringliteral">&#39;HardwareName&#39;</span>, <span class="c-code__stringliteral">&#39;DeviceType&#39;</span>],</div>
+<div class="c-code__line">  ip: [<span class="c-code__stringliteral">&#39;Country&#39;</span>, <span class="c-code__stringliteral">&#39;Latitude&#39;</span>, <span class="c-code__stringliteral">&#39;Longitude&#39;</span>, <span class="c-code__stringliteral">&#39;Areas&#39;</span>]</div>
+<div class="c-code__line">};</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Where to ask for a copy of the Enterprise data files.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> CONTACT_US = <span class="c-code__stringliteral">&#39;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.ipintelligence.onpremise-examples-onpremise-mixed-gettingstarted-api-gettingstarted.js&amp;utm_term=enterprise-data-files&#39;</span>;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// The port that the local API listens on. The same port is used by the</span></div>
 <div class="c-code__line"><span class="c-code__comment">// cloud examples in the .NET version of this example.</span></div>
@@ -172,9 +187,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2mix
 <div class="c-code__line">  <span class="c-code__comment">// Create the IP intelligence engine from scratch.</span></div>
 <div class="c-code__line">  <span class="c-code__keyword">const</span> ipEngine = <span class="c-code__keyword">new</span> <a class="code hl_class" href="class_ip_intelligence_on_premise.html">IpIntelligenceOnPremise</a>({</div>
 <div class="c-code__line">    dataFilePath: ipDataFile,</div>
-<div class="c-code__line">    <span class="c-code__comment">// This example picks the Enterprise IP intelligence data file first,</span></div>
-<div class="c-code__line">    <span class="c-code__comment">// which is about 6 GB, so the low memory profile reads the file as it</span></div>
-<div class="c-code__line">    <span class="c-code__comment">// goes rather than holding all of it in memory.</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// A paid data file given to this example can be the Enterprise IP</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// intelligence data file, which is about 6 GB, so the low memory</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// profile reads the file as it goes rather than holding all of it in</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// memory.</span></div>
 <div class="c-code__line">    performanceProfile: <span class="c-code__stringliteral">&#39;LowMemory&#39;</span>,</div>
 <div class="c-code__line">    <span class="c-code__comment">// inhibit auto-update of the data file for this example. An empty</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// license key disables automatic updates.</span></div>
@@ -238,7 +254,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2mix
 <div class="c-code__line"><span class="c-code__comment">// Processes the evidence provided in the request and returns the JSON</span></div>
 <div class="c-code__line"><span class="c-code__comment">// response produced by the JSON bundler element.</span></div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> processEvidence = <span class="c-code__keyword">function</span> (req, res, query, body) {</div>
+<div class="c-code__line">  <span class="c-code__comment">// A Flow Data holds the evidence and results of this one request. It</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// must not be used by two threads at once, so each request creates its</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// own, and any value handed to other work is read from it first.</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// Code that shares one Flow Data between tasks is responsible for any</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// locking.</span></div>
 <div class="c-code__line">  <span class="c-code__keyword">const</span> flowData = pipeline.createFlowData();</div>
+<div class="c-code__line">  <span class="c-code__comment">// Gives the Flow Data&#39;s Element Data back to the pools once the</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// response has been sent, after every value it needs has been read.</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// A request whose client goes away first is left to the garbage</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// collector, as its Flow Data may still be processing.</span></div>
+<div class="c-code__line">  res.on(<span class="c-code__stringliteral">&#39;finish&#39;</span>, () =&gt; flowData.dispose());</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">  <span class="c-code__comment">// Add the query string parameters and any form body values as query</span></div>
 <div class="c-code__line">  <span class="c-code__comment">// evidence, and the headers and cookies from the request.</span></div>
@@ -309,38 +335,53 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2mix
 <div class="c-code__line">  });</div>
 <div class="c-code__line">});</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Names each of ENTERPRISE_PROPERTIES the data files in use do not have,</span></div>
+<div class="c-code__line"><span class="c-code__comment">// and where to ask for the Enterprise data files when any is missing.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> reportEnterpriseProperties = <span class="c-code__keyword">function</span> () {</div>
+<div class="c-code__line">  let missing = <span class="c-code__keyword">false</span>;</div>
+<div class="c-code__line">  <span class="c-code__keywordflow">for</span> (<span class="c-code__keyword">const</span> [key, names] of Object.entries(ENTERPRISE_PROPERTIES)) {</div>
+<div class="c-code__line">    <span class="c-code__keyword">const</span> engine = pipeline.getElement(key);</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">for</span> (<span class="c-code__keyword">const</span> name of names) {</div>
+<div class="c-code__line">      <span class="c-code__keywordflow">if</span> (!<a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.<a id="a2" name="a2"></a>hasProperty(engine, name)) {</div>
+<div class="c-code__line">        console.log(`${name}: ${NEEDS_ENTERPRISE}`);</div>
+<div class="c-code__line">        missing = <span class="c-code__keyword">true</span>;</div>
+<div class="c-code__line">      }</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">  }</div>
+<div class="c-code__line">  <span class="c-code__keywordflow">if</span> (missing) {</div>
+<div class="c-code__line">    console.log(<span class="c-code__stringliteral">&#39;Contact us for a copy of the Enterprise data files at &#39;</span> +</div>
+<div class="c-code__line">      CONTACT_US);</div>
+<div class="c-code__line">  }</div>
+<div class="c-code__line">};</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// Don&#39;t run the server if under TEST</span></div>
 <div class="c-code__line"><span class="c-code__keywordflow">if</span> (process.env.JEST_WORKER_ID === undefined) {</div>
 <div class="c-code__line">  <span class="c-code__keyword">const</span> args = process.argv.slice(2);</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">  <span class="c-code__comment">// Use the supplied path for the device detection data file or try to</span></div>
-<div class="c-code__line">  <span class="c-code__comment">// find one in priority order. The _51DEGREES_DD_PATH environment</span></div>
-<div class="c-code__line">  <span class="c-code__comment">// variable is checked before the folder hierarchy is searched.</span></div>
-<div class="c-code__line">  let deviceDataFile = args.length &gt; 0 ? args[0] : undefined;</div>
-<div class="c-code__line">  <span class="c-code__keywordflow">if</span> (deviceDataFile === undefined) {</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">for</span> (<span class="c-code__keyword">const</span> fileName of HASH_FILE_NAMES) {</div>
-<div class="c-code__line">      deviceDataFile = <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.<a id="a2" name="a2"></a>findDeviceDataFile(fileName);</div>
-<div class="c-code__line">      <span class="c-code__keywordflow">if</span> (deviceDataFile !== undefined) <span class="c-code__keywordflow">break</span>;</div>
-<div class="c-code__line">    }</div>
-<div class="c-code__line">  }</div>
+<div class="c-code__line">  <span class="c-code__comment">// Use the supplied path for the device detection data file, the path in</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// the _51DEGREES_DD_PATH environment variable, or the free Lite data</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// file.</span></div>
+<div class="c-code__line">  <span class="c-code__keyword">const</span> deviceDataFile = args.length &gt; 0</div>
+<div class="c-code__line">    ? args[0]</div>
+<div class="c-code__line">    : <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.<a id="a3" name="a3"></a>findDeviceDataFile(LITE_V_4_1_HASH);</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">  <span class="c-code__comment">// Use the supplied path for the IP intelligence data file or try to</span></div>
-<div class="c-code__line">  <span class="c-code__comment">// find one in priority order. The _51DEGREES_IPI_PATH environment</span></div>
-<div class="c-code__line">  <span class="c-code__comment">// variable is checked before the folder hierarchy is searched.</span></div>
-<div class="c-code__line">  let ipDataFile = args.length &gt; 1 ? args[1] : undefined;</div>
-<div class="c-code__line">  <span class="c-code__keywordflow">if</span> (ipDataFile === undefined) {</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">for</span> (<span class="c-code__keyword">const</span> fileName of IPI_FILE_NAMES) {</div>
-<div class="c-code__line">      ipDataFile = <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.<a id="a3" name="a3"></a>findDataFile(fileName);</div>
-<div class="c-code__line">      <span class="c-code__keywordflow">if</span> (ipDataFile !== undefined) <span class="c-code__keywordflow">break</span>;</div>
-<div class="c-code__line">    }</div>
-<div class="c-code__line">  }</div>
+<div class="c-code__line">  <span class="c-code__comment">// Use the supplied path for the IP intelligence data file, the path in</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// the _51DEGREES_IPI_PATH environment variable, or the free Lite data</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// file.</span></div>
+<div class="c-code__line">  <span class="c-code__keyword">const</span> ipDataFile = args.length &gt; 1</div>
+<div class="c-code__line">    ? args[1]</div>
+<div class="c-code__line">    : <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.<a id="a4" name="a4"></a>findDataFile(LITE_V_4_1_IPI);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">  <span class="c-code__keywordflow">if</span> (deviceDataFile !== undefined &amp;&amp; ipDataFile !== undefined) {</div>
 <div class="c-code__line">    console.log(`Device detection data file: ${deviceDataFile}`);</div>
 <div class="c-code__line">    console.log(`IP intelligence data file: ${ipDataFile}`);</div>
 <div class="c-code__line">    setPipeline(deviceDataFile, ipDataFile);</div>
-<div class="c-code__line">    server.listen(PORT, <span class="c-code__stringliteral">&#39;0.0.0.0&#39;</span>);</div>
+<div class="c-code__line">    <span class="c-code__comment">// Only the machine the example runs on, because the example serves</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// the data file in use, at 127.0.0.1 rather than localhost, which</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// can resolve to the IPv6 loopback alone.</span></div>
+<div class="c-code__line">    server.listen(PORT, <span class="c-code__stringliteral">&#39;127.0.0.1&#39;</span>);</div>
 <div class="c-code__line">    console.log(`Local cloud API listening on: http:<span class="c-code__comment">//localhost:${PORT}`);</span></div>
+<div class="c-code__line">    reportEnterpriseProperties();</div>
 <div class="c-code__line">  } <span class="c-code__keywordflow">else</span> {</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">if</span> (deviceDataFile === undefined) {</div>
 <div class="c-code__line">      console.error(<span class="c-code__stringliteral">&#39;Failed to find a device detection data file. &#39;</span> +</div>
@@ -356,6 +397,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2mix
 <div class="c-code__line">        <span class="c-code__stringliteral">&#39;argument&#39;</span>);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">  }</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">  console.log(FIND_OUT_MORE);</div>
 <div class="c-code__line">};</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// Export server object and set pipeline.</span></div>
@@ -363,8 +406,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2mix
 <div class="c-code__line">  server,</div>
 <div class="c-code__line">  setPipeline</div>
 <div class="c-code__line">};</div>
-<div class="ttc" id="aclass_example_utils_html"><div class="ttname"><a href="class_example_utils.html">ExampleUtils</a></div><div class="ttdef"><b>Definition</b> fiftyone.ipintelligence.onpremise/examples/onpremise/exampleUtils.js:203</div></div>
-<div class="ttc" id="aclass_ip_intelligence_on_premise_html"><div class="ttname"><a href="class_ip_intelligence_on_premise.html">IpIntelligenceOnPremise</a></div><div class="ttdoc">On premise version of the 51Degrees IP Intelligence Engine Uses a data file to process evidence in Fl...</div><div class="ttdef"><b>Definition</b> ipIntelligenceOnPremise.js:101</div></div>
+<div class="ttc" id="aclass_example_utils_html"><div class="ttname"><a href="class_example_utils.html">ExampleUtils</a></div><div class="ttdef"><b>Definition</b> fiftyone.ipintelligence.onpremise/examples/onpremise/exampleUtils.js:140</div></div>
+<div class="ttc" id="aclass_ip_intelligence_on_premise_html"><div class="ttname"><a href="class_ip_intelligence_on_premise.html">IpIntelligenceOnPremise</a></div><div class="ttdoc">On premise version of the 51Degrees IP Intelligence Engine Uses a data file to process evidence in Fl...</div><div class="ttdef"><b>Definition</b> ipIntelligenceOnPremise.js:114</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

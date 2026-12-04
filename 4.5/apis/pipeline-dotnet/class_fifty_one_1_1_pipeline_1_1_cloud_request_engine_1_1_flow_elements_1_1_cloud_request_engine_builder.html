@@ -101,6 +101,10 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a5ee94941ca8987dc5ec8e29d0abb9a33"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Number of failures to occur within.  <br /></td></tr>
 <tr class="c-table__row memitem:a241cbbd8c28a3af32be1b85baeea5e39" id="r_a241cbbd8c28a3af32be1b85baeea5e39"><td class="c-table__cell"><a class="el" href="#af7582544f252c5bd8f297438a7effcb1">CloudRequestEngineBuilder</a>&#160;</td><td class="c-table__cell"><a class="el" href="#a241cbbd8c28a3af32be1b85baeea5e39">SetFailuresWindowSeconds</a> (int failuresWindowSeconds)</td></tr>
 <tr class="c-table__row memdesc:a241cbbd8c28a3af32be1b85baeea5e39"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The time period in seconds within which a number of failed requests should reach <code>FailuresToEnterRecovery</code> for the engine to enter "recovery period".  <br /></td></tr>
+<tr class="c-table__row memitem:a1623cc145b8904d1d1d3a9d5cd62479f" id="r_a1623cc145b8904d1d1d3a9d5cd62479f"><td class="c-table__cell"><a class="el" href="#af7582544f252c5bd8f297438a7effcb1">CloudRequestEngineBuilder</a>&#160;</td><td class="c-table__cell"><a class="el" href="#a1623cc145b8904d1d1d3a9d5cd62479f">SetHumanConfidencePageCapacity</a> (int capacity)</td></tr>
+<tr class="c-table__row memdesc:a1623cc145b8904d1d1d3a9d5cd62479f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The most pages a Human Confidence transaction is kept for at once.  <br /></td></tr>
+<tr class="c-table__row memitem:af6275036345bde1cec438d57756fc76b" id="r_af6275036345bde1cec438d57756fc76b"><td class="c-table__cell"><a class="el" href="#af7582544f252c5bd8f297438a7effcb1">CloudRequestEngineBuilder</a>&#160;</td><td class="c-table__cell"><a class="el" href="#af6275036345bde1cec438d57756fc76b">SetHumanConfidencePageLifetimeSeconds</a> (int lifetimeSeconds)</td></tr>
+<tr class="c-table__row memdesc:af6275036345bde1cec438d57756fc76b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">How long, in seconds, a page's Human Confidence transaction is kept.  <br /></td></tr>
 <tr class="c-table__row memitem:a69e717355b5d9e4f0a46261a2988cb0a" id="r_a69e717355b5d9e4f0a46261a2988cb0a"><td class="c-table__cell"><a class="el" href="#af7582544f252c5bd8f297438a7effcb1">CloudRequestEngineBuilder</a>&#160;</td><td class="c-table__cell"><a class="el" href="#a69e717355b5d9e4f0a46261a2988cb0a">SetRecoverySeconds</a> (double recoverySeconds)</td></tr>
 <tr class="c-table__row memdesc:a69e717355b5d9e4f0a46261a2988cb0a"><td class="c-table__cell">&#160;</td><td class="c-table__cell">For how long to disallow server calls after failure.  <br /></td></tr>
 <tr class="c-table__row memitem:ad4f2c8d44a427c866bdfaa82440a5f09" id="r_ad4f2c8d44a427c866bdfaa82440a5f09"><td class="c-table__cell"><a class="el" href="#af7582544f252c5bd8f297438a7effcb1">CloudRequestEngineBuilder</a>&#160;</td><td class="c-table__cell"><a class="el" href="#ad4f2c8d44a427c866bdfaa82440a5f09">SetUseExponentialBackoff</a> (bool useExponentialBackoff)</td></tr>
@@ -113,6 +117,8 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a89f76a0de6b23a7030bf845eb135b545"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Set the multiplier for exponential backoff recovery strategy.  <br /></td></tr>
 <tr class="c-table__row memitem:abd4f08dbeb3da83f3462777761114906" id="r_abd4f08dbeb3da83f3462777761114906"><td class="c-table__cell"><a class="el" href="#af7582544f252c5bd8f297438a7effcb1">CloudRequestEngineBuilder</a>&#160;</td><td class="c-table__cell"><a class="el" href="#abd4f08dbeb3da83f3462777761114906">SetCloudRequestOrigin</a> (string cloudRequestOrigin)</td></tr>
 <tr class="c-table__row memdesc:abd4f08dbeb3da83f3462777761114906"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The value to set for the Origin header when making requests to the cloud service.  <br /></td></tr>
+<tr class="c-table__row memitem:a7e866cdc14e2982435b26d9d8d792ccc" id="r_a7e866cdc14e2982435b26d9d8d792ccc"><td class="c-table__cell"><a class="el" href="#af7582544f252c5bd8f297438a7effcb1">CloudRequestEngineBuilder</a>&#160;</td><td class="c-table__cell"><a class="el" href="#a7e866cdc14e2982435b26d9d8d792ccc">SetDiscoveryResults</a> (string discoveryResults)</td></tr>
+<tr class="c-table__row memdesc:a7e866cdc14e2982435b26d9d8d792ccc"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Builds the engine from the discovery results that CloudRequestEngine.GetDiscoveryResults gave after an earlier build with the same keys and endpoints, so that building asks the cloud service for nothing.  <br /></td></tr>
 <tr class="c-table__row memitem:a1bdaec4f7a420d6cafaba41773543271" id="r_a1bdaec4f7a420d6cafaba41773543271"><td class="c-table__cell"><a class="el" href="class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine.html">CloudRequestEngine</a>&#160;</td><td class="c-table__cell"><a class="el" href="#a1bdaec4f7a420d6cafaba41773543271">Build</a> ()</td></tr>
 <tr class="c-table__row memdesc:a1bdaec4f7a420d6cafaba41773543271"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Build and return a new CloudRequestEngine instance using the current configuration.  <br /></td></tr>
 <tr class="c-table__row inherit_header pub_methods_class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_aspect_engine_builder_base-2-g"><td class="c-table__cell c-table__cell--parent" colspan="2"><h3 class="c-table__heading">Public Member Functions inherited from <a class="el" href="class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_aspect_engine_builder_base-2-g.html">FiftyOne.Pipeline.Engines.FlowElements.AspectEngineBuilderBase&lt; TBuilder, TEngine &gt;</a></h3></td></tr>
@@ -179,7 +185,7 @@ Additional Inherited Members</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">loggerFactory</td><td>Factory used to create loggers for the engine </td></tr>
-    <tr><td class="paramname">httpClient</td><td>HttpClient instance used to make http requests </td></tr>
+    <tr><td class="paramname">httpClient</td><td>HttpClient instance used to make http requests. The engine never follows a redirect, and an answer from 300 to 399 is a failure. Give a client whose handler does not follow redirects, as <code>new HttpClient(new HttpClientHandler { AllowAutoRedirect = false })</code> does, because one that follows them has done so before the engine sees the answer. </td></tr>
   </table>
   </dd>
 </dl>
@@ -207,11 +213,12 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Build and return a new CloudRequestEngine instance using the current configuration. </p>
-<p>This calls CloudRequestEngine.WarmUp before returning, so the first call to Process does not pay the cost of the discovery requests. See that method's documentation for the failure semantics: a definitive configuration error (4xx) throws, while a transient failure falls back to retrying on first use.</p>
+<p>This calls CloudRequestEngine.WarmUp before returning, so the first call to Process does not pay the cost of the discovery requests. See that method's documentation for the failure semantics: a definitive configuration error (a 4xx other than 429) throws, while a transient failure, a 429 included, falls back to retrying on first use. With discovery results set by SetDiscoveryResults, the engine uses them and asks the cloud service for nothing.</p>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">A new CloudRequestEngine. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_cloud_request_exception.html" title="Contains details about exceptions that occur when making requests to the cloud service.">CloudRequestException</a></td><td>Thrown if the cloud service definitively rejected a discovery request (4xx response), for example because the resource key is invalid. </td></tr>
+    <tr><td class="paramname"><a class="el" href="class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_cloud_request_exception.html" title="Contains details about exceptions that occur when making requests to the cloud service.">CloudRequestException</a></td><td>Thrown if the cloud service definitively rejected a discovery request (a 4xx response other than 429), for example because the resource key is invalid. </td></tr>
+    <tr><td class="paramname"><a class="el" href="class_fifty_one_1_1_pipeline_1_1_core_1_1_exceptions_1_1_pipeline_configuration_exception.html" title="Exception that is thrown when the configuration options provided to PipelineBuilder are invalid See t...">PipelineConfigurationException</a></td><td>Thrown if the discovery results set are not what CloudRequestEngine.GetDiscoveryResults gives, or were made for other keys or endpoints. </td></tr>
   </table>
   </dd>
 </dl>
@@ -314,6 +321,37 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc"></dd></dl>
+
+</div>
+</div>
+<a id="a7e866cdc14e2982435b26d9d8d792ccc" name="a7e866cdc14e2982435b26d9d8d792ccc"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a7e866cdc14e2982435b26d9d8d792ccc">&#9670;&#160;</a></span>SetDiscoveryResults()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell"><a class="el" href="#af7582544f252c5bd8f297438a7effcb1">CloudRequestEngineBuilder</a> FiftyOne.Pipeline.CloudRequestEngine.FlowElements.CloudRequestEngineBuilder.SetDiscoveryResults </td>
+          <td>(</td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>discoveryResults</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Builds the engine from the discovery results that CloudRequestEngine.GetDiscoveryResults gave after an earlier build with the same keys and endpoints, so that building asks the cloud service for nothing. </p>
+<p>Results made for other keys or endpoints are refused when the engine is built.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">discoveryResults</td><td>The results, as GetDiscoveryResults gave them, or null to ask the cloud service. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">This builder </dd></dl>
 
 </div>
 </div>
@@ -534,6 +572,68 @@ Additional Inherited Members</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a1623cc145b8904d1d1d3a9d5cd62479f" name="a1623cc145b8904d1d1d3a9d5cd62479f"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a1623cc145b8904d1d1d3a9d5cd62479f">&#9670;&#160;</a></span>SetHumanConfidencePageCapacity()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell"><a class="el" href="#af7582544f252c5bd8f297438a7effcb1">CloudRequestEngineBuilder</a> FiftyOne.Pipeline.CloudRequestEngine.FlowElements.CloudRequestEngineBuilder.SetHumanConfidencePageCapacity </td>
+          <td>(</td>
+          <td class="c-table__cell">int</td>          <td class="c-table__cell"><span class="paramname"><em>capacity</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The most pages a Human Confidence transaction is kept for at once. </p>
+<p>When every place is taken, the oldest page gives way, and a sealed result from it then gives Medium.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">capacity</td><td>The number of pages, at least 1.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">This builder instance</dd></dl>
+
+</div>
+</div>
+<a id="af6275036345bde1cec438d57756fc76b" name="af6275036345bde1cec438d57756fc76b"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#af6275036345bde1cec438d57756fc76b">&#9670;&#160;</a></span>SetHumanConfidencePageLifetimeSeconds()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell"><a class="el" href="#af7582544f252c5bd8f297438a7effcb1">CloudRequestEngineBuilder</a> FiftyOne.Pipeline.CloudRequestEngine.FlowElements.CloudRequestEngineBuilder.SetHumanConfidencePageLifetimeSeconds </td>
+          <td>(</td>
+          <td class="c-table__cell">int</td>          <td class="c-table__cell"><span class="paramname"><em>lifetimeSeconds</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>How long, in seconds, a page's Human Confidence transaction is kept. </p>
+<p>A sealed result sent after that gives Medium.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">lifetimeSeconds</td><td>The number of seconds, at least 1.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">This builder instance</dd></dl>
 
 </div>
 </div>

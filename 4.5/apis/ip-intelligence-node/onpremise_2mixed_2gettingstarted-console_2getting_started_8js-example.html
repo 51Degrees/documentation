@@ -134,6 +134,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2mix
 <div class="c-code__line"><span class="c-code__comment">// example.</span></div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> CONTACT_US = <span class="c-code__stringliteral">&#39;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.ipintelligence.onpremise-examples-onpremise-mixed-gettingstarted-console-gettingstarted.js&amp;utm_term=enterprise-data-file&#39;</span>;</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Where to go next, printed at every end of the example.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> FIND_OUT_MORE = [</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__charliteral">&#39;=&#39;</span>.repeat(79),</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;Find out more:&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tThis API: https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tDevice detection for Node.js: https://github.com/51Degrees/51degrees-node/tree/main/device-detection&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tThe IP Intelligence and device detection engines: https://github.com/51Degrees/51degrees-cxx&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tThe Pipeline API: https://github.com/51Degrees/51degrees-node/tree/main/pipeline&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tIP Intelligence documentation: https://51degrees.com/documentation/_ip_intelligence__overview.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.ipintelligence.onpremise-examples-onpremise-mixed-gettingstarted-console-gettingstarted.js&amp;utm_term=find-out-more-documentation&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tDevice detection documentation: https://51degrees.com/documentation/_device_detection__overview.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.ipintelligence.onpremise-examples-onpremise-mixed-gettingstarted-console-gettingstarted.js&amp;utm_term=find-out-more-device-detection-documentation&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tData files and pricing: https://51degrees.com/pricing?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.ipintelligence.onpremise-examples-onpremise-mixed-gettingstarted-console-gettingstarted.js&amp;utm_term=find-out-more-pricing&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tContact us: https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.ipintelligence.onpremise-examples-onpremise-mixed-gettingstarted-console-gettingstarted.js&amp;utm_term=find-out-more-contact&#39;</span></div>
+<div class="c-code__line">].join(<span class="c-code__charliteral">&#39;\n&#39;</span>);</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// Evidence that includes both a User-Agent (for device detection) and an</span></div>
 <div class="c-code__line"><span class="c-code__comment">// IP address (for IP intelligence).</span></div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> combinedEvidence = [</div>
@@ -219,7 +234,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2mix
 <div class="c-code__line">  message += outputValue(<span class="c-code__stringliteral">&#39;Registered Country&#39;</span>, ip, <span class="c-code__stringliteral">&#39;registeredcountry&#39;</span>);</div>
 <div class="c-code__line">  message += outputValue(<span class="c-code__stringliteral">&#39;IP Range Start&#39;</span>, ip, <span class="c-code__stringliteral">&#39;iprangestart&#39;</span>);</div>
 <div class="c-code__line">  message += outputValue(<span class="c-code__stringliteral">&#39;IP Range End&#39;</span>, ip, <span class="c-code__stringliteral">&#39;iprangeend&#39;</span>);</div>
-<div class="c-code__line">  message += outputValue(<span class="c-code__stringliteral">&#39;Accuracy Radius&#39;</span>, ip, <span class="c-code__stringliteral">&#39;accuracyradiusmin&#39;</span>);</div>
+<div class="c-code__line">  message += outputValue(<span class="c-code__stringliteral">&#39;Accuracy Radius Min&#39;</span>, ip, <span class="c-code__stringliteral">&#39;accuracyradiusmin&#39;</span>);</div>
 <div class="c-code__line">  message += outputValue(<span class="c-code__stringliteral">&#39;Time Zone Offset&#39;</span>, ip, <span class="c-code__stringliteral">&#39;timezoneoffset&#39;</span>);</div>
 <div class="c-code__line">  output.write(message + <span class="c-code__stringliteral">&#39;\n\n&#39;</span>);</div>
 <div class="c-code__line">  <span class="c-code__keywordflow">return</span> needsEnterprise || message.includes(NEEDS_ENTERPRISE);</div>
@@ -295,7 +310,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2mix
 <div class="c-code__line">  <span class="c-code__keywordflow">if</span> (deviceDataFile !== undefined &amp;&amp; ipDataFile !== undefined) {</div>
 <div class="c-code__line">    console.log(`Device detection data file: ${deviceDataFile}`);</div>
 <div class="c-code__line">    console.log(`IP intelligence data file: ${ipDataFile}`);</div>
-<div class="c-code__line">    run(deviceDataFile, ipDataFile, process.stdout);</div>
+<div class="c-code__line">    run(deviceDataFile, ipDataFile, process.stdout).then(() =&gt; console.log(FIND_OUT_MORE));</div>
 <div class="c-code__line">  } <span class="c-code__keywordflow">else</span> {</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">if</span> (deviceDataFile === undefined) {</div>
 <div class="c-code__line">      console.error(<span class="c-code__stringliteral">&#39;Failed to find a device detection data file. &#39;</span> +</div>
@@ -310,14 +325,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2mix
 <div class="c-code__line">        <span class="c-code__stringliteral">&#39;to a data file can be specified as the second command line &#39;</span> +</div>
 <div class="c-code__line">        <span class="c-code__stringliteral">&#39;argument&#39;</span>);</div>
 <div class="c-code__line">    }</div>
+<div class="c-code__line">    console.log(FIND_OUT_MORE);</div>
 <div class="c-code__line">  }</div>
 <div class="c-code__line">};</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">module.exports = {</div>
 <div class="c-code__line">  run</div>
 <div class="c-code__line">};</div>
-<div class="ttc" id="aclass_example_utils_html"><div class="ttname"><a href="class_example_utils.html">ExampleUtils</a></div><div class="ttdef"><b>Definition</b> fiftyone.ipintelligence.onpremise/examples/onpremise/exampleUtils.js:203</div></div>
-<div class="ttc" id="aclass_ip_intelligence_on_premise_html"><div class="ttname"><a href="class_ip_intelligence_on_premise.html">IpIntelligenceOnPremise</a></div><div class="ttdoc">On premise version of the 51Degrees IP Intelligence Engine Uses a data file to process evidence in Fl...</div><div class="ttdef"><b>Definition</b> ipIntelligenceOnPremise.js:101</div></div>
+<div class="ttc" id="aclass_example_utils_html"><div class="ttname"><a href="class_example_utils.html">ExampleUtils</a></div><div class="ttdef"><b>Definition</b> fiftyone.ipintelligence.onpremise/examples/onpremise/exampleUtils.js:140</div></div>
+<div class="ttc" id="aclass_ip_intelligence_on_premise_html"><div class="ttname"><a href="class_ip_intelligence_on_premise.html">IpIntelligenceOnPremise</a></div><div class="ttdoc">On premise version of the 51Degrees IP Intelligence Engine Uses a data file to process evidence in Fl...</div><div class="ttdef"><b>Definition</b> ipIntelligenceOnPremise.js:114</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

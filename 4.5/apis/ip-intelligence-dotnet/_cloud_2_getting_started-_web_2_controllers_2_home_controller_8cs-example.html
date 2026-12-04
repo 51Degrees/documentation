@@ -132,6 +132,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_getti
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> (!<span class="c-code__keywordtype">string</span>.IsNullOrWhiteSpace(targetIp))</div>
 <div class="c-code__line">            {</div>
 <div class="c-code__line">                <span class="c-code__comment">// Create new flow data with specified IP address (custom or visitor&#39;s)</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// A Flow Data cannot be used by two threads at once. Work handed to</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// another thread or task gets the values it needs, read here on the</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// request&#39;s thread, not the Flow Data.</span></div>
 <div class="c-code__line">                <span class="c-code__keyword">using</span> (flowData = _pipeline.CreateFlowData())</div>
 <div class="c-code__line">                {</div>
 <div class="c-code__line">                    flowData.AddEvidence(<span class="c-code__stringliteral">&quot;server.client-ip&quot;</span>, targetIp);</div>

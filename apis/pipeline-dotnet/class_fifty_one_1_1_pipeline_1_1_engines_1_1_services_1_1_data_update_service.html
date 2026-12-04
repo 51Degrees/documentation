@@ -82,6 +82,8 @@ Collaboration diagram for FiftyOne.Pipeline.Engines.Services.DataUpdateService:<
 <table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-methods" class="g-docs__section-heading"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="c-table__row memitem:a115aa57741b7809f890449bacb46c068" id="r_a115aa57741b7809f890449bacb46c068"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a115aa57741b7809f890449bacb46c068">DataUpdateService</a> (ILogger&lt; DataUpdateService &gt; logger)</td></tr>
+<tr class="c-table__row memdesc:a115aa57741b7809f890449bacb46c068"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Constructor for a service that makes its own HttpClient, which does not follow redirects.  <br /></td></tr>
 <tr class="c-table__row memitem:a941e407fc964d0ac80f9161dec95f1ba" id="r_a941e407fc964d0ac80f9161dec95f1ba"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a941e407fc964d0ac80f9161dec95f1ba">DataUpdateService</a> (ILogger&lt; DataUpdateService &gt; logger, HttpClient httpClient)</td></tr>
 <tr class="c-table__row memdesc:a941e407fc964d0ac80f9161dec95f1ba"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Constructor.  <br /></td></tr>
 <tr class="c-table__row memitem:a3b4229e596f15b9505c1df277fc7bc19" id="r_a3b4229e596f15b9505c1df277fc7bc19"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="#a3b4229e596f15b9505c1df277fc7bc19">RegisterDataFile</a> (<a class="el" href="class_fifty_one_1_1_pipeline_1_1_engines_1_1_data_1_1_aspect_engine_data_file.html">AspectEngineDataFile</a> dataFile)</td></tr>
@@ -128,8 +130,37 @@ EventHandler&lt;&#160;<a class="el" href="class_fifty_one_1_1_pipeline_1_1_engin
 <tr class="c-table__row memdesc:a1800210d9ecfe275419c53e62c916f74 events_interface_fifty_one_1_1_pipeline_1_1_engines_1_1_services_1_1_i_data_update_service"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The event handler fired when a call to CheckForUpdate is started. <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="g-docs__section-heading">Constructor &amp; Destructor Documentation</h2>
+<a id="a115aa57741b7809f890449bacb46c068" name="a115aa57741b7809f890449bacb46c068"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a115aa57741b7809f890449bacb46c068">&#9670;&#160;</a></span>DataUpdateService() <span class="c-member__count">[1/2]</span></h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">FiftyOne.Pipeline.Engines.Services.DataUpdateService.DataUpdateService </td>
+          <td>(</td>
+          <td class="c-table__cell">ILogger&lt; DataUpdateService &gt;</td>          <td class="c-table__cell"><span class="paramname"><em>logger</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Constructor for a service that makes its own HttpClient, which does not follow redirects. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">logger</td><td>The logger to use </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a941e407fc964d0ac80f9161dec95f1ba" name="a941e407fc964d0ac80f9161dec95f1ba"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a941e407fc964d0ac80f9161dec95f1ba">&#9670;&#160;</a></span>DataUpdateService()</h2>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a941e407fc964d0ac80f9161dec95f1ba">&#9670;&#160;</a></span>DataUpdateService() <span class="c-member__count">[2/2]</span></h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -155,7 +186,7 @@ EventHandler&lt;&#160;<a class="el" href="class_fifty_one_1_1_pipeline_1_1_engin
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">logger</td><td>The logger to use </td></tr>
-    <tr><td class="paramname">httpClient</td><td>The HttpClient to use when requesting an update from a URL. Note that only one HttpClient instance should be used throughout the application, as described in the documentation: <a href="https://msdn.microsoft.com/library/system.net.http.httpclient(v=vs.110).aspx">https://msdn.microsoft.com/library/system.net.http.httpclient(v=vs.110).aspx</a> </td></tr>
+    <tr><td class="paramname">httpClient</td><td>The HttpClient to use when requesting an update from a URL. Note that only one HttpClient instance should be used throughout the application, as described in the documentation: <a href="https://msdn.microsoft.com/library/system.net.http.httpclient(v=vs.110).aspx">https://msdn.microsoft.com/library/system.net.http.httpclient(v=vs.110).aspx</a> The client must not follow redirects (its handler has AllowAutoRedirect set to false) when the license keys hold more than one product. Otherwise the client requests the address in the Location header of the answer that lists the products, and the service never sees the list. </td></tr>
   </table>
   </dd>
 </dl>
@@ -194,7 +225,7 @@ EventHandler&lt;&#160;<a class="el" href="class_fifty_one_1_1_pipeline_1_1_engin
   </table>
   </dd>
 </dl>
-<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">The result of the update check. </dd></dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">The result of the update check. For a data file whose engine has been built, a dispose before any try at refreshing the engine gives not needed, and the engine is left alone. Nothing is downloaded if the file was disposed before the call. A download under way when it was disposed is not copied over the data file, though a dispose after the download has been checked lets the copy write it. A dispose during a try waits for that try to end, and the check gives success if it worked. If that try failed, or the dispose came after a failed try, the tries end and the failure is thrown as a refresh failure. A dispose after the engine is refreshed leaves the success. Any failure before the refresh is thrown whether or not the file was disposed. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="class_fifty_one_1_1_pipeline_1_1_engines_1_1_exceptions_1_1_data_update_exception.html" title="Exception that can be thrown when a DataUpdateService fails to successfully complete an update.">DataUpdateException</a></td><td>Thrown if some problem occurs during the update process. </td></tr>
@@ -202,6 +233,7 @@ EventHandler&lt;&#160;<a class="el" href="class_fifty_one_1_1_pipeline_1_1_engin
   </table>
   </dd>
 </dl>
+<p>A refresh of the engine waits for one already in progress, which includes the file watcher's wait for a changed data file to be readable. </p>
 
 <p>Implements <a class="el" href="interface_fifty_one_1_1_pipeline_1_1_engines_1_1_services_1_1_i_data_update_service.html#a097d7fea6e629642594beb72fdb6851c">FiftyOne.Pipeline.Engines.Services.IDataUpdateService</a>.</p>
 
@@ -300,13 +332,16 @@ EventHandler&lt;&#160;<a class="el" href="class_fifty_one_1_1_pipeline_1_1_engin
   </table>
   </dd>
 </dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">Success. Any failure is thrown. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="class_fifty_one_1_1_pipeline_1_1_engines_1_1_exceptions_1_1_data_update_exception.html" title="Exception that can be thrown when a DataUpdateService fails to successfully complete an update.">DataUpdateException</a></td><td>Thrown if some problem occurs during the update process. </td></tr>
     <tr><td class="paramname">ArgumentNullException</td><td>Thrown if arguments are null. </td></tr>
+    <tr><td class="paramname">ObjectDisposedException</td><td>Thrown if the data file has been disposed. The engine is not refreshed, and the data file is not written unless it was disposed during this call. </td></tr>
   </table>
   </dd>
 </dl>
+<p>The refresh waits for one already in progress, which includes the file watcher's wait for a changed data file to be readable. </p>
 
 <p>Implements <a class="el" href="interface_fifty_one_1_1_pipeline_1_1_engines_1_1_services_1_1_i_data_update_service.html#ae50066c245f47176b9fa343b42725424">FiftyOne.Pipeline.Engines.Services.IDataUpdateService</a>.</p>
 

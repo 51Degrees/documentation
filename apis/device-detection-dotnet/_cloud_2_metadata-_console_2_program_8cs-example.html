@@ -112,6 +112,7 @@ You can create a Resource Key at
 <div class="c-code__line"><span class="c-code__keyword">using </span><a class="code hl_namespaceRef" href="../../pipeline-dotnet/4.4/namespace_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements.html">FiftyOne.Pipeline.CloudRequestEngine.FlowElements</a>;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span><a class="code hl_namespaceRef" href="../../pipeline-dotnet/4.4/namespace_fifty_one_1_1_pipeline_1_1_core_1_1_data.html">FiftyOne.Pipeline.Core.Data</a>;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>Microsoft.Extensions.Logging;</div>
+<div class="c-code__line"><span class="c-code__keyword">using </span>System.Net.Http;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>System;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>System.IO;</div>
 <div class="c-code__line"></div>
@@ -121,13 +122,24 @@ You can create a Resource Key at
 <div class="c-code__line">    {</div>
 <div class="c-code__line">        <span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span><a class="code hl_namespace" href="namespace_fifty_one_1_1_device_detection_1_1_example.html">Example</a> : ExampleBase</div>
 <div class="c-code__line">        {</div>
-<div class="c-code__line">            <span class="c-code__keyword">public</span> <span class="c-code__keywordtype">void</span> Run(<span class="c-code__keywordtype">string</span> resourceKey, ILoggerFactory loggerFactory, TextWriter output)</div>
+<div class="c-code__line">            <span class="c-code__keyword">public</span> <span class="c-code__keywordtype">void</span> Run(</div>
+<div class="c-code__line">                <span class="c-code__keywordtype">string</span> resourceKey,</div>
+<div class="c-code__line">                ILoggerFactory loggerFactory,</div>
+<div class="c-code__line">                TextWriter output,</div>
+<div class="c-code__line">                <span class="c-code__keywordtype">int</span>? cloudRequestTimeoutSeconds = <span class="c-code__keyword">null</span>,</div>
+<div class="c-code__line">                HttpClient httpClient = <span class="c-code__keyword">null</span>)</div>
 <div class="c-code__line">            {</div>
-<div class="c-code__line">                <span class="c-code__keyword">using</span> (var pipeline = <span class="c-code__keyword">new</span> <a id="_a0" name="_a0"></a><a class="code hl_class" href="class_fifty_one_1_1_device_detection_1_1_device_detection_pipeline_builder.html">DeviceDetectionPipelineBuilder</a>(loggerFactory)</div>
-<div class="c-code__line">                    .<a id="a1" name="a1"></a><a class="code hl_function" href="class_fifty_one_1_1_device_detection_1_1_device_detection_pipeline_builder.html#a338466d05094c7c41c571faad2f8cefa">UseCloud</a>(resourceKey)</div>
-<div class="c-code__line">                    .<a id="a2" name="a2"></a><a class="code hl_function" href="class_fifty_one_1_1_device_detection_1_1_device_detection_cloud_pipeline_builder.html#a1d8565df0555951e305354c8a46125de">Build</a>())</div>
+<div class="c-code__line">                var builder = <span class="c-code__keyword">new</span> <a id="_a0" name="_a0"></a><a class="code hl_class" href="class_fifty_one_1_1_device_detection_1_1_device_detection_pipeline_builder.html">DeviceDetectionPipelineBuilder</a>(</div>
+<div class="c-code__line">                    loggerFactory, httpClient ?? <span class="c-code__keyword">new</span> HttpClient())</div>
+<div class="c-code__line">                    .<a id="a1" name="a1"></a><a class="code hl_function" href="class_fifty_one_1_1_device_detection_1_1_device_detection_pipeline_builder.html#a338466d05094c7c41c571faad2f8cefa">UseCloud</a>(resourceKey);</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">if</span> (cloudRequestTimeoutSeconds.HasValue)</div>
 <div class="c-code__line">                {</div>
-<div class="c-code__line">                    OutputProperties(pipeline.GetElement&lt;<a id="_a3" name="_a3"></a><a class="code hl_class" href="class_fifty_one_1_1_device_detection_1_1_cloud_1_1_flow_elements_1_1_device_detection_cloud_engine.html">DeviceDetectionCloudEngine</a>&gt;(), output);</div>
+<div class="c-code__line">                    builder.SetCloudRequestTimeOutSeconds(</div>
+<div class="c-code__line">                        cloudRequestTimeoutSeconds.Value);</div>
+<div class="c-code__line">                }</div>
+<div class="c-code__line">                <span class="c-code__keyword">using</span> (var pipeline = builder.Build())</div>
+<div class="c-code__line">                {</div>
+<div class="c-code__line">                    OutputProperties(pipeline.GetElement&lt;<a id="_a2" name="_a2"></a><a class="code hl_class" href="class_fifty_one_1_1_device_detection_1_1_cloud_1_1_flow_elements_1_1_device_detection_cloud_engine.html">DeviceDetectionCloudEngine</a>&gt;(), output);</div>
 <div class="c-code__line">                    <span class="c-code__comment">// We use the CloudRequestEngine to get evidence key details, rather than the</span></div>
 <div class="c-code__line">                    <span class="c-code__comment">// DeviceDetectionCloudEngine.</span></div>
 <div class="c-code__line">                    <span class="c-code__comment">// This is because the DeviceDetectionCloudEngine doesn&#39;t actually make use</span></div>
@@ -135,14 +147,14 @@ You can create a Resource Key at
 <div class="c-code__line">                    <span class="c-code__comment">// by the call to the cloud service that is made by the CloudRequestEngine.</span></div>
 <div class="c-code__line">                    <span class="c-code__comment">// The CloudRequestEngine is actually taking the evidence values and passing</span></div>
 <div class="c-code__line">                    <span class="c-code__comment">// them to the cloud, so that&#39;s the engine we want the keys from.</span></div>
-<div class="c-code__line">                    OutputEvidenceKeyDetails(pipeline.GetElement&lt;<a id="_a4" name="_a4"></a><a class="code hl_classRef" href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine.html">CloudRequestEngine</a>&gt;(), output);</div>
+<div class="c-code__line">                    OutputEvidenceKeyDetails(pipeline.GetElement&lt;<a id="_a3" name="_a3"></a><a class="code hl_classRef" href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine.html">CloudRequestEngine</a>&gt;(), output);</div>
 <div class="c-code__line">                }</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__keyword">private</span> <span class="c-code__keywordtype">void</span> OutputEvidenceKeyDetails(<a class="code hl_classRef" href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine.html">CloudRequestEngine</a> engine, TextWriter output)</div>
 <div class="c-code__line">            {</div>
 <div class="c-code__line">                output.WriteLine();</div>
-<div class="c-code__line">                <span class="c-code__keywordflow">if</span> (typeof(<a id="_a5" name="_a5"></a><a class="code hl_classRef" href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_core_1_1_data_1_1_evidence_key_filter_whitelist.html">EvidenceKeyFilterWhitelist</a>).IsAssignableFrom(engine.<a id="a6" name="a6"></a><a class="code hl_propertyRef" href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine.html#ad7ac6164c02e2f9c92f6301b5c45cad0">EvidenceKeyFilter</a>.GetType()))</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">if</span> (typeof(<a id="_a4" name="_a4"></a><a class="code hl_classRef" href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_core_1_1_data_1_1_evidence_key_filter_whitelist.html">EvidenceKeyFilterWhitelist</a>).IsAssignableFrom(engine.<a id="a5" name="a5"></a><a class="code hl_propertyRef" href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine.html#ad7ac6164c02e2f9c92f6301b5c45cad0">EvidenceKeyFilter</a>.GetType()))</div>
 <div class="c-code__line">                {</div>
 <div class="c-code__line">                    <span class="c-code__comment">// If the evidence key filter extends EvidenceKeyFilterWhitelist then we can</span></div>
 <div class="c-code__line">                    <span class="c-code__comment">// display a list of accepted keys.</span></div>
@@ -170,7 +182,7 @@ You can create a Resource Key at
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__keyword">private</span> <span class="c-code__keywordtype">void</span> OutputProperties(<a class="code hl_class" href="class_fifty_one_1_1_device_detection_1_1_cloud_1_1_flow_elements_1_1_device_detection_cloud_engine.html">DeviceDetectionCloudEngine</a> engine, TextWriter output)</div>
 <div class="c-code__line">            {</div>
-<div class="c-code__line">                <span class="c-code__keywordflow">foreach</span> (var property <span class="c-code__keywordflow">in</span> engine.<a id="a7" name="a7"></a><a class="code hl_propertyRef" href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine.html#a1e4c31c1ab8a6a2b645808168f0d0828">Properties</a>)</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">foreach</span> (var property <span class="c-code__keywordflow">in</span> engine.<a id="a6" name="a6"></a><a class="code hl_propertyRef" href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine.html#a1e4c31c1ab8a6a2b645808168f0d0828">Properties</a>)</div>
 <div class="c-code__line">                {</div>
 <div class="c-code__line">                    <span class="c-code__comment">// Output some details about the property.</span></div>
 <div class="c-code__line">                    <span class="c-code__comment">// If we&#39;re outputting to console then we also add some formatting to make it </span></div>
@@ -200,15 +212,15 @@ You can create a Resource Key at
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> (<span class="c-code__keywordtype">string</span>.IsNullOrEmpty(resourceKey))</div>
 <div class="c-code__line">            {</div>
-<div class="c-code__line">                logger.LogError($<span class="c-code__stringliteral">&quot;No resource key specified in the configuration file &quot;</span> +</div>
-<div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;&#39;appsettings.json&#39; or the environment variable &quot;</span> +</div>
+<div class="c-code__line">                logger.LogWarning($<span class="c-code__stringliteral">&quot;No resource key specified on the command line or in &quot;</span> +</div>
+<div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;the environment variable &quot;</span> +</div>
 <div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;&#39;{ExampleUtils.CLOUD_RESOURCE_KEY_ENV_VAR}&#39;. The 51Degrees cloud service is &quot;</span> +</div>
 <div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;accessed using a &#39;ResourceKey&#39;. For more information see &quot;</span> +</div>
 <div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;https://51degrees.com/documentation/_services__cloud__resource_keys.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-cloud-metadata-console-program.cs&amp;utm_term=resource-key-required. &quot;</span> +</div>
 <div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;A free resource key can be created at &quot;</span> +</div>
-<div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;https://configure.51degrees.com/Wkqxf3Bs?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-cloud-metadata-console-program.cs&amp;utm_term=resource-key-required and populates the free &quot;</span> +</div>
+<div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;https://51degrees.com/configure/Wkqxf3Bs?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-cloud-metadata-console-program.cs&amp;utm_term=resource-key-required and populates the free &quot;</span> +</div>
 <div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;properties. With a paid subscription, a key created at &quot;</span> +</div>
-<div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;https://configure.51degrees.com/hYzn3TV3?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-cloud-metadata-console-program.cs&amp;utm_term=resource-key-required includes all the &quot;</span> +</div>
+<div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;https://51degrees.com/configure/hYzn3TV3?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-cloud-metadata-console-program.cs&amp;utm_term=resource-key-required includes all the &quot;</span> +</div>
 <div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;properties used by this example. &quot;</span> +</div>
 <div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;Once complete, supply the resource key as a command line argument or via &quot;</span> +</div>
 <div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;the environment variable mentioned at the start of this message.&quot;</span>);</div>
@@ -220,20 +232,25 @@ You can create a Resource Key at
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__comment">// Dispose the logger to ensure any messages get flushed</span></div>
 <div class="c-code__line">            loggerFactory.Dispose();</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">            ExampleUtils.WriteFindOutMore(</div>
+<div class="c-code__line">                Console.Out, ContentSlug, onPremise: <span class="c-code__keyword">false</span>);</div>
 <div class="c-code__line">        }</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">        <span class="c-code__keyword">private</span> <span class="c-code__keyword">const</span> <span class="c-code__keywordtype">string</span> ContentSlug =</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;examples-cloud-metadata-console-program.cs&quot;</span>;</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
 <div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_cloud_1_1_flow_elements_1_1_device_detection_cloud_engine_html"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_cloud_1_1_flow_elements_1_1_device_detection_cloud_engine.html">FiftyOne.DeviceDetection.Cloud.FlowElements.DeviceDetectionCloudEngine</a></div><div class="ttdoc">Engine that takes the JSON response from the CloudRequestEngine and uses it populate a DeviceDataClou...</div><div class="ttdef"><b>Definition</b> DeviceDetectionCloudEngine.cs:44</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_device_detection_cloud_pipeline_builder_html_a1d8565df0555951e305354c8a46125de"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_device_detection_cloud_pipeline_builder.html#a1d8565df0555951e305354c8a46125de">FiftyOne.DeviceDetection.DeviceDetectionCloudPipelineBuilder.Build</a></div><div class="ttdeci">override IPipeline Build()</div><div class="ttdoc">Build the pipeline using the configured values.</div><div class="ttdef"><b>Definition</b> DeviceDetectionCloudPipelineBuilder.cs:62</div></div>
 <div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_device_detection_pipeline_builder_html"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_device_detection_pipeline_builder.html">FiftyOne.DeviceDetection.DeviceDetectionPipelineBuilder</a></div><div class="ttdoc">Builder used to create a Pipeline with a device detection engine.</div><div class="ttdef"><b>Definition</b> DeviceDetectionPipelineBuilder.cs:35</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_device_detection_pipeline_builder_html_a338466d05094c7c41c571faad2f8cefa"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_device_detection_pipeline_builder.html#a338466d05094c7c41c571faad2f8cefa">FiftyOne.DeviceDetection.DeviceDetectionPipelineBuilder.UseCloud</a></div><div class="ttdeci">DeviceDetectionCloudPipelineBuilder UseCloud(string resourceKey)</div><div class="ttdoc">Use the 51Degrees Cloud service to perform device detection.</div><div class="ttdef"><b>Definition</b> DeviceDetectionPipelineBuilder.cs:111</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_device_detection_pipeline_builder_html_a338466d05094c7c41c571faad2f8cefa"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_device_detection_pipeline_builder.html#a338466d05094c7c41c571faad2f8cefa">FiftyOne.DeviceDetection.DeviceDetectionPipelineBuilder.UseCloud</a></div><div class="ttdeci">DeviceDetectionCloudPipelineBuilder UseCloud(string resourceKey)</div><div class="ttdoc">Use the 51Degrees Cloud service to perform device detection.</div><div class="ttdef"><b>Definition</b> DeviceDetectionPipelineBuilder.cs:122</div></div>
 <div class="ttc" id="aclass_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine_html"><div class="ttname"><a href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine.html">FiftyOne::Pipeline::CloudRequestEngine::FlowElements::CloudRequestEngine</a></div></div>
 <div class="ttc" id="aclass_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine_html_a1e4c31c1ab8a6a2b645808168f0d0828"><div class="ttname"><a href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine.html#a1e4c31c1ab8a6a2b645808168f0d0828">FiftyOne::Pipeline::CloudRequestEngine::FlowElements::CloudRequestEngine::Properties</a></div><div class="ttdeci">override IList&lt; IAspectPropertyMetaData &gt; Properties</div></div>
 <div class="ttc" id="aclass_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine_html_ad7ac6164c02e2f9c92f6301b5c45cad0"><div class="ttname"><a href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine.html#ad7ac6164c02e2f9c92f6301b5c45cad0">FiftyOne::Pipeline::CloudRequestEngine::FlowElements::CloudRequestEngine::EvidenceKeyFilter</a></div><div class="ttdeci">override IEvidenceKeyFilter EvidenceKeyFilter</div></div>
 <div class="ttc" id="aclass_fifty_one_1_1_pipeline_1_1_core_1_1_data_1_1_evidence_key_filter_whitelist_html"><div class="ttname"><a href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_core_1_1_data_1_1_evidence_key_filter_whitelist.html">FiftyOne::Pipeline::Core::Data::EvidenceKeyFilterWhitelist</a></div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_device_detection_1_1_cloud_1_1_flow_elements_html"><div class="ttname"><a href="namespace_fifty_one_1_1_device_detection_1_1_cloud_1_1_flow_elements.html">FiftyOne.DeviceDetection.Cloud.FlowElements</a></div><div class="ttdef"><b>Definition</b> DeviceDetectionCloudEngine.cs:36</div></div>
-<div class="ttc" id="anamespace_fifty_one_1_1_device_detection_1_1_example_html"><div class="ttname"><a href="namespace_fifty_one_1_1_device_detection_1_1_example.html">FiftyOne.DeviceDetection.Example</a></div><div class="ttdef"><b>Definition</b> OldEnvironmentNamesTests.cs:34</div></div>
-<div class="ttc" id="anamespace_fifty_one_1_1_device_detection_1_1_examples_1_1_cloud_1_1_metadata_html"><div class="ttname"><a href="namespace_fifty_one_1_1_device_detection_1_1_examples_1_1_cloud_1_1_metadata.html">FiftyOne.DeviceDetection.Examples.Cloud.Metadata</a></div><div class="ttdef"><b>Definition</b> Cloud/Metadata-Console/Program.cs:58</div></div>
+<div class="ttc" id="anamespace_fifty_one_1_1_device_detection_1_1_example_html"><div class="ttname"><a href="namespace_fifty_one_1_1_device_detection_1_1_example.html">FiftyOne.DeviceDetection.Example</a></div><div class="ttdef"><b>Definition</b> CloudExamplesWithoutKeyTests.cs:25</div></div>
+<div class="ttc" id="anamespace_fifty_one_1_1_device_detection_1_1_examples_1_1_cloud_1_1_metadata_html"><div class="ttname"><a href="namespace_fifty_one_1_1_device_detection_1_1_examples_1_1_cloud_1_1_metadata.html">FiftyOne.DeviceDetection.Examples.Cloud.Metadata</a></div><div class="ttdef"><b>Definition</b> Cloud/Metadata-Console/Program.cs:59</div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_html"><div class="ttname"><a href="../../pipeline-dotnet/4.4/namespace_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements.html">FiftyOne::Pipeline::CloudRequestEngine::FlowElements</a></div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_pipeline_1_1_core_1_1_data_html"><div class="ttname"><a href="../../pipeline-dotnet/4.4/namespace_fifty_one_1_1_pipeline_1_1_core_1_1_data.html">FiftyOne::Pipeline::Core::Data</a></div></div>
 </div><!-- fragment --> </div><!-- primary -->

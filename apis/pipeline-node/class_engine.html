@@ -68,12 +68,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_engine.h
 <div class="g-docs__primary" id="primary">
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
 <div class="textblock"><p>An <a class="el" href="class_engine.html" title="An Engine is an extension of a FlowElement which adds options such as restricting to a subset of prop...">Engine</a> is an extension of a <a class="el" href="class_flow_element.html" title="A FlowElement is placed inside a pipeline It receives Evidence via a FlowData object It uses this to ...">FlowElement</a> which adds options such as restricting to a subset of properties and a cache and the ability to load property data from a datafile of the <a class="el" href="class_data_file.html" title="A datafile used by a FlowElement / Engine to get calculate properties values.">DataFile</a> class. </p>
-<dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="on_premise_flow_element_8js-example.html#_a1">onPremiseFlowElement.js</a>.</dd>
+<dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="on_premise_flow_element_8js-example.html#_a2">onPremiseFlowElement.js</a>.</dd>
 </dl>
 </div><h2 class="g-docs__section-heading">
 Inheritance diagram for Engine:</h2>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_engine__inherit__graph.svg" width="418" height="190"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_engine__inherit__graph.svg" width="443" height="266"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <h2 class="g-docs__section-heading">
 Collaboration diagram for Engine:</h2>
@@ -87,8 +87,10 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a17638e1aae6dc44caf726a38915b697f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Constructor for an <a class="el" href="class_engine.html" title="An Engine is an extension of a FlowElement which adds options such as restricting to a subset of prop...">Engine</a>.  <br /></td></tr>
 <tr class="c-table__row memitem:aa9e7ba5fb7dd494714df6d7e8ea5e0d4" id="r_aa9e7ba5fb7dd494714df6d7e8ea5e0d4"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#aa9e7ba5fb7dd494714df6d7e8ea5e0d4">isCacheable</a> (data)</td></tr>
 <tr class="c-table__row memdesc:aa9e7ba5fb7dd494714df6d7e8ea5e0d4"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Whether a result may be stored in the cache and served from it.  <br /></td></tr>
-<tr class="c-table__row memitem:ad9e56adcbf7b457d98d93aa93768d589" id="r_ad9e56adcbf7b457d98d93aa93768d589"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ad9e56adcbf7b457d98d93aa93768d589">inCache</a> (flowData)</td></tr>
-<tr class="c-table__row memdesc:ad9e56adcbf7b457d98d93aa93768d589"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Checks cache and returns cached result if found.  <br /></td></tr>
+<tr class="c-table__row memitem:a3c69d4e024619f4c470ec039e504ba32" id="r_a3c69d4e024619f4c470ec039e504ba32"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a3c69d4e024619f4c470ec039e504ba32">cacheKey</a> (flowData)</td></tr>
+<tr class="c-table__row memdesc:a3c69d4e024619f4c470ec039e504ba32"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The key the cache keeps a result under, made from the evidence this engine accepts with each key in lower case and the keys in order, so the same evidence gives the same key whatever order it was added in and whatever the letters of its keys.  <br /></td></tr>
+<tr class="c-table__row memitem:a2864428f42bb43e825c66b00e192890a" id="r_a2864428f42bb43e825c66b00e192890a"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a2864428f42bb43e825c66b00e192890a">inCache</a> (flowData, key=this.cacheKey(flowData))</td></tr>
+<tr class="c-table__row memdesc:a2864428f42bb43e825c66b00e192890a"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Checks cache and returns cached result if found.  <br /></td></tr>
 <tr class="c-table__row memitem:af3c9d9ce99d6310cd5af8ab939ae45b0" id="r_af3c9d9ce99d6310cd5af8ab939ae45b0"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#af3c9d9ce99d6310cd5af8ab939ae45b0">process</a> (flowData)</td></tr>
 <tr class="c-table__row memdesc:af3c9d9ce99d6310cd5af8ab939ae45b0"><td class="c-table__cell">&#160;</td><td class="c-table__cell">An engine's process function checks cache for an item (calling inCache) If found it returns the cached object If not found it runs the standard processInternal function and adds it to the cache (if a cache is present).  <br /></td></tr>
 <tr class="c-table__row memitem:ac8d087412ce412d4f6ce41545a7bef34" id="r_ac8d087412ce412d4f6ce41545a7bef34"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ac8d087412ce412d4f6ce41545a7bef34">refresh</a> ()</td></tr>
@@ -104,6 +106,8 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a67a6943bd9976e1571453b41bcea2f11 pub_methods_class_flow_element"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Function called to check if a <a class="el" href="class_flow_element.html" title="A FlowElement is placed inside a pipeline It receives Evidence via a FlowData object It uses this to ...">FlowElement</a> is ready Used when there are asynchronous initialisation steps.  <br /></td></tr>
 <tr class="c-table__row memitem:a227dd46e0e0c51ecf79186a4d7368646 pub_methods_class_flow_element" id="r_a227dd46e0e0c51ecf79186a4d7368646"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="class_flow_element.html#a227dd46e0e0c51ecf79186a4d7368646">processInternal</a> (flowData)</td></tr>
 <tr class="c-table__row memdesc:a227dd46e0e0c51ecf79186a4d7368646 pub_methods_class_flow_element"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Internal process function for a particular flowElement called (via the flowElement.process() method) when flowData generated by a pipleline is processsed.  <br /></td></tr>
+<tr class="c-table__row memitem:a65d42eea942a01fcdd9d5129d9a0ffce pub_methods_class_flow_element" id="r_a65d42eea942a01fcdd9d5129d9a0ffce"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="class_flow_element.html#a65d42eea942a01fcdd9d5129d9a0ffce">pooledElementData</a> (create)</td></tr>
+<tr class="c-table__row memdesc:a65d42eea942a01fcdd9d5129d9a0ffce pub_methods_class_flow_element"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Element data for this flow element from its pool, with no values and open for writing, or a new instance from create when the pool has none.  <br /></td></tr>
 <tr class="c-table__row memitem:a2843d370cf69d781d3b1d8a3f97f3c3f pub_methods_class_flow_element" id="r_a2843d370cf69d781d3b1d8a3f97f3c3f"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="class_flow_element.html#a2843d370cf69d781d3b1d8a3f97f3c3f">process</a> (flowData)</td></tr>
 <tr class="c-table__row memdesc:a2843d370cf69d781d3b1d8a3f97f3c3f pub_methods_class_flow_element"><td class="c-table__cell">&#160;</td><td class="c-table__cell">To allow actions to take place before and after a <a class="el" href="class_flow_element.html" title="A FlowElement is placed inside a pipeline It receives Evidence via a FlowData object It uses this to ...">FlowElement</a>'s processInternal function runs, a process wrapper is run first.  <br /></td></tr>
 <tr class="c-table__row memitem:afde1148ea28d6360dc79bdcf6b8141a8 pub_methods_class_flow_element" id="r_afde1148ea28d6360dc79bdcf6b8141a8"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="class_flow_element.html#afde1148ea28d6360dc79bdcf6b8141a8">updateProperties</a> ()</td></tr>
@@ -114,6 +118,45 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a1207cb30df591c1c22cca1cb585c10ad pub_methods_class_flow_element"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Internal log.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
+<a id="a3c69d4e024619f4c470ec039e504ba32" name="a3c69d4e024619f4c470ec039e504ba32"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a3c69d4e024619f4c470ec039e504ba32">&#9670;&#160;</a></span>cacheKey()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">Engine::cacheKey </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>flowData</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The key the cache keeps a result under, made from the evidence this engine accepts with each key in lower case and the keys in order, so the same evidence gives the same key whatever order it was added in and whatever the letters of its keys. </p>
+<p>Values keep their letters.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">{FlowData}</td><td>flowData the flow data being processed </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{string} the cache key </dd></dl>
+
+</div>
+</div>
 <a id="a17638e1aae6dc44caf726a38915b697f" name="a17638e1aae6dc44caf726a38915b697f"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a17638e1aae6dc44caf726a38915b697f">&#9670;&#160;</a></span>constructor()</h2>
 
@@ -147,7 +190,7 @@ Public Member Functions</h2></td></tr>
     <tr><td class="paramname">{object}</td><td>options options for the engine </td></tr>
     <tr><td class="paramname">{DataFile}</td><td>options.dataFile an optional datafile to add to the engine </td></tr>
     <tr><td class="paramname">{DataKeyedCache}</td><td>options.cache instance of a <a class="el" href="class_data_keyed_cache.html" title="A simple cache getter that takes a cache key and returns an element if it is found in the cache.">DataKeyedCache</a> </td></tr>
-    <tr><td class="paramname">{Array}</td><td>options.restrictedProperties specific list of properties to fetch elementData for </td></tr>
+    <tr><td class="paramname">{Array&lt;string&gt;|string}</td><td>options.restrictedProperties specific list of properties to fetch elementData for, or one comma separated string of them, as a configuration file gives a list </td></tr>
   </table>
   </dd>
 </dl>
@@ -156,8 +199,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="ad9e56adcbf7b457d98d93aa93768d589" name="ad9e56adcbf7b457d98d93aa93768d589"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ad9e56adcbf7b457d98d93aa93768d589">&#9670;&#160;</a></span>inCache()</h2>
+<a id="a2864428f42bb43e825c66b00e192890a" name="a2864428f42bb43e825c66b00e192890a"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a2864428f42bb43e825c66b00e192890a">&#9670;&#160;</a></span>inCache()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -170,8 +213,12 @@ Public Member Functions</h2></td></tr>
             <tr class="c-table__row">
               <td class="c-table__cell">Engine::inCache </td>
           <td>(</td>
-          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>flowData</em></span></td><td>)</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>flowData</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
           <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>key</em></span><span class="paramdefsep"> = </span><span class="paramdefval">this.cacheKey(flowData)</span>&#160;)</td>
         </tr>
           </table>
         </div>
@@ -187,6 +234,7 @@ Public Member Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">{FlowData}</td><td>flowData checks if a <a class="el" href="class_flow_data.html" title="FlowData is created by a specific pipeline It collects evidence set by the user It passes evidence to...">FlowData</a>'s evidence is already in the cache and processing can be bypassed </td></tr>
+    <tr><td class="paramname">{string}</td><td>[key] the flow data's cache key, made from it when not given </td></tr>
   </table>
   </dd>
 </dl>

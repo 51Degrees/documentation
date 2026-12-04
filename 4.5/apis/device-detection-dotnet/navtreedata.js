@@ -38,8 +38,8 @@ var NAVTREEHIDESYNC = true;
 var NAVTREEINDEX =
 [
 "/documentation/4.5/index.html",
-"class_fifty_one_1_1_device_detection_1_1_examples_1_1_constants.html#a66de4a62d82fd270f110f841175188bc",
-"class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_interop_1_1_vector_string_values_swig.html"
+"class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_selenium_tests_base.html#a9c6ca535d4d4e87fc09725f3f7d41f26",
+"class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_def4d5a2feae03307c84f0f267559cf5bd.html#af683735f0c46dc2afdb17bc397bbc656"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

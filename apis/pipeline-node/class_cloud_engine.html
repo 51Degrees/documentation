@@ -68,11 +68,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_cloud_en
 <div class="g-docs__primary" id="primary">
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
 <div class="textblock"><p>This is a template for all 51Degrees cloud engines. </p>
-<p>It requires the 51Degrees cloudRequestEngine to be placed in a pipeline before it. It takes that raw JSON response and parses it to extract the part under its data key. It also uses this data to generate a list of properties and an evidence key filter </p>
+<p>It requires the 51Degrees cloudRequestEngine to be placed in a pipeline before it. It takes that raw JSON response and parses it to extract the part under its data key. It also uses this data to generate a list of properties and an evidence key filter</p>
+<p>A cloud engine has no cache of its own, because it takes its results from the Cloud Request <a class="el" href="class_engine.html" title="An Engine is an extension of a FlowElement which adds options such as restricting to a subset of prop...">Engine</a>, so the cache goes on the Cloud Request <a class="el" href="class_engine.html" title="An Engine is an extension of a FlowElement which adds options such as restricting to a subset of prop...">Engine</a>.</p>
+<dl class="c-list-definition section see"><dt class="c-list-definition__title">See also</dt><dd class="c-list-definition__desc"><code><a class="el" href="">https://github.com/51Degrees/specifications/blob/main/pipeline-specification/pipeline-elements/cloud-aspect-engine.md#configuration-options|Specification</a></code> </dd></dl>
 </div><h2 class="g-docs__section-heading">
 Inheritance diagram for CloudEngine:</h2>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_cloud_engine__inherit__graph.svg" width="118" height="190"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_cloud_engine__inherit__graph.svg" width="164" height="266"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <h2 class="g-docs__section-heading">
 Collaboration diagram for CloudEngine:</h2>
@@ -89,15 +91,23 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a6ded5f909eceb496aa73c7c646ad5606"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Updates the Cloud <a class="el" href="class_engine.html" title="An Engine is an extension of a FlowElement which adds options such as restricting to a subset of prop...">Engine</a> when the <a class="el" href="class_cloud_request_engine.html">CloudRequestEngine</a> is ready.  <br /></td></tr>
 <tr class="c-table__row memitem:a96d394a5c585c604ca493dde243b96bf" id="r_a96d394a5c585c604ca493dde243b96bf"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a96d394a5c585c604ca493dde243b96bf">ready</a> ()</td></tr>
 <tr class="c-table__row memdesc:a96d394a5c585c604ca493dde243b96bf"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Checks if the Cloud <a class="el" href="class_engine.html" title="An Engine is an extension of a FlowElement which adds options such as restricting to a subset of prop...">Engine</a> is ready.  <br /></td></tr>
+<tr class="c-table__row memitem:a87bb7e1e485978881727b7451e13c2ee" id="r_a87bb7e1e485978881727b7451e13c2ee"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a87bb7e1e485978881727b7451e13c2ee">ignoreCache</a> (warn)</td></tr>
+<tr class="c-table__row memdesc:a87bb7e1e485978881727b7451e13c2ee"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Drops a cache given to the engine, logging the warning once for the engine.  <br /></td></tr>
+<tr class="c-table__row memitem:a85039610f88092827f7fab37df815ec0" id="r_a85039610f88092827f7fab37df815ec0"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a85039610f88092827f7fab37df815ec0">readResponse</a> (flowData)</td></tr>
+<tr class="c-table__row memdesc:a85039610f88092827f7fab37df815ec0"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Waits for the Cloud Request <a class="el" href="class_engine.html" title="An Engine is an extension of a FlowElement which adds options such as restricting to a subset of prop...">Engine</a>'s raw JSON response.  <br /></td></tr>
 <tr class="c-table__row memitem:a75fa080551f73f3b061e3e9a08a6f7c3" id="r_a75fa080551f73f3b061e3e9a08a6f7c3"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a75fa080551f73f3b061e3e9a08a6f7c3">processInternal</a> (flowData)</td></tr>
 <tr class="c-table__row memdesc:a75fa080551f73f3b061e3e9a08a6f7c3"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Internal process method for all cloud engines.  <br /></td></tr>
+<tr class="c-table__row memitem:a834a00a562d17deacb815cf137ffbf8e" id="r_a834a00a562d17deacb815cf137ffbf8e"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a834a00a562d17deacb815cf137ffbf8e">process</a> (flowData)</td></tr>
+<tr class="c-table__row memdesc:a834a00a562d17deacb815cf137ffbf8e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Processes every request without a cache.  <br /></td></tr>
 <tr class="c-table__row inherit_header pub_methods_class_engine"><td class="c-table__cell c-table__cell--parent" colspan="2"><h3 class="c-table__heading">Public Member Functions inherited from <a class="el" href="class_engine.html">Engine</a></h3></td></tr>
 <tr class="c-table__row memitem:a17638e1aae6dc44caf726a38915b697f pub_methods_class_engine" id="r_a17638e1aae6dc44caf726a38915b697f"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="class_engine.html#a17638e1aae6dc44caf726a38915b697f">constructor</a> ({ cache, restrictedProperties, dataFile }={})</td></tr>
 <tr class="c-table__row memdesc:a17638e1aae6dc44caf726a38915b697f pub_methods_class_engine"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Constructor for an <a class="el" href="class_engine.html" title="An Engine is an extension of a FlowElement which adds options such as restricting to a subset of prop...">Engine</a>.  <br /></td></tr>
 <tr class="c-table__row memitem:aa9e7ba5fb7dd494714df6d7e8ea5e0d4 pub_methods_class_engine" id="r_aa9e7ba5fb7dd494714df6d7e8ea5e0d4"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="class_engine.html#aa9e7ba5fb7dd494714df6d7e8ea5e0d4">isCacheable</a> (data)</td></tr>
 <tr class="c-table__row memdesc:aa9e7ba5fb7dd494714df6d7e8ea5e0d4 pub_methods_class_engine"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Whether a result may be stored in the cache and served from it.  <br /></td></tr>
-<tr class="c-table__row memitem:ad9e56adcbf7b457d98d93aa93768d589 pub_methods_class_engine" id="r_ad9e56adcbf7b457d98d93aa93768d589"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="class_engine.html#ad9e56adcbf7b457d98d93aa93768d589">inCache</a> (flowData)</td></tr>
-<tr class="c-table__row memdesc:ad9e56adcbf7b457d98d93aa93768d589 pub_methods_class_engine"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Checks cache and returns cached result if found.  <br /></td></tr>
+<tr class="c-table__row memitem:a3c69d4e024619f4c470ec039e504ba32 pub_methods_class_engine" id="r_a3c69d4e024619f4c470ec039e504ba32"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="class_engine.html#a3c69d4e024619f4c470ec039e504ba32">cacheKey</a> (flowData)</td></tr>
+<tr class="c-table__row memdesc:a3c69d4e024619f4c470ec039e504ba32 pub_methods_class_engine"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The key the cache keeps a result under, made from the evidence this engine accepts with each key in lower case and the keys in order, so the same evidence gives the same key whatever order it was added in and whatever the letters of its keys.  <br /></td></tr>
+<tr class="c-table__row memitem:a2864428f42bb43e825c66b00e192890a pub_methods_class_engine" id="r_a2864428f42bb43e825c66b00e192890a"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="class_engine.html#a2864428f42bb43e825c66b00e192890a">inCache</a> (flowData, key=this.cacheKey(flowData))</td></tr>
+<tr class="c-table__row memdesc:a2864428f42bb43e825c66b00e192890a pub_methods_class_engine"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Checks cache and returns cached result if found.  <br /></td></tr>
 <tr class="c-table__row memitem:af3c9d9ce99d6310cd5af8ab939ae45b0 pub_methods_class_engine" id="r_af3c9d9ce99d6310cd5af8ab939ae45b0"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="class_engine.html#af3c9d9ce99d6310cd5af8ab939ae45b0">process</a> (flowData)</td></tr>
 <tr class="c-table__row memdesc:af3c9d9ce99d6310cd5af8ab939ae45b0 pub_methods_class_engine"><td class="c-table__cell">&#160;</td><td class="c-table__cell">An engine's process function checks cache for an item (calling inCache) If found it returns the cached object If not found it runs the standard processInternal function and adds it to the cache (if a cache is present).  <br /></td></tr>
 <tr class="c-table__row memitem:ac8d087412ce412d4f6ce41545a7bef34 pub_methods_class_engine" id="r_ac8d087412ce412d4f6ce41545a7bef34"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="class_engine.html#ac8d087412ce412d4f6ce41545a7bef34">refresh</a> ()</td></tr>
@@ -113,6 +123,8 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a67a6943bd9976e1571453b41bcea2f11 pub_methods_class_flow_element"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Function called to check if a <a class="el" href="class_flow_element.html" title="A FlowElement is placed inside a pipeline It receives Evidence via a FlowData object It uses this to ...">FlowElement</a> is ready Used when there are asynchronous initialisation steps.  <br /></td></tr>
 <tr class="c-table__row memitem:a227dd46e0e0c51ecf79186a4d7368646 pub_methods_class_flow_element" id="r_a227dd46e0e0c51ecf79186a4d7368646"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="class_flow_element.html#a227dd46e0e0c51ecf79186a4d7368646">processInternal</a> (flowData)</td></tr>
 <tr class="c-table__row memdesc:a227dd46e0e0c51ecf79186a4d7368646 pub_methods_class_flow_element"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Internal process function for a particular flowElement called (via the flowElement.process() method) when flowData generated by a pipleline is processsed.  <br /></td></tr>
+<tr class="c-table__row memitem:a65d42eea942a01fcdd9d5129d9a0ffce pub_methods_class_flow_element" id="r_a65d42eea942a01fcdd9d5129d9a0ffce"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="class_flow_element.html#a65d42eea942a01fcdd9d5129d9a0ffce">pooledElementData</a> (create)</td></tr>
+<tr class="c-table__row memdesc:a65d42eea942a01fcdd9d5129d9a0ffce pub_methods_class_flow_element"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Element data for this flow element from its pool, with no values and open for writing, or a new instance from create when the pool has none.  <br /></td></tr>
 <tr class="c-table__row memitem:a2843d370cf69d781d3b1d8a3f97f3c3f pub_methods_class_flow_element" id="r_a2843d370cf69d781d3b1d8a3f97f3c3f"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="class_flow_element.html#a2843d370cf69d781d3b1d8a3f97f3c3f">process</a> (flowData)</td></tr>
 <tr class="c-table__row memdesc:a2843d370cf69d781d3b1d8a3f97f3c3f pub_methods_class_flow_element"><td class="c-table__cell">&#160;</td><td class="c-table__cell">To allow actions to take place before and after a <a class="el" href="class_flow_element.html" title="A FlowElement is placed inside a pipeline It receives Evidence via a FlowData object It uses this to ...">FlowElement</a>'s processInternal function runs, a process wrapper is run first.  <br /></td></tr>
 <tr class="c-table__row memitem:afde1148ea28d6360dc79bdcf6b8141a8 pub_methods_class_flow_element" id="r_afde1148ea28d6360dc79bdcf6b8141a8"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="class_flow_element.html#afde1148ea28d6360dc79bdcf6b8141a8">updateProperties</a> ()</td></tr>
@@ -149,6 +161,8 @@ Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="c-member__body">
+<p>Whether the warning that a given cache is ignored has been logged.</p>
+<p>@type {boolean}</p>
 <p>Whether an answer without this engine's element has been logged.</p>
 <p>@type {boolean}</p>
 
@@ -204,6 +218,84 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a87bb7e1e485978881727b7451e13c2ee" name="a87bb7e1e485978881727b7451e13c2ee"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a87bb7e1e485978881727b7451e13c2ee">&#9670;&#160;</a></span>ignoreCache()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">CloudEngine::ignoreCache </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>warn</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Drops a cache given to the engine, logging the warning once for the engine. </p>
+<p>The engine uses no evidence, so a cache would have no key to tell one request from another.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">{Function}</td><td>warn logs the warning's text </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{void} </dd></dl>
+
+</div>
+</div>
+<a id="a834a00a562d17deacb815cf137ffbf8e" name="a834a00a562d17deacb815cf137ffbf8e"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a834a00a562d17deacb815cf137ffbf8e">&#9670;&#160;</a></span>process()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">CloudEngine::process </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>flowData</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Processes every request without a cache. </p>
+<p>A cache set on the engine since it was made is dropped, with the warning logged to the <a class="el" href="class_pipeline.html" title="Pipeline holding a list of flowElements for processing, can create flowData that will be passed throu...">Pipeline</a>, and never read from or stored in. For the derived element on a request that carries a sealed Human Confidence result, gives HumanConfidence Medium and HumanConfidenceSource no value, with a message that says why, wherever there is no response to read. A failed request is then recorded once, as the Cloud Request <a class="el" href="class_engine.html" title="An Engine is an extension of a FlowElement which adds options such as restricting to a subset of prop...">Engine</a>'s error, and this engine adds no error of its own.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">{FlowData}</td><td>flowData <a class="el" href="class_flow_data.html" title="FlowData is created by a specific pipeline It collects evidence set by the user It passes evidence to...">FlowData</a> to process </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{Promise&lt;void&gt;} Completion promise </dd></dl>
+
+</div>
+</div>
 <a id="a75fa080551f73f3b061e3e9a08a6f7c3" name="a75fa080551f73f3b061e3e9a08a6f7c3"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a75fa080551f73f3b061e3e9a08a6f7c3">&#9670;&#160;</a></span>processInternal()</h2>
 
@@ -239,6 +331,45 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{Promise&lt;void&gt; | void} Completion promise </dd></dl>
+
+</div>
+</div>
+<a id="a85039610f88092827f7fab37df815ec0" name="a85039610f88092827f7fab37df815ec0"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a85039610f88092827f7fab37df815ec0">&#9670;&#160;</a></span>readResponse()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">CloudEngine::readResponse </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>flowData</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Waits for the Cloud Request <a class="el" href="class_engine.html" title="An Engine is an extension of a FlowElement which adds options such as restricting to a subset of prop...">Engine</a>'s raw JSON response. </p>
+<p>A failed request is recorded once, as the Cloud Request <a class="el" href="class_engine.html" title="An Engine is an extension of a FlowElement which adds options such as restricting to a subset of prop...">Engine</a>'s error, and gives undefined, so the cloud engine adds no data and no error of its own.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">{FlowData}</td><td>flowData the Flow Data being processed </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{Promise&lt;string|undefined&gt;} the response, or undefined </dd></dl>
 
 </div>
 </div>

@@ -123,6 +123,8 @@ Public Member Functions</h2></td></tr>
 Protected Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:af0f33c5483abcf104d8d2b06221d6423" id="r_af0f33c5483abcf104d8d2b06221d6423"><td class="c-table__cell">override&#160;TEngine&#160;</td><td class="c-table__cell"><a class="el" href="#af0f33c5483abcf104d8d2b06221d6423">NewEngine</a> (List&lt; string &gt; properties)</td></tr>
 <tr class="c-table__row memdesc:af0f33c5483abcf104d8d2b06221d6423"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Called by the 'BuildEngine' method to handle creation of the engine instance.  <br /></td></tr>
+<tr class="c-table__row memitem:a4edda5d8cb59cdca8f342d0af978b26d" id="r_a4edda5d8cb59cdca8f342d0af978b26d"><td class="c-table__cell">override&#160;string&#160;</td><td class="c-table__cell"><a class="el" href="#a4edda5d8cb59cdca8f342d0af978b26d">GetProductFromFile</a> (string fileName)</td></tr>
+<tr class="c-table__row memdesc:a4edda5d8cb59cdca8f342d0af978b26d"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Reads the product name from the header of a <a class="el" href="namespace_fifty_one_1_1_device_detection_1_1_hash.html">Hash</a> data file without loading it.  <br /></td></tr>
 <tr class="c-table__row memitem:a53c13f2d9ca32b8035264ae298fc4c29" id="r_a53c13f2d9ca32b8035264ae298fc4c29"><td class="c-table__cell">TEngine&#160;</td><td class="c-table__cell"><a class="el" href="#a53c13f2d9ca32b8035264ae298fc4c29">CreateEngine</a> (ILoggerFactory loggerFactory, Func&lt; <a class="elRef" href="../../pipeline-dotnet/4.4/interface_fifty_one_1_1_pipeline_1_1_core_1_1_flow_elements_1_1_i_pipeline.html">IPipeline</a>, FlowElementBase&lt; <a class="el" href="interface_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_data_1_1_i_device_data_hash.html">IDeviceDataHash</a>, <a class="elRef" href="../../pipeline-dotnet/4.4/interface_fifty_one_1_1_pipeline_1_1_engines_1_1_fifty_one_1_1_data_1_1_i_fifty_one_aspect_property_meta_data.html">IFiftyOneAspectPropertyMetaData</a> &gt;, <a class="el" href="interface_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_data_1_1_i_device_data_hash.html">IDeviceDataHash</a> &gt; deviceDataFactory, string tempDataFilePath)</td></tr>
 <tr class="c-table__row memdesc:a53c13f2d9ca32b8035264ae298fc4c29"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Overridden in the implementing class to create a new instance of TEngine with the constructor parameters provided.  <br /></td></tr>
 </table><table class="c-table c-table--directory">
@@ -242,6 +244,44 @@ override&#160;string&#160;</td><td class="c-table__cell"><b>DefaultDataDownloadT
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a4edda5d8cb59cdca8f342d0af978b26d" name="a4edda5d8cb59cdca8f342d0af978b26d"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a4edda5d8cb59cdca8f342d0af978b26d">&#9670;&#160;</a></span>GetProductFromFile()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">override string FiftyOne.DeviceDetection.Hash.Engine.OnPremise.FlowElements.DeviceDetectionHashEngineBuilderBase&lt; TEngine &gt;.GetProductFromFile </td>
+          <td>(</td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>fileName</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Reads the product name from the header of a <a class="el" href="namespace_fifty_one_1_1_device_detection_1_1_hash.html">Hash</a> data file without loading it. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fileName</td><td>The path of the data file. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">The product name, 'V4' and the tier, such as 'V4TAC'. </dd></dl>
 
 </div>
 </div>
@@ -406,7 +446,7 @@ override&#160;string&#160;</td><td class="c-table__cell"><b>DefaultDataDownloadT
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">This builder</dd></dl>
-<dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="_on_premise_2_performance-_console_2_program_8cs-example.html#a10">OnPremise/Performance-Console/Program.cs</a>.</dd>
+<dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="_on_premise_2_performance-_console_2_program_8cs-example.html#a8">OnPremise/Performance-Console/Program.cs</a>.</dd>
 </dl>
 
 </div>
@@ -559,7 +599,7 @@ override&#160;string&#160;</td><td class="c-table__cell"><b>DefaultDataDownloadT
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">This builder</dd></dl>
-<dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="_on_premise_2_metadata-_console_2_program_8cs-example.html#a3">OnPremise/Metadata-Console/Program.cs</a>, and <a class="el" href="_on_premise_2_performance-_console_2_program_8cs-example.html#a7">OnPremise/Performance-Console/Program.cs</a>.</dd>
+<dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="_on_premise_2_metadata-_console_2_program_8cs-example.html#a2">OnPremise/Metadata-Console/Program.cs</a>, <a class="el" href="_on_premise_2_performance-_console_2_program_8cs-example.html#a5">OnPremise/Performance-Console/Program.cs</a>, and <a class="el" href="_on_premise_2_update_data_file-_console_2_program_8cs-example.html#a14">OnPremise/UpdateDataFile-Console/Program.cs</a>.</dd>
 </dl>
 
 </div>
@@ -652,7 +692,7 @@ override&#160;string&#160;</td><td class="c-table__cell"><b>DefaultDataDownloadT
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">This builder. </dd></dl>
-<dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="_on_premise_2_performance-_console_2_program_8cs-example.html#a8">OnPremise/Performance-Console/Program.cs</a>.</dd>
+<dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="_on_premise_2_performance-_console_2_program_8cs-example.html#a6">OnPremise/Performance-Console/Program.cs</a>.</dd>
 </dl>
 
 </div>
@@ -685,7 +725,7 @@ override&#160;string&#160;</td><td class="c-table__cell"><b>DefaultDataDownloadT
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">This builder. </dd></dl>
-<dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="_on_premise_2_performance-_console_2_program_8cs-example.html#a9">OnPremise/Performance-Console/Program.cs</a>.</dd>
+<dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="_on_premise_2_performance-_console_2_program_8cs-example.html#a7">OnPremise/Performance-Console/Program.cs</a>.</dd>
 </dl>
 
 </div>

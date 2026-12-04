@@ -80,15 +80,19 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a8a3a462bb192b3da2e7674d3fea0dd44" id="r_a8a3a462bb192b3da2e7674d3fea0dd44"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a8a3a462bb192b3da2e7674d3fea0dd44">log</a> (level, message)</td></tr>
 <tr class="c-table__row memdesc:a8a3a462bb192b3da2e7674d3fea0dd44"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Writes a message to the log of the pipeline the service is attached to.  <br /></td></tr>
 <tr class="c-table__row memitem:a3f95270aa34a929e89a9fa841c009a51" id="r_a3f95270aa34a929e89a9fa841c009a51"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a3f95270aa34a929e89a9fa841c009a51">complete</a> (dataFile, status)</td></tr>
-<tr class="c-table__row memdesc:a3f95270aa34a929e89a9fa841c009a51"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Reports how an update ended, to the listeners of 'updateComplete' and to the data file's own onUpdateComplete function, if it has one.  <br /></td></tr>
-<tr class="c-table__row memitem:aed2f75ac43fcf5497ccbb5313beecb28" id="r_aed2f75ac43fcf5497ccbb5313beecb28"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#aed2f75ac43fcf5497ccbb5313beecb28">accessError</a> (dataFile)</td></tr>
-<tr class="c-table__row memdesc:aed2f75ac43fcf5497ccbb5313beecb28"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The message for a data update service that could not be reached.  <br /></td></tr>
+<tr class="c-table__row memdesc:a3f95270aa34a929e89a9fa841c009a51"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Reports how an update ended, to the listeners of 'updateComplete' and to the data file's own onUpdateComplete function, if it has one, then reports each file watcher event that arrived while the data file was updating as in progress.  <br /></td></tr>
+<tr class="c-table__row memitem:a2a4164fa11f98dbef6eb27e73063b226" id="r_a2a4164fa11f98dbef6eb27e73063b226"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a2a4164fa11f98dbef6eb27e73063b226">accessError</a> (dataFile, updateUrl=dataFile.updateUrl)</td></tr>
+<tr class="c-table__row memdesc:a2a4164fa11f98dbef6eb27e73063b226"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The message for a data update service that could not be reached.  <br /></td></tr>
+<tr class="c-table__row memitem:a921dcfad830c5903f40f2fb72297eaa8" id="r_a921dcfad830c5903f40f2fb72297eaa8"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a921dcfad830c5903f40f2fb72297eaa8">chooseProduct</a> (dataFile, updateUrl, modifiedSince, response, redirects=0)</td></tr>
+<tr class="c-table__row memdesc:a921dcfad830c5903f40f2fb72297eaa8"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Reads the products the data update service lists for license keys that hold several, and sends the first request again with the product of the loaded data file added.  <br /></td></tr>
 <tr class="c-table__row memitem:a10854a70d6b9dbb89d9f61677091cee9" id="r_a10854a70d6b9dbb89d9f61677091cee9"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a10854a70d6b9dbb89d9f61677091cee9">refreshDataFile</a> (dataFile, fromFile=true)</td></tr>
 <tr class="c-table__row memdesc:a10854a70d6b9dbb89d9f61677091cee9"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Refreshes the engine of a data file with the data now in place, and logs a failure.  <br /></td></tr>
 <tr class="c-table__row memitem:aeb2f4eaada68bab196255403ba3bdfbf" id="r_aeb2f4eaada68bab196255403ba3bdfbf"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#aeb2f4eaada68bab196255403ba3bdfbf">fail</a> (dataFile, status)</td></tr>
 <tr class="c-table__row memdesc:aeb2f4eaada68bab196255403ba3bdfbf"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Ends an update that failed, so that the next one can be scheduled.  <br /></td></tr>
 <tr class="c-table__row memitem:ac4d28d47f84fcecc0b59f2df393d00d9" id="r_ac4d28d47f84fcecc0b59f2df393d00d9"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ac4d28d47f84fcecc0b59f2df393d00d9">updateDataFile</a> (dataFile, automatic=false)</td></tr>
 <tr class="c-table__row memdesc:ac4d28d47f84fcecc0b59f2df393d00d9"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Method that updates a datafile when it is due an update.  <br /></td></tr>
+<tr class="c-table__row memitem:ab91a3a3a8d1e83f7e30be0110a393392" id="r_ab91a3a3a8d1e83f7e30be0110a393392"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ab91a3a3a8d1e83f7e30be0110a393392">requestUpdate</a> (dataFile, updateUrl, repeat)</td></tr>
+<tr class="c-table__row memdesc:ab91a3a3a8d1e83f7e30be0110a393392"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Asks the data update service for new data and applies what it sends.  <br /></td></tr>
 <tr class="c-table__row memitem:a92025e39548d3220c74c9300622d5263" id="r_a92025e39548d3220c74c9300622d5263"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a92025e39548d3220c74c9300622d5263">unhandled</a> (dataFile, error)</td></tr>
 <tr class="c-table__row memdesc:a92025e39548d3220c74c9300622d5263"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Logs an error that has no message of its own, with its cause.  <br /></td></tr>
 <tr class="c-table__row memitem:a5e9132fba6542cfeba6118b6394dc86b" id="r_a5e9132fba6542cfeba6118b6394dc86b"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a5e9132fba6542cfeba6118b6394dc86b">integrityFailed</a> (dataFile, serverHash, downloadHash)</td></tr>
@@ -105,8 +109,8 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a963482532d8cd1a2c4cc70188de47feb"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Method that registers a datafile with the update service.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
-<a id="aed2f75ac43fcf5497ccbb5313beecb28" name="aed2f75ac43fcf5497ccbb5313beecb28"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aed2f75ac43fcf5497ccbb5313beecb28">&#9670;&#160;</a></span>accessError()</h2>
+<a id="a2a4164fa11f98dbef6eb27e73063b226" name="a2a4164fa11f98dbef6eb27e73063b226"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a2a4164fa11f98dbef6eb27e73063b226">&#9670;&#160;</a></span>accessError()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -119,8 +123,12 @@ Public Member Functions</h2></td></tr>
             <tr class="c-table__row">
               <td class="c-table__cell">DataFileUpdateService::accessError </td>
           <td>(</td>
-          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>dataFile</em></span></td><td>)</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>dataFile</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
           <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>updateUrl</em></span><span class="paramdefsep"> = </span><span class="paramdefval">dataFile.updateUrl</span>&#160;)</td>
         </tr>
           </table>
         </div>
@@ -136,6 +144,7 @@ Public Member Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">{DataFile}</td><td>dataFile the data file being updated </td></tr>
+    <tr><td class="paramname">{string}</td><td>[updateUrl] the URL that was asked, where it is not the update URL of the data file </td></tr>
   </table>
   </dd>
 </dl>
@@ -180,6 +189,67 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a921dcfad830c5903f40f2fb72297eaa8" name="a921dcfad830c5903f40f2fb72297eaa8"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a921dcfad830c5903f40f2fb72297eaa8">&#9670;&#160;</a></span>chooseProduct()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">DataFileUpdateService::chooseProduct </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>dataFile</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>updateUrl</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>modifiedSince</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>response</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>redirects</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Reads the products the data update service lists for license keys that hold several, and sends the first request again with the product of the loaded data file added. </p>
+<p>Only the product is taken from the response. Where the product is not listed the check fails with an error that names it and the products listed. A response that lists no product is any other response, and the check fails with its status code.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">{DataFile}</td><td>dataFile the data file being updated </td></tr>
+    <tr><td class="paramname">{string}</td><td>updateUrl the URL of the first request </td></tr>
+    <tr><td class="paramname">{string</td><td>| undefined} modifiedSince the If-Modified-Since header of the first request, if it had one </td></tr>
+    <tr><td class="paramname">{import('http').IncomingMessage}</td><td>response the response that lists the products </td></tr>
+    <tr><td class="paramname">{number}</td><td>[redirects] the redirects the check has followed </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a3f95270aa34a929e89a9fa841c009a51" name="a3f95270aa34a929e89a9fa841c009a51"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a3f95270aa34a929e89a9fa841c009a51">&#9670;&#160;</a></span>complete()</h2>
 
@@ -211,7 +281,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="c-member__body">
 
-<p>Reports how an update ended, to the listeners of 'updateComplete' and to the data file's own onUpdateComplete function, if it has one. </p>
+<p>Reports how an update ended, to the listeners of 'updateComplete' and to the data file's own onUpdateComplete function, if it has one, then reports each file watcher event that arrived while the data file was updating as in progress. </p>
 <p>An error thrown by any of them is logged, goes no further, and the callbacks after it are not called.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -679,6 +749,56 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="ab91a3a3a8d1e83f7e30be0110a393392" name="ab91a3a3a8d1e83f7e30be0110a393392"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ab91a3a3a8d1e83f7e30be0110a393392">&#9670;&#160;</a></span>requestUpdate()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">DataFileUpdateService::requestUpdate </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>dataFile</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>updateUrl</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>repeat</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Asks the data update service for new data and applies what it sends. </p>
+<p>License keys that hold several products get a list of the products in place of the data. The request is then sent again, once, with the product of the loaded data file added. A request whose URL names a product already, as it does when one is configured for the data file, is sent once, and a list of products in answer to it is an error. A response that sends the request on to another address is followed, and the address that answers is then the URL of the request.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">{DataFile}</td><td>dataFile the data file being updated </td></tr>
+    <tr><td class="paramname">{string}</td><td>updateUrl the URL to ask </td></tr>
+    <tr><td class="paramname">{{modifiedSince</td><td>(string | undefined), chooseProduct: (boolean | undefined), redirects: (number | undefined)}} [repeat] given where the request is not the first of the check, with the If-Modified-Since header of the first request, whether a product may still be chosen, which is not the case once the request names the product chosen, and the number of redirects followed </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{boolean | void} returns false if the request failed </dd></dl>
 
 </div>
 </div>

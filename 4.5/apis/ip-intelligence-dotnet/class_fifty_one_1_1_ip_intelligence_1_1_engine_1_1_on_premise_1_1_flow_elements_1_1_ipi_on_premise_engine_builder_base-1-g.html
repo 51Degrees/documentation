@@ -109,6 +109,8 @@ Public Member Functions</h2></td></tr>
 Protected Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a1cba4129354f7cef94b74ffb45833af3" id="r_a1cba4129354f7cef94b74ffb45833af3"><td class="c-table__cell">override&#160;TEngine&#160;</td><td class="c-table__cell"><a class="el" href="#a1cba4129354f7cef94b74ffb45833af3">NewEngine</a> (List&lt; string &gt; properties)</td></tr>
 <tr class="c-table__row memdesc:a1cba4129354f7cef94b74ffb45833af3"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Called by the 'BuildEngine' method to handle creation of the engine instance.  <br /></td></tr>
+<tr class="c-table__row memitem:ae045dc979a276332f9864de20ed4a9df" id="r_ae045dc979a276332f9864de20ed4a9df"><td class="c-table__cell">override&#160;string&#160;</td><td class="c-table__cell"><a class="el" href="#ae045dc979a276332f9864de20ed4a9df">GetProductFromFile</a> (string fileName)</td></tr>
+<tr class="c-table__row memdesc:ae045dc979a276332f9864de20ed4a9df"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Reads the product name from the header of an IP Intelligence data file without loading it.  <br /></td></tr>
 <tr class="c-table__row memitem:a5e09a8432bdab2359b829a1d723a82d9" id="r_a5e09a8432bdab2359b829a1d723a82d9"><td class="c-table__cell">TEngine&#160;</td><td class="c-table__cell"><a class="el" href="#a5e09a8432bdab2359b829a1d723a82d9">CreateEngine</a> (ILoggerFactory loggerFactory, Func&lt; IPipeline, FlowElementBase&lt; <a class="el" href="interface_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_data_1_1_i_ip_data_on_premise.html">IIpDataOnPremise</a>, IFiftyOneAspectPropertyMetaData &gt;, <a class="el" href="interface_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_data_1_1_i_ip_data_on_premise.html">IIpDataOnPremise</a> &gt; deviceDataFactory, string tempDataFilePath)</td></tr>
 <tr class="c-table__row memdesc:a5e09a8432bdab2359b829a1d723a82d9"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Overridden in the implementing class to create a new instance of TEngine with the constructor parameters provided.  <br /></td></tr>
 </table><table class="c-table c-table--directory">
@@ -165,6 +167,44 @@ override&#160;string&#160;</td><td class="c-table__cell"><b>DefaultDataDownloadT
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc"></dd></dl>
+
+</div>
+</div>
+<a id="ae045dc979a276332f9864de20ed4a9df" name="ae045dc979a276332f9864de20ed4a9df"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ae045dc979a276332f9864de20ed4a9df">&#9670;&#160;</a></span>GetProductFromFile()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">override string FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements.IpiOnPremiseEngineBuilderBase&lt; TEngine &gt;.GetProductFromFile </td>
+          <td>(</td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>fileName</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Reads the product name from the header of an IP Intelligence data file without loading it. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fileName</td><td>The path of the data file. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">The product name, 'IPIV4' and the tier, such as 'IPIV4Enterprise'. </dd></dl>
 
 </div>
 </div>
@@ -367,7 +407,7 @@ override&#160;string&#160;</td><td class="c-table__cell"><b>DefaultDataDownloadT
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">This builder</dd></dl>
-<dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="_on_premise_2_compare-_console_2_program_8cs-example.html#a26">OnPremise/Compare-Console/Program.cs</a>, <a class="el" href="_on_premise_2_metrics-_console_2_program_8cs-example.html#a34">OnPremise/Metrics-Console/Program.cs</a>, and <a class="el" href="_performance-_console_2_program_8cs-example.html#a5">Performance-Console/Program.cs</a>.</dd>
+<dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="_on_premise_2_compare-_console_2_program_8cs-example.html#a3">OnPremise/Compare-Console/Program.cs</a>, <a class="el" href="_on_premise_2_metrics-_console_2_program_8cs-example.html#a7">OnPremise/Metrics-Console/Program.cs</a>, and <a class="el" href="_performance-_console_2_program_8cs-example.html#a3">Performance-Console/Program.cs</a>.</dd>
 </dl>
 
 </div>
@@ -429,7 +469,7 @@ override&#160;string&#160;</td><td class="c-table__cell"><b>DefaultDataDownloadT
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">This builder</dd></dl>
-<dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="_on_premise_2_compare-_console_2_program_8cs-example.html#a25">OnPremise/Compare-Console/Program.cs</a>, <a class="el" href="_on_premise_2_getting_started-_console_2_program_8cs-example.html#a2">OnPremise/GettingStarted-Console/Program.cs</a>, <a class="el" href="_on_premise_2_location_analysis-_console_2_program_8cs-example.html#a9">OnPremise/LocationAnalysis-Console/Program.cs</a>, <a class="el" href="_on_premise_2_metadata-_console_2_program_8cs-example.html#a1">OnPremise/Metadata-Console/Program.cs</a>, <a class="el" href="_on_premise_2_metrics-_console_2_program_8cs-example.html#a33">OnPremise/Metrics-Console/Program.cs</a>, <a class="el" href="_on_premise_2_mixed_2_getting_started-_console_2_program_8cs-example.html#a2">OnPremise/Mixed/GettingStarted-Console/Program.cs</a>, and <a class="el" href="_performance-_console_2_program_8cs-example.html#a4">Performance-Console/Program.cs</a>.</dd>
+<dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="_on_premise_2_compare-_console_2_program_8cs-example.html#a2">OnPremise/Compare-Console/Program.cs</a>, <a class="el" href="_on_premise_2_getting_started-_console_2_program_8cs-example.html#a2">OnPremise/GettingStarted-Console/Program.cs</a>, <a class="el" href="_on_premise_2_location_analysis-_console_2_program_8cs-example.html#a1">OnPremise/LocationAnalysis-Console/Program.cs</a>, <a class="el" href="_on_premise_2_metadata-_console_2_program_8cs-example.html#a1">OnPremise/Metadata-Console/Program.cs</a>, <a class="el" href="_on_premise_2_metrics-_console_2_program_8cs-example.html#a6">OnPremise/Metrics-Console/Program.cs</a>, <a class="el" href="_on_premise_2_mixed_2_getting_started-_console_2_program_8cs-example.html#a2">OnPremise/Mixed/GettingStarted-Console/Program.cs</a>, and <a class="el" href="_performance-_console_2_program_8cs-example.html#a2">Performance-Console/Program.cs</a>.</dd>
 </dl>
 
 </div>

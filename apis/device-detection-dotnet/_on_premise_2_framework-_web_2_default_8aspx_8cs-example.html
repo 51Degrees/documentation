@@ -93,7 +93,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <p>If you require access to properties and features that are not available through <code>BrowserCapabilitiesProvider</code>, you will need to cast browser capabilities to our <code>PipelineCapabilities</code> class in order to access the <code>IFlowData</code> instance directly:</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">var flowData = ((PipelineCapabilities)Request.Browser).FlowData;</div>
 <div class="c-code__line">var deviceData = flowData.Get&lt;IDeviceData&gt;();</div>
-</div><!-- fragment --><p>The 'IPipeline' instance that is being used can also be accessed through the static <code>WebPipeline</code> class:</p>
+</div><!-- fragment --><p>A Flow Data cannot be used by two threads at once. Read the values that work on another thread or task needs from the Flow Data on the request's thread, and hand it those values, not the Flow Data.</p>
+<p>The 'IPipeline' instance that is being used can also be accessed through the static <code>WebPipeline</code> class:</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">var deviceDetectionPipeline = WebPipeline.GetInstance();</div>
 </div><!-- fragment --><h2>Configuration</h2>
 <p>By default, a 51Degrees.json file is used to supply the Pipeline configuration. For more details about the available options, check the relevant builder classes. For example, the CloudRequestEngineBuilder. The methods available on the builder are the same as those that will be available in the configuration file.</p>
@@ -227,8 +228,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
-<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_examples_1_1_example_utils_html"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_example_utils.html">FiftyOne.DeviceDetection.Examples.ExampleUtils</a></div><div class="ttdef"><b>Definition</b> ExampleUtils.cs:39</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_examples_1_1_example_utils_html_a98700d42bb8cbda8f7481a01b86c8996"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_example_utils.html#a98700d42bb8cbda8f7481a01b86c8996">FiftyOne.DeviceDetection.Examples.ExampleUtils.FindDataFile</a></div><div class="ttdeci">static string FindDataFile(string filename, DirectoryInfo dir=null)</div><div class="ttdoc">Get the path to a device detection data file.</div><div class="ttdef"><b>Definition</b> ExampleUtils.cs:572</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_examples_1_1_example_utils_html"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_example_utils.html">FiftyOne.DeviceDetection.Examples.ExampleUtils</a></div><div class="ttdef"><b>Definition</b> ExampleUtils.cs:41</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_examples_1_1_example_utils_html_a98700d42bb8cbda8f7481a01b86c8996"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_example_utils.html#a98700d42bb8cbda8f7481a01b86c8996">FiftyOne.DeviceDetection.Examples.ExampleUtils.FindDataFile</a></div><div class="ttdeci">static string FindDataFile(string filename, DirectoryInfo dir=null)</div><div class="ttdoc">Get the path to a device detection data file.</div><div class="ttdef"><b>Definition</b> ExampleUtils.cs:529</div></div>
 <div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_device_detection_hash_engine_html"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_device_detection_hash_engine.html">FiftyOne.DeviceDetection.Hash.Engine.OnPremise.FlowElements.DeviceDetectionHashEngine</a></div><div class="ttdoc">Hash device detection engine.</div><div class="ttdef"><b>Definition</b> DeviceDetectionHashEngine.cs:48</div></div>
 <div class="ttc" id="aclass_fifty_one_1_1_pipeline_1_1_engines_1_1_fifty_one_1_1_flow_elements_1_1_sequence_element_builder_html"><div class="ttname"><a href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_engines_1_1_fifty_one_1_1_flow_elements_1_1_sequence_element_builder.html">FiftyOne::Pipeline::Engines::FiftyOne::FlowElements::SequenceElementBuilder</a></div></div>
 <div class="ttc" id="aclass_fifty_one_1_1_pipeline_1_1_java_script_builder_1_1_flow_element_1_1_java_script_builder_element_html"><div class="ttname"><a href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_java_script_builder_1_1_flow_element_1_1_java_script_builder_element.html">FiftyOne::Pipeline::JavaScriptBuilder::FlowElement::JavaScriptBuilderElement</a></div></div>
@@ -238,7 +239,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="ttc" id="anamespace_fifty_one_1_1_pipeline_1_1_engines_1_1_fifty_one_1_1_flow_elements_html"><div class="ttname"><a href="../../pipeline-dotnet/4.4/namespace_fifty_one_1_1_pipeline_1_1_engines_1_1_fifty_one_1_1_flow_elements.html">FiftyOne::Pipeline::Engines::FiftyOne::FlowElements</a></div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_pipeline_1_1_java_script_builder_1_1_flow_element_html"><div class="ttname"><a href="../../pipeline-dotnet/4.4/namespace_fifty_one_1_1_pipeline_1_1_java_script_builder_1_1_flow_element.html">FiftyOne::Pipeline::JavaScriptBuilder::FlowElement</a></div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_pipeline_1_1_json_builder_1_1_flow_element_html"><div class="ttname"><a href="../../pipeline-dotnet/4.4/namespace_fifty_one_1_1_pipeline_1_1_json_builder_1_1_flow_element.html">FiftyOne::Pipeline::JsonBuilder::FlowElement</a></div></div>
-<div class="ttc" id="anamespace_framework___web_html"><div class="ttname"><a href="namespace_framework___web.html">Framework_Web</a></div><div class="ttdef"><b>Definition</b> Cloud/Framework-Web/Default.aspx.cs:143</div></div>
+<div class="ttc" id="anamespace_framework___web_html"><div class="ttname"><a href="namespace_framework___web.html">Framework_Web</a></div><div class="ttdef"><b>Definition</b> Cloud/Framework-Web/Default.aspx.cs:149</div></div>
 </div><!-- fragment --><h2>Results</h2>
 <p>This example includes a simple demonstration page that shows how to access different values from the results. This page also demonstrates how to use client-side evidence to determine the model of Apple devices.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">&lt;%@ Page Language=&quot;C#&quot; AutoEventWireup=&quot;true&quot; CodeBehind=&quot;Default.aspx.cs&quot; Inherits=&quot;Framework_Web.Default&quot; %&gt;</div>
@@ -329,6 +330,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">                &lt;%</div>
 <div class="c-code__line">                    // Put the flow data and device data instances into local variables so we don&#39;t</div>
 <div class="c-code__line">                    // have to keep grabbing them.</div>
+<div class="c-code__line">                    // A Flow Data cannot be used by two threads at once. Work handed to</div>
+<div class="c-code__line">                    // another thread or task gets the values it needs, read here on the</div>
+<div class="c-code__line">                    // request&#39;s thread, not the Flow Data.</div>
 <div class="c-code__line">                    var flowData = ((PipelineCapabilities)Request.Browser).FlowData;</div>
 <div class="c-code__line">                    var deviceData = flowData.Get&lt;IDeviceData&gt;();</div>
 <div class="c-code__line">                    // Get the engine that is used to make requests to the cloud service.</div>
@@ -448,6 +452,25 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">              &lt;a class=&quot;b-btn c-eg-message__cta&quot; href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-onpremise-framework-web-default.aspx&amp;amp;utm_term=paid-data-file&quot;&gt;Contact us&lt;/a&gt;</div>
 <div class="c-code__line">            &lt;/div&gt;</div>
 <div class="c-code__line">        &lt;% } %&gt;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        &lt;%-- Kept outside #content, which the client-side results are appended to,</div>
+<div class="c-code__line">            so this section stays at the end of the page. --%&gt;</div>
+<div class="c-code__line">        &lt;div class=&quot;c-eg-section&quot; id=&quot;find-out-more&quot;&gt;</div>
+<div class="c-code__line">            &lt;hr /&gt;</div>
+<div class="c-code__line">            &lt;h3 class=&quot;c-eg-page__heading&quot;&gt;Find out more&lt;/h3&gt;</div>
+<div class="c-code__line">            &lt;ul&gt;</div>
+<div class="c-code__line">                &lt;li&gt;&lt;a href=&quot;https://51degrees.com/documentation/_device_detection__overview.html?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-onpremise-framework-web-default.aspx&amp;amp;utm_term=find-out-more&quot;&gt;How device detection works&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">                &lt;li&gt;&lt;a href=&quot;https://51degrees.com/pricing?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-onpremise-framework-web-default.aspx&amp;amp;utm_term=find-out-more&quot;&gt;Data files and prices&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">                &lt;li&gt;&lt;a href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-onpremise-framework-web-default.aspx&amp;amp;utm_term=find-out-more&quot;&gt;Talk to 51Degrees about using it&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">            &lt;/ul&gt;</div>
+<div class="c-code__line">            &lt;p class=&quot;c-eg-page__lead&quot;&gt;The source code for this demo and what it uses.&lt;/p&gt;</div>
+<div class="c-code__line">            &lt;ul&gt;</div>
+<div class="c-code__line">                &lt;li&gt;&lt;a href=&quot;https://github.com/51Degrees/51degrees-dotnet/tree/main/examples/device-detection&quot;&gt;https://github.com/51Degrees/51degrees-dotnet/tree/main/examples/device-detection&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">                &lt;li&gt;&lt;a href=&quot;https://github.com/51Degrees/51degrees-dotnet/tree/main/device-detection&quot;&gt;https://github.com/51Degrees/51degrees-dotnet/tree/main/device-detection&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">                &lt;li&gt;&lt;a href=&quot;https://github.com/51Degrees/51degrees-cxx&quot;&gt;https://github.com/51Degrees/51degrees-cxx&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">                &lt;li&gt;&lt;a href=&quot;https://github.com/51Degrees/51degrees-dotnet/tree/main/pipeline&quot;&gt;https://github.com/51Degrees/51degrees-dotnet/tree/main/pipeline&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">            &lt;/ul&gt;</div>
+<div class="c-code__line">        &lt;/div&gt;</div>
 <div class="c-code__line">    &lt;/div&gt;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    &lt;%-- The shared examples.js helper subscribes to the 51Degrees.core.js &#39;complete&#39;</div>

@@ -85,7 +85,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 </div><!-- fragment --><p>The results of detection can be accessed by adding a dependency on IFlowDataProvider. This can then be used to interrogate the data. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">var flowData = _provider.GetFlowData();</div>
 <div class="c-code__line">var ipiData = flowData.Get&lt;IIpIntelligenceData&gt;();</div>
 <div class="c-code__line">var hardwareVendor = ipiData.HardwareVendor;</div>
-</div><!-- fragment --><h2>Configuration</h2>
+</div><!-- fragment --><p>A Flow Data cannot be used by two threads at once. Read the values that work on another thread or task needs from the Flow Data on the request's thread, and hand it those values, not the Flow Data.</p>
+<h2>Configuration</h2>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">{</div>
 <div class="c-code__line">  &quot;Logging&quot;: {</div>
 <div class="c-code__line">    &quot;LogLevel&quot;: {</div>
@@ -187,6 +188,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">                _checkedDataFile = <span class="c-code__keyword">true</span>;</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">            <span class="c-code__comment">// A Flow Data cannot be used by two threads at once. Work handed to</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// another thread or task gets the values it needs, read here on the</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// request&#39;s thread, not the Flow Data.</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// Get the flow data from the provider. This contains IP Intelligence results</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// based on the evidence from the current request, including both query.client-ip </span></div>
 <div class="c-code__line">            <span class="c-code__comment">// and server.client-ip evidence automatically added by the middleware.</span></div>
@@ -418,6 +422,23 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">            &lt;a class=&quot;b-btn c-eg-message__cta&quot; href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-onpremise-gettingstarted-web-views-home-index.cshtml&amp;amp;utm_term=on-premise-properties&quot;&gt;Contact us&lt;/a&gt;</div>
 <div class="c-code__line">        &lt;/div&gt;</div>
 <div class="c-code__line">    }</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    &lt;div class=&quot;c-eg-section&quot; id=&quot;find-out-more&quot;&gt;</div>
+<div class="c-code__line">        &lt;hr /&gt;</div>
+<div class="c-code__line">        &lt;h3 class=&quot;c-eg-page__heading&quot;&gt;Find out more&lt;/h3&gt;</div>
+<div class="c-code__line">        &lt;ul&gt;</div>
+<div class="c-code__line">            &lt;li&gt;&lt;a href=&quot;https://51degrees.com/ip-intelligence?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-onpremise-gettingstarted-web-views-home-index.cshtml&amp;amp;utm_term=find-out-more&quot;&gt;IP intelligence&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">            &lt;li&gt;&lt;a href=&quot;https://51degrees.com/pricing?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-onpremise-gettingstarted-web-views-home-index.cshtml&amp;amp;utm_term=find-out-more&quot;&gt;Data files and prices&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">            &lt;li&gt;&lt;a href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-onpremise-gettingstarted-web-views-home-index.cshtml&amp;amp;utm_term=find-out-more&quot;&gt;Talk to 51Degrees about using it&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">        &lt;/ul&gt;</div>
+<div class="c-code__line">        &lt;p class=&quot;c-eg-page__lead&quot;&gt;The source code for this demo and what it uses.&lt;/p&gt;</div>
+<div class="c-code__line">        &lt;ul&gt;</div>
+<div class="c-code__line">            &lt;li&gt;&lt;a href=&quot;https://github.com/51Degrees/51degrees-dotnet/tree/main/examples/ip-intelligence&quot;&gt;https://github.com/51Degrees/51degrees-dotnet/tree/main/examples/ip-intelligence&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">            &lt;li&gt;&lt;a href=&quot;https://github.com/51Degrees/51degrees-dotnet/tree/main/ip-intelligence&quot;&gt;https://github.com/51Degrees/51degrees-dotnet/tree/main/ip-intelligence&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">            &lt;li&gt;&lt;a href=&quot;https://github.com/51Degrees/51degrees-cxx&quot;&gt;https://github.com/51Degrees/51degrees-cxx&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">            &lt;li&gt;&lt;a href=&quot;https://github.com/51Degrees/51degrees-dotnet/tree/main/pipeline&quot;&gt;https://github.com/51Degrees/51degrees-dotnet/tree/main/pipeline&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">        &lt;/ul&gt;</div>
+<div class="c-code__line">    &lt;/div&gt;</div>
 <div class="c-code__line">&lt;/div&gt;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">&lt;link rel=&quot;stylesheet&quot; href=&quot;https://unpkg.com/leaflet@1.9.4/dist/leaflet.css&quot; /&gt;</div>
@@ -568,8 +589,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
 <div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine_builder_html"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine_builder.html">FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements.IpiOnPremiseEngineBuilder</a></div><div class="ttdoc">Builder for the IpiOnPremiseEngine.</div><div class="ttdef"><b>Definition</b> IpiOnPremiseEngineBuilder.cs:38</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_web_1_1_startup_html"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_web_1_1_startup.html">FiftyOne.IpIntelligence.Examples.OnPremise.GettingStartedWeb.Startup</a></div><div class="ttdef"><b>Definition</b> OnPremise/GettingStarted-Web/Startup.cs:88</div></div>
-<div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements.html">FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements</a></div><div class="ttdef"><b>Definition</b> IpiOnPremiseEngine.cs:39</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_web_1_1_startup_html"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_web_1_1_startup.html">FiftyOne.IpIntelligence.Examples.OnPremise.GettingStartedWeb.Startup</a></div><div class="ttdef"><b>Definition</b> OnPremise/GettingStarted-Web/Startup.cs:92</div></div>
+<div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements.html">FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements</a></div><div class="ttdef"><b>Definition</b> IpiOnPremiseEngine.cs:40</div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_web_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_web.html">FiftyOne.IpIntelligence.Examples.OnPremise.GettingStartedWeb</a></div><div class="ttdef"><b>Definition</b> OnPremise/GettingStarted-Web/Controllers/HomeController.cs:30</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->

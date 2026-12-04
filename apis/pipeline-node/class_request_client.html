@@ -69,14 +69,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_request_
 <table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-methods" class="g-docs__section-heading"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="c-table__row memitem:a3cfe8635ba04d0d15982ebed04f22cea" id="r_a3cfe8635ba04d0d15982ebed04f22cea"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a3cfe8635ba04d0d15982ebed04f22cea">post</a> (url, data, origin)</td></tr>
-<tr class="c-table__row memdesc:a3cfe8635ba04d0d15982ebed04f22cea"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Make a POST request to the specified url.  <br /></td></tr>
-<tr class="c-table__row memitem:ad60f3d8b97564263dc6e335145e3ed0c" id="r_ad60f3d8b97564263dc6e335145e3ed0c"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ad60f3d8b97564263dc6e335145e3ed0c">get</a> (url, origin)</td></tr>
-<tr class="c-table__row memdesc:ad60f3d8b97564263dc6e335145e3ed0c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Make a GET request to the specified url.  <br /></td></tr>
+<tr class="c-table__row memitem:aa677647e4a0d87a0b2ca421f88b08c8e" id="r_aa677647e4a0d87a0b2ca421f88b08c8e"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#aa677647e4a0d87a0b2ca421f88b08c8e">post</a> (url, data, origin, options)</td></tr>
+<tr class="c-table__row memdesc:aa677647e4a0d87a0b2ca421f88b08c8e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Make a POST request to the specified url.  <br /></td></tr>
+<tr class="c-table__row memitem:a014a253d64b047abda308084129f7e0d" id="r_a014a253d64b047abda308084129f7e0d"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a014a253d64b047abda308084129f7e0d">get</a> (url, origin, options)</td></tr>
+<tr class="c-table__row memdesc:a014a253d64b047abda308084129f7e0d"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Make a GET request to the specified url.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
-<a id="ad60f3d8b97564263dc6e335145e3ed0c" name="ad60f3d8b97564263dc6e335145e3ed0c"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ad60f3d8b97564263dc6e335145e3ed0c">&#9670;&#160;</a></span>get()</h2>
+<a id="a014a253d64b047abda308084129f7e0d" name="a014a253d64b047abda308084129f7e0d"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a014a253d64b047abda308084129f7e0d">&#9670;&#160;</a></span>get()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -94,7 +94,12 @@ Public Member Functions</h2></td></tr>
         <tr class="c-table__row">
           <td class="c-table__cell"></td>
           <td></td>
-          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>origin</em></span>&#160;)</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>origin</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>options</em></span>&#160;)</td>
         </tr>
           </table>
         </div>
@@ -111,15 +116,17 @@ Public Member Functions</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">{string}</td><td>url The url to send a request to </td></tr>
     <tr><td class="paramname">{string</td><td>| null} origin The value to use for the Origin header when making the request </td></tr>
+    <tr><td class="paramname">{object}</td><td>[options] how the request is made </td></tr>
+    <tr><td class="paramname">{AbortSignal}</td><td>[options.signal] stops the request, wherever it has got to, when it is aborted </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{Promise} The resolve function will be passed the content from the response and the reject function will be passed an object with 3 properties: headers = HTTP headers in the response statusCode = HTTP status code of response content = The content of the response or an error message </dd></dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{Promise&lt;string&gt;} the content of the response. A response with a failure status, a redirect included, or no response, rejects with a <code><a class="el" href="class_request_client_error.html">RequestClientError</a></code> that holds the headers, status code and content of the response, or the reason there was none. A redirect is never followed, and its Location is left out of the headers </dd></dl>
 
 </div>
 </div>
-<a id="a3cfe8635ba04d0d15982ebed04f22cea" name="a3cfe8635ba04d0d15982ebed04f22cea"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a3cfe8635ba04d0d15982ebed04f22cea">&#9670;&#160;</a></span>post()</h2>
+<a id="aa677647e4a0d87a0b2ca421f88b08c8e" name="aa677647e4a0d87a0b2ca421f88b08c8e"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aa677647e4a0d87a0b2ca421f88b08c8e">&#9670;&#160;</a></span>post()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -142,7 +149,12 @@ Public Member Functions</h2></td></tr>
         <tr class="c-table__row">
           <td class="c-table__cell"></td>
           <td></td>
-          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>origin</em></span>&#160;)</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>origin</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>options</em></span>&#160;)</td>
         </tr>
           </table>
         </div>
@@ -160,10 +172,12 @@ Public Member Functions</h2></td></tr>
     <tr><td class="paramname">{string}</td><td>url The url to send a request to </td></tr>
     <tr><td class="paramname">{object</td><td>| null} data The data to send in the body of the request </td></tr>
     <tr><td class="paramname">{string</td><td>| null} origin The value to use for the Origin header when making the request </td></tr>
+    <tr><td class="paramname">{object}</td><td>[options] how the request is made </td></tr>
+    <tr><td class="paramname">{AbortSignal}</td><td>[options.signal] stops the request, wherever it has got to, when it is aborted </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{Promise} The resolve function will be passed the content from the response and the reject function will be passed an object with 3 properties: headers = HTTP headers in the response statusCode = HTTP status code of response content = The content of the response or an error message </dd></dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{Promise&lt;string&gt;} the content of the response. A response with a failure status, a redirect included, or no response, rejects with a <code><a class="el" href="class_request_client_error.html">RequestClientError</a></code> that holds the headers, status code and content of the response, or the reason there was none. A redirect is never followed, and its Location is left out of the headers </dd></dl>
 
 </div>
 </div>

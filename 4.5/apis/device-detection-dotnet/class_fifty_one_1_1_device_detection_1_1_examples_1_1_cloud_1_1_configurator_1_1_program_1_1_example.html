@@ -74,8 +74,8 @@ Public Member Functions</h2></td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-static-methods" class="g-docs__section-heading"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="c-table__row memitem:a2b4080811dae3ffc4a26d2741086a2cb" id="r_a2b4080811dae3ffc4a26d2741086a2cb"><td class="c-table__cell">static&#160;void&#160;</td><td class="c-table__cell"><a class="el" href="#a2b4080811dae3ffc4a26d2741086a2cb">Run</a> (string resourceKey, TextWriter output)</td></tr>
-<tr class="c-table__row memdesc:a2b4080811dae3ffc4a26d2741086a2cb"><td class="c-table__cell">&#160;</td><td class="c-table__cell">This Run method is called by the example test to avoid the need to duplicate the service provider setup logic.  <br /></td></tr>
+<tr class="c-table__row memitem:aec5706ab693520f80e02eecf2bbf436b" id="r_aec5706ab693520f80e02eecf2bbf436b"><td class="c-table__cell">static&#160;void&#160;</td><td class="c-table__cell"><a class="el" href="#aec5706ab693520f80e02eecf2bbf436b">Run</a> (string resourceKey, TextWriter output, int? cloudRequestTimeoutSeconds=null, HttpClient httpClient=null)</td></tr>
+<tr class="c-table__row memdesc:aec5706ab693520f80e02eecf2bbf436b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">This Run method is called by the example test to avoid the need to duplicate the service provider setup logic.  <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="g-docs__section-heading">Constructor &amp; Destructor Documentation</h2>
 <a id="a82da13294588b5b176c9de283cf7f7a8" name="a82da13294588b5b176c9de283cf7f7a8"></a>
@@ -108,8 +108,8 @@ Static Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
-<a id="a2b4080811dae3ffc4a26d2741086a2cb" name="a2b4080811dae3ffc4a26d2741086a2cb"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a2b4080811dae3ffc4a26d2741086a2cb">&#9670;&#160;</a></span>Run() <span class="c-member__count">[1/2]</span></h2>
+<a id="aec5706ab693520f80e02eecf2bbf436b" name="aec5706ab693520f80e02eecf2bbf436b"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aec5706ab693520f80e02eecf2bbf436b">&#9670;&#160;</a></span>Run() <span class="c-member__count">[1/2]</span></h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -127,7 +127,17 @@ Static Public Member Functions</h2></td></tr>
         <tr class="c-table__row">
           <td class="c-table__cell"></td>
           <td></td>
-          <td class="c-table__cell">TextWriter</td>          <td class="c-table__cell"><span class="paramname"><em>output</em></span>&#160;)</td>
+          <td class="c-table__cell">TextWriter</td>          <td class="c-table__cell"><span class="paramname"><em>output</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">int?</td>          <td class="c-table__cell"><span class="paramname"><em>cloudRequestTimeoutSeconds</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">HttpClient</td>          <td class="c-table__cell"><span class="paramname"><em>httpClient</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>&#160;)</td>
         </tr>
           </table>
         </div>
@@ -143,6 +153,8 @@ Static Public Member Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">options</td><td></td></tr>
+    <tr><td class="paramname">cloudRequestTimeoutSeconds</td><td>The seconds a request to the cloud service may take, or null for the default of 2 seconds. The tests give a longer one. </td></tr>
+    <tr><td class="paramname">httpClient</td><td>The client that sends requests to the cloud service, or null for a new one. </td></tr>
   </table>
   </dd>
 </dl>

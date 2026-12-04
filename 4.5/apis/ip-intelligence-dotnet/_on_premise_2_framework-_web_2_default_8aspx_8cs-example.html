@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <li>How to retrieve IP Intelligence results in your web pages</li>
 </ol>
 <p>The source code for this example is available in full on <a href="https://github.com/51Degrees/51degrees-dotnet/tree/main/examples/ip-intelligence/OnPremise/Framework-Web">GitHub</a>.</p>
-<p>This example requires an enterprise IP Intelligence data file (.ipi). To obtain an enterprise data file for testing, please <a href="https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-onpremise-framework-web-default.aspx.cs&amp;utm_term=header">contact us</a>.</p>
+<p>This example uses the free Lite IP Intelligence data file (.ipi), and shows the properties that only the Enterprise data file has as needing it. To ask for a copy of the Enterprise data file, please <a href="https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-onpremise-framework-web-default.aspx.cs&amp;utm_term=header">contact us</a>.</p>
 <p>Required NuGet Dependencies:</p><ul>
 <li><a href="https://www.nuget.org/packages/FiftyOne.IpIntelligence/">FiftyOne.IpIntelligence</a></li>
 <li><a href="https://www.nuget.org/packages/FiftyOne.Pipeline.Web/">FiftyOne.Pipeline.Web</a></li>
@@ -84,7 +84,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <p>If you require access to properties and features that are not available through <code>BrowserCapabilitiesProvider</code>, you will need to cast browser capabilities to our <code>PipelineCapabilities</code> class in order to access the <code>IFlowData</code> instance directly:</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">var flowData = ((PipelineCapabilities)Request.Browser).FlowData;</div>
 <div class="c-code__line">var ipiData = flowData.Get&lt;IIpIntelligenceData&gt;();</div>
-</div><!-- fragment --><p>The 'IPipeline' instance that is being used can also be accessed through the static <code>WebPipeline</code> class:</p>
+</div><!-- fragment --><p>A Flow Data cannot be used by two threads at once. Read the values that work on another thread or task needs from the Flow Data on the request's thread, and hand it those values, not the Flow Data.</p>
+<p>The 'IPipeline' instance that is being used can also be accessed through the static <code>WebPipeline</code> class:</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">var ipiPipeline = WebPipeline.GetInstance();</div>
 </div><!-- fragment --><h2>Configuration</h2>
 <p>By default, a 51Degrees.json file is used to supply the Pipeline configuration. For more details about the available options, check the relevant builder classes. For example, the CloudRequestEngineBuilder. The methods available on the builder are the same as those that will be available in the configuration file.</p>
@@ -105,7 +106,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">          &quot;DataFileSystemWatcher&quot;: false,</div>
 <div class="c-code__line">          &quot;DataUpdateOnStartUp&quot;: false,</div>
 <div class="c-code__line">          // Explicitly include just the properties used by the example.</div>
-<div class="c-code__line">          &quot;Properties&quot;: &quot;RegisteredName&quot;</div>
+<div class="c-code__line">          &quot;Properties&quot;: &quot;RegisteredName,IpRangeStart,Country&quot;</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">      },</div>
 <div class="c-code__line">      {</div>
@@ -210,10 +211,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine_html"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine.html">FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements.IpiOnPremiseEngine</a></div><div class="ttdoc">IP intelligence engine.</div><div class="ttdef"><b>Definition</b> IpiOnPremiseEngine.cs:46</div></div>
-<div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements.html">FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements</a></div><div class="ttdef"><b>Definition</b> IpiOnPremiseEngine.cs:39</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine_html"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine.html">FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements.IpiOnPremiseEngine</a></div><div class="ttdoc">IP intelligence engine.</div><div class="ttdef"><b>Definition</b> IpiOnPremiseEngine.cs:48</div></div>
+<div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements.html">FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements</a></div><div class="ttdef"><b>Definition</b> IpiOnPremiseEngine.cs:40</div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_examples_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_examples.html">FiftyOne.IpIntelligence.Examples</a></div><div class="ttdef"><b>Definition</b> Cloud/GetAllProperties-Console/Program.cs:44</div></div>
-<div class="ttc" id="anamespace_framework___web_html"><div class="ttname"><a href="namespace_framework___web.html">Framework_Web</a></div><div class="ttdef"><b>Definition</b> Cloud/Framework-Web/Default.aspx.cs:147</div></div>
+<div class="ttc" id="anamespace_framework___web_html"><div class="ttname"><a href="namespace_framework___web.html">Framework_Web</a></div><div class="ttdef"><b>Definition</b> Cloud/Framework-Web/Default.aspx.cs:153</div></div>
 </div><!-- fragment --><h2>Results</h2>
 <p>This example includes a simple demonstration page that shows how to access different values from the results.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">&lt;%@ Page Language=&quot;C#&quot; AutoEventWireup=&quot;true&quot; CodeBehind=&quot;Default.aspx.cs&quot; Inherits=&quot;Framework_Web.Default&quot; %&gt;</div>
@@ -272,6 +273,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">                &lt;%</div>
 <div class="c-code__line">                    // Put the flow data and device data instances into local variables so we don&#39;t</div>
 <div class="c-code__line">                    // have to keep grabbing them.</div>
+<div class="c-code__line">                    // A Flow Data cannot be used by two threads at once. Work handed to</div>
+<div class="c-code__line">                    // another thread or task gets the values it needs, read here on the</div>
+<div class="c-code__line">                    // request&#39;s thread, not the Flow Data.</div>
 <div class="c-code__line">                    var flowData = ((PipelineCapabilities)Request.Browser).FlowData;</div>
 <div class="c-code__line">                    var deviceData = flowData.Get&lt;IIpIntelligenceData&gt;();</div>
 <div class="c-code__line">                    // Get the engine that is used to perform IP intelligence.</div>
@@ -284,6 +288,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">                    // differently. Feel free to copy these helpers if they are useful though.</div>
 <div class="c-code__line">                %&gt;</div>
 <div class="c-code__line">                &lt;tr class=&quot;c-eg-table__row c-eg-table__row--alt&quot;&gt;&lt;td class=&quot;c-eg-table__cell c-eg-table__cell--key&quot;&gt;Registered Name:&lt;/td&gt;&lt;td class=&quot;c-eg-table__cell&quot;&gt; &lt;%= deviceData.TryGetValue(d =&gt; d.RegisteredName.GetHumanReadable()) %&gt;&lt;/td&gt;&lt;/tr&gt;</div>
+<div class="c-code__line">                &lt;%-- Only the Enterprise data file has the range and location properties, and</div>
+<div class="c-code__line">                    reading a property the data file lacks throws. So each is read only when</div>
+<div class="c-code__line">                    the data file has it, and is otherwise shown as needing that file. --%&gt;</div>
+<div class="c-code__line">                &lt;tr class=&quot;c-eg-table__row&quot;&gt;&lt;td class=&quot;c-eg-table__cell c-eg-table__cell--key&quot;&gt;IP Range Start:&lt;/td&gt;&lt;td class=&quot;c-eg-table__cell&quot;&gt; &lt;%= FiftyOne.IpIntelligence.Examples.OnPremise.ExampleUtils.HasProperty(engine, &quot;IpRangeStart&quot;) ? deviceData.TryGetValue(d =&gt; d.IpRangeStart.GetHumanReadable()) : FiftyOne.IpIntelligence.Examples.OnPremise.ExampleUtils.NEEDS_ENTERPRISE %&gt;&lt;/td&gt;&lt;/tr&gt;</div>
+<div class="c-code__line">                &lt;tr class=&quot;c-eg-table__row c-eg-table__row--alt&quot;&gt;&lt;td class=&quot;c-eg-table__cell c-eg-table__cell--key&quot;&gt;Country:&lt;/td&gt;&lt;td class=&quot;c-eg-table__cell&quot;&gt; &lt;%= FiftyOne.IpIntelligence.Examples.OnPremise.ExampleUtils.HasProperty(engine, &quot;Country&quot;) ? deviceData.TryGetValue(d =&gt; d.Country.GetHumanReadable()) : FiftyOne.IpIntelligence.Examples.OnPremise.ExampleUtils.NEEDS_ENTERPRISE %&gt;&lt;/td&gt;&lt;/tr&gt;</div>
 <div class="c-code__line">                &lt;/tbody&gt;</div>
 <div class="c-code__line">            &lt;/table&gt;</div>
 <div class="c-code__line"> </div>
@@ -335,12 +344,31 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">            &lt;/div&gt;</div>
 <div class="c-code__line">        &lt;/div&gt;</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        &lt;% if (engine.DataSourceTier == &quot;Lite&quot;) { %&gt;</div>
+<div class="c-code__line">        &lt;%-- Every IP Intelligence data file reports the same tier, so a free file is</div>
+<div class="c-code__line">            known by the properties it lacks. --%&gt;</div>
+<div class="c-code__line">        &lt;% if (FiftyOne.IpIntelligence.Examples.OnPremise.ExampleUtils.IsFreeDataFile(engine)) { %&gt;</div>
 <div class="c-code__line">            &lt;div class=&quot;c-eg-message&quot;&gt;</div>
 <div class="c-code__line">              &lt;p class=&quot;c-eg-message__text&quot;&gt;Need more on-premise properties and features? &lt;a href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-onpremise-framework-web-default.aspx&amp;amp;utm_term=on-premise-properties&quot;&gt;Contact us&lt;/a&gt; to explore the options.&lt;/p&gt;</div>
 <div class="c-code__line">              &lt;a class=&quot;b-btn c-eg-message__cta&quot; href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-onpremise-framework-web-default.aspx&amp;amp;utm_term=on-premise-properties&quot;&gt;Contact us&lt;/a&gt;</div>
 <div class="c-code__line">            &lt;/div&gt;</div>
 <div class="c-code__line">        &lt;% } %&gt;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        &lt;div class=&quot;c-eg-section&quot; id=&quot;find-out-more&quot;&gt;</div>
+<div class="c-code__line">            &lt;hr /&gt;</div>
+<div class="c-code__line">            &lt;h3 class=&quot;c-eg-page__heading&quot;&gt;Find out more&lt;/h3&gt;</div>
+<div class="c-code__line">            &lt;ul&gt;</div>
+<div class="c-code__line">                &lt;li&gt;&lt;a href=&quot;https://51degrees.com/ip-intelligence?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-onpremise-framework-web-default.aspx&amp;amp;utm_term=find-out-more&quot;&gt;IP intelligence&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">                &lt;li&gt;&lt;a href=&quot;https://51degrees.com/pricing?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-onpremise-framework-web-default.aspx&amp;amp;utm_term=find-out-more&quot;&gt;Data files and prices&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">                &lt;li&gt;&lt;a href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-onpremise-framework-web-default.aspx&amp;amp;utm_term=find-out-more&quot;&gt;Talk to 51Degrees about using it&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">            &lt;/ul&gt;</div>
+<div class="c-code__line">            &lt;p class=&quot;c-eg-page__lead&quot;&gt;The source code for this demo and what it uses.&lt;/p&gt;</div>
+<div class="c-code__line">            &lt;ul&gt;</div>
+<div class="c-code__line">                &lt;li&gt;&lt;a href=&quot;https://github.com/51Degrees/51degrees-dotnet/tree/main/examples/ip-intelligence&quot;&gt;https://github.com/51Degrees/51degrees-dotnet/tree/main/examples/ip-intelligence&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">                &lt;li&gt;&lt;a href=&quot;https://github.com/51Degrees/51degrees-dotnet/tree/main/ip-intelligence&quot;&gt;https://github.com/51Degrees/51degrees-dotnet/tree/main/ip-intelligence&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">                &lt;li&gt;&lt;a href=&quot;https://github.com/51Degrees/51degrees-cxx&quot;&gt;https://github.com/51Degrees/51degrees-cxx&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">                &lt;li&gt;&lt;a href=&quot;https://github.com/51Degrees/51degrees-dotnet/tree/main/pipeline&quot;&gt;https://github.com/51Degrees/51degrees-dotnet/tree/main/pipeline&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">            &lt;/ul&gt;</div>
+<div class="c-code__line">        &lt;/div&gt;</div>
 <div class="c-code__line">    &lt;/div&gt;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">&lt;/body&gt;</div>

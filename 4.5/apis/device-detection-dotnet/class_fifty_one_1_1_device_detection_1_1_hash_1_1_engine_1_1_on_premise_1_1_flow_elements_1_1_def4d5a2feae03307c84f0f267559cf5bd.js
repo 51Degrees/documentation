@@ -3,6 +3,7 @@ var class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_
     [ "CreateEngine", "class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_def4d5a2feae03307c84f0f267559cf5bd.html#a53c13f2d9ca32b8035264ae298fc4c29", null ],
     [ "DeviceDetectionHashEngineBuilderBase", "class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_def4d5a2feae03307c84f0f267559cf5bd.html#a0e65591fee8d12cbfbc8320d47c28dd8", null ],
     [ "DeviceDetectionHashEngineBuilderBase", "class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_def4d5a2feae03307c84f0f267559cf5bd.html#ab6231405afc2579ff1d182bac1c0f9fe", null ],
+    [ "GetProductFromFile", "class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_def4d5a2feae03307c84f0f267559cf5bd.html#a4edda5d8cb59cdca8f342d0af978b26d", null ],
     [ "NewEngine", "class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_def4d5a2feae03307c84f0f267559cf5bd.html#af0f33c5483abcf104d8d2b06221d6423", null ],
     [ "SetAllowUnmatched", "class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_def4d5a2feae03307c84f0f267559cf5bd.html#a4c40c4e0a8dbfaebf3bfa70665191af4", null ],
     [ "SetCache", "class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_def4d5a2feae03307c84f0f267559cf5bd.html#af683735f0c46dc2afdb17bc397bbc656", null ],

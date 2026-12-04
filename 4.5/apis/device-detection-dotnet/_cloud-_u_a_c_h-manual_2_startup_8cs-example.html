@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud-_u_a_c_
 <p>In this scenario, the standard Pipeline API web integration is not used. This means that several jobs that the API usually takes care of automatically must be handled manually. For example, setting the HTTP response headers to request user-agent client hints.</p>
 <p>The source code for this example is available in full on <a href="https://github.com/51Degrees/51degrees-dotnet/tree/main/examples/device-detection/Legacy%20Web/Cloud-UACH-manual">GitHub</a>.</p>
 <p>To use the cloud service you will need to create a <b>resource key</b>. The resource key is used as short-hand to store the particular set of properties you are interested in as well as any associated license keys that entitle you to increased request limits and/or paid-for properties.</p>
-<p>You can create a free resource key using the 51Degrees <a href="https://configure.51degrees.com/Wkqxf3Bs?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-legacy-web-cloud-uach-manual-startup.cs&amp;utm_term=header">Configurator</a>. The properties used in this example are: HardwareVendor, HardwareName, DeviceType PlatformVendor, PlatformName, PlatformVersion BrowserVendor, BrowserName, BrowserVersion SetHeaderBrowserAccept-CH, SetHeaderHardwareAccept-CH, SetHeaderPlatformAccept-CH</p>
+<p>You can create a free resource key using the 51Degrees <a href="https://51degrees.com/configure/Wkqxf3Bs?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-legacy-web-cloud-uach-manual-startup.cs&amp;utm_term=header">configuration page</a>. The properties used in this example are: HardwareVendor, HardwareName, DeviceType PlatformVendor, PlatformName, PlatformVersion BrowserVendor, BrowserName, BrowserVersion SetHeaderBrowserAccept-CH, SetHeaderHardwareAccept-CH, SetHeaderPlatformAccept-CH</p>
 <p>Required NuGet Dependencies:</p><ul>
 <li><a href="https://www.nuget.org/packages/Microsoft.AspNetCore.App/">Microsoft.AspNetCore.App</a></li>
 <li><a href="https://www.nuget.org/packages/FiftyOne.DeviceDetection/">FiftyOne.DeviceDetection</a></li>
@@ -138,6 +138,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud-_u_a_c_
 <div class="c-code__line">   }</div>
 <div class="c-code__line">    ...</div>
 </div><!-- fragment --></li>
+</ol>
+<p>A Flow Data cannot be used by two threads at once. Read the values that work on another thread or task needs from the Flow Data on the request's thread, and hand it those values, not the Flow Data.</p>
+<ol type="1">
 <li>Display device details in the view. <div class="c-code__block c-code__block--outline"><div class="c-code__line">@model <a id="_a0" name="_a0"></a><a class="code hl_interfaceRef" href="../../pipeline-dotnet/4.4/interface_fifty_one_1_1_pipeline_1_1_core_1_1_data_1_1_i_flow_data.html">FiftyOne.Pipeline.Core.Data.IFlowData</a></div>
 <div class="c-code__line">...</div>
 <div class="c-code__line">var deviceData = Model.<a id="a1" name="a1"></a><a class="code hl_functionRef" href="../../pipeline-dotnet/4.4/interface_fifty_one_1_1_pipeline_1_1_core_1_1_data_1_1_i_flow_data.html#afd7da35034caf8a65b82754351bfd371">Get</a>&lt;<a class="code hl_namespaceRef" href="../../pipeline-dotnet/4.4/namespace_fifty_one.html">FiftyOne</a>.<a class="code hl_namespace" href="namespace_fifty_one_1_1_device_detection.html">DeviceDetection</a>.IDeviceData&gt;();</div>
@@ -194,6 +197,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud-_u_a_c_
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__keyword">public</span> IActionResult Index()</div>
 <div class="c-code__line">        {</div>
+<div class="c-code__line">            <span class="c-code__comment">// A Flow Data cannot be used by two threads at once. Work handed to</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// another thread or task gets the values it needs, read here on the</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// request&#39;s thread, not the Flow Data.</span></div>
 <div class="c-code__line">            var flowData = _pipeline.<a id="a4" name="a4"></a><a class="code hl_functionRef" href="../../pipeline-dotnet/4.4/interface_fifty_one_1_1_pipeline_1_1_core_1_1_flow_elements_1_1_i_pipeline.html#a6adf8dd2a8f0435adb8bf9e857b922db">CreateFlowData</a>();</div>
 <div class="c-code__line">            <span class="c-code__comment">// Register the flow data instance for disposal</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// when the response is sent.</span></div>
@@ -368,6 +374,22 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud-_u_a_c_
 <div class="c-code__line">  &lt;p class=&quot;c-eg-message__text&quot;&gt;Want to try on-premise? &lt;a href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-legacy-web-cloud-uach-manual-views-home-index.cshtml&amp;amp;utm_term=try-on-premise&quot;&gt;Contact us&lt;/a&gt; to discuss requirements.&lt;/p&gt;</div>
 <div class="c-code__line">  &lt;a class=&quot;b-btn c-eg-message__cta&quot; href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-legacy-web-cloud-uach-manual-views-home-index.cshtml&amp;amp;utm_term=try-on-premise&quot;&gt;Contact us&lt;/a&gt;</div>
 <div class="c-code__line">&lt;/div&gt;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">&lt;div class=&quot;c-eg-section&quot; id=&quot;find-out-more&quot;&gt;</div>
+<div class="c-code__line">    &lt;hr /&gt;</div>
+<div class="c-code__line">    &lt;h3 class=&quot;c-eg-page__heading&quot;&gt;Find out more&lt;/h3&gt;</div>
+<div class="c-code__line">    &lt;ul&gt;</div>
+<div class="c-code__line">        &lt;li&gt;&lt;a href=&quot;https://51degrees.com/documentation/_device_detection__overview.html?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-legacy-web-cloud-uach-manual-views-home-index.cshtml&amp;amp;utm_term=find-out-more&quot;&gt;How device detection works&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">        &lt;li&gt;&lt;a href=&quot;https://51degrees.com/pricing?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-legacy-web-cloud-uach-manual-views-home-index.cshtml&amp;amp;utm_term=find-out-more&quot;&gt;Plans and prices&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">        &lt;li&gt;&lt;a href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-legacy-web-cloud-uach-manual-views-home-index.cshtml&amp;amp;utm_term=find-out-more&quot;&gt;Talk to 51Degrees about using it&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">    &lt;/ul&gt;</div>
+<div class="c-code__line">    &lt;p class=&quot;c-eg-page__lead&quot;&gt;The source code for this demo and what it uses.&lt;/p&gt;</div>
+<div class="c-code__line">    &lt;ul&gt;</div>
+<div class="c-code__line">        &lt;li&gt;&lt;a href=&quot;https://github.com/51Degrees/51degrees-dotnet/tree/main/examples/device-detection&quot;&gt;https://github.com/51Degrees/51degrees-dotnet/tree/main/examples/device-detection&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">        &lt;li&gt;&lt;a href=&quot;https://github.com/51Degrees/51degrees-dotnet/tree/main/device-detection&quot;&gt;https://github.com/51Degrees/51degrees-dotnet/tree/main/device-detection&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">        &lt;li&gt;&lt;a href=&quot;https://github.com/51Degrees/51degrees-dotnet/tree/main/pipeline&quot;&gt;https://github.com/51Degrees/51degrees-dotnet/tree/main/pipeline&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">    &lt;/ul&gt;</div>
+<div class="c-code__line">&lt;/div&gt;</div>
 <div class="c-code__line">&lt;/div&gt;</div>
 </div><!-- fragment --><h2>Startup</h2>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment">/* *********************************************************************</span></div>
@@ -457,7 +479,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud-_u_a_c_
 <div class="c-code__line">                     resourceKey.ToString().StartsWith(<span class="c-code__stringliteral">&quot;!!&quot;</span>)))</div>
 <div class="c-code__line">                {</div>
 <div class="c-code__line">                    <span class="c-code__keywordflow">throw</span> <span class="c-code__keyword">new</span> Exception(<span class="c-code__stringliteral">&quot;You need to create a resource key at &quot;</span> +</div>
-<div class="c-code__line">                        <span class="c-code__stringliteral">&quot;https://configure.51degrees.com/Wkqxf3Bs?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-legacy-web-cloud-uach-manual-startup.cs&amp;utm_term=resource-key-required and paste &quot;</span> +</div>
+<div class="c-code__line">                        <span class="c-code__stringliteral">&quot;https://51degrees.com/configure/Wkqxf3Bs?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-legacy-web-cloud-uach-manual-startup.cs&amp;utm_term=resource-key-required and paste &quot;</span> +</div>
 <div class="c-code__line">                        <span class="c-code__stringliteral">&quot;it into the appsettings.json file in this example.&quot;</span>);</div>
 <div class="c-code__line">                }</div>
 <div class="c-code__line">            }</div>
@@ -504,7 +526,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud-_u_a_c_
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
-<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_cloud_1_1_flow_elements_1_1_device_detection_cloud_engine_builder_html"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_cloud_1_1_flow_elements_1_1_device_detection_cloud_engine_builder.html">FiftyOne.DeviceDetection.Cloud.FlowElements.DeviceDetectionCloudEngineBuilder</a></div><div class="ttdoc">Fluent builder used to create a cloud-based device detection engine.</div><div class="ttdef"><b>Definition</b> DeviceDetectionCloudEngineBuilder.cs:40</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_cloud_1_1_flow_elements_1_1_device_detection_cloud_engine_builder_html"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_cloud_1_1_flow_elements_1_1_device_detection_cloud_engine_builder.html">FiftyOne.DeviceDetection.Cloud.FlowElements.DeviceDetectionCloudEngineBuilder</a></div><div class="ttdoc">Fluent builder used to create a cloud-based device detection engine.</div><div class="ttdef"><b>Definition</b> DeviceDetectionCloudEngineBuilder.cs:41</div></div>
 <div class="ttc" id="aclass_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine_builder_html"><div class="ttname"><a href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine_builder.html">FiftyOne::Pipeline::CloudRequestEngine::FlowElements::CloudRequestEngineBuilder</a></div></div>
 <div class="ttc" id="aclass_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine_html"><div class="ttname"><a href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine.html">FiftyOne::Pipeline::CloudRequestEngine::FlowElements::CloudRequestEngine</a></div></div>
 <div class="ttc" id="aclass_fifty_one_1_1_pipeline_1_1_core_1_1_configuration_1_1_pipeline_options_html"><div class="ttname"><a href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_core_1_1_configuration_1_1_pipeline_options.html">FiftyOne::Pipeline::Core::Configuration::PipelineOptions</a></div></div>

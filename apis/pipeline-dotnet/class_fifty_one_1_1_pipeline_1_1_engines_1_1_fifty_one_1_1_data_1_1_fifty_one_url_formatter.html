@@ -82,11 +82,76 @@ Collaboration diagram for FiftyOne.Pipeline.Engines.FiftyOne.Data.FiftyOneUrlFor
 <table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-methods" class="g-docs__section-heading"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="c-table__row memitem:a9f1a0effb45f6a5a4fc283c20f3e6b50" id="r_a9f1a0effb45f6a5a4fc283c20f3e6b50"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a9f1a0effb45f6a5a4fc283c20f3e6b50">FiftyOneUrlFormatter</a> ()</td></tr>
+<tr class="c-table__row memdesc:a9f1a0effb45f6a5a4fc283c20f3e6b50"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Constructor for a formatter that names no product.  <br /></td></tr>
+<tr class="c-table__row memitem:a1eccc935781ebecdc53e8ac418efeb78" id="r_a1eccc935781ebecdc53e8ac418efeb78"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a1eccc935781ebecdc53e8ac418efeb78">FiftyOneUrlFormatter</a> (string product)</td></tr>
+<tr class="c-table__row memdesc:a1eccc935781ebecdc53e8ac418efeb78"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Constructor for a formatter that names the product to request.  <br /></td></tr>
 <tr class="c-table__row memitem:afe2fa9067d49b220634913b761347613" id="r_afe2fa9067d49b220634913b761347613"><td class="c-table__cell">string&#160;</td><td class="c-table__cell"><a class="el" href="#afe2fa9067d49b220634913b761347613">GetFormattedDataUpdateUrl</a> (<a class="el" href="interface_fifty_one_1_1_pipeline_1_1_engines_1_1_data_1_1_i_aspect_engine_data_file.html">IAspectEngineDataFile</a> dataFile)</td></tr>
 <tr class="c-table__row memdesc:afe2fa9067d49b220634913b761347613"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the URL to call to request an updated version of the supplied data file.  <br /></td></tr>
 <tr class="c-table__row memitem:a9fcc8e779abdab863773e825d24efc8d" id="r_a9fcc8e779abdab863773e825d24efc8d"><td class="c-table__cell">Uri&#160;</td><td class="c-table__cell"><a class="el" href="#a9fcc8e779abdab863773e825d24efc8d">GetFormattedDataUpdateUri</a> (<a class="el" href="interface_fifty_one_1_1_pipeline_1_1_engines_1_1_data_1_1_i_aspect_engine_data_file.html">IAspectEngineDataFile</a> dataFile)</td></tr>
 <tr class="c-table__row memdesc:a9fcc8e779abdab863773e825d24efc8d"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the URL to call to request an updated version of the supplied data file.  <br /></td></tr>
+</table><table class="c-table c-table--directory">
+<tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-properties" class="g-docs__section-heading"><a id="properties" name="properties"></a>
+Properties</h2></td></tr>
+<tr class="c-table__row memitem:a10cb7b6f0eec9d4ab7a85536613d260e" id="r_a10cb7b6f0eec9d4ab7a85536613d260e"><td class="c-table__cell"><a id="a10cb7b6f0eec9d4ab7a85536613d260e" name="a10cb7b6f0eec9d4ab7a85536613d260e"></a>
+string&#160;</td><td class="c-table__cell"><b>Product</b><code> [get]</code></td></tr>
+<tr class="c-table__row memdesc:a10cb7b6f0eec9d4ab7a85536613d260e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The name of the product that every request asks for, or null if none was given. <br /></td></tr>
 </table>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="g-docs__section-heading">Constructor &amp; Destructor Documentation</h2>
+<a id="a9f1a0effb45f6a5a4fc283c20f3e6b50" name="a9f1a0effb45f6a5a4fc283c20f3e6b50"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a9f1a0effb45f6a5a4fc283c20f3e6b50">&#9670;&#160;</a></span>FiftyOneUrlFormatter() <span class="c-member__count">[1/2]</span></h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">FiftyOne.Pipeline.Engines.FiftyOne.Data.FiftyOneUrlFormatter.FiftyOneUrlFormatter </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Constructor for a formatter that names no product. </p>
+<p>When the license keys hold several products, the data update service asks for the product of the data file the engine has loaded, or, when that is not known or not offered, takes the first product listed and logs a warning. </p>
+
+</div>
+</div>
+<a id="a1eccc935781ebecdc53e8ac418efeb78" name="a1eccc935781ebecdc53e8ac418efeb78"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a1eccc935781ebecdc53e8ac418efeb78">&#9670;&#160;</a></span>FiftyOneUrlFormatter() <span class="c-member__count">[2/2]</span></h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">FiftyOne.Pipeline.Engines.FiftyOne.Data.FiftyOneUrlFormatter.FiftyOneUrlFormatter </td>
+          <td>(</td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>product</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Constructor for a formatter that names the product to request. </p>
+<p>Every request then asks for that product, and the product of the loaded data file is not used. Use it when the license keys hold several products, for an update on start-up, which runs before a data file is loaded, or to ask for a product other than the one of the loaded data file.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">product</td><td>The name the distributor gives the product, which is sent as it is given. For example, 'V4TAC' or 'IPIV4Enterprise'. Null or empty names no product. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
 <a id="a9fcc8e779abdab863773e825d24efc8d" name="a9fcc8e779abdab863773e825d24efc8d"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a9fcc8e779abdab863773e825d24efc8d">&#9670;&#160;</a></span>GetFormattedDataUpdateUri()</h2>

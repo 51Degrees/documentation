@@ -69,10 +69,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <p>This example demonstrates combining Device Detection and IP Intelligence engines in an ASP.NET Core web application.</p>
 <p>This example demonstrates combining Device Detection and IP Intelligence engines in an ASP.NET Core web application. The controller processes both User-Agent and IP address evidence to provide comprehensive device and location information.</p>
 <p>This example is available in full on <a href="https://github.com/51Degrees/51degrees-dotnet/blob/main/examples/ip-intelligence/OnPremise/Mixed/GettingStarted-Web/Controllers/HomeController.cs">GitHub</a>.</p>
-<p>Required data files:</p><ul>
-<li>Device Detection data file (.hash format)</li>
-<li>IP Intelligence data file (.ipi format)</li>
-</ul>
+<p>The example uses the free Lite data files unless others are named, and then shows the properties that only the Enterprise data files have as needing them.</p>
 <p>Required NuGet Dependencies:</p><ul>
 <li><a href="https://www.nuget.org/packages/FiftyOne.DeviceDetection/">FiftyOne.DeviceDetection</a></li>
 <li><a href="https://www.nuget.org/packages/FiftyOne.IpIntelligence/">FiftyOne.IpIntelligence</a></li>
@@ -102,16 +99,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line"><span class="c-code__comment"> * ********************************************************************* */</span></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>FiftyOne.DeviceDetection;</div>
-<div class="c-code__line"><span class="c-code__keyword">using </span><a class="code hl_namespace" href="namespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements.html">FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements</a>;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span><a class="code hl_namespace" href="namespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_model.html">FiftyOne.IpIntelligence.Examples.Mixed.OnPremise.GettingStartedWeb.Model</a>;</div>
-<div class="c-code__line"><span class="c-code__keyword">using </span>FiftyOne.IpIntelligence.Translation.Data;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>FiftyOne.Pipeline.Core.Data;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>FiftyOne.Pipeline.Core.FlowElements;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>FiftyOne.Pipeline.Web.Services;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>Microsoft.AspNetCore.Http;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>Microsoft.AspNetCore.Mvc;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>Microsoft.Extensions.Logging;</div>
-<div class="c-code__line"><span class="c-code__keyword">using </span>System.Collections.Generic;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>System.Linq;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>System.Text;</div>
 <div class="c-code__line"></div>
@@ -144,27 +138,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">                _checkedDataFile = <span class="c-code__keyword">true</span>;</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">            <span class="c-code__comment">// A Flow Data cannot be used by two threads at once. Work handed to</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// another thread or task gets the values it needs, read here on the</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// request&#39;s thread, not the Flow Data.</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// Get the flow data from the provider. This contains detection results</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// based on the evidence from the current request (User-Agent, client hints, etc.)</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// The 51Degrees middleware automatically adds query parameters with &quot;query.&quot; prefix</span></div>
 <div class="c-code__line">            var flowData = _provider.GetFlowData();</div>
 <div class="c-code__line">            </div>
-<div class="c-code__line">            <span class="c-code__comment">// Create the model to pass to the view</span></div>
-<div class="c-code__line">            var model = <span class="c-code__keyword">new</span> <a id="_a0" name="_a0"></a><a class="code hl_class" href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_model_1_1_index_model.html">IndexModel</a>();</div>
-<div class="c-code__line">            </div>
-<div class="c-code__line">            <span class="c-code__comment">// Get Device Detection results from the flow data</span></div>
-<div class="c-code__line">            model.Device = flowData.Get&lt;IDeviceData&gt;();</div>
-<div class="c-code__line">            </div>
-<div class="c-code__line">            <span class="c-code__comment">// Get IP Intelligence results from the flow data</span></div>
-<div class="c-code__line">            model.IpData = flowData.Get&lt;IIpIntelligenceData&gt;();</div>
-<div class="c-code__line"> </div>
-<div class="c-code__line">            model.TranslationData = flowData.Get&lt;ICountriesTranslationData&gt;();</div>
-<div class="c-code__line">            model.CodeTranslationData = flowData.Get&lt;ICountryCodeTranslationData&gt;();</div>
-<div class="c-code__line"> </div>
-<div class="c-code__line">            <span class="c-code__comment">// Determine whether the free &#39;Lite&#39; IP Intelligence data file is in use</span></div>
-<div class="c-code__line">            <span class="c-code__comment">// so the view can surface a contact-us message for on-premise users.</span></div>
-<div class="c-code__line">            var ipiEngine = flowData.Pipeline.GetElement&lt;<a id="_a1" name="_a1"></a><a class="code hl_class" href="class_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine.html">IpiOnPremiseEngine</a>&gt;();</div>
-<div class="c-code__line">            model.IsLiteDataFile = ipiEngine?.<a id="a2" name="a2"></a><a class="code hl_property" href="class_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine.html#af2a1a5699e24eeab977c0bde44b4406c">DataSourceTier</a> == <span class="c-code__stringliteral">&quot;Lite&quot;</span>;</div>
+<div class="c-code__line">            <span class="c-code__comment">// Create the model to pass to the view. It reads the Device Detection</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// and IP Intelligence results from the flow data, and shows a property</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// that a data file in use does not have as needing the Enterprise</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// data file.</span></div>
+<div class="c-code__line">            var model = <span class="c-code__keyword">new</span> <a id="_a0" name="_a0"></a><a class="code hl_class" href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_model_1_1_index_model.html">IndexModel</a>(flowData);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__comment">// Check if a custom IP was provided via query parameter</span></div>
 <div class="c-code__line">            var clientIp = Request.Query[<span class="c-code__stringliteral">&quot;client-ip&quot;</span>].FirstOrDefault();</div>
@@ -181,30 +167,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">                model.IpMessage = <span class="c-code__stringliteral">&quot;Showing location data for your IP address&quot;</span>;</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line">            </div>
-<div class="c-code__line">            <span class="c-code__comment">// Note: JavaScript for client-side evidence gathering is handled </span></div>
+<div class="c-code__line">            <span class="c-code__comment">// Note: JavaScript for client-side evidence gathering is handled</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// by the FiftyOneJS view component in the view</span></div>
-<div class="c-code__line">            </div>
-<div class="c-code__line">            <span class="c-code__comment">// Build device message</span></div>
-<div class="c-code__line">            <span class="c-code__keywordflow">if</span> (model.Device != <span class="c-code__keyword">null</span>)</div>
-<div class="c-code__line">            {</div>
-<div class="c-code__line">                var deviceType = model.Device.DeviceType.HasValue ? model.Device.DeviceType.Value : <span class="c-code__stringliteral">&quot;Unknown&quot;</span>;</div>
-<div class="c-code__line">                var browserName = model.Device.BrowserName.HasValue ? model.Device.BrowserName.Value : <span class="c-code__stringliteral">&quot;Unknown&quot;</span>;</div>
-<div class="c-code__line">                var platformName = model.Device.PlatformName.HasValue ? model.Device.PlatformName.Value : <span class="c-code__stringliteral">&quot;Unknown&quot;</span>;</div>
-<div class="c-code__line">                </div>
-<div class="c-code__line">                model.DeviceMessage = $<span class="c-code__stringliteral">&quot;You are using {browserName} on {platformName} ({deviceType})&quot;</span>;</div>
-<div class="c-code__line">            }</div>
-<div class="c-code__line">            </div>
-<div class="c-code__line">            <span class="c-code__comment">// Collect evidence for display</span></div>
-<div class="c-code__line">            model.Evidence = <span class="c-code__keyword">new</span> List&lt;EvidenceModel&gt;();</div>
-<div class="c-code__line">            <span class="c-code__keywordflow">foreach</span> (var evidence <span class="c-code__keywordflow">in</span> flowData.GetEvidence().AsDictionary())</div>
-<div class="c-code__line">            {</div>
-<div class="c-code__line">                model.Evidence.Add(<span class="c-code__keyword">new</span> <a id="_a3" name="_a3"></a><a class="code hl_class" href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_model_1_1_evidence_model.html">EvidenceModel</a></div>
-<div class="c-code__line">                {</div>
-<div class="c-code__line">                    Key = evidence.Key,</div>
-<div class="c-code__line">                    Value = evidence.Value?.ToString() ?? <span class="c-code__stringliteral">&quot;null&quot;</span></div>
-<div class="c-code__line">                });</div>
-<div class="c-code__line">            }</div>
-<div class="c-code__line">            </div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__comment">// Set response headers for client hints</span></div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> (Response != <span class="c-code__keyword">null</span> &amp;&amp; Response.Headers != <span class="c-code__keyword">null</span>)</div>
 <div class="c-code__line">            {</div>
@@ -232,14 +197,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine_html"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine.html">FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements.IpiOnPremiseEngine</a></div><div class="ttdoc">IP intelligence engine.</div><div class="ttdef"><b>Definition</b> IpiOnPremiseEngine.cs:46</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine_html_af2a1a5699e24eeab977c0bde44b4406c"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine.html#af2a1a5699e24eeab977c0bde44b4406c">FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements.IpiOnPremiseEngine.DataSourceTier</a></div><div class="ttdeci">override string DataSourceTier</div><div class="ttdoc">The tier of the data that is currently being used by this engine.</div><div class="ttdef"><b>Definition</b> IpiOnPremiseEngine.cs:256</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_model_1_1_evidence_model_html"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_model_1_1_evidence_model.html">FiftyOne.IpIntelligence.Examples.Mixed.OnPremise.GettingStartedWeb.Model.EvidenceModel</a></div><div class="ttdef"><b>Definition</b> OnPremise/Mixed/GettingStarted-Web/Model/EvidenceModel.cs:26</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_model_1_1_index_model_html"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_model_1_1_index_model.html">FiftyOne.IpIntelligence.Examples.Mixed.OnPremise.GettingStartedWeb.Model.IndexModel</a></div><div class="ttdef"><b>Definition</b> OnPremise/Mixed/GettingStarted-Web/Model/IndexModel.cs:30</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_model_1_1_index_model_html"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_model_1_1_index_model.html">FiftyOne.IpIntelligence.Examples.Mixed.OnPremise.GettingStartedWeb.Model.IndexModel</a></div><div class="ttdoc">The values the page shows.</div><div class="ttdef"><b>Definition</b> OnPremise/Mixed/GettingStarted-Web/Model/IndexModel.cs:42</div></div>
 <div class="ttc" id="anamespace_examples_1_1_on_premise_html"><div class="ttname"><a href="namespace_examples_1_1_on_premise.html">Examples.OnPremise</a></div><div class="ttdef"><b>Definition</b> Calculations.cs:34</div></div>
 <div class="ttc" id="anamespace_examples_html"><div class="ttname"><a href="namespace_examples.html">Examples</a></div><div class="ttdef"><b>Definition</b> Calculations.cs:34</div></div>
-<div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements.html">FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements</a></div><div class="ttdef"><b>Definition</b> IpiOnPremiseEngine.cs:39</div></div>
-<div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_controllers_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_controllers.html">FiftyOne.IpIntelligence.Examples.Mixed.OnPremise.GettingStartedWeb.Controllers</a></div><div class="ttdef"><b>Definition</b> OnPremise/Mixed/GettingStarted-Web/Controllers/HomeController.cs:55</div></div>
+<div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_controllers_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_controllers.html">FiftyOne.IpIntelligence.Examples.Mixed.OnPremise.GettingStartedWeb.Controllers</a></div><div class="ttdef"><b>Definition</b> OnPremise/Mixed/GettingStarted-Web/Controllers/HomeController.cs:52</div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_model_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_model.html">FiftyOne.IpIntelligence.Examples.Mixed.OnPremise.GettingStartedWeb.Model</a></div><div class="ttdef"><b>Definition</b> OnPremise/Mixed/GettingStarted-Web/Model/EvidenceModel.cs:24</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->

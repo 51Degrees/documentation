@@ -98,6 +98,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('on_premise_flo
 <div class="c-code__line"><span class="c-code__comment">// First require the core Pipeline</span></div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> FiftyOnePipelineCore = require(path.resolve(__dirname, <span class="c-code__stringliteral">&#39;../../fiftyone.pipeline.core&#39;</span>));</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Where to go next, shown at the end of the page.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> FIND_OUT_MORE = `</div>
+<div class="c-code__line">          &lt;h3&gt;Find out more&lt;/h3&gt;</div>
+<div class="c-code__line">          &lt;ul&gt;</div>
+<div class="c-code__line">            &lt;li&gt;The <a id="_a0" name="_a0"></a><a class="code hl_class" href="class_pipeline.html">Pipeline</a> API: &lt;a href=<span class="c-code__stringliteral">&quot;https://github.com/51Degrees/51degrees-node/tree/main/pipeline&quot;</span>&gt;https:<span class="c-code__comment">//github.com/51Degrees/51degrees-node/tree/main/pipeline&lt;/a&gt;&lt;/li&gt;</span></div>
+<div class="c-code__line">            &lt;li&gt;&lt;a href=<span class="c-code__stringliteral">&quot;https://51degrees.com/documentation/_pipeline_api__examples__custom_element__index.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.pipeline.engines-examples-onpremiseflowelement.js&amp;utm_term=find-out-more-custom-elements&quot;</span>&gt;Flow elements of your own&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">            &lt;li&gt;&lt;a href=<span class="c-code__stringliteral">&quot;https://51degrees.com/documentation/_pipeline_api__features__automatic_datafile_updates.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.pipeline.engines-examples-onpremiseflowelement.js&amp;utm_term=find-out-more-data-file-updates&quot;</span>&gt;Data file updates&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">            &lt;li&gt;&lt;a href=<span class="c-code__stringliteral">&quot;https://51degrees.com/build-your-own?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.pipeline.engines-examples-onpremiseflowelement.js&amp;utm_term=find-out-more-build-your-own&quot;</span>&gt;Build your own&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">            &lt;li&gt;&lt;a href=<span class="c-code__stringliteral">&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.pipeline.engines-examples-onpremiseflowelement.js&amp;utm_term=find-out-more-contact&quot;</span>&gt;Contact us&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">          &lt;/ul&gt;`;</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// Next require the engines extension that extends flowElements to support</span></div>
 <div class="c-code__line"><span class="c-code__comment">// functionality such as auto updating datafiles,</span></div>
 <div class="c-code__line"><span class="c-code__comment">// caches and missing property services</span></div>
@@ -110,7 +121,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('on_premise_flo
 <div class="c-code__line"><span class="c-code__comment">// const FiftyOnePipelineEngines = require(&quot;fiftyone.pipeline.engines&quot;);</span></div>
 <div class="c-code__line"></div>
 <div class="c-code__line"><span class="c-code__comment">// Astrology flowElement</span></div>
-<div class="c-code__line"><span class="c-code__keyword">class </span><a id="_a0" name="_a0"></a><a class="code hl_class" href="class_astrology.html">Astrology</a> <span class="c-code__keyword">extends</span> FiftyOnePipelineEngines.<a id="_a1" name="_a1"></a><a class="code hl_class" href="class_engine.html">Engine</a> {</div>
+<div class="c-code__line"><span class="c-code__keyword">class </span><a id="_a1" name="_a1"></a><a class="code hl_class" href="class_astrology.html">Astrology</a> <span class="c-code__keyword">extends</span> FiftyOnePipelineEngines.<a id="_a2" name="_a2"></a><a class="code hl_class" href="class_engine.html">Engine</a> {</div>
 <div class="c-code__line">  constructor ({ datafile }) {</div>
 <div class="c-code__line">    super(...arguments);</div>
 <div class="c-code__line"> </div>
@@ -139,7 +150,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('on_premise_flo
 <div class="c-code__line">      .BasicListEvidenceKeyFilter([<span class="c-code__stringliteral">&#39;query.dateOfBirth&#39;</span>]);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment">// Update the datafile</span></div>
-<div class="c-code__line">    this.<a id="a2" name="a2"></a><a class="code hl_function" href="class_astrology.html#ae0014468a4fb93ee12088675710d88db">refresh</a>();</div>
+<div class="c-code__line">    this.<a id="a3" name="a3"></a><a class="code hl_function" href="class_astrology.html#ae0014468a4fb93ee12088675710d88db">refresh</a>();</div>
 <div class="c-code__line">  }</div>
 <div class="c-code__line"></div>
 <div class="c-code__line">  <span class="c-code__comment">// A function called when the datafile is updated / refreshed. In this</span></div>
@@ -174,12 +185,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('on_premise_flo
 <div class="c-code__line">  }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">  <span class="c-code__comment">// Internal processing function</span></div>
-<div class="c-code__line">  <a id="a3" name="a3"></a><a class="code hl_function" href="class_astrology.html#a5ba6307dd1cef815b6dd75a09317a951">processInternal</a> (flowData) {</div>
+<div class="c-code__line">  <a id="a4" name="a4"></a><a class="code hl_function" href="class_astrology.html#a5ba6307dd1cef815b6dd75a09317a951">processInternal</a> (flowData) {</div>
 <div class="c-code__line">    let dateOfBirth = flowData.evidence.get(<span class="c-code__stringliteral">&#39;query.dateOfBirth&#39;</span>);</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__comment">// Collect data to save back into the flowData under this engine</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// Collect data to save back into the flowData under this engine. The</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// star sign is in the data from the start, null until it is known, so</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// the page can read it when no date of birth was given.</span></div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__keyword">const</span> result = {};</div>
+<div class="c-code__line">    <span class="c-code__keyword">const</span> result = { starSign: <span class="c-code__keyword">null</span> };</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment">// Lookup the date of birth using the provided and now parsed datafile</span></div>
 <div class="c-code__line"> </div>
@@ -224,7 +237,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('on_premise_flo
 <div class="c-code__line">}</div>
 <div class="c-code__line"></div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> astrologyElement = <span class="c-code__keyword">new</span> <a class="code hl_class" href="class_astrology.html">Astrology</a>(</div>
-<div class="c-code__line">  { datafile: (process.env.directory || __dirname) + <span class="c-code__stringliteral">&#39;/astrology.json&#39;</span> }</div>
+<div class="c-code__line">  { datafile: path.join(__dirname, <span class="c-code__stringliteral">&#39;astrology.json&#39;</span>) }</div>
 <div class="c-code__line">);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> http = require(<span class="c-code__stringliteral">&#39;http&#39;</span>);</div>
@@ -235,7 +248,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('on_premise_flo
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> server = http.createServer((req, res) =&gt; {</div>
 <div class="c-code__line">  <span class="c-code__keywordflow">if</span> (req.url !== <span class="c-code__stringliteral">&#39;/favicon.ico&#39;</span>) {</div>
+<div class="c-code__line">    <span class="c-code__comment">// A Flow Data holds the evidence and results of this one request. It</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// must not be used by two threads at once, so each request creates its</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// own, and any value handed to other work is read from it first.</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// Code that shares one Flow Data between tasks is responsible for any</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// locking.</span></div>
 <div class="c-code__line">    <span class="c-code__keyword">const</span> flowData = pipeline.createFlowData();</div>
+<div class="c-code__line">    <span class="c-code__comment">// Gives the Flow Data&#39;s Element Data back to the pools once the</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// response has been sent, after every value it needs has been read.</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// A request whose client goes away first is left to the garbage</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// collector, as its Flow Data may still be processing.</span></div>
+<div class="c-code__line">    res.on(<span class="c-code__stringliteral">&#39;finish&#39;</span>, () =&gt; flowData.dispose());</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment">// Add any information from the request</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// (headers, cookies and additional client side provided information)</span></div>
@@ -259,7 +282,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('on_premise_flo
 <div class="c-code__line">            &lt;input type=<span class="c-code__stringliteral">&#39;date&#39;</span> name=<span class="c-code__stringliteral">&#39;dateOfBirth&#39;</span> <span class="c-code__keywordtype">id</span>=<span class="c-code__stringliteral">&#39;dateOfBirth&#39;</span>&gt;</div>
 <div class="c-code__line">            &lt;input type=<span class="c-code__stringliteral">&#39;submit&#39;</span>&gt;</div>
 <div class="c-code__line">          &lt;/form&gt;</div>
-<div class="c-code__line">          </div>
+<div class="c-code__line">          ${FIND_OUT_MORE}</div>
 <div class="c-code__line">          `;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">      res.statusCode = 200;</div>
@@ -269,13 +292,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('on_premise_flo
 <div class="c-code__line">  }</div>
 <div class="c-code__line">});</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__keyword">const</span> portNum = process.env.PORT || 3000;</div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> portNum = process.env._51DEGREES_EXAMPLE_HTTP_PORTS || 5151;</div>
 <div class="c-code__line">console.info(<span class="c-code__stringliteral">&#39;To test this example, browse to http://localhost:&#39;</span> + portNum);</div>
-<div class="c-code__line">server.listen(portNum);</div>
-<div class="ttc" id="aclass_astrology_html"><div class="ttname"><a href="class_astrology.html">Astrology</a></div><div class="ttdef"><b>Definition</b> clientSideEvidenceFlowElement.js:79</div></div>
-<div class="ttc" id="aclass_astrology_html_a5ba6307dd1cef815b6dd75a09317a951"><div class="ttname"><a href="class_astrology.html#a5ba6307dd1cef815b6dd75a09317a951">Astrology::processInternal</a></div><div class="ttdeci">processInternal(flowData)</div><div class="ttdoc">[constructor]</div><div class="ttdef"><b>Definition</b> clientSideEvidenceFlowElement.js:115</div></div>
-<div class="ttc" id="aclass_astrology_html_ae0014468a4fb93ee12088675710d88db"><div class="ttname"><a href="class_astrology.html#ae0014468a4fb93ee12088675710d88db">Astrology::refresh</a></div><div class="ttdeci">refresh()</div><div class="ttdoc">[constructor]</div><div class="ttdef"><b>Definition</b> onPremiseFlowElement.js:91</div></div>
-<div class="ttc" id="aclass_engine_html"><div class="ttname"><a href="class_engine.html">Engine</a></div><div class="ttdoc">An Engine is an extension of a FlowElement which adds options such as restricting to a subset of prop...</div><div class="ttdef"><b>Definition</b> engine.js:39</div></div>
+<div class="c-code__line"><span class="c-code__comment">// Only the machine the example runs on, at 127.0.0.1 rather than</span></div>
+<div class="c-code__line"><span class="c-code__comment">// localhost, which can resolve to the IPv6 loopback alone.</span></div>
+<div class="c-code__line">server.listen(portNum, <span class="c-code__stringliteral">&#39;127.0.0.1&#39;</span>);</div>
+<div class="ttc" id="aclass_astrology_html"><div class="ttname"><a href="class_astrology.html">Astrology</a></div><div class="ttdef"><b>Definition</b> clientSideEvidenceFlowElement.js:92</div></div>
+<div class="ttc" id="aclass_astrology_html_a5ba6307dd1cef815b6dd75a09317a951"><div class="ttname"><a href="class_astrology.html#a5ba6307dd1cef815b6dd75a09317a951">Astrology::processInternal</a></div><div class="ttdeci">processInternal(flowData)</div><div class="ttdoc">[constructor]</div><div class="ttdef"><b>Definition</b> clientSideEvidenceFlowElement.js:128</div></div>
+<div class="ttc" id="aclass_astrology_html_ae0014468a4fb93ee12088675710d88db"><div class="ttname"><a href="class_astrology.html#ae0014468a4fb93ee12088675710d88db">Astrology::refresh</a></div><div class="ttdeci">refresh()</div><div class="ttdoc">[constructor]</div><div class="ttdef"><b>Definition</b> onPremiseFlowElement.js:102</div></div>
+<div class="ttc" id="aclass_engine_html"><div class="ttname"><a href="class_engine.html">Engine</a></div><div class="ttdoc">An Engine is an extension of a FlowElement which adds options such as restricting to a subset of prop...</div><div class="ttdef"><b>Definition</b> engine.js:41</div></div>
+<div class="ttc" id="aclass_pipeline_html"><div class="ttname"><a href="class_pipeline.html">Pipeline</a></div><div class="ttdoc">Pipeline holding a list of flowElements for processing, can create flowData that will be passed throu...</div><div class="ttdef"><b>Definition</b> pipeline.js:123</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

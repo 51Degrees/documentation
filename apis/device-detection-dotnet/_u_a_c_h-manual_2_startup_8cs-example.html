@@ -137,6 +137,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_u_a_c_h-manua
 <div class="c-code__line">   }</div>
 <div class="c-code__line">    ...</div>
 </div><!-- fragment --></li>
+</ol>
+<p>A Flow Data cannot be used by two threads at once. Read the values that work on another thread or task needs from the Flow Data on the request's thread, and hand it those values, not the Flow Data.</p>
+<ol type="1">
 <li>Display device details in the view. <div class="c-code__block c-code__block--outline"><div class="c-code__line">@model <a id="_a0" name="_a0"></a><a class="code hl_interfaceRef" href="../../pipeline-dotnet/4.4/interface_fifty_one_1_1_pipeline_1_1_core_1_1_data_1_1_i_flow_data.html">FiftyOne.Pipeline.Core.Data.IFlowData</a></div>
 <div class="c-code__line">...</div>
 <div class="c-code__line">var deviceData = Model.<a id="a1" name="a1"></a><a class="code hl_functionRef" href="../../pipeline-dotnet/4.4/interface_fifty_one_1_1_pipeline_1_1_core_1_1_data_1_1_i_flow_data.html#afd7da35034caf8a65b82754351bfd371">Get</a>&lt;<a class="code hl_namespaceRef" href="../../pipeline-dotnet/4.4/namespace_fifty_one.html">FiftyOne</a>.<a class="code hl_namespace" href="namespace_fifty_one_1_1_device_detection.html">DeviceDetection</a>.IDeviceData&gt;();</div>
@@ -193,6 +196,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_u_a_c_h-manua
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__keyword">public</span> IActionResult Index()</div>
 <div class="c-code__line">        {</div>
+<div class="c-code__line">            <span class="c-code__comment">// A Flow Data cannot be used by two threads at once. Work handed to</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// another thread or task gets the values it needs, read here on the</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// request&#39;s thread, not the Flow Data.</span></div>
 <div class="c-code__line">            var flowData = _pipeline.<a id="a4" name="a4"></a><a class="code hl_functionRef" href="../../pipeline-dotnet/4.4/interface_fifty_one_1_1_pipeline_1_1_core_1_1_flow_elements_1_1_i_pipeline.html#a6adf8dd2a8f0435adb8bf9e857b922db">CreateFlowData</a>();</div>
 <div class="c-code__line">            <span class="c-code__comment">// Register the flow data instance for disposal</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// when the response is sent.</span></div>
@@ -245,19 +251,39 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_u_a_c_h-manua
 <div class="c-code__line"> * such notice(s) shall fulfill the requirements of that article.</div>
 <div class="c-code__line"> * ********************************************************************* *@</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">@using FiftyOne.DeviceDetection.Examples</div>
+<div class="c-code__line">@using FiftyOne.DeviceDetection.Hash.Engine.OnPremise.FlowElements</div>
+<div class="c-code__line">@using FiftyOne.Pipeline.Engines.Data</div>
 <div class="c-code__line">@model FiftyOne.Pipeline.Core.Data.IFlowData</div>
+<div class="c-code__line">@functions {</div>
+<div class="c-code__line">    /// &lt;summary&gt;</div>
+<div class="c-code__line">    /// The value of a property as text. The free Lite data file does not</div>
+<div class="c-code__line">    /// have the hardware and device type properties, and reading one it</div>
+<div class="c-code__line">    /// lacks throws, so such a property is shown as needing the Enterprise</div>
+<div class="c-code__line">    /// data file and is never read.</div>
+<div class="c-code__line">    /// &lt;/summary&gt;</div>
+<div class="c-code__line">    private static string Show(</div>
+<div class="c-code__line">        DeviceDetectionHashEngine engine,</div>
+<div class="c-code__line">        string property,</div>
+<div class="c-code__line">        Func&lt;IAspectPropertyValue&gt; value)</div>
+<div class="c-code__line">    {</div>
+<div class="c-code__line">        if (ExampleUtils.HasProperty(engine, property) == false)</div>
+<div class="c-code__line">        {</div>
+<div class="c-code__line">            return ExampleUtils.NEEDS_ENTERPRISE;</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        var result = value();</div>
+<div class="c-code__line">        if (result.HasValue == false)</div>
+<div class="c-code__line">        {</div>
+<div class="c-code__line">            return $&quot;Unknown ({result.NoValueMessage})&quot;;</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        return result.Value is IEnumerable&lt;string&gt; list ?</div>
+<div class="c-code__line">            string.Join(&quot;, &quot;, list) :</div>
+<div class="c-code__line">            result.Value.ToString();</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
 <div class="c-code__line">@{</div>
 <div class="c-code__line">    ViewData[&quot;Title&quot;] = &quot;User Agent Client Hints Example&quot;;</div>
 <div class="c-code__line">    var deviceData = Model.Get&lt;FiftyOne.DeviceDetection.IDeviceData&gt;();</div>
-<div class="c-code__line">    var hardwareVendor = deviceData.HardwareVendor;</div>
-<div class="c-code__line">    var hardwareName = deviceData.HardwareName;</div>
-<div class="c-code__line">    var deviceType = deviceData.DeviceType;</div>
-<div class="c-code__line">    var platformVendor = deviceData.PlatformVendor;</div>
-<div class="c-code__line">    var platformName = deviceData.PlatformName;</div>
-<div class="c-code__line">    var platformVersion = deviceData.PlatformVersion;</div>
-<div class="c-code__line">    var browserVendor = deviceData.BrowserVendor;</div>
-<div class="c-code__line">    var browserName = deviceData.BrowserName;</div>
-<div class="c-code__line">    var browserVersion = deviceData.BrowserVersion;</div>
 <div class="c-code__line">    var engine = Model.Pipeline.GetElement&lt;FiftyOne.DeviceDetection.Hash.Engine.OnPremise.FlowElements.DeviceDetectionHashEngine&gt;();</div>
 <div class="c-code__line">}</div>
 <div class="c-code__line"> </div>
@@ -351,15 +377,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_u_a_c_h-manua
 <div class="c-code__line">            &lt;/tr&gt;</div>
 <div class="c-code__line">        &lt;/thead&gt;</div>
 <div class="c-code__line">        &lt;tbody&gt;</div>
-<div class="c-code__line">            &lt;tr class=&quot;c-eg-table__row c-eg-table__row--alt&quot;&gt;&lt;td class=&quot;c-eg-table__cell c-eg-table__cell--key&quot;&gt;Hardware Vendor:&lt;/td&gt;&lt;td class=&quot;c-eg-table__cell&quot;&gt;@(hardwareVendor.HasValue ? hardwareVendor.Value : $&quot;Unknown ({hardwareVendor.NoValueMessage})&quot;)&lt;/td&gt;&lt;/tr&gt;</div>
-<div class="c-code__line">            &lt;tr class=&quot;c-eg-table__row&quot;&gt;&lt;td class=&quot;c-eg-table__cell c-eg-table__cell--key&quot;&gt;Hardware Name:&lt;/td&gt;&lt;td class=&quot;c-eg-table__cell&quot;&gt;@(hardwareName.HasValue ? string.Join(&quot;, &quot;, hardwareName.Value) : $&quot;Unknown ({hardwareName.NoValueMessage})&quot;)&lt;/td&gt;&lt;/tr&gt;</div>
-<div class="c-code__line">            &lt;tr class=&quot;c-eg-table__row c-eg-table__row--alt&quot;&gt;&lt;td class=&quot;c-eg-table__cell c-eg-table__cell--key&quot;&gt;Device Type:&lt;/td&gt;&lt;td class=&quot;c-eg-table__cell&quot;&gt;@(deviceType.HasValue ? deviceType.Value : $&quot;Unknown ({deviceType.NoValueMessage})&quot;)&lt;/td&gt;&lt;/tr&gt;</div>
-<div class="c-code__line">            &lt;tr class=&quot;c-eg-table__row&quot;&gt;&lt;td class=&quot;c-eg-table__cell c-eg-table__cell--key&quot;&gt;Platform Vendor:&lt;/td&gt;&lt;td class=&quot;c-eg-table__cell&quot;&gt;@(platformVendor.HasValue ? platformVendor.Value : $&quot;Unknown ({platformVendor.NoValueMessage})&quot;)&lt;/td&gt;&lt;/tr&gt;</div>
-<div class="c-code__line">            &lt;tr class=&quot;c-eg-table__row c-eg-table__row--alt&quot;&gt;&lt;td class=&quot;c-eg-table__cell c-eg-table__cell--key&quot;&gt;Platform Name:&lt;/td&gt;&lt;td class=&quot;c-eg-table__cell&quot;&gt;@(platformName.HasValue ? platformName.Value : $&quot;Unknown ({platformName.NoValueMessage})&quot;)&lt;/td&gt;&lt;/tr&gt;</div>
-<div class="c-code__line">            &lt;tr class=&quot;c-eg-table__row&quot;&gt;&lt;td class=&quot;c-eg-table__cell c-eg-table__cell--key&quot;&gt;Platform Version:&lt;/td&gt;&lt;td class=&quot;c-eg-table__cell&quot;&gt;@(platformVersion.HasValue ? platformVersion.Value : $&quot;Unknown ({platformVersion.NoValueMessage})&quot;)&lt;/td&gt;&lt;/tr&gt;</div>
-<div class="c-code__line">            &lt;tr class=&quot;c-eg-table__row c-eg-table__row--alt&quot;&gt;&lt;td class=&quot;c-eg-table__cell c-eg-table__cell--key&quot;&gt;Browser Vendor:&lt;/td&gt;&lt;td class=&quot;c-eg-table__cell&quot;&gt;@(browserVendor.HasValue ? browserVendor.Value : $&quot;Unknown ({browserVendor.NoValueMessage})&quot;)&lt;/td&gt;&lt;/tr&gt;</div>
-<div class="c-code__line">            &lt;tr class=&quot;c-eg-table__row&quot;&gt;&lt;td class=&quot;c-eg-table__cell c-eg-table__cell--key&quot;&gt;Browser Name:&lt;/td&gt;&lt;td class=&quot;c-eg-table__cell&quot;&gt;@(browserName.HasValue ? browserName.Value : $&quot;Unknown ({browserName.NoValueMessage})&quot;)&lt;/td&gt;&lt;/tr&gt;</div>
-<div class="c-code__line">            &lt;tr class=&quot;c-eg-table__row c-eg-table__row--alt&quot;&gt;&lt;td class=&quot;c-eg-table__cell c-eg-table__cell--key&quot;&gt;Browser Version:&lt;/td&gt;&lt;td class=&quot;c-eg-table__cell&quot;&gt;@(browserVersion.HasValue ? browserVersion.Value : $&quot;Unknown ({browserVersion.NoValueMessage})&quot;)&lt;/td&gt;&lt;/tr&gt;</div>
+<div class="c-code__line">            &lt;tr class=&quot;c-eg-table__row c-eg-table__row--alt&quot;&gt;&lt;td class=&quot;c-eg-table__cell c-eg-table__cell--key&quot;&gt;Hardware Vendor:&lt;/td&gt;&lt;td class=&quot;c-eg-table__cell&quot; id=&quot;HardwareVendor&quot;&gt;@Show(engine, &quot;HardwareVendor&quot;, () =&gt; deviceData.HardwareVendor)&lt;/td&gt;&lt;/tr&gt;</div>
+<div class="c-code__line">            &lt;tr class=&quot;c-eg-table__row&quot;&gt;&lt;td class=&quot;c-eg-table__cell c-eg-table__cell--key&quot;&gt;Hardware Name:&lt;/td&gt;&lt;td class=&quot;c-eg-table__cell&quot; id=&quot;HardwareName&quot;&gt;@Show(engine, &quot;HardwareName&quot;, () =&gt; deviceData.HardwareName)&lt;/td&gt;&lt;/tr&gt;</div>
+<div class="c-code__line">            &lt;tr class=&quot;c-eg-table__row c-eg-table__row--alt&quot;&gt;&lt;td class=&quot;c-eg-table__cell c-eg-table__cell--key&quot;&gt;Device Type:&lt;/td&gt;&lt;td class=&quot;c-eg-table__cell&quot; id=&quot;DeviceType&quot;&gt;@Show(engine, &quot;DeviceType&quot;, () =&gt; deviceData.DeviceType)&lt;/td&gt;&lt;/tr&gt;</div>
+<div class="c-code__line">            &lt;tr class=&quot;c-eg-table__row&quot;&gt;&lt;td class=&quot;c-eg-table__cell c-eg-table__cell--key&quot;&gt;Platform Vendor:&lt;/td&gt;&lt;td class=&quot;c-eg-table__cell&quot; id=&quot;PlatformVendor&quot;&gt;@Show(engine, &quot;PlatformVendor&quot;, () =&gt; deviceData.PlatformVendor)&lt;/td&gt;&lt;/tr&gt;</div>
+<div class="c-code__line">            &lt;tr class=&quot;c-eg-table__row c-eg-table__row--alt&quot;&gt;&lt;td class=&quot;c-eg-table__cell c-eg-table__cell--key&quot;&gt;Platform Name:&lt;/td&gt;&lt;td class=&quot;c-eg-table__cell&quot; id=&quot;PlatformName&quot;&gt;@Show(engine, &quot;PlatformName&quot;, () =&gt; deviceData.PlatformName)&lt;/td&gt;&lt;/tr&gt;</div>
+<div class="c-code__line">            &lt;tr class=&quot;c-eg-table__row&quot;&gt;&lt;td class=&quot;c-eg-table__cell c-eg-table__cell--key&quot;&gt;Platform Version:&lt;/td&gt;&lt;td class=&quot;c-eg-table__cell&quot; id=&quot;PlatformVersion&quot;&gt;@Show(engine, &quot;PlatformVersion&quot;, () =&gt; deviceData.PlatformVersion)&lt;/td&gt;&lt;/tr&gt;</div>
+<div class="c-code__line">            &lt;tr class=&quot;c-eg-table__row c-eg-table__row--alt&quot;&gt;&lt;td class=&quot;c-eg-table__cell c-eg-table__cell--key&quot;&gt;Browser Vendor:&lt;/td&gt;&lt;td class=&quot;c-eg-table__cell&quot; id=&quot;BrowserVendor&quot;&gt;@Show(engine, &quot;BrowserVendor&quot;, () =&gt; deviceData.BrowserVendor)&lt;/td&gt;&lt;/tr&gt;</div>
+<div class="c-code__line">            &lt;tr class=&quot;c-eg-table__row&quot;&gt;&lt;td class=&quot;c-eg-table__cell c-eg-table__cell--key&quot;&gt;Browser Name:&lt;/td&gt;&lt;td class=&quot;c-eg-table__cell&quot; id=&quot;BrowserName&quot;&gt;@Show(engine, &quot;BrowserName&quot;, () =&gt; deviceData.BrowserName)&lt;/td&gt;&lt;/tr&gt;</div>
+<div class="c-code__line">            &lt;tr class=&quot;c-eg-table__row c-eg-table__row--alt&quot;&gt;&lt;td class=&quot;c-eg-table__cell c-eg-table__cell--key&quot;&gt;Browser Version:&lt;/td&gt;&lt;td class=&quot;c-eg-table__cell&quot; id=&quot;BrowserVersion&quot;&gt;@Show(engine, &quot;BrowserVersion&quot;, () =&gt; deviceData.BrowserVersion)&lt;/td&gt;&lt;/tr&gt;</div>
 <div class="c-code__line">        &lt;/tbody&gt;</div>
 <div class="c-code__line">    &lt;/table&gt;</div>
 <div class="c-code__line">&lt;/div&gt;</div>
@@ -371,6 +397,23 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_u_a_c_h-manua
 <div class="c-code__line">      &lt;a class=&quot;b-btn c-eg-message__cta&quot; href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-legacy-web-uach-manual-views-home-index.cshtml&amp;amp;utm_term=paid-data-file&quot;&gt;Contact us&lt;/a&gt;</div>
 <div class="c-code__line">    &lt;/div&gt;</div>
 <div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">&lt;div class=&quot;c-eg-section&quot; id=&quot;find-out-more&quot;&gt;</div>
+<div class="c-code__line">    &lt;hr /&gt;</div>
+<div class="c-code__line">    &lt;h3 class=&quot;c-eg-page__heading&quot;&gt;Find out more&lt;/h3&gt;</div>
+<div class="c-code__line">    &lt;ul&gt;</div>
+<div class="c-code__line">        &lt;li&gt;&lt;a href=&quot;https://51degrees.com/documentation/_device_detection__overview.html?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-legacy-web-uach-manual-views-home-index.cshtml&amp;amp;utm_term=find-out-more&quot;&gt;How device detection works&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">        &lt;li&gt;&lt;a href=&quot;https://51degrees.com/pricing?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-legacy-web-uach-manual-views-home-index.cshtml&amp;amp;utm_term=find-out-more&quot;&gt;Data files and prices&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">        &lt;li&gt;&lt;a href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-legacy-web-uach-manual-views-home-index.cshtml&amp;amp;utm_term=find-out-more&quot;&gt;Talk to 51Degrees about using it&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">    &lt;/ul&gt;</div>
+<div class="c-code__line">    &lt;p class=&quot;c-eg-page__lead&quot;&gt;The source code for this demo and what it uses.&lt;/p&gt;</div>
+<div class="c-code__line">    &lt;ul&gt;</div>
+<div class="c-code__line">        &lt;li&gt;&lt;a href=&quot;https://github.com/51Degrees/51degrees-dotnet/tree/main/examples/device-detection&quot;&gt;https://github.com/51Degrees/51degrees-dotnet/tree/main/examples/device-detection&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">        &lt;li&gt;&lt;a href=&quot;https://github.com/51Degrees/51degrees-dotnet/tree/main/device-detection&quot;&gt;https://github.com/51Degrees/51degrees-dotnet/tree/main/device-detection&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">        &lt;li&gt;&lt;a href=&quot;https://github.com/51Degrees/51degrees-cxx&quot;&gt;https://github.com/51Degrees/51degrees-cxx&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">        &lt;li&gt;&lt;a href=&quot;https://github.com/51Degrees/51degrees-dotnet/tree/main/pipeline&quot;&gt;https://github.com/51Degrees/51degrees-dotnet/tree/main/pipeline&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">    &lt;/ul&gt;</div>
+<div class="c-code__line">&lt;/div&gt;</div>
 <div class="c-code__line">&lt;/div&gt;</div>
 </div><!-- fragment --><h2>Startup</h2>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment">/* *********************************************************************</span></div>
@@ -471,9 +514,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_u_a_c_h-manua
 <div class="c-code__line">                        <span class="c-code__keywordflow">throw</span> <span class="c-code__keyword">new</span> Exception($<span class="c-code__stringliteral">&quot;No data file found at &quot;</span> +</div>
 <div class="c-code__line">                            $<span class="c-code__stringliteral">&quot;&#39;{dataFilePath}&#39;. This location can be set &quot;</span> +</div>
 <div class="c-code__line">                            $<span class="c-code__stringliteral">&quot;using the &#39;DataFile&#39; entry in the &quot;</span> +</div>
-<div class="c-code__line">                            $<span class="c-code__stringliteral">&quot;appsettings.json file. Also, note that the &quot;</span> +</div>
-<div class="c-code__line">                            $<span class="c-code__stringliteral">&quot;free &#39;lite&#39; data file is insufficient to run &quot;</span> +</div>
-<div class="c-code__line">                            $<span class="c-code__stringliteral">&quot;this example.&quot;</span>);</div>
+<div class="c-code__line">                            $<span class="c-code__stringliteral">&quot;appsettings.json file or the &quot;</span> +</div>
+<div class="c-code__line">                            $<span class="c-code__stringliteral">&quot;&#39;_51DEGREES_DD_PATH&#39; environment variable. &quot;</span> +</div>
+<div class="c-code__line">                            $<span class="c-code__stringliteral">&quot;The free Lite data file is downloaded when &quot;</span> +</div>
+<div class="c-code__line">                            $<span class="c-code__stringliteral">&quot;the submodules have been fetched with &quot;</span> +</div>
+<div class="c-code__line">                            $<span class="c-code__stringliteral">&quot;&#39;git submodule update --init --recursive&#39;.&quot;</span>);</div>
 <div class="c-code__line">                    }</div>
 <div class="c-code__line">                }</div>
 <div class="c-code__line">            }</div>

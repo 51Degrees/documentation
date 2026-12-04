@@ -100,13 +100,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2taclook
 <div class="c-code__line"></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> path = require(<span class="c-code__stringliteral">&#39;path&#39;</span>);</div>
-<div class="c-code__line"><span class="c-code__keyword">const</span> require51 = (requestedPackage) =&gt; {</div>
-<div class="c-code__line">  <span class="c-code__keywordflow">try</span> {</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">return</span> require(path.join(__dirname, <span class="c-code__stringliteral">&#39;/../../../node_modules/&#39;</span>, requestedPackage));</div>
-<div class="c-code__line">  } <span class="c-code__keywordflow">catch</span> (e) {</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">return</span> require(requestedPackage);</div>
-<div class="c-code__line">  }</div>
-<div class="c-code__line">};</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> fs = require(<span class="c-code__stringliteral">&#39;fs&#39;</span>);</div>
 <div class="c-code__line"> </div>
@@ -115,12 +108,105 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2taclook
 <div class="c-code__line"><span class="c-code__keyword">const</span> <a id="_a1" name="_a1"></a><a class="code hl_class" href="class_example_utils.html">ExampleUtils</a> = require(path.join(__dirname, <span class="c-code__stringliteral">&#39;/../exampleUtils&#39;</span>));</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> <a id="_a2" name="_a2"></a><a class="code hl_class" href="class_options_extension.html">OptionsExtension</a> =</div>
-<div class="c-code__line">  require51(<span class="c-code__stringliteral">&#39;fiftyone.devicedetection.shared&#39;</span>).optionsExtension;</div>
+<div class="c-code__line">  require(path.join(__dirname, <span class="c-code__stringliteral">&#39;../../../../fiftyone.devicedetection.shared&#39;</span>)).optionsExtension;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> <a id="_a3" name="_a3"></a><a class="code hl_class" href="class_data_extension.html">DataExtension</a> =</div>
-<div class="c-code__line">  require51(<span class="c-code__stringliteral">&#39;fiftyone.devicedetection.shared&#39;</span>).dataExtension;</div>
+<div class="c-code__line">  require(path.join(__dirname, <span class="c-code__stringliteral">&#39;../../../../fiftyone.devicedetection.shared&#39;</span>)).dataExtension;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> constants = require(path.join(__dirname, <span class="c-code__stringliteral">&#39;/../../../constants.js&#39;</span>));</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Where to go next, printed at every end of the example.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> FIND_OUT_MORE = [</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__charliteral">&#39;=&#39;</span>.repeat(79),</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;Find out more:&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tThis API: https://github.com/51Degrees/51degrees-node/tree/main/device-detection&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tThe Pipeline API: https://github.com/51Degrees/51degrees-node/tree/main/pipeline&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tDevice detection documentation: https://51degrees.com/documentation/_device_detection__overview.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.cloud-examples-cloud-taclookup-console-taclookup.js&amp;utm_term=find-out-more-documentation&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tResource keys: https://51degrees.com/documentation/_services__cloud__resource_keys.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.cloud-examples-cloud-taclookup-console-taclookup.js&amp;utm_term=find-out-more-resource-keys&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tPricing: https://51degrees.com/pricing?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.cloud-examples-cloud-taclookup-console-taclookup.js&amp;utm_term=find-out-more-pricing&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tContact us: https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.cloud-examples-cloud-taclookup-console-taclookup.js&amp;utm_term=find-out-more-contact&#39;</span></div>
+<div class="c-code__line">].join(<span class="c-code__charliteral">&#39;\n&#39;</span>);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Printed in place of the lookups when the resource key does not carry the</span></div>
+<div class="c-code__line"><span class="c-code__comment">// hardware lookup.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> NO_HARDWARE_LOOKUP =</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;The resource key does not include HardwarePlatform.Profiles, the &#39;</span> +</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;hardware lookup this example needs, so no devices are listed. Create a &#39;</span> +</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;resource key that includes it at &#39;</span> +</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;https://51degrees.com/configure/QKyYH5XT?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.cloud-examples-cloud-taclookup-console-taclookup.js&amp;utm_term=no-hardware-lookup, &#39;</span> +</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;or contact us about it at &#39;</span> +</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.cloud-examples-cloud-taclookup-console-taclookup.js&amp;utm_term=no-hardware-lookup.&#39;</span>;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Whether the resource key carries the hardware lookup. The hardware</span></div>
+<div class="c-code__line"><span class="c-code__comment">// engine&#39;s properties come from the cloud service&#39;s list of the properties</span></div>
+<div class="c-code__line"><span class="c-code__comment">// the key can access, so this is known before any lookup is made. The first</span></div>
+<div class="c-code__line"><span class="c-code__comment">// wait can share the request made as the engine was built, so when it fails</span></div>
+<div class="c-code__line"><span class="c-code__comment">// the cloud request engine is asked once more before anything is decided. A</span></div>
+<div class="c-code__line"><span class="c-code__comment">// second failure is the cloud service&#39;s error, and is thrown.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> hasHardwareLookup = async <span class="c-code__keyword">function</span> (hardwareEngine) {</div>
+<div class="c-code__line">  <span class="c-code__keywordflow">try</span> {</div>
+<div class="c-code__line">    await hardwareEngine.ready();</div>
+<div class="c-code__line">  } <span class="c-code__keywordflow">catch</span> (errors) {</div>
+<div class="c-code__line">    await hardwareEngine.ready();</div>
+<div class="c-code__line">  }</div>
+<div class="c-code__line">  <span class="c-code__keyword">const</span> properties = hardwareEngine.properties;</div>
+<div class="c-code__line">  <span class="c-code__keywordflow">return</span> properties !== undefined &amp;&amp; properties !== <span class="c-code__keyword">null</span> &amp;&amp;</div>
+<div class="c-code__line">    properties.profiles !== undefined;</div>
+<div class="c-code__line">};</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// The errors that stopped the example, which arrive as a list, as lists</span></div>
+<div class="c-code__line"><span class="c-code__comment">// within a list, or as an error that holds a list.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> errorsIn = <span class="c-code__keyword">function</span> (reason) {</div>
+<div class="c-code__line">  <span class="c-code__keywordflow">if</span> (Array.isArray(reason)) {</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> [].concat(...reason.map(errorsIn));</div>
+<div class="c-code__line">  }</div>
+<div class="c-code__line">  <span class="c-code__keywordflow">if</span> (reason !== <span class="c-code__keyword">null</span> &amp;&amp; typeof reason === <span class="c-code__stringliteral">&#39;object&#39;</span> &amp;&amp;</div>
+<div class="c-code__line">    Array.isArray(reason.errors)) {</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> errorsIn(reason.errors);</div>
+<div class="c-code__line">  }</div>
+<div class="c-code__line">  <span class="c-code__keywordflow">return</span> [reason];</div>
+<div class="c-code__line">};</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Whether an error came from a request to the cloud service, which the cloud</span></div>
+<div class="c-code__line"><span class="c-code__comment">// request engine names CloudRequestError.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> isCloudRequestError = <span class="c-code__keyword">function</span> (error) {</div>
+<div class="c-code__line">  <span class="c-code__keywordflow">return</span> error instanceof Error &amp;&amp; error.name === <span class="c-code__stringliteral">&#39;CloudRequestError&#39;</span>;</div>
+<div class="c-code__line">};</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// The text of an error, with the status code the cloud service answered with</span></div>
+<div class="c-code__line"><span class="c-code__comment">// when the text does not already give one.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> messageOf = <span class="c-code__keyword">function</span> (error) {</div>
+<div class="c-code__line">  <span class="c-code__keywordflow">if</span> (!(error instanceof Error)) {</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> String(error);</div>
+<div class="c-code__line">  }</div>
+<div class="c-code__line">  <span class="c-code__keyword">const</span> status = error.httpStatusCode;</div>
+<div class="c-code__line">  <span class="c-code__keywordflow">return</span> typeof status === <span class="c-code__stringliteral">&#39;number&#39;</span> &amp;&amp; !/status code/i.test(error.message)</div>
+<div class="c-code__line">    ? `${error.message} (status code ${status})`</div>
+<div class="c-code__line">    : error.message;</div>
+<div class="c-code__line">};</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Ends the example with the error that stopped it and an exit code that</span></div>
+<div class="c-code__line"><span class="c-code__comment">// says it failed. Errors from requests to the cloud service are described</span></div>
+<div class="c-code__line"><span class="c-code__comment">// as a failed request by their messages alone. Any other error is a fault</span></div>
+<div class="c-code__line"><span class="c-code__comment">// the example did not expect, so its stack trace follows the message.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> endWithError = <span class="c-code__keyword">function</span> (reason) {</div>
+<div class="c-code__line">  <span class="c-code__keyword">const</span> errors = errorsIn(reason);</div>
+<div class="c-code__line">  <span class="c-code__keyword">const</span> messages = errors.map(messageOf).join(<span class="c-code__charliteral">&#39; &#39;</span>);</div>
+<div class="c-code__line">  <span class="c-code__keywordflow">if</span> (errors.length &gt; 0 &amp;&amp; errors.every(isCloudRequestError)) {</div>
+<div class="c-code__line">    console.error(<span class="c-code__stringliteral">&#39;The example stopped because the request to the cloud &#39;</span> +</div>
+<div class="c-code__line">      `service failed. ${messages}`);</div>
+<div class="c-code__line">  } <span class="c-code__keywordflow">else</span> {</div>
+<div class="c-code__line">    console.error(`The example stopped: ${messages}`);</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">for</span> (<span class="c-code__keyword">const</span> error of errors) {</div>
+<div class="c-code__line">      <span class="c-code__keywordflow">if</span> (error instanceof Error &amp;&amp; error.stack) {</div>
+<div class="c-code__line">        console.error(error.stack);</div>
+<div class="c-code__line">      }</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">  }</div>
+<div class="c-code__line">  console.log(FIND_OUT_MORE);</div>
+<div class="c-code__line">  process.exitCode = 1;</div>
+<div class="c-code__line">};</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> analyseTac = async <span class="c-code__keyword">function</span> (tac, pipeline, output) {</div>
 <div class="c-code__line">  <span class="c-code__comment">// Create a flowdata instance.</span></div>
@@ -139,12 +225,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2taclook
 <div class="c-code__line">  <span class="c-code__keyword">const</span> profiles = <a class="code hl_class" href="class_data_extension.html">DataExtension</a>.<a id="a4" name="a4"></a><a class="code hl_function" href="class_data_extension.html#a54a62e0b16b01cd60eb6efa9e4fb3a6a">getProfilesHelper</a>(flowData.hardware);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">  <span class="c-code__keywordflow">if</span> (profiles.length === 0) {</div>
-<div class="c-code__line">    output.write(<a class="code hl_class" href="class_data_extension.html">DataExtension</a>.<a id="a5" name="a5"></a><a class="code hl_function" href="class_data_extension.html#a4cee5450584e7738b012a4430cf0385f">getNoProfilesMessage</a>());</div>
+<div class="c-code__line">    output.write(<span class="c-code__stringliteral">&#39;\tNo devices are associated with this TAC.\n&#39;</span>);</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">return</span>;</div>
 <div class="c-code__line">  }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">  profiles.forEach(profile =&gt; {</div>
-<div class="c-code__line">    <span class="c-code__keyword">const</span> hardwareVendor = <a class="code hl_class" href="class_data_extension.html">DataExtension</a>.<a id="a6" name="a6"></a><a class="code hl_function" href="class_data_extension.html#a208dbc998aec51823620213f54daf71b">getValueHelper</a>(profile, <span class="c-code__stringliteral">&#39;hardwarevendor&#39;</span>);</div>
+<div class="c-code__line">    <span class="c-code__keyword">const</span> hardwareVendor = <a class="code hl_class" href="class_data_extension.html">DataExtension</a>.<a id="a5" name="a5"></a><a class="code hl_function" href="class_data_extension.html#a208dbc998aec51823620213f54daf71b">getValueHelper</a>(profile, <span class="c-code__stringliteral">&#39;hardwarevendor&#39;</span>);</div>
 <div class="c-code__line">    <span class="c-code__keyword">const</span> hardwareName = <a class="code hl_class" href="class_data_extension.html">DataExtension</a>.<a class="code hl_function" href="class_data_extension.html#a208dbc998aec51823620213f54daf71b">getValueHelper</a>(profile, <span class="c-code__stringliteral">&#39;hardwarename&#39;</span>);</div>
 <div class="c-code__line">    <span class="c-code__keyword">const</span> hardwareModel = <a class="code hl_class" href="class_data_extension.html">DataExtension</a>.<a class="code hl_function" href="class_data_extension.html#a208dbc998aec51823620213f54daf71b">getValueHelper</a>(profile, <span class="c-code__stringliteral">&#39;hardwaremodel&#39;</span>);</div>
 <div class="c-code__line"> </div>
@@ -153,7 +239,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2taclook
 <div class="c-code__line">};</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> run = async <span class="c-code__keyword">function</span> (options, output) {</div>
-<div class="c-code__line">  <span class="c-code__keyword">const</span> resourceKey = <a class="code hl_class" href="class_options_extension.html">OptionsExtension</a>.<a id="a7" name="a7"></a><a class="code hl_function" href="class_options_extension.html#a8f39f520cce4cdb4a6ba0c5bf0d1fe33">getResourceKey</a>(options);</div>
+<div class="c-code__line">  <span class="c-code__keyword">const</span> resourceKey = <a class="code hl_class" href="class_options_extension.html">OptionsExtension</a>.<a id="a6" name="a6"></a><a class="code hl_function" href="class_options_extension.html#a8f39f520cce4cdb4a6ba0c5bf0d1fe33">getResourceKey</a>(options);</div>
 <div class="c-code__line">  <span class="c-code__comment">// If we don&#39;t have a resource key then log an error</span></div>
 <div class="c-code__line">  <span class="c-code__keywordflow">if</span> (!resourceKey) {</div>
 <div class="c-code__line">    console.error(</div>
@@ -167,7 +253,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2taclook
 <div class="c-code__line">      <span class="c-code__stringliteral">&#39;https://51degrees.com/pricing?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.cloud-examples-cloud-taclookup-console-taclookup.js&amp;utm_term=resource-key-required to get a paid subscription with more &#39;</span> +</div>
 <div class="c-code__line">      <span class="c-code__stringliteral">&#39;properties. Once subscribed, a resource key with the properties &#39;</span> +</div>
 <div class="c-code__line">      <span class="c-code__stringliteral">&#39;required by this example can be created at &#39;</span> +</div>
-<div class="c-code__line">      <span class="c-code__stringliteral">&#39;https://configure.51degrees.com/hYzn3TV3?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.cloud-examples-cloud-taclookup-console-taclookup.js&amp;utm_term=resource-key-required. You can now populate the &#39;</span> +</div>
+<div class="c-code__line">      <span class="c-code__stringliteral">&#39;https://51degrees.com/configure/QKyYH5XT?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.cloud-examples-cloud-taclookup-console-taclookup.js&amp;utm_term=resource-key-required. You can now populate the &#39;</span> +</div>
 <div class="c-code__line">      <span class="c-code__stringliteral">&#39;environment variable mentioned at the start of this message with the &#39;</span> +</div>
 <div class="c-code__line">      <span class="c-code__stringliteral">&#39;resource key or pass it as the first argument on the command line.&#39;</span></div>
 <div class="c-code__line">    );</div>
@@ -186,11 +272,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2taclook
 <div class="c-code__line">  <span class="c-code__comment">// NativeModelLookup example.</span></div>
 <div class="c-code__line">  <span class="c-code__comment">// For more information about builders in general see the documentation at</span></div>
 <div class="c-code__line">  <span class="c-code__comment">// https://51degrees.com/documentation/_pipeline_api__concepts__configuration__builders__index.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.cloud-examples-cloud-taclookup-console-taclookup.js&amp;utm_term=run</span></div>
-<div class="c-code__line">  <span class="c-code__keyword">const</span> pipeline = <span class="c-code__keyword">new</span> <a class="code hl_classRef" href="../../pipeline-node/4.5/class_pipeline_builder.html">PipelineBuilder</a>().<a id="a8" name="a8"></a><a class="code hl_functionRef" href="../../pipeline-node/4.5/class_pipeline_builder.html#ac6acc5e4dd24b998498c03f54c007893">buildFromConfiguration</a>(options);</div>
+<div class="c-code__line">  <span class="c-code__keyword">const</span> pipeline = <span class="c-code__keyword">new</span> <a class="code hl_classRef" href="../../pipeline-node/4.5/class_pipeline_builder.html">PipelineBuilder</a>().<a id="a7" name="a7"></a><a class="code hl_functionRef" href="../../pipeline-node/4.5/class_pipeline_builder.html#ac6acc5e4dd24b998498c03f54c007893">buildFromConfiguration</a>(options);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">  <span class="c-code__comment">// To monitor the pipeline we can put in listeners for various log events.</span></div>
 <div class="c-code__line">  <span class="c-code__comment">// Valid types are info, debug, warn, error</span></div>
 <div class="c-code__line">  pipeline.on(<span class="c-code__stringliteral">&#39;error&#39;</span>, console.error);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">  <span class="c-code__keywordflow">if</span> (!await hasHardwareLookup(pipeline.getElement(<span class="c-code__stringliteral">&#39;hardware&#39;</span>))) {</div>
+<div class="c-code__line">    output.write(NO_HARDWARE_LOOKUP + <span class="c-code__charliteral">&#39;\n&#39;</span>);</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span>;</div>
+<div class="c-code__line">  }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">  <span class="c-code__keyword">const</span> tac1 = <span class="c-code__stringliteral">&#39;35925406&#39;</span>;</div>
 <div class="c-code__line">  <span class="c-code__keyword">const</span> tac2 = <span class="c-code__stringliteral">&#39;86386802&#39;</span>;</div>
@@ -210,27 +301,31 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2taclook
 <div class="c-code__line">  <span class="c-code__keyword">const</span> resourceKey = args.length &gt; 0 ? args[0] : <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.getResourceKeyFromEnv();</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">  <span class="c-code__comment">// Load the configuration from a config file to a JSON object.</span></div>
-<div class="c-code__line">  <span class="c-code__keyword">const</span> options = JSON.parse(fs.readFileSync(<span class="c-code__stringliteral">&#39;51d.json&#39;</span>), <span class="c-code__stringliteral">&#39;utf8&#39;</span>);</div>
+<div class="c-code__line">  <span class="c-code__comment">// From the example&#39;s own folder, so that the example runs from any</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// working folder.</span></div>
+<div class="c-code__line">  <span class="c-code__keyword">const</span> options = JSON.parse(</div>
+<div class="c-code__line">    fs.readFileSync(path.join(__dirname, <span class="c-code__stringliteral">&#39;51d.json&#39;</span>), <span class="c-code__stringliteral">&#39;utf8&#39;</span>));</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">  <span class="c-code__keyword">const</span> resourceKeyFromConfig = <a class="code hl_class" href="class_options_extension.html">OptionsExtension</a>.<a class="code hl_function" href="class_options_extension.html#a8f39f520cce4cdb4a6ba0c5bf0d1fe33">getResourceKey</a>(options);</div>
 <div class="c-code__line">  <span class="c-code__keywordflow">if</span> (!resourceKeyFromConfig || resourceKeyFromConfig.startsWith(<span class="c-code__stringliteral">&#39;!!&#39;</span>)) {</div>
-<div class="c-code__line">    <a class="code hl_class" href="class_options_extension.html">OptionsExtension</a>.<a id="a9" name="a9"></a><a class="code hl_function" href="class_options_extension.html#a091ea0ec3e324fea319f746f4966698f">setResourceKey</a>(options, resourceKey);</div>
+<div class="c-code__line">    <a class="code hl_class" href="class_options_extension.html">OptionsExtension</a>.<a id="a8" name="a8"></a><a class="code hl_function" href="class_options_extension.html#a091ea0ec3e324fea319f746f4966698f">setResourceKey</a>(options, resourceKey);</div>
 <div class="c-code__line">  }</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">  run(options, process.stdout);</div>
+<div class="c-code__line">  run(options, process.stdout)</div>
+<div class="c-code__line">    .then(() =&gt; console.log(FIND_OUT_MORE))</div>
+<div class="c-code__line">    .catch(endWithError);</div>
 <div class="c-code__line">};</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">module.exports = {</div>
 <div class="c-code__line">  run</div>
 <div class="c-code__line">};</div>
-<div class="ttc" id="aclass_data_extension_html"><div class="ttname"><a href="class_data_extension.html">DataExtension</a></div><div class="ttdef"><b>Definition</b> dataExtension.js:23</div></div>
-<div class="ttc" id="aclass_data_extension_html_a208dbc998aec51823620213f54daf71b"><div class="ttname"><a href="class_data_extension.html#a208dbc998aec51823620213f54daf71b">DataExtension::getValueHelper</a></div><div class="ttdeci">static getValueHelper(elementData, propertyName)</div><div class="ttdoc">Format a property value for display.</div><div class="ttdef"><b>Definition</b> dataExtension.js:37</div></div>
-<div class="ttc" id="aclass_data_extension_html_a4cee5450584e7738b012a4430cf0385f"><div class="ttname"><a href="class_data_extension.html#a4cee5450584e7738b012a4430cf0385f">DataExtension::getNoProfilesMessage</a></div><div class="ttdeci">static getNoProfilesMessage()</div><div class="ttdoc">The line printed when a lookup returned no device profiles at all.</div><div class="ttdef"><b>Definition</b> dataExtension.js:102</div></div>
-<div class="ttc" id="aclass_data_extension_html_a54a62e0b16b01cd60eb6efa9e4fb3a6a"><div class="ttname"><a href="class_data_extension.html#a54a62e0b16b01cd60eb6efa9e4fb3a6a">DataExtension::getProfilesHelper</a></div><div class="ttdeci">static getProfilesHelper(hardware)</div><div class="ttdoc">Read the list of hardware profiles from the &#39;hardware&#39; element data.</div><div class="ttdef"><b>Definition</b> dataExtension.js:83</div></div>
-<div class="ttc" id="aclass_example_utils_html"><div class="ttname"><a href="class_example_utils.html">ExampleUtils</a></div><div class="ttdef"><b>Definition</b> fiftyone.devicedetection.onpremise/examples/onpremise/exampleUtils.js:190</div></div>
-<div class="ttc" id="aclass_options_extension_html"><div class="ttname"><a href="class_options_extension.html">OptionsExtension</a></div><div class="ttdef"><b>Definition</b> optionsExtension.js:27</div></div>
-<div class="ttc" id="aclass_options_extension_html_a091ea0ec3e324fea319f746f4966698f"><div class="ttname"><a href="class_options_extension.html#a091ea0ec3e324fea319f746f4966698f">OptionsExtension::setResourceKey</a></div><div class="ttdeci">static setResourceKey(options, resourceKey)</div><div class="ttdoc">Set resource key.</div><div class="ttdef"><b>Definition</b> optionsExtension.js:120</div></div>
-<div class="ttc" id="aclass_options_extension_html_a8f39f520cce4cdb4a6ba0c5bf0d1fe33"><div class="ttname"><a href="class_options_extension.html#a8f39f520cce4cdb4a6ba0c5bf0d1fe33">OptionsExtension::getResourceKey</a></div><div class="ttdeci">static getResourceKey(options)</div><div class="ttdoc">Get resource Key.</div><div class="ttdef"><b>Definition</b> optionsExtension.js:105</div></div>
+<div class="ttc" id="aclass_data_extension_html"><div class="ttname"><a href="class_data_extension.html">DataExtension</a></div><div class="ttdef"><b>Definition</b> lib/dataExtension.js:23</div></div>
+<div class="ttc" id="aclass_data_extension_html_a208dbc998aec51823620213f54daf71b"><div class="ttname"><a href="class_data_extension.html#a208dbc998aec51823620213f54daf71b">DataExtension::getValueHelper</a></div><div class="ttdeci">static getValueHelper(elementData, propertyName)</div><div class="ttdoc">Format a property value for display.</div><div class="ttdef"><b>Definition</b> lib/dataExtension.js:37</div></div>
+<div class="ttc" id="aclass_data_extension_html_a54a62e0b16b01cd60eb6efa9e4fb3a6a"><div class="ttname"><a href="class_data_extension.html#a54a62e0b16b01cd60eb6efa9e4fb3a6a">DataExtension::getProfilesHelper</a></div><div class="ttdeci">static getProfilesHelper(hardware)</div><div class="ttdoc">Read the list of hardware profiles from the &#39;hardware&#39; element data.</div><div class="ttdef"><b>Definition</b> lib/dataExtension.js:83</div></div>
+<div class="ttc" id="aclass_example_utils_html"><div class="ttname"><a href="class_example_utils.html">ExampleUtils</a></div><div class="ttdef"><b>Definition</b> fiftyone.devicedetection.onpremise/examples/onpremise/exampleUtils.js:128</div></div>
+<div class="ttc" id="aclass_options_extension_html"><div class="ttname"><a href="class_options_extension.html">OptionsExtension</a></div><div class="ttdef"><b>Definition</b> lib/optionsExtension.js:27</div></div>
+<div class="ttc" id="aclass_options_extension_html_a091ea0ec3e324fea319f746f4966698f"><div class="ttname"><a href="class_options_extension.html#a091ea0ec3e324fea319f746f4966698f">OptionsExtension::setResourceKey</a></div><div class="ttdeci">static setResourceKey(options, resourceKey)</div><div class="ttdoc">Set resource key.</div><div class="ttdef"><b>Definition</b> lib/optionsExtension.js:120</div></div>
+<div class="ttc" id="aclass_options_extension_html_a8f39f520cce4cdb4a6ba0c5bf0d1fe33"><div class="ttname"><a href="class_options_extension.html#a8f39f520cce4cdb4a6ba0c5bf0d1fe33">OptionsExtension::getResourceKey</a></div><div class="ttdeci">static getResourceKey(options)</div><div class="ttdoc">Get resource Key.</div><div class="ttdef"><b>Definition</b> lib/optionsExtension.js:105</div></div>
 <div class="ttc" id="aclass_pipeline_builder_html"><div class="ttname"><a href="../../pipeline-node/4.5/class_pipeline_builder.html">PipelineBuilder</a></div></div>
 <div class="ttc" id="aclass_pipeline_builder_html_ac6acc5e4dd24b998498c03f54c007893"><div class="ttname"><a href="../../pipeline-node/4.5/class_pipeline_builder.html#ac6acc5e4dd24b998498c03f54c007893">PipelineBuilder::buildFromConfiguration</a></div><div class="ttdeci">buildFromConfiguration(config)</div></div>
 </div><!-- fragment --> </div><!-- primary -->

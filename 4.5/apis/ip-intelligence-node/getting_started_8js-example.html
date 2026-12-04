@@ -113,10 +113,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('getting_starte
 <div class="c-code__line"><span class="c-code__keyword">const</span> translation = require51(<span class="c-code__stringliteral">&#39;fiftyone.ipintelligence.translation&#39;</span>);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> optionsExtension =</div>
-<div class="c-code__line">  require51(<span class="c-code__stringliteral">&#39;fiftyone.ipintelligence.shared&#39;</span>).optionsExtension;</div>
+<div class="c-code__line">  require(path.join(__dirname, <span class="c-code__stringliteral">&#39;../../../../fiftyone.ipintelligence.shared&#39;</span>)).optionsExtension;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> dataExtension =</div>
-<div class="c-code__line">  require51(<span class="c-code__stringliteral">&#39;fiftyone.ipintelligence.shared&#39;</span>).dataExtension;</div>
+<div class="c-code__line">  require(path.join(__dirname, <span class="c-code__stringliteral">&#39;../../../../fiftyone.ipintelligence.shared&#39;</span>)).dataExtension;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> { DATA_FILE_AGE_WARNING, <a id="_a0" name="_a0"></a><a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>, NEEDS_ENTERPRISE } =</div>
 <div class="c-code__line">  require(path.join(__dirname, <span class="c-code__stringliteral">&#39;/../exampleUtils&#39;</span>));</div>
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('getting_starte
 <div class="c-code__line"><span class="c-code__keyword">const</span> setPipeline = (options) =&gt; {</div>
 <div class="c-code__line">  let dataFilePath = optionsExtension.getDataFilePath(options);</div>
 <div class="c-code__line">  <span class="c-code__keywordflow">if</span> (!dataFilePath) {</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">throw</span> <span class="c-code__stringliteral">&#39;A data file must be specified in the 51d.json file.&#39;</span>;</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">throw</span> <span class="c-code__keyword">new</span> Error(<span class="c-code__stringliteral">&#39;A data file must be specified in the 51d.json file.&#39;</span>);</div>
 <div class="c-code__line">  }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">  <span class="c-code__keywordflow">if</span> (!fs.existsSync(dataFilePath)) {</div>
@@ -141,11 +141,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('getting_starte
 <div class="c-code__line">        `at the specified path <span class="c-code__stringliteral">&#39;${dataFilePath}&#39;</span>. Use <span class="c-code__stringliteral">&#39;${newDataFilePath}&#39;</span> ` +</div>
 <div class="c-code__line">        <span class="c-code__stringliteral">&#39;instead.&#39;</span>);</div>
 <div class="c-code__line">    } <span class="c-code__keywordflow">else</span> {</div>
-<div class="c-code__line">      <span class="c-code__keywordflow">throw</span> <span class="c-code__stringliteral">&#39;Failed to find an IP intelligence data file at &#39;</span> +</div>
-<div class="c-code__line">        `<span class="c-code__stringliteral">&#39;${dataFilePath}&#39;</span>. If <span class="c-code__keyword">using </span>the lite file, then make sure the ` +</div>
+<div class="c-code__line">      <span class="c-code__keywordflow">throw</span> <span class="c-code__keyword">new</span> Error(<span class="c-code__stringliteral">&#39;Failed to find an IP intelligence data file at &#39;</span> +</div>
+<div class="c-code__line">        `<span class="c-code__stringliteral">&#39;${dataFilePath}&#39;</span>. If <span class="c-code__keyword">using</span> the lite file, then make sure the ` +</div>
 <div class="c-code__line">        <span class="c-code__stringliteral">&#39;cxx/data submodule has been fetched by running &#39;</span> +</div>
 <div class="c-code__line">        <span class="c-code__charliteral">&#39;\&#39;</span>git submodule update --init --recursive\<span class="c-code__stringliteral">&#39;. Otherwise, ensure &#39;</span> +</div>
-<div class="c-code__line">        <span class="c-code__stringliteral">&#39;that the filename is correct in 51d.json.&#39;</span>;</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&#39;that the filename is correct in 51d.json.&#39;</span>);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">  }</div>
 <div class="c-code__line"> </div>
@@ -155,10 +155,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('getting_starte
 <div class="c-code__line">  <span class="c-code__comment">// ordered country name lists that the page binds the dropdown to. The</span></div>
 <div class="c-code__line">  <span class="c-code__comment">// browser language is taken from the request&#39;s Accept-Language header (a</span></div>
 <div class="c-code__line">  <span class="c-code__comment">// &#39;translation&#39; query parameter overrides it).</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// Usage sharing is on when the configuration names the usage sharing</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// element, as this example&#39;s 51d.json does and as it should be in</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// production, because the usage data shared improves the data and the</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// service for everyone. The console examples turn it off, as they run</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// sample evidence only.</span></div>
+<div class="c-code__line">  <span class="c-code__keyword">const</span> shareUsage = options.PipelineOptions.Elements.some((element) =&gt;</div>
+<div class="c-code__line">    element.elementName.endsWith(<span class="c-code__stringliteral">&#39;shareUsage&#39;</span>));</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">  pipeline = <span class="c-code__keyword">new</span> ipi.IpIntelligenceOnPremisePipelineBuilder({</div>
 <div class="c-code__line">    performanceProfile: <span class="c-code__stringliteral">&#39;Balanced&#39;</span>,</div>
 <div class="c-code__line">    dataFile: dataFilePath,</div>
-<div class="c-code__line">    shareUsage: <span class="c-code__keyword">false</span>,</div>
+<div class="c-code__line">    shareUsage,</div>
 <div class="c-code__line">    autoUpdate: <span class="c-code__keyword">false</span>,</div>
 <div class="c-code__line">    updateOnStart: <span class="c-code__keyword">false</span>,</div>
 <div class="c-code__line">    fileSystemWatcher: <span class="c-code__keyword">false</span>,</div>
@@ -171,6 +179,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('getting_starte
 <div class="c-code__line">  <span class="c-code__comment">// Logging of errors and other messages.</span></div>
 <div class="c-code__line">  <span class="c-code__comment">// Valid logs types are info, debug, warn, error</span></div>
 <div class="c-code__line">  pipeline.on(<span class="c-code__stringliteral">&#39;error&#39;</span>, console.error);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">  <span class="c-code__keywordflow">return</span> pipeline;</div>
 <div class="c-code__line">};</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// Directory holding the shared pattern-library assets (CSS and JS) that</span></div>
@@ -191,7 +201,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('getting_starte
 <div class="c-code__line">  <span class="c-code__comment">// Information required for detection is called &quot;evidence&quot;.</span></div>
 <div class="c-code__line">  <span class="c-code__comment">// For IP intelligence the IP address of the requesting client</span></div>
 <div class="c-code__line">  <span class="c-code__comment">// is used. This is added automatically from the request.</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// A Flow Data holds the evidence and results of this one request. It</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// must not be used by two threads at once, so each request creates its</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// own, and any value handed to other work is read from it first.</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// Code that shares one Flow Data between tasks is responsible for any</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// locking.</span></div>
 <div class="c-code__line">  <span class="c-code__keyword">const</span> flowData = pipeline.createFlowData();</div>
+<div class="c-code__line">  <span class="c-code__comment">// Gives the Flow Data&#39;s Element Data back to the pools once the</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// response has been sent, after every value it needs has been read.</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// A request whose client goes away first is left to the garbage</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// collector, as its Flow Data may still be processing.</span></div>
+<div class="c-code__line">  res.on(<span class="c-code__stringliteral">&#39;finish&#39;</span>, () =&gt; flowData.dispose());</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">  <span class="c-code__comment">// Extract required evidence from the Http request.</span></div>
 <div class="c-code__line">  flowData.evidence.addFromRequest(req);</div>
@@ -265,14 +285,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('getting_starte
 <div class="c-code__line">          countries(allList(<span class="c-code__stringliteral">&#39;countrycodespopulationall&#39;</span>)),</div>
 <div class="c-code__line">        countryNamesPopulationAllTranslated:</div>
 <div class="c-code__line">          countries(allList(<span class="c-code__stringliteral">&#39;countrynamespopulationalltranslated&#39;</span>)),</div>
-<div class="c-code__line">        dataFilePublishedTime: <span class="c-code__keyword">new</span> Date().getTime(),</div>
+<div class="c-code__line">        dataFileOld: <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.<a id="a5" name="a5"></a>isDataFileOld(pipeline),</div>
 <div class="c-code__line">        dataFileAgeWarning: DATA_FILE_AGE_WARNING,</div>
 <div class="c-code__line">        evidenceUsed: evidences,</div>
 <div class="c-code__line">        allEvidence,</div>
 <div class="c-code__line">        inputIpAddress,</div>
 <div class="c-code__line">        areas,</div>
 <div class="c-code__line">        mapAreas: located(areas),</div>
-<div class="c-code__line">        freeDataFile: <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.<a id="a5" name="a5"></a>isFreeDataFile(ipEngine),</div>
+<div class="c-code__line">        freeDataFile: <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.<a id="a6" name="a6"></a>isFreeDataFile(ipEngine),</div>
 <div class="c-code__line">        registeredName: <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.getEnterpriseValue(ipEngine, flowData.ip, <span class="c-code__stringliteral">&#39;registeredname&#39;</span>),</div>
 <div class="c-code__line">        registeredOwner: <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.getEnterpriseValue(ipEngine, flowData.ip, <span class="c-code__stringliteral">&#39;registeredowner&#39;</span>),</div>
 <div class="c-code__line">        registeredCountry: <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.getEnterpriseValue(ipEngine, flowData.ip, <span class="c-code__stringliteral">&#39;registeredcountry&#39;</span>),</div>
@@ -288,7 +308,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('getting_starte
 <div class="c-code__line">        longitude,</div>
 <div class="c-code__line">        mapLatitude: located(latitude),</div>
 <div class="c-code__line">        mapLongitude: located(longitude),</div>
-<div class="c-code__line">        accuracyRadius:</div>
+<div class="c-code__line">        accuracyRadiusMin:</div>
 <div class="c-code__line">          <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.getEnterpriseValue(ipEngine, flowData.ip, <span class="c-code__stringliteral">&#39;accuracyradiusmin&#39;</span>),</div>
 <div class="c-code__line">        timeZoneOffset:</div>
 <div class="c-code__line">          <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.getEnterpriseValue(ipEngine, flowData.ip, <span class="c-code__stringliteral">&#39;timezoneoffset&#39;</span>)</div>
@@ -303,7 +323,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('getting_starte
 <div class="c-code__line">  <span class="c-code__keyword">const</span> options = JSON.parse(fs.readFileSync(path.join(__dirname, <span class="c-code__stringliteral">&#39;/51d.json&#39;</span>)));</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">  setPipeline(options);</div>
-<div class="c-code__line">  <span class="c-code__keyword">const</span> port = 3001;</div>
+<div class="c-code__line">  <span class="c-code__keyword">const</span> port = 5151;</div>
 <div class="c-code__line">  <span class="c-code__keyword">const</span> hostname = <span class="c-code__stringliteral">&#39;localhost&#39;</span>;</div>
 <div class="c-code__line">  server.listen(port, hostname);</div>
 <div class="c-code__line">  console.log(`Server listening on: http:<span class="c-code__comment">//${hostname}:${port}`);</span></div>
@@ -314,7 +334,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('getting_starte
 <div class="c-code__line">  server,</div>
 <div class="c-code__line">  setPipeline</div>
 <div class="c-code__line">};</div>
-<div class="ttc" id="aclass_example_utils_html"><div class="ttname"><a href="class_example_utils.html">ExampleUtils</a></div><div class="ttdef"><b>Definition</b> fiftyone.ipintelligence.onpremise/examples/onpremise/exampleUtils.js:203</div></div>
+<div class="ttc" id="aclass_example_utils_html"><div class="ttname"><a href="class_example_utils.html">ExampleUtils</a></div><div class="ttdef"><b>Definition</b> fiftyone.ipintelligence.onpremise/examples/onpremise/exampleUtils.js:140</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

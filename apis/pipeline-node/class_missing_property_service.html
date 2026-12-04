@@ -73,6 +73,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_missing_
 Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a4782b4831599ddd217448b8b7576938b" id="r_a4782b4831599ddd217448b8b7576938b"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a4782b4831599ddd217448b8b7576938b">check</a> (key, flowElement)</td></tr>
 <tr class="c-table__row memdesc:a4782b4831599ddd217448b8b7576938b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Check is called if a property is requested that exists in the <a class="el" href="class_flow_element.html" title="A FlowElement is placed inside a pipeline It receives Evidence via a FlowData object It uses this to ...">FlowElement</a> property list but is not available in the <a class="el" href="class_aspect_data.html" title="Extension of elementData which allows for a missing property service to be called when an accessed pr...">AspectData</a> returned by the <a class="el" href="class_flow_element.html" title="A FlowElement is placed inside a pipeline It receives Evidence via a FlowData object It uses this to ...">FlowElement</a>.  <br /></td></tr>
+<tr class="c-table__row memitem:af0f98bd6d3a5173ad4a3b9c9ad624d90" id="r_af0f98bd6d3a5173ad4a3b9c9ad624d90"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#af0f98bd6d3a5173ad4a3b9c9ad624d90">tiersWithProperty</a> (property, flowElement)</td></tr>
+<tr class="c-table__row memdesc:af0f98bd6d3a5173ad4a3b9c9ad624d90"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The data tiers that have a Property the metadata lists, where the engine's data file is not one of them.  <br /></td></tr>
 <tr class="c-table__row memitem:ac32f033018e4ee93c10942fc975077d2" id="r_ac32f033018e4ee93c10942fc975077d2"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ac32f033018e4ee93c10942fc975077d2">_isCloudEngine</a> (flowElement)</td></tr>
 <tr class="c-table__row memdesc:ac32f033018e4ee93c10942fc975077d2"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Return true if the supplied flow element is a <a class="el" href="class_cloud_engine.html" title="This is a template for all 51Degrees cloud engines.">CloudEngine</a>, false if not.  <br /></td></tr>
 </table>
@@ -147,6 +149,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Check is called if a property is requested that exists in the <a class="el" href="class_flow_element.html" title="A FlowElement is placed inside a pipeline It receives Evidence via a FlowData object It uses this to ...">FlowElement</a> property list but is not available in the <a class="el" href="class_aspect_data.html" title="Extension of elementData which allows for a missing property service to be called when an accessed pr...">AspectData</a> returned by the <a class="el" href="class_flow_element.html" title="A FlowElement is placed inside a pipeline It receives Evidence via a FlowData object It uses this to ...">FlowElement</a>. </p>
+<p>It throws the message for the reason, decided in the order the specification gives.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">{string}</td><td>key property key </td></tr>
@@ -154,6 +157,56 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">{Error}</td><td>the message saying why the Property is missing </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af0f98bd6d3a5173ad4a3b9c9ad624d90" name="af0f98bd6d3a5173ad4a3b9c9ad624d90"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#af0f98bd6d3a5173ad4a3b9c9ad624d90">&#9670;&#160;</a></span>tiersWithProperty()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">MissingPropertyService::tiersWithProperty </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>property</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>flowElement</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The data tiers that have a Property the metadata lists, where the engine's data file is not one of them. </p>
+<p>A service for an on-premise engine whose data files come in tiers gives them, and this one gives none, so the Property is taken to be excluded.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">{object}</td><td>property the Property's metadata </td></tr>
+    <tr><td class="paramname">{FlowElement}</td><td>flowElement the engine the Property was asked of </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{string[] | undefined} the tiers that have the Property, or undefined where the engine's data file has it </dd></dl>
 
 </div>
 </div>

@@ -64,8 +64,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2met
 <h1 class="g-docs__page-title">onpremise/metrics-console/metrics.js</h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
-<p>This example takes all public IP addresses and passes them to the IP intelligence service, recording the average geographic area in square kilometers, the number of polygons that form the area, and the equivalent radius if the area can be represented as a circle.</p>
-<p>This example takes all public IP addresses and passes them to the IP intelligence service, recording the average geographic area in square kilometers, the number of polygons that form the area, and the equivalent radius if the area can be represented as a circle.The example can take a long time to complete. The sample of IP addresses used in the metrics can be adjusted as a parameter. The example uses the LowMemory performance profile unless another, such as MaxPerformance, is named as the fourth command line argument. MaxPerformance runs much faster but holds the whole data file in memory.</p>
+<p>This example takes all public IP addresses and passes them to the IP intelligence service, recording the average geographic area in square kilometers and the number of polygons that form the area.</p>
+<p>This example takes all public IP addresses and passes them to the IP intelligence service, recording the average geographic area in square kilometers and the number of polygons that form the area.The area is the shape the data file gives, which the data model holds as a WKT shape of one or more polygons, so no single distance stands for it and none is written here. AccuracyRadius is a property of its own for anyone who wants a distance.</p>
+<p>The example can take a long time to complete. The sample of IP addresses used in the metrics can be adjusted as a parameter. The example uses the LowMemory performance profile unless another, such as MaxPerformance, is named as the fourth command line argument. MaxPerformance runs much faster but holds the whole data file in memory.</p>
 <p>This example is primarily designed for those who are interested in verifying the published metrics associated with 51Degrees' IP intelligence service.</p>
 <p>This example is available in full on <a href="https://github.com/51Degrees/51degrees-node/blob/main/ip-intelligence/fiftyone.ipintelligence.onpremise/examples/onpremise/metrics-console/metrics.js">GitHub</a>.</p>
 <p>This example requires an enterprise IP intelligence data file (.ipi). To obtain an enterprise data file for testing, please <a href="https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.ipintelligence.onpremise-examples-onpremise-metrics-console-metrics.js&amp;utm_term=header">contact us</a>.</p>
@@ -124,6 +125,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2met
 <div class="c-code__line"><span class="c-code__comment">// example.</span></div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> CONTACT_US = <span class="c-code__stringliteral">&#39;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.ipintelligence.onpremise-examples-onpremise-metrics-console-metrics.js&amp;utm_term=enterprise-data-file&#39;</span>;</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Where to go next, printed at every end of the example.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> FIND_OUT_MORE = [</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__charliteral">&#39;=&#39;</span>.repeat(79),</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;Find out more:&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tThis API: https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tThe IP Intelligence engine: https://github.com/51Degrees/51degrees-cxx&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tThe Pipeline API: https://github.com/51Degrees/51degrees-node/tree/main/pipeline&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tIP Intelligence documentation: https://51degrees.com/documentation/_ip_intelligence__overview.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.ipintelligence.onpremise-examples-onpremise-metrics-console-metrics.js&amp;utm_term=find-out-more-documentation&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tData files and pricing: https://51degrees.com/pricing?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.ipintelligence.onpremise-examples-onpremise-metrics-console-metrics.js&amp;utm_term=find-out-more-pricing&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tContact us: https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.ipintelligence.onpremise-examples-onpremise-metrics-console-metrics.js&amp;utm_term=find-out-more-contact&#39;</span></div>
+<div class="c-code__line">].join(<span class="c-code__charliteral">&#39;\n&#39;</span>);</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// The percentage of registered IP addresses to randomly include in the</span></div>
 <div class="c-code__line"><span class="c-code__comment">// metrics sample. 1 is 100%. Higher values will result in longer elapsed</span></div>
 <div class="c-code__line"><span class="c-code__comment">// processing.</span></div>
@@ -149,7 +163,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2met
 <div class="c-code__line">  <span class="c-code__stringliteral">&#39;IpCount&#39;</span>,</div>
 <div class="c-code__line">  <span class="c-code__stringliteral">&#39;AreaCount&#39;</span>,</div>
 <div class="c-code__line">  <span class="c-code__stringliteral">&#39;AverageAreaKm&#39;</span>,</div>
-<div class="c-code__line">  <span class="c-code__stringliteral">&#39;EquivalentRadiusKm&#39;</span>,</div>
 <div class="c-code__line">  <span class="c-code__stringliteral">&#39;AveragePolygons&#39;</span></div>
 <div class="c-code__line">]);</div>
 <div class="c-code__line"> </div>
@@ -360,8 +373,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2met
 <div class="c-code__line">    <span class="c-code__keyword">const</span> averageAreaKm = metric.areaCount &gt; 0</div>
 <div class="c-code__line">      ? Math.floor(metric.totalAreaKm / metric.areaCount)</div>
 <div class="c-code__line">      : 0;</div>
-<div class="c-code__line">    <span class="c-code__keyword">const</span> equivalentRadiusKm =</div>
-<div class="c-code__line">      Math.floor(Math.sqrt(averageAreaKm / Math.PI));</div>
 <div class="c-code__line">    let averagePolygons = 0;</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">if</span> (metric.polygons.size &gt; 0) {</div>
 <div class="c-code__line">      let weightedSum = 0;</div>
@@ -380,7 +391,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2met
 <div class="c-code__line"><span class="c-code__stringliteral">      metric.ipCount,</span></div>
 <div class="c-code__line"><span class="c-code__stringliteral">      metric.areaCount,</span></div>
 <div class="c-code__line"><span class="c-code__stringliteral">      averageAreaKm,</span></div>
-<div class="c-code__line"><span class="c-code__stringliteral">      equivalentRadiusKm,</span></div>
 <div class="c-code__line"><span class="c-code__stringliteral">      averagePolygons.toFixed(2)</span></div>
 <div class="c-code__line"><span class="c-code__stringliteral">    ]);</span></div>
 <div class="c-code__line"><span class="c-code__stringliteral">    output.write(values.join(&#39;</span>,<span class="c-code__stringliteral">&#39;) + &#39;</span>\n<span class="c-code__stringliteral">&#39;);</span></div>
@@ -524,19 +534,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2met
 <div class="c-code__line">      if (measured) {</div>
 <div class="c-code__line">        console.log(`Output written to <span class="c-code__stringliteral">&#39;${outputFile}&#39;</span>`);</div>
 <div class="c-code__line">      }</div>
+<div class="c-code__line">      console.log(FIND_OUT_MORE);</div>
 <div class="c-code__line">    });</div>
 <div class="c-code__line">  } <span class="c-code__keywordflow">else</span> {</div>
 <div class="c-code__line">    console.error(<span class="c-code__stringliteral">&#39;Failed to find an IP intelligence data file. Make &#39;</span> +</div>
 <div class="c-code__line">      <span class="c-code__stringliteral">&#39;sure the cxx/data submodule has been fetched by running &#39;</span> +</div>
 <div class="c-code__line">      <span class="c-code__stringliteral">&#39;`git submodule update --init --recursive`. The full path to a data &#39;</span> +</div>
 <div class="c-code__line">      <span class="c-code__stringliteral">&#39;file can be specified as a command line argument&#39;</span>);</div>
+<div class="c-code__line">    console.log(FIND_OUT_MORE);</div>
 <div class="c-code__line">  }</div>
 <div class="c-code__line">};</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">module.exports = {</div>
 <div class="c-code__line">  run</div>
 <div class="c-code__line">};</div>
-<div class="ttc" id="aclass_example_utils_html"><div class="ttname"><a href="class_example_utils.html">ExampleUtils</a></div><div class="ttdef"><b>Definition</b> fiftyone.ipintelligence.onpremise/examples/onpremise/exampleUtils.js:203</div></div>
+<div class="ttc" id="aclass_example_utils_html"><div class="ttname"><a href="class_example_utils.html">ExampleUtils</a></div><div class="ttdef"><b>Definition</b> fiftyone.ipintelligence.onpremise/examples/onpremise/exampleUtils.js:140</div></div>
 <div class="ttc" id="aclass_ip_intelligence_on_premise_pipeline_builder_html"><div class="ttname"><a href="class_ip_intelligence_on_premise_pipeline_builder.html">IpIntelligenceOnPremisePipelineBuilder</a></div><div class="ttdef"><b>Definition</b> ipIntelligenceOnPremisePipelineBuilder.js:35</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->

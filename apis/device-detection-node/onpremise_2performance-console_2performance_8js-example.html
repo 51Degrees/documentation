@@ -67,16 +67,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2per
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
 <p>This example is available in full on <a href="https://github.com/51Degrees/51degrees-node/blob/main/device-detection/fiftyone.devicedetection.onpremise/examples/onpremise/performance-console/performance.js">GitHub</a>.</p>
-<p>This example is available in full on <a href="https://github.com/51Degrees/51degrees-node/blob/main/device-detection/fiftyone.devicedetection.onpremise/examples/onpremise/performance-console/performance.js">GitHub</a>. This example require module 'n-readlines' to operate. Please install the module before running the example, by using the following command:</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line">npm install n-readlines</div>
+<p>This example is available in full on <a href="https://github.com/51Degrees/51degrees-node/blob/main/device-detection/fiftyone.devicedetection.onpremise/examples/onpremise/performance-console/performance.js">GitHub</a>. This example requires the module 'js-yaml' to operate. Please install the module before running the example, by using the following command:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">npm install js-yaml</div>
 </div><!-- fragment --><p>Expected output:</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line">Processing [...] User-Agents from [...]/20000 User Agents.csv</div>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">Processing [...] evidence records from [...]/20000 <a id="_a0" name="_a0"></a><a class="code hl_classRef" href="../../pipeline-node/4.5/class_evidence.html">Evidence</a> Records.yml</div>
 <div class="c-code__line">Processing</div>
 <div class="c-code__line">Average [...] detections per second.</div>
 <div class="c-code__line">Average [...] ms per User-Agent.</div>
 <div class="c-code__line">ismobile = true : [...]</div>
 <div class="c-code__line">ismobile = false : [...]</div>
 <div class="c-code__line">ismobile = unknown : [...]</div>
+<div class="ttc" id="aclass_evidence_html"><div class="ttname"><a href="../../pipeline-node/4.5/class_evidence.html">Evidence</a></div></div>
 </div><!-- fragment --><div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment">/* *********************************************************************</span></div>
 <div class="c-code__line"><span class="c-code__comment"> * This Original Work is copyright of 51 Degrees Mobile Experts Limited.</span></div>
 <div class="c-code__line"><span class="c-code__comment"> * Copyright 2026 51 Degrees Mobile Experts Limited, Davidson House,</span></div>
@@ -109,12 +110,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2per
 <div class="c-code__line">  }</div>
 <div class="c-code__line">};</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__keyword">const</span> LineReader = require(<span class="c-code__stringliteral">&#39;n-readlines&#39;</span>);</div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> yaml = require(<span class="c-code__stringliteral">&#39;js-yaml&#39;</span>);</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__keyword">const</span> <a id="_a0" name="_a0"></a><a class="code hl_class" href="class_device_detection_on_premise_pipeline_builder.html">DeviceDetectionOnPremisePipelineBuilder</a> =</div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> <a id="_a1" name="_a1"></a><a class="code hl_class" href="class_device_detection_on_premise_pipeline_builder.html">DeviceDetectionOnPremisePipelineBuilder</a> =</div>
 <div class="c-code__line">  require51(<span class="c-code__stringliteral">&#39;fiftyone.devicedetection.onpremise&#39;</span>).DeviceDetectionOnPremisePipelineBuilder;</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__keyword">const</span> <a id="_a1" name="_a1"></a><a class="code hl_class" href="class_example_utils.html">ExampleUtils</a> = require(path.join(__dirname, <span class="c-code__stringliteral">&#39;/../exampleUtils&#39;</span>)).ExampleUtils;</div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> <a id="_a2" name="_a2"></a><a class="code hl_class" href="class_example_utils.html">ExampleUtils</a> = require(path.join(__dirname, <span class="c-code__stringliteral">&#39;/../exampleUtils&#39;</span>)).ExampleUtils;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// Package for script standard which describes script args</span></div>
 <div class="c-code__line"><span class="c-code__comment">// https://www.npmjs.com/package/argparse</span></div>
@@ -142,11 +143,26 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2per
 <div class="c-code__line"><span class="c-code__comment">// example.</span></div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> CONTACT_US = <span class="c-code__stringliteral">&#39;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.onpremise-examples-onpremise-performance-console-performance.js&amp;utm_term=enterprise-data-file&#39;</span>;</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__keyword">const</span> UA_CSV = <span class="c-code__stringliteral">&#39;20000 User Agents.csv&#39;</span>;</div>
+<div class="c-code__line"><span class="c-code__comment">// Where to go next, printed at the end of the example.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> FIND_OUT_MORE = [</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__charliteral">&#39;=&#39;</span>.repeat(79),</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;Find out more:&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tThis API: https://github.com/51Degrees/51degrees-node/tree/main/device-detection&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tThe device detection engine: https://github.com/51Degrees/51degrees-cxx&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tThe Pipeline API: https://github.com/51Degrees/51degrees-node/tree/main/pipeline&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tDevice detection documentation: https://51degrees.com/documentation/_device_detection__overview.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.onpremise-examples-onpremise-performance-console-performance.js&amp;utm_term=find-out-more-documentation&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tData files and pricing: https://51degrees.com/pricing?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.onpremise-examples-onpremise-performance-console-performance.js&amp;utm_term=find-out-more-pricing&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tContact us: https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.onpremise-examples-onpremise-performance-console-performance.js&amp;utm_term=find-out-more-contact&#39;</span></div>
+<div class="c-code__line">].join(<span class="c-code__charliteral">&#39;\n&#39;</span>);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// This file contains evidence records, each with a User-Agent and the</span></div>
+<div class="c-code__line"><span class="c-code__comment">// other HTTP header values sent with it.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> EVIDENCE = <span class="c-code__stringliteral">&#39;20000 Evidence Records.yml&#39;</span>;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> args = parser.parse_args();</div>
-<div class="c-code__line"><span class="c-code__keyword">const</span> datafile = args.datafile !== undefined ? args.datafile : <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.<a id="a2" name="a2"></a>findDataFile(LITE_V_4_1_HASH);</div>
-<div class="c-code__line"><span class="c-code__keyword">const</span> uafile = args.evidence !== undefined ? args.evidence : <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.<a id="a3" name="a3"></a>findFile(UA_CSV);</div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> datafile = args.datafile !== undefined ? args.datafile : <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.<a id="a3" name="a3"></a>findDataFile(LITE_V_4_1_HASH);</div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> evidenceFile = args.evidence !== undefined ? args.evidence : <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.<a id="a4" name="a4"></a>findFile(EVIDENCE);</div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> jsonoutput = args.jsonoutput;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// Check if files exists</span></div>
@@ -156,15 +172,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2per
 <div class="c-code__line">      <span class="c-code__stringliteral">&#39;data file. Make sure the cxx/data submodule &#39;</span> +</div>
 <div class="c-code__line">      <span class="c-code__stringliteral">&#39;has been fetched by running &#39;</span> +</div>
 <div class="c-code__line">      <span class="c-code__stringliteral">&#39;`git submodule update --init --recursive`.&#39;</span>);</div>
-<div class="c-code__line">  <span class="c-code__keywordflow">throw</span> (<span class="c-code__stringliteral">&quot;No data file at &#39;&quot;</span> + datafile + <span class="c-code__stringliteral">&quot;&#39;&quot;</span>);</div>
+<div class="c-code__line">  <span class="c-code__keywordflow">throw</span> <span class="c-code__keyword">new</span> Error(<span class="c-code__stringliteral">&quot;No data file at &#39;&quot;</span> + datafile + <span class="c-code__stringliteral">&quot;&#39;&quot;</span>);</div>
 <div class="c-code__line">}</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__keywordflow">if</span> (!fs.existsSync(uafile)) {</div>
-<div class="c-code__line">  console.error(<span class="c-code__stringliteral">&#39;Failed to find a User-Agents &#39;</span> +</div>
+<div class="c-code__line"><span class="c-code__keywordflow">if</span> (!fs.existsSync(evidenceFile)) {</div>
+<div class="c-code__line">  console.error(<span class="c-code__stringliteral">&#39;Failed to find an evidence &#39;</span> +</div>
 <div class="c-code__line">      <span class="c-code__stringliteral">&#39;file. Make sure the cxx/data submodule &#39;</span> +</div>
 <div class="c-code__line">      <span class="c-code__stringliteral">&#39;has been fetched by running &#39;</span> +</div>
 <div class="c-code__line">      <span class="c-code__stringliteral">&#39;`git submodule update --init --recursive`.&#39;</span>);</div>
-<div class="c-code__line">  <span class="c-code__keywordflow">throw</span> (<span class="c-code__stringliteral">&quot;No User-Agents file at &#39;&quot;</span> + datafile + <span class="c-code__stringliteral">&quot;&#39;&quot;</span>);</div>
+<div class="c-code__line">  <span class="c-code__keywordflow">throw</span> <span class="c-code__keyword">new</span> Error(<span class="c-code__stringliteral">&quot;No evidence file at &#39;&quot;</span> + evidenceFile + <span class="c-code__stringliteral">&quot;&#39;&quot;</span>);</div>
 <div class="c-code__line">}</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">let userAgentsProcessed = 0;</div>
@@ -175,7 +191,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2per
 <div class="c-code__line">let startExecutionTime;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// Define an event listener for the &#39;FinishProcessing&#39; event.</span></div>
-<div class="c-code__line"><span class="c-code__comment">// This listener is triggered once the processing of User-Agents is completed.</span></div>
+<div class="c-code__line"><span class="c-code__comment">// This listener is triggered once the processing of the evidence is completed.</span></div>
 <div class="c-code__line"><span class="c-code__comment">// It calculates and displays benchmark results and, if specified, writes them to a JSON file.</span></div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> eventEmitter = <span class="c-code__keyword">new</span> events.EventEmitter();</div>
 <div class="c-code__line">eventEmitter.on(<span class="c-code__stringliteral">&#39;FinishProcessing&#39;</span>, () =&gt; {</div>
@@ -197,8 +213,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2per
 <div class="c-code__line">  console.log(`ismobile = <span class="c-code__keyword">false</span> : ${isMobileFalse}`);</div>
 <div class="c-code__line">  console.log(`ismobile = unknown : ${isMobileUnknown}`);</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">  <span class="c-code__keywordflow">if</span> (<a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.<a id="a4" name="a4"></a>isLiteDataFile(pipeline.getElement(<span class="c-code__stringliteral">&#39;device&#39;</span>))) {</div>
-<div class="c-code__line">    console.log(<a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.<a id="a5" name="a5"></a>getEnterpriseOffer(CONTACT_US));</div>
+<div class="c-code__line">  <span class="c-code__keywordflow">if</span> (<a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.<a id="a5" name="a5"></a>isLiteDataFile(pipeline.getElement(<span class="c-code__stringliteral">&#39;device&#39;</span>))) {</div>
+<div class="c-code__line">    console.log(<a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.<a id="a6" name="a6"></a>getEnterpriseOffer(CONTACT_US));</div>
 <div class="c-code__line">  }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">  <span class="c-code__keywordflow">if</span> (jsonoutput) {</div>
@@ -213,13 +229,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2per
 <div class="c-code__line">      }</div>
 <div class="c-code__line">    }, <span class="c-code__keyword">null</span>, 4));</div>
 <div class="c-code__line">  }</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">  console.log(FIND_OUT_MORE);</div>
 <div class="c-code__line">});</div>
 <div class="c-code__line">eventEmitter.on(<span class="c-code__stringliteral">&#39;WarmupFinished&#39;</span>, () =&gt; {</div>
 <div class="c-code__line">  console.log(<span class="c-code__stringliteral">&#39;Warmup finished&#39;</span>);</div>
 <div class="c-code__line">  console.log(<span class="c-code__stringliteral">&#39;-----------------------------------------&#39;</span>);</div>
 <div class="c-code__line">  console.log(<span class="c-code__stringliteral">&#39;Processing started&#39;</span>);</div>
-<div class="c-code__line">  run(<span class="c-code__keyword">function</span> (userAgent) {</div>
-<div class="c-code__line">    processUA(userAgent, <span class="c-code__keyword">false</span>);</div>
+<div class="c-code__line">  run(<span class="c-code__keyword">function</span> (evidence) {</div>
+<div class="c-code__line">    processEvidence(evidence, <span class="c-code__keyword">false</span>);</div>
 <div class="c-code__line">  });</div>
 <div class="c-code__line">});</div>
 <div class="c-code__line"> </div>
@@ -245,17 +263,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2per
 <div class="c-code__line">    (uaProcessed === userAgentsCount ? <span class="c-code__charliteral">&#39;\n&#39;</span> : <span class="c-code__charliteral">&#39;\r&#39;</span>));</div>
 <div class="c-code__line">};</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__comment">// Here we make a function that gets a userAgent as evidence and</span></div>
+<div class="c-code__line"><span class="c-code__comment">// Here we make a function that gets an evidence record and</span></div>
 <div class="c-code__line"><span class="c-code__comment">// uses the Device Detection Engine to obtain the properties of the</span></div>
-<div class="c-code__line"><span class="c-code__comment">// device and output it to file.</span></div>
-<div class="c-code__line"><span class="c-code__keyword">const</span> processUA = async <span class="c-code__keyword">function</span> (userAgent, warmup) {</div>
+<div class="c-code__line"><span class="c-code__comment">// device.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> processEvidence = async <span class="c-code__keyword">function</span> (evidence, warmup) {</div>
 <div class="c-code__line">  <span class="c-code__comment">// Create a FlowData element</span></div>
 <div class="c-code__line">  <span class="c-code__comment">// This is used to add evidence and process it through the</span></div>
 <div class="c-code__line">  <span class="c-code__comment">// FlowElements in the Pipeline.</span></div>
 <div class="c-code__line">  <span class="c-code__keyword">const</span> flowData = pipeline.createFlowData();</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">  <span class="c-code__comment">// Add the User-Agent as evidence</span></div>
-<div class="c-code__line">  flowData.evidence.add(<span class="c-code__stringliteral">&#39;header.user-agent&#39;</span>, userAgent);</div>
+<div class="c-code__line">  <span class="c-code__comment">// Add the values of the record as evidence</span></div>
+<div class="c-code__line">  <span class="c-code__keywordflow">for</span> (<span class="c-code__keyword">const</span> [key, value] of Object.entries(evidence)) {</div>
+<div class="c-code__line">    flowData.evidence.add(key, value === <span class="c-code__keyword">null</span> ? <span class="c-code__stringliteral">&#39;&#39;</span> : value.toString());</div>
+<div class="c-code__line">  }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">  <span class="c-code__comment">// Run process on the flowData (this returns a promise)</span></div>
 <div class="c-code__line">  await flowData.process();</div>
@@ -279,7 +299,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2per
 <div class="c-code__line">      eventEmitter.emit(<span class="c-code__stringliteral">&#39;WarmupFinished&#39;</span>);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">  } <span class="c-code__keywordflow">else</span> {</div>
-<div class="c-code__line">    <span class="c-code__comment">// Increment the number of User-Agent processed and</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// Increment the number of records processed and</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// signal if the required number has been reached</span></div>
 <div class="c-code__line">    reportProgress(++userAgentsProcessed);</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">if</span> (userAgentsProcessed === userAgentsCount) {</div>
@@ -288,36 +308,35 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2per
 <div class="c-code__line">  }</div>
 <div class="c-code__line">};</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__comment">// Loop through the User-Agents in the file</span></div>
-<div class="c-code__line"><span class="c-code__comment">// and execute callback on each User-Agent</span></div>
-<div class="c-code__line"><span class="c-code__keyword">const</span> run = <span class="c-code__keyword">function</span> (callback) {</div>
-<div class="c-code__line">  <span class="c-code__keyword">const</span> liner = <span class="c-code__keyword">new</span> LineReader(uafile);</div>
-<div class="c-code__line">  let line;</div>
+<div class="c-code__line"><span class="c-code__comment">// The evidence records in the file, each a YAML document of evidence keys</span></div>
+<div class="c-code__line"><span class="c-code__comment">// and values.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> evidenceRecords = yaml.loadAll(fs.readFileSync(evidenceFile, <span class="c-code__stringliteral">&#39;utf8&#39;</span>))</div>
+<div class="c-code__line">  .filter((record) =&gt; record);</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">  <span class="c-code__comment">// Reset User-Agents processed count and start time</span></div>
+<div class="c-code__line"><span class="c-code__comment">// Loop through the evidence records</span></div>
+<div class="c-code__line"><span class="c-code__comment">// and execute callback on each one</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> run = <span class="c-code__keyword">function</span> (callback) {</div>
+<div class="c-code__line">  <span class="c-code__comment">// Reset the processed count and start time</span></div>
 <div class="c-code__line">  userAgentsProcessed = 0;</div>
 <div class="c-code__line">  isMobileTrue = isMobileFalse = isMobileUnknown = 0;</div>
 <div class="c-code__line">  startExecutionTime = process.hrtime();</div>
-<div class="c-code__line">  line = liner.next();</div>
-<div class="c-code__line">  <span class="c-code__keywordflow">while</span> (line) {</div>
-<div class="c-code__line">    callback(line.toString(<span class="c-code__stringliteral">&#39;utf8&#39;</span>).replace(/\r?\n|\r/g, <span class="c-code__stringliteral">&#39;&#39;</span>));</div>
-<div class="c-code__line">    line = liner.next();</div>
+<div class="c-code__line">  <span class="c-code__keywordflow">for</span> (<span class="c-code__keyword">const</span> record of evidenceRecords) {</div>
+<div class="c-code__line">    callback(record);</div>
 <div class="c-code__line">  }</div>
 <div class="c-code__line">};</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__comment">// Get the number of User-Agents</span></div>
-<div class="c-code__line">run(<span class="c-code__keyword">function</span> () {</div>
-<div class="c-code__line">  userAgentsCount++;</div>
-<div class="c-code__line">});</div>
-<div class="c-code__line">console.log(<span class="c-code__stringliteral">&#39;Processing &#39;</span> + userAgentsCount + <span class="c-code__stringliteral">&#39; User-Agents from &#39;</span> + uafile);</div>
+<div class="c-code__line"><span class="c-code__comment">// Get the number of evidence records</span></div>
+<div class="c-code__line">userAgentsCount = evidenceRecords.length;</div>
+<div class="c-code__line">console.log(<span class="c-code__stringliteral">&#39;Processing &#39;</span> + userAgentsCount + <span class="c-code__stringliteral">&#39; evidence records from &#39;</span> +</div>
+<div class="c-code__line">  evidenceFile);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// Run warmup for pipeline</span></div>
 <div class="c-code__line">console.log(<span class="c-code__stringliteral">&#39;Warmup&#39;</span>);</div>
-<div class="c-code__line">run(<span class="c-code__keyword">function</span> (userAgent) {</div>
-<div class="c-code__line">  processUA(userAgent, <span class="c-code__keyword">true</span>);</div>
+<div class="c-code__line">run(<span class="c-code__keyword">function</span> (evidence) {</div>
+<div class="c-code__line">  processEvidence(evidence, <span class="c-code__keyword">true</span>);</div>
 <div class="c-code__line">});</div>
 <div class="ttc" id="aclass_device_detection_on_premise_pipeline_builder_html"><div class="ttname"><a href="class_device_detection_on_premise_pipeline_builder.html">DeviceDetectionOnPremisePipelineBuilder</a></div><div class="ttdef"><b>Definition</b> deviceDetectionOnPremisePipelineBuilder.js:35</div></div>
-<div class="ttc" id="aclass_example_utils_html"><div class="ttname"><a href="class_example_utils.html">ExampleUtils</a></div><div class="ttdef"><b>Definition</b> fiftyone.devicedetection.onpremise/examples/onpremise/exampleUtils.js:190</div></div>
+<div class="ttc" id="aclass_example_utils_html"><div class="ttname"><a href="class_example_utils.html">ExampleUtils</a></div><div class="ttdef"><b>Definition</b> fiftyone.devicedetection.onpremise/examples/onpremise/exampleUtils.js:128</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

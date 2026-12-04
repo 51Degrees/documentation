@@ -132,7 +132,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">       .SetUpdateRandomisationMax(10*60)</div>
 </div><!-- fragment --></li>
 </ul>
-<h1>Location</h1>
+<h1>Product</h1>
+<p>A license key can hold more than one product. With no product named, the data update service asks for the product of the data file at the location given, which it reads from the file's header before the engine loads it. 'TAC-HashV41.hash', for example, gives 'V4TAC'. To ask for another product, or when there is no data file there yet, give its name as the third command line argument. The example then names it with the URL formatter. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">{c#} </div>
+<div class="c-code__line">       .SetDataUpdateUrlFormatter(<span class="c-code__keyword">new</span> FiftyOneUrlFormatter(<span class="c-code__stringliteral">&quot;V4TAC&quot;</span>))</div>
+</div><!-- fragment --><h1>Update URL</h1>
+<p>The example downloads from the 51Degrees Distributor. To download from another address that answers as the Distributor does, such as a copy you host, give it as the fourth command line argument. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">{c#} </div>
+<div class="c-code__line">       .SetDataUpdateUrl(<span class="c-code__stringliteral">&quot;https://example.com/api/v2/download&quot;</span>)</div>
+</div><!-- fragment --><h1>Location</h1>
 <p>This example is available in full on <a href="https://github.com/51Degrees/51degrees-dotnet/blob/main/examples/device-detection/OnPremise/UpdateDataFile-Console/Program.cs">GitHub</a>.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment">/* *********************************************************************</span></div>
 <div class="c-code__line"><span class="c-code__comment"> * This Original Work is copyright of 51 Degrees Mobile Experts Limited.</span></div>
@@ -158,6 +164,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">using </span><a class="code hl_namespace" href="namespace_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_flow_elements.html">FiftyOne.DeviceDetection.Hash.Engine.OnPremise.FlowElements</a>;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span><a class="code hl_namespaceRef" href="../../pipeline-dotnet/4.4/namespace_fifty_one_1_1_pipeline_1_1_engines.html">FiftyOne.Pipeline.Engines</a>;</div>
+<div class="c-code__line"><span class="c-code__keyword">using </span><a class="code hl_namespaceRef" href="../../pipeline-dotnet/4.4/namespace_fifty_one_1_1_pipeline_1_1_engines_1_1_fifty_one_1_1_data.html">FiftyOne.Pipeline.Engines.FiftyOne.Data</a>;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span><a class="code hl_namespaceRef" href="../../pipeline-dotnet/4.4/namespace_fifty_one_1_1_pipeline_1_1_engines_1_1_services.html">FiftyOne.Pipeline.Engines.Services</a>;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>Microsoft.Extensions.DependencyInjection;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>Microsoft.Extensions.Logging;</div>
@@ -171,8 +178,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">    {</div>
 <div class="c-code__line">        <span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span><a class="code hl_namespace" href="namespace_fifty_one_1_1_device_detection_1_1_example.html">Example</a> : ExampleBase</div>
 <div class="c-code__line">        {</div>
-<div class="c-code__line">            <span class="c-code__keyword">public</span> <a id="_a0" name="_a0"></a><a class="code hl_class" href="class_fifty_one_1_1_device_detection_1_1_device_detection_pipeline_builder.html">DeviceDetectionPipelineBuilder</a> <a id="a1" name="a1"></a><a class="code hl_property" href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example.html#a4d47068929eed40034dc8f0fe608beed">PipelineBuilder</a> { <span class="c-code__keyword">get</span>; <span class="c-code__keyword">private</span> <span class="c-code__keyword">set</span>; }</div>
-<div class="c-code__line">            <span class="c-code__keyword">public</span> <a id="_a2" name="_a2"></a><a class="code hl_class" href="class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_deff5fc5dbd6983671e3e11d8a01321166.html">DeviceDetectionHashEngineBuilder</a> <a id="a3" name="a3"></a><a class="code hl_property" href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example.html#a4bc9cd9ff7edb58e0858f5a43be79a82">EngineBuilder</a> { <span class="c-code__keyword">get</span>; <span class="c-code__keyword">private</span> <span class="c-code__keyword">set</span>; }</div>
+<div class="c-code__line">            <span class="c-code__keyword">public</span> <a id="_a0" name="_a0"></a><a class="code hl_class" href="class_fifty_one_1_1_device_detection_1_1_device_detection_pipeline_builder.html">DeviceDetectionPipelineBuilder</a> PipelineBuilder { <span class="c-code__keyword">get</span>; <span class="c-code__keyword">private</span> <span class="c-code__keyword">set</span>; }</div>
+<div class="c-code__line">            <span class="c-code__keyword">public</span> <a id="_a1" name="_a1"></a><a class="code hl_class" href="class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_deff5fc5dbd6983671e3e11d8a01321166.html">DeviceDetectionHashEngineBuilder</a> EngineBuilder { <span class="c-code__keyword">get</span>; <span class="c-code__keyword">private</span> <span class="c-code__keyword">set</span>; }</div>
 <div class="c-code__line">            <span class="c-code__keyword">public</span> ILogger&lt;Example&gt; Logger { <span class="c-code__keyword">get</span>; <span class="c-code__keyword">private</span> <span class="c-code__keyword">set</span>; }</div>
 <div class="c-code__line"></div>
 <div class="c-code__line">            <span class="c-code__keyword">private</span> TimeSpan _updateTimeout = <span class="c-code__keyword">new</span> TimeSpan(0, 0, 20);</div>
@@ -184,13 +191,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">                CompletionListener completionListener,</div>
 <div class="c-code__line">                ILogger&lt;Example&gt; logger)</div>
 <div class="c-code__line">            {</div>
-<div class="c-code__line">                <a class="code hl_property" href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example.html#a4d47068929eed40034dc8f0fe608beed">PipelineBuilder</a> = pipelineBuilder;</div>
-<div class="c-code__line">                <a class="code hl_property" href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example.html#a4bc9cd9ff7edb58e0858f5a43be79a82">EngineBuilder</a> = engineBuilder;</div>
+<div class="c-code__line">                PipelineBuilder = pipelineBuilder;</div>
+<div class="c-code__line">                EngineBuilder = engineBuilder;</div>
 <div class="c-code__line">                CompletionListener = completionListener;</div>
 <div class="c-code__line">                Logger = logger;</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line"></div>
-<div class="c-code__line">            <span class="c-code__keyword">public</span> <span class="c-code__keywordtype">void</span> <a id="a4" name="a4"></a><a class="code hl_function" href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example.html#a47ae2930aa9226fd8c0a81a435619363">Run</a>(<span class="c-code__keywordtype">string</span> dataFile, <span class="c-code__keywordtype">string</span> licenseKey, <span class="c-code__keywordtype">bool</span> interactive)</div>
+<div class="c-code__line">            <span class="c-code__keyword">public</span> <span class="c-code__keywordtype">void</span> Run(<span class="c-code__keywordtype">string</span> dataFile, <span class="c-code__keywordtype">string</span> licenseKey, <span class="c-code__keywordtype">bool</span> interactive,</div>
+<div class="c-code__line">                <span class="c-code__keywordtype">string</span> product = <span class="c-code__keyword">null</span>, <span class="c-code__keywordtype">string</span> dataUpdateUrl = <span class="c-code__keyword">null</span>)</div>
 <div class="c-code__line">            {</div>
 <div class="c-code__line">                Logger.LogInformation(<span class="c-code__stringliteral">&quot;Starting example&quot;</span>);</div>
 <div class="c-code__line"> </div>
@@ -201,7 +209,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">                <span class="c-code__keywordflow">if</span> (File.Exists(dataFile))</div>
 <div class="c-code__line">                {</div>
 <div class="c-code__line">                    <span class="c-code__comment">// Let&#39;s check this file out</span></div>
-<div class="c-code__line">                    var metadata = ExampleUtils.GetDataFileInfo(dataFile, <a class="code hl_property" href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example.html#a4bc9cd9ff7edb58e0858f5a43be79a82">EngineBuilder</a>);</div>
+<div class="c-code__line">                    var metadata = ExampleUtils.GetDataFileInfo(dataFile, EngineBuilder);</div>
 <div class="c-code__line">                    <span class="c-code__comment">// and output the results</span></div>
 <div class="c-code__line">                    ExampleUtils.LogDataFileInfo(metadata, Logger);</div>
 <div class="c-code__line">                    <span class="c-code__keywordflow">if</span> (metadata.Tier.Equals(<span class="c-code__stringliteral">&quot;Lite&quot;</span>))</div>
@@ -241,7 +249,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">                <span class="c-code__comment">// automatic updates.</span></div>
 <div class="c-code__line">                <span class="c-code__keywordflow">try</span></div>
 <div class="c-code__line">                {</div>
-<div class="c-code__line">                    <span class="c-code__keyword">using</span> (var pipeline = <a class="code hl_property" href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example.html#a4d47068929eed40034dc8f0fe608beed">PipelineBuilder</a></div>
+<div class="c-code__line">                    var builder = PipelineBuilder</div>
 <div class="c-code__line">                        <span class="c-code__comment">// specify the filename for the data file. When using update on start-up</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// the file need not exist, but the directory it is in must exist.</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// Any file that is present is overwritten. Because the file will be</span></div>
@@ -250,31 +258,61 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">                        <span class="c-code__comment">//</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// For automatic updates to work you will also need to provide a license key.</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// Contact us for a license key at https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-onpremise-updatedatafile-console-program.cs&amp;utm_term=run</span></div>
-<div class="c-code__line">                        .<a id="a5" name="a5"></a><a class="code hl_function" href="class_fifty_one_1_1_device_detection_1_1_device_detection_pipeline_builder.html#a9385d426782d4521a0f15877c9c19ab8">UseOnPremise</a>(dataFile, licenseKey, <span class="c-code__keyword">true</span>)</div>
+<div class="c-code__line">                        .<a id="a2" name="a2"></a><a class="code hl_function" href="class_fifty_one_1_1_device_detection_1_1_device_detection_pipeline_builder.html#a9385d426782d4521a0f15877c9c19ab8">UseOnPremise</a>(dataFile, licenseKey, <span class="c-code__keyword">true</span>)</div>
+<div class="c-code__line">                        <span class="c-code__comment">// Usage sharing is off because the evidence in this</span></div>
+<div class="c-code__line">                        <span class="c-code__comment">// console example is not from real requests. A</span></div>
+<div class="c-code__line">                        <span class="c-code__comment">// production deployment should leave it on, as what</span></div>
+<div class="c-code__line">                        <span class="c-code__comment">// it shares improves the quality of the service.</span></div>
+<div class="c-code__line">                        .<a id="a3" name="a3"></a><a class="code hl_function" href="class_fifty_one_1_1_device_detection_1_1_device_detection_on_premise_pipeline_builder.html#ac07ce22d9fd0a0a4cc6a8a505de73a1e">SetShareUsage</a>(<span class="c-code__keyword">false</span>)</div>
 <div class="c-code__line">                        <span class="c-code__comment">// Enable update on startup, the auto update system</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// will be used to check for an update before the</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// device detection engine is created. This will block</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// creation of the pipeline until the data file is downloaded.</span></div>
-<div class="c-code__line">                        .SetDataUpdateOnStartUp(<span class="c-code__keyword">true</span>)</div>
+<div class="c-code__line">                        .<a id="a4" name="a4"></a><a class="code hl_function" href="class_fifty_one_1_1_device_detection_1_1_device_detection_on_premise_pipeline_builder.html#aee59d01daf4934fb9b793cae879a3cc0">SetDataUpdateOnStartUp</a>(<span class="c-code__keyword">true</span>)</div>
 <div class="c-code__line">                        <span class="c-code__comment">// Enable automatic updates once the pipeline has started.</span></div>
-<div class="c-code__line">                        .SetAutoUpdate(<span class="c-code__keyword">true</span>)</div>
+<div class="c-code__line">                        .<a id="a5" name="a5"></a><a class="code hl_function" href="class_fifty_one_1_1_device_detection_1_1_device_detection_on_premise_pipeline_builder.html#aa4ba15d3d8ca2c4ff3e5874426ffc01e">SetAutoUpdate</a>(<span class="c-code__keyword">true</span>)</div>
 <div class="c-code__line">                        <span class="c-code__comment">// Watch the data file on disk and refresh the engine</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// as soon as that file is updated.</span></div>
-<div class="c-code__line">                        .SetDataFileSystemWatcher(<span class="c-code__keyword">true</span>)</div>
+<div class="c-code__line">                        .<a id="a6" name="a6"></a><a class="code hl_function" href="class_fifty_one_1_1_device_detection_1_1_device_detection_on_premise_pipeline_builder.html#aace4e9dfafc668c70659fc1c67906f78">SetDataFileSystemWatcher</a>(<span class="c-code__keyword">true</span>)</div>
 <div class="c-code__line">                        <span class="c-code__comment">// For the purposes of this example we are setting the time</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// between checks to see if the file has changed to 1 second.</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// By default this is 30 mins.</span></div>
-<div class="c-code__line">                        .SetUpdatePollingInterval(1)</div>
-<div class="c-code__line">                        <span class="c-code__comment">// Build the pipeline.</span></div>
-<div class="c-code__line">                        .Build())</div>
+<div class="c-code__line">                        .<a id="a7" name="a7"></a><a class="code hl_function" href="class_fifty_one_1_1_device_detection_1_1_device_detection_on_premise_pipeline_builder.html#a59be996719804fe94f1e9190b3a6ff5e">SetUpdatePollingInterval</a>(1);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">                    <span class="c-code__keywordflow">if</span> (<span class="c-code__keywordtype">string</span>.IsNullOrWhiteSpace(dataUpdateUrl) == <span class="c-code__keyword">false</span>)</div>
+<div class="c-code__line">                    {</div>
+<div class="c-code__line">                        <span class="c-code__comment">// Download from this address in place of the</span></div>
+<div class="c-code__line">                        <span class="c-code__comment">// Distributor&#39;s. The URL formatter still adds the</span></div>
+<div class="c-code__line">                        <span class="c-code__comment">// license key, the type and any product named.</span></div>
+<div class="c-code__line">                        builder.SetDataUpdateUrl(dataUpdateUrl);</div>
+<div class="c-code__line">                    }</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">                    <span class="c-code__keywordflow">if</span> (<span class="c-code__keywordtype">string</span>.IsNullOrWhiteSpace(product) == <span class="c-code__keyword">false</span>)</div>
+<div class="c-code__line">                    {</div>
+<div class="c-code__line">                        <span class="c-code__comment">// Name the product to download. Without this, the</span></div>
+<div class="c-code__line">                        <span class="c-code__comment">// data update service asks for the product of the</span></div>
+<div class="c-code__line">                        <span class="c-code__comment">// data file, which it reads from the file&#39;s header.</span></div>
+<div class="c-code__line">                        builder.SetDataUpdateUrlFormatter(</div>
+<div class="c-code__line">                            <span class="c-code__keyword">new</span> <a id="_a8" name="_a8"></a><a class="code hl_classRef" href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_engines_1_1_fifty_one_1_1_data_1_1_fifty_one_url_formatter.html">FiftyOneUrlFormatter</a>(product));</div>
+<div class="c-code__line">                    }</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">                    <span class="c-code__comment">// Record the result of the update on start-up, which the</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// data update service reports on this thread while it</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// builds the pipeline. A check by the polling timer can</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// end at any time and must not be taken for it.</span></div>
+<div class="c-code__line">                    CompletionListener.WatchStartup();</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">                    <span class="c-code__comment">// Build the pipeline.</span></div>
+<div class="c-code__line">                    <span class="c-code__keyword">using</span> (var pipeline = builder.Build())</div>
 <div class="c-code__line">                    {</div>
 <div class="c-code__line">                        <span class="c-code__comment">// thread blocks till update checking is complete - or if there is an</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// exception we don&#39;t get this far</span></div>
+<div class="c-code__line">                        var startup = CompletionListener.StartupResult?.Status;</div>
 <div class="c-code__line">                        Logger.LogInformation(<span class="c-code__stringliteral">&quot;Update on start-up complete - status - &quot;</span> +</div>
-<div class="c-code__line">                            CompletionListener.Result.Status);</div>
+<div class="c-code__line">                            startup);</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">                        <span class="c-code__keywordflow">if</span> (CompletionListener.Result.Status == <a id="_a6" name="_a6"></a><a class="code hl_enumerationRef" href="../../pipeline-dotnet/4.4/namespace_fifty_one_1_1_pipeline_1_1_engines_1_1_services.html#a4aa046e8af23a2d3b1ba050acd6c4eb4">AutoUpdateStatus</a>.AUTO_UPDATE_SUCCESS ||</div>
-<div class="c-code__line">                            CompletionListener.Result.Status == <a class="code hl_enumerationRef" href="../../pipeline-dotnet/4.4/namespace_fifty_one_1_1_pipeline_1_1_engines_1_1_services.html#a4aa046e8af23a2d3b1ba050acd6c4eb4">AutoUpdateStatus</a>.AUTO_UPDATE_NOT_NEEDED)</div>
+<div class="c-code__line">                        <span class="c-code__keywordflow">if</span> (startup == <a id="_a9" name="_a9"></a><a class="code hl_enumerationRef" href="../../pipeline-dotnet/4.4/namespace_fifty_one_1_1_pipeline_1_1_engines_1_1_services.html#a4aa046e8af23a2d3b1ba050acd6c4eb4">AutoUpdateStatus</a>.AUTO_UPDATE_SUCCESS ||</div>
+<div class="c-code__line">                            startup == <a class="code hl_enumerationRef" href="../../pipeline-dotnet/4.4/namespace_fifty_one_1_1_pipeline_1_1_engines_1_1_services.html#a4aa046e8af23a2d3b1ba050acd6c4eb4">AutoUpdateStatus</a>.AUTO_UPDATE_NOT_NEEDED)</div>
 <div class="c-code__line">                        {</div>
 <div class="c-code__line">                            Logger.LogInformation(<span class="c-code__stringliteral">&quot;Modifying downloaded file to trigger reload ... &quot;</span> +</div>
 <div class="c-code__line">                                                  <span class="c-code__stringliteral">&quot;please wait for that to complete&quot;</span>);</div>
@@ -305,11 +343,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">                                Logger.LogError(<span class="c-code__stringliteral">&quot;Timeout waiting for engine to refresh data.&quot;</span>);</div>
 <div class="c-code__line">                            }</div>
 <div class="c-code__line">                        }</div>
+<div class="c-code__line">                        <span class="c-code__keywordflow">else</span> <span class="c-code__keywordflow">if</span> (startup ==</div>
+<div class="c-code__line">                            <a class="code hl_enumerationRef" href="../../pipeline-dotnet/4.4/namespace_fifty_one_1_1_pipeline_1_1_engines_1_1_services.html#a4aa046e8af23a2d3b1ba050acd6c4eb4">AutoUpdateStatus</a>.AUTO_UPDATE_ERR_429_TOO_MANY_ATTEMPTS)</div>
+<div class="c-code__line">                        {</div>
+<div class="c-code__line">                            <span class="c-code__comment">// The pipeline was built from the existing data</span></div>
+<div class="c-code__line">                            <span class="c-code__comment">// file, as a failed update on start-up leaves it.</span></div>
+<div class="c-code__line">                            Logger.LogWarning(<span class="c-code__stringliteral">&quot;Auto update failed with 429 status code, &quot;</span> +</div>
+<div class="c-code__line">                                              <span class="c-code__stringliteral">&quot;abandoning example&quot;</span>);</div>
+<div class="c-code__line">                        }</div>
 <div class="c-code__line">                        <span class="c-code__keywordflow">else</span></div>
 <div class="c-code__line">                        {</div>
 <div class="c-code__line">                            Logger.LogError(<span class="c-code__stringliteral">&quot;Auto update was not successful, abandoning example&quot;</span>);</div>
 <div class="c-code__line">                            <span class="c-code__keywordflow">throw</span> <span class="c-code__keyword">new</span> InvalidOperationException(<span class="c-code__stringliteral">&quot;Auto update failed: &quot;</span> +</div>
-<div class="c-code__line">                                                                CompletionListener.Result.Status);</div>
+<div class="c-code__line">                                                                startup);</div>
 <div class="c-code__line">                        }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">                        Logger.LogInformation(<span class="c-code__stringliteral">&quot;Finished Example&quot;</span>);</div>
@@ -330,10 +376,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">            {</div>
 <div class="c-code__line">                <span class="c-code__keywordflow">if</span> (licenseKey == <span class="c-code__keyword">null</span>)</div>
 <div class="c-code__line">                {</div>
-<div class="c-code__line">                    licenseKey = Environment.GetEnvironmentVariable(<a id="_a7" name="_a7"></a><a class="code hl_classRef" href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_engines_1_1_constants.html">Constants</a>.LICENSE_KEY_ENV_VAR);</div>
+<div class="c-code__line">                    licenseKey = LicenseKeyFromEnvironment();</div>
 <div class="c-code__line">                }</div>
 <div class="c-code__line">                <span class="c-code__keyword">const</span> <span class="c-code__keywordtype">string</span> keySubmissionPaths = <span class="c-code__stringliteral">&quot;as the second command line argument to this program, or as &quot;</span> +</div>
-<div class="c-code__line">                        $<span class="c-code__stringliteral">&quot;an environment variable named &#39;{Constants.LICENSE_KEY_ENV_VAR}&#39;&quot;</span>;</div>
+<div class="c-code__line">                        $<span class="c-code__stringliteral">&quot;an environment variable named &#39;{Constants.DATA_UPDATE_LICENSE_KEY_ENV_VAR}&#39;&quot;</span>;</div>
 <div class="c-code__line">                <span class="c-code__keywordflow">if</span> (licenseKey == <span class="c-code__keyword">null</span>)</div>
 <div class="c-code__line">                {</div>
 <div class="c-code__line">                    logger.LogError(<span class="c-code__stringliteral">&quot;In order to test this example you will need a 51Degrees &quot;</span> +</div>
@@ -359,7 +405,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">                    dataFile = ExampleUtils.GetDataFilePathFromEnv();</div>
 <div class="c-code__line">                    <span class="c-code__keywordflow">if</span> (<span class="c-code__keywordtype">string</span>.IsNullOrWhiteSpace(dataFile))</div>
 <div class="c-code__line">                    {</div>
-<div class="c-code__line">                        dataFile = <a class="code hl_classRef" href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_engines_1_1_constants.html">Constants</a>.ENTERPRISE_HASH_DATA_FILE_NAME;</div>
+<div class="c-code__line">                        dataFile = <a id="_a10" name="_a10"></a><a class="code hl_classRef" href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_engines_1_1_constants.html">Constants</a>.ENTERPRISE_HASH_DATA_FILE_NAME;</div>
 <div class="c-code__line">                        logger.LogWarning($<span class="c-code__stringliteral">&quot;No filename specified. Using default &#39;{dataFile}&#39;&quot;</span>);</div>
 <div class="c-code__line">                    }</div>
 <div class="c-code__line">                }</div>
@@ -400,6 +446,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">        }</div>
 <div class="c-code__line"></div>
 <div class="c-code__line">        <span class="c-code__keyword">private</span> <span class="c-code__keyword">const</span> <span class="c-code__keywordtype">string</span> ContactUs = <span class="c-code__stringliteral">&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-device-detection-onpremise-updatedatafile-console-program.cs&amp;utm_term=licence-key&quot;</span>;</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">        <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">string</span> <a id="a11" name="a11"></a><a class="code hl_function" href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program.html#a8f32cf711c63f5734c4a082f58e932cc">LicenseKeyFromEnvironment</a>()</div>
+<div class="c-code__line">        {</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span> ExampleUtils.FromEnvironment(</div>
+<div class="c-code__line">                <a class="code hl_classRef" href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_engines_1_1_constants.html">Constants</a>.DATA_UPDATE_LICENSE_KEY_ENV_VAR);</div>
+<div class="c-code__line">        }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> Main(<span class="c-code__keywordtype">string</span>[] args)</div>
 <div class="c-code__line">        {</div>
@@ -407,15 +459,26 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">            <span class="c-code__comment">// in the repository.</span></div>
 <div class="c-code__line">            var dataFile = args.Length &gt; 0 ? args[0] : <span class="c-code__keyword">null</span>;</div>
 <div class="c-code__line">            var licenseKey = args.Length &gt; 1 ? args[1] :</div>
-<div class="c-code__line">                Environment.GetEnvironmentVariable(<a class="code hl_classRef" href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_engines_1_1_constants.html">Constants</a>.LICENSE_KEY_ENV_VAR);</div>
+<div class="c-code__line">                <a class="code hl_function" href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program.html#a8f32cf711c63f5734c4a082f58e932cc">LicenseKeyFromEnvironment</a>();</div>
+<div class="c-code__line">            <span class="c-code__comment">// The product to download, in place of the data file&#39;s own.</span></div>
+<div class="c-code__line">            var product = args.Length &gt; 2 ? args[2] : <span class="c-code__keyword">null</span>;</div>
+<div class="c-code__line">            <span class="c-code__comment">// The address to download from, in place of the Distributor&#39;s.</span></div>
+<div class="c-code__line">            var dataUpdateUrl = args.Length &gt; 3 ? args[3] : <span class="c-code__keyword">null</span>;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> (<span class="c-code__keywordtype">string</span>.IsNullOrWhiteSpace(licenseKey))</div>
 <div class="c-code__line">            {</div>
 <div class="c-code__line">                ExplainLicenseKey(dataFile, Console.Out);</div>
+<div class="c-code__line">                UpdateProgrammatically(dataFile, Console.Out);</div>
+<div class="c-code__line">                ExampleUtils.WriteFindOutMore(Console.Out, ContentSlug);</div>
 <div class="c-code__line">                <span class="c-code__keywordflow">return</span>;</div>
 <div class="c-code__line">            }</div>
-<div class="c-code__line">            Initialize(dataFile, licenseKey, <span class="c-code__keyword">true</span>);</div>
+<div class="c-code__line">            Initialize(dataFile, licenseKey, <span class="c-code__keyword">true</span>, product, dataUpdateUrl);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">            ExampleUtils.WriteFindOutMore(Console.Out, ContentSlug);</div>
 <div class="c-code__line">        }</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">        <span class="c-code__keyword">private</span> <span class="c-code__keyword">const</span> <span class="c-code__keywordtype">string</span> ContentSlug =</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;examples-device-detection-onpremise-updatedatafile-console-program.cs&quot;</span>;</div>
 <div class="c-code__line"></div>
 <div class="c-code__line">        <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> ExplainLicenseKey(<span class="c-code__keywordtype">string</span> dataFile, TextWriter output)</div>
 <div class="c-code__line">        {</div>
@@ -429,7 +492,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">                    <span class="c-code__comment">// watch or update the file.</span></div>
 <div class="c-code__line">                    var builder = <span class="c-code__keyword">new</span> <a class="code hl_class" href="class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_deff5fc5dbd6983671e3e11d8a01321166.html">DeviceDetectionHashEngineBuilder</a>(loggerFactory);</div>
 <div class="c-code__line">                    builder</div>
-<div class="c-code__line">                        .SetPerformanceProfile(<a id="_a8" name="_a8"></a><a class="code hl_enumerationRef" href="../../pipeline-dotnet/4.4/namespace_fifty_one_1_1_pipeline_1_1_engines.html#a7e8161b9ca37059040ff754ba3e668f1">PerformanceProfiles</a>.LowMemory)</div>
+<div class="c-code__line">                        .SetPerformanceProfile(<a id="_a12" name="_a12"></a><a class="code hl_enumerationRef" href="../../pipeline-dotnet/4.4/namespace_fifty_one_1_1_pipeline_1_1_engines.html#a7e8161b9ca37059040ff754ba3e668f1">PerformanceProfiles</a>.LowMemory)</div>
 <div class="c-code__line">                        .SetAutoUpdate(<span class="c-code__keyword">false</span>)</div>
 <div class="c-code__line">                        .SetDataFileSystemWatcher(<span class="c-code__keyword">false</span>)</div>
 <div class="c-code__line">                        .SetDataUpdateOnStartup(<span class="c-code__keyword">false</span>);</div>
@@ -442,12 +505,91 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">            output.WriteLine(<span class="c-code__stringliteral">&quot;Updating the data file downloads the Enterprise data &quot;</span> +</div>
 <div class="c-code__line">                <span class="c-code__stringliteral">&quot;file, which needs a licence key. Give the key as the second command &quot;</span> +</div>
 <div class="c-code__line">                <span class="c-code__stringliteral">&quot;line argument, or in the environment variable &quot;</span> +</div>
-<div class="c-code__line">                $<span class="c-code__stringliteral">&quot;&#39;{Constants.LICENSE_KEY_ENV_VAR}&#39;. Contact us for a key and a copy &quot;</span> +</div>
+<div class="c-code__line">                $<span class="c-code__stringliteral">&quot;&#39;{Constants.DATA_UPDATE_LICENSE_KEY_ENV_VAR}&#39;. Contact us for a key and a copy &quot;</span> +</div>
 <div class="c-code__line">                $<span class="c-code__stringliteral">&quot;at {ContactUs}&quot;</span>);</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">        <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> UpdateProgrammatically(</div>
+<div class="c-code__line">            <span class="c-code__keywordtype">string</span> dataFile, TextWriter output)</div>
+<div class="c-code__line">        {</div>
+<div class="c-code__line">            dataFile = dataFile ??</div>
+<div class="c-code__line">                ExampleUtils.FindDataFile(<a class="code hl_classRef" href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_engines_1_1_constants.html">Constants</a>.LITE_HASH_DATA_FILE_NAME);</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">if</span> (dataFile == <span class="c-code__keyword">null</span> || File.Exists(dataFile) == <span class="c-code__keyword">false</span>)</div>
+<div class="c-code__line">            {</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">return</span>;</div>
+<div class="c-code__line">            }</div>
+<div class="c-code__line">            var location = Path.Combine(</div>
+<div class="c-code__line">                Path.GetTempPath(),</div>
+<div class="c-code__line">                $<span class="c-code__stringliteral">&quot;51Degrees-UpdateDataFile-{Guid.NewGuid():N}.hash&quot;</span>);</div>
+<div class="c-code__line">            File.Copy(dataFile, location);</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">try</span></div>
+<div class="c-code__line">            {</div>
+<div class="c-code__line">                <span class="c-code__keyword">using</span> (var loggerFactory = <span class="c-code__keyword">new</span> LoggerFactory())</div>
+<div class="c-code__line">                <span class="c-code__comment">// The client does not follow redirects. The data update</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// service reads the answer that lists the products the</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// license key holds, which has a Location header.</span></div>
+<div class="c-code__line">                <span class="c-code__keyword">using</span> (var httpClient = <span class="c-code__keyword">new</span> HttpClient(<span class="c-code__keyword">new</span> HttpClientHandler()</div>
+<div class="c-code__line">                {</div>
+<div class="c-code__line">                    AllowAutoRedirect = <span class="c-code__keyword">false</span>,</div>
+<div class="c-code__line">                }))</div>
+<div class="c-code__line">                {</div>
+<div class="c-code__line">                    var dataUpdateService = <span class="c-code__keyword">new</span> <a id="_a13" name="_a13"></a><a class="code hl_classRef" href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_engines_1_1_services_1_1_data_update_service.html">DataUpdateService</a>(</div>
+<div class="c-code__line">                        loggerFactory.CreateLogger&lt;<a class="code hl_classRef" href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_engines_1_1_services_1_1_data_update_service.html">DataUpdateService</a>&gt;(),</div>
+<div class="c-code__line">                        httpClient);</div>
+<div class="c-code__line">                    <span class="c-code__comment">// Automatic updates and the file system watcher are off,</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// so only the application&#39;s own call updates the engine.</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// The engine works from a temporary copy of the file, so</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// a new file can be put at the location while it runs.</span></div>
+<div class="c-code__line">                    <span class="c-code__keyword">using</span> (var engine = <span class="c-code__keyword">new</span> <a class="code hl_class" href="class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_deff5fc5dbd6983671e3e11d8a01321166.html">DeviceDetectionHashEngineBuilder</a>(</div>
+<div class="c-code__line">                            loggerFactory, dataUpdateService)</div>
+<div class="c-code__line">                        .<a id="a14" name="a14"></a><a class="code hl_function" href="class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_def4d5a2feae03307c84f0f267559cf5bd.html#a301aa43e2b0458baf9791bcb593399ba">SetPerformanceProfile</a>(<a class="code hl_enumerationRef" href="../../pipeline-dotnet/4.4/namespace_fifty_one_1_1_pipeline_1_1_engines.html#a7e8161b9ca37059040ff754ba3e668f1">PerformanceProfiles</a>.LowMemory)</div>
+<div class="c-code__line">                        .SetAutoUpdate(<span class="c-code__keyword">false</span>)</div>
+<div class="c-code__line">                        .SetDataFileSystemWatcher(<span class="c-code__keyword">false</span>)</div>
+<div class="c-code__line">                        .SetDataUpdateOnStartup(<span class="c-code__keyword">false</span>)</div>
+<div class="c-code__line">                        .Build(location, <span class="c-code__keyword">true</span>))</div>
+<div class="c-code__line">                    {</div>
+<div class="c-code__line">                        output.WriteLine();</div>
+<div class="c-code__line">                        output.WriteLine(<span class="c-code__stringliteral">&quot;A programmatic update needs no &quot;</span> +</div>
+<div class="c-code__line">                            <span class="c-code__stringliteral">&quot;licence key when the application has a new data &quot;</span> +</div>
+<div class="c-code__line">                            <span class="c-code__stringliteral">&quot;file itself. The engine reads its data from &quot;</span> +</div>
+<div class="c-code__line">                            $<span class="c-code__stringliteral">&quot;&#39;{location}&#39;.&quot;</span>);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">                        <span class="c-code__comment">// A new data file arrives at the location. Here it is</span></div>
+<div class="c-code__line">                        <span class="c-code__comment">// the same file again, written now.</span></div>
+<div class="c-code__line">                        File.Copy(dataFile, location, <span class="c-code__keyword">true</span>);</div>
+<div class="c-code__line">                        File.SetLastWriteTimeUtc(location, DateTime.UtcNow);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">                        <span class="c-code__comment">// The application asks for the update. With no</span></div>
+<div class="c-code__line">                        <span class="c-code__comment">// download configured, the data update service</span></div>
+<div class="c-code__line">                        <span class="c-code__comment">// refreshes the engine from the file at the location.</span></div>
+<div class="c-code__line">                        var status = dataUpdateService.CheckForUpdate(engine);</div>
+<div class="c-code__line">                        <span class="c-code__keywordflow">if</span> (status == <a class="code hl_enumerationRef" href="../../pipeline-dotnet/4.4/namespace_fifty_one_1_1_pipeline_1_1_engines_1_1_services.html#a4aa046e8af23a2d3b1ba050acd6c4eb4">AutoUpdateStatus</a>.AUTO_UPDATE_SUCCESS)</div>
+<div class="c-code__line">                        {</div>
+<div class="c-code__line">                            output.WriteLine(<span class="c-code__stringliteral">&quot;A new file was put there, and &quot;</span> +</div>
+<div class="c-code__line">                                <span class="c-code__stringliteral">&quot;CheckForUpdate refreshed the engine from it, &quot;</span> +</div>
+<div class="c-code__line">                                $<span class="c-code__stringliteral">&quot;with the status {status}.&quot;</span>);</div>
+<div class="c-code__line">                        }</div>
+<div class="c-code__line">                        <span class="c-code__keywordflow">else</span></div>
+<div class="c-code__line">                        {</div>
+<div class="c-code__line">                            output.WriteLine(<span class="c-code__stringliteral">&quot;A new file was put there, but &quot;</span> +</div>
+<div class="c-code__line">                                $<span class="c-code__stringliteral">&quot;CheckForUpdate gave the status {status} and &quot;</span> +</div>
+<div class="c-code__line">                                <span class="c-code__stringliteral">&quot;did not refresh the engine. A refresh from a &quot;</span> +</div>
+<div class="c-code__line">                                <span class="c-code__stringliteral">&quot;file needs the engine to read a temporary copy &quot;</span> +</div>
+<div class="c-code__line">                                <span class="c-code__stringliteral">&quot;of the data, the file system watcher to be off &quot;</span> +</div>
+<div class="c-code__line">                                <span class="c-code__stringliteral">&quot;and the new file to be newer than that copy.&quot;</span>);</div>
+<div class="c-code__line">                        }</div>
+<div class="c-code__line">                    }</div>
+<div class="c-code__line">                }</div>
+<div class="c-code__line">            }</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">finally</span></div>
+<div class="c-code__line">            {</div>
+<div class="c-code__line">                File.Delete(location);</div>
+<div class="c-code__line">            }</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> Initialize(</div>
-<div class="c-code__line">            <span class="c-code__keywordtype">string</span> dataFile, <span class="c-code__keywordtype">string</span> licenseKey, <span class="c-code__keywordtype">bool</span> interactive)</div>
+<div class="c-code__line">            <span class="c-code__keywordtype">string</span> dataFile, <span class="c-code__keywordtype">string</span> licenseKey, <span class="c-code__keywordtype">bool</span> interactive,</div>
+<div class="c-code__line">            <span class="c-code__keywordtype">string</span> product = <span class="c-code__keyword">null</span>, <span class="c-code__keywordtype">string</span> dataUpdateUrl = <span class="c-code__keyword">null</span>)</div>
 <div class="c-code__line">        {</div>
 <div class="c-code__line">            <span class="c-code__comment">// Initialize a service collection, which will be used to create the services</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// required by the Pipeline and manage their lifetimes.</span></div>
@@ -465,38 +607,49 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">                            (c.StartsWith(typeof(Program).FullName) &amp;&amp; l &gt;= LogLevel.Information);</div>
 <div class="c-code__line">                    }))</div>
 <div class="c-code__line">                <span class="c-code__comment">// Add an HttpClient instance. This is used for making requests to the</span></div>
-<div class="c-code__line">                <span class="c-code__comment">// data update end point.</span></div>
-<div class="c-code__line">                .AddSingleton&lt;HttpClient&gt;()</div>
+<div class="c-code__line">                <span class="c-code__comment">// data update end point. It does not follow redirects, so the</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// data update service reads the answer that lists the</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// products the license key holds, which has a Location header.</span></div>
+<div class="c-code__line">                .AddSingleton(_ =&gt; <span class="c-code__keyword">new</span> HttpClient(<span class="c-code__keyword">new</span> HttpClientHandler()</div>
+<div class="c-code__line">                {</div>
+<div class="c-code__line">                    AllowAutoRedirect = <span class="c-code__keyword">false</span>,</div>
+<div class="c-code__line">                }))</div>
 <div class="c-code__line">                <span class="c-code__comment">// We want to use the standard data update service</span></div>
-<div class="c-code__line">                .AddSingleton&lt;<a id="_a9" name="_a9"></a><a class="code hl_interfaceRef" href="../../pipeline-dotnet/4.4/interface_fifty_one_1_1_pipeline_1_1_engines_1_1_services_1_1_i_data_update_service.html">IDataUpdateService</a>, <a id="_a10" name="_a10"></a><a class="code hl_classRef" href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_engines_1_1_services_1_1_data_update_service.html">DataUpdateService</a>&gt;()</div>
+<div class="c-code__line">                .AddSingleton&lt;IDataUpdateService, DataUpdateService&gt;()</div>
 <div class="c-code__line">                <span class="c-code__comment">// Add the builders we&#39;re going to need.</span></div>
-<div class="c-code__line">                .AddTransient&lt;DeviceDetectionPipelineBuilder&gt;()</div>
-<div class="c-code__line">                .AddTransient&lt;<a class="code hl_class" href="class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_deff5fc5dbd6983671e3e11d8a01321166.html">DeviceDetectionHashEngineBuilder</a>&gt;()</div>
+<div class="c-code__line">                .AddTransient&lt;<a class="code hl_class" href="class_fifty_one_1_1_device_detection_1_1_device_detection_pipeline_builder.html">DeviceDetectionPipelineBuilder</a>&gt;()</div>
+<div class="c-code__line">                .AddTransient&lt;DeviceDetectionHashEngineBuilder&gt;()</div>
 <div class="c-code__line">                <span class="c-code__comment">// Add example classes.</span></div>
-<div class="c-code__line">                .AddSingleton&lt;Example&gt;()</div>
+<div class="c-code__line">                .AddSingleton&lt;<a class="code hl_namespace" href="namespace_fifty_one_1_1_device_detection_1_1_example.html">Example</a>&gt;()</div>
 <div class="c-code__line">                .AddSingleton&lt;CompletionListener&gt;()</div>
 <div class="c-code__line">                .BuildServiceProvider())</div>
 <div class="c-code__line">            {</div>
 <div class="c-code__line">                var example = serviceProvider.GetRequiredService&lt;<a class="code hl_namespace" href="namespace_fifty_one_1_1_device_detection_1_1_example.html">Example</a>&gt;();</div>
-<div class="c-code__line">                example.Run(dataFile, licenseKey, interactive);</div>
+<div class="c-code__line">                example.Run(</div>
+<div class="c-code__line">                    dataFile, licenseKey, interactive, product, dataUpdateUrl);</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
+<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_device_detection_on_premise_pipeline_builder_html_a59be996719804fe94f1e9190b3a6ff5e"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_device_detection_on_premise_pipeline_builder.html#a59be996719804fe94f1e9190b3a6ff5e">FiftyOne.DeviceDetection.DeviceDetectionOnPremisePipelineBuilder.SetUpdatePollingInterval</a></div><div class="ttdeci">DeviceDetectionOnPremisePipelineBuilder SetUpdatePollingInterval(int pollingIntervalSeconds)</div><div class="ttdoc">Set the time between checks for a new data file made by the FiftyOne.Pipeline.Engines....</div><div class="ttdef"><b>Definition</b> DeviceDetectionOnPremisePipelineBuilder.cs:332</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_device_detection_on_premise_pipeline_builder_html_aa4ba15d3d8ca2c4ff3e5874426ffc01e"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_device_detection_on_premise_pipeline_builder.html#aa4ba15d3d8ca2c4ff3e5874426ffc01e">FiftyOne.DeviceDetection.DeviceDetectionOnPremisePipelineBuilder.SetAutoUpdate</a></div><div class="ttdeci">DeviceDetectionOnPremisePipelineBuilder SetAutoUpdate(bool enabled)</div><div class="ttdoc">Enable/Disable auto update.</div><div class="ttdef"><b>Definition</b> DeviceDetectionOnPremisePipelineBuilder.cs:278</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_device_detection_on_premise_pipeline_builder_html_aace4e9dfafc668c70659fc1c67906f78"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_device_detection_on_premise_pipeline_builder.html#aace4e9dfafc668c70659fc1c67906f78">FiftyOne.DeviceDetection.DeviceDetectionOnPremisePipelineBuilder.SetDataFileSystemWatcher</a></div><div class="ttdeci">DeviceDetectionOnPremisePipelineBuilder SetDataFileSystemWatcher(bool enabled)</div><div class="ttdoc">The DataUpdateService has the ability to watch a file on disk and refresh the engine as soon as that ...</div><div class="ttdef"><b>Definition</b> DeviceDetectionOnPremisePipelineBuilder.cs:608</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_device_detection_on_premise_pipeline_builder_html_ac07ce22d9fd0a0a4cc6a8a505de73a1e"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_device_detection_on_premise_pipeline_builder.html#ac07ce22d9fd0a0a4cc6a8a505de73a1e">FiftyOne.DeviceDetection.DeviceDetectionOnPremisePipelineBuilder.SetShareUsage</a></div><div class="ttdeci">DeviceDetectionOnPremisePipelineBuilder SetShareUsage(bool enabled)</div><div class="ttdoc">Set share usage enabled/disabled.</div><div class="ttdef"><b>Definition</b> DeviceDetectionOnPremisePipelineBuilder.cs:260</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_device_detection_on_premise_pipeline_builder_html_aee59d01daf4934fb9b793cae879a3cc0"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_device_detection_on_premise_pipeline_builder.html#aee59d01daf4934fb9b793cae879a3cc0">FiftyOne.DeviceDetection.DeviceDetectionOnPremisePipelineBuilder.SetDataUpdateOnStartUp</a></div><div class="ttdeci">DeviceDetectionOnPremisePipelineBuilder SetDataUpdateOnStartUp(bool enabled)</div><div class="ttdoc">Enable/Disable update on startup.</div><div class="ttdef"><b>Definition</b> DeviceDetectionOnPremisePipelineBuilder.cs:299</div></div>
 <div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_device_detection_pipeline_builder_html"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_device_detection_pipeline_builder.html">FiftyOne.DeviceDetection.DeviceDetectionPipelineBuilder</a></div><div class="ttdoc">Builder used to create a Pipeline with a device detection engine.</div><div class="ttdef"><b>Definition</b> DeviceDetectionPipelineBuilder.cs:35</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_device_detection_pipeline_builder_html_a9385d426782d4521a0f15877c9c19ab8"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_device_detection_pipeline_builder.html#a9385d426782d4521a0f15877c9c19ab8">FiftyOne.DeviceDetection.DeviceDetectionPipelineBuilder.UseOnPremise</a></div><div class="ttdeci">DeviceDetectionOnPremisePipelineBuilder UseOnPremise(string datafile, bool createTempDataCopy)</div><div class="ttdoc">Use a 51Degrees on-premise device detection engine to perform device detection.</div><div class="ttdef"><b>Definition</b> DeviceDetectionPipelineBuilder.cs:161</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example_html_a47ae2930aa9226fd8c0a81a435619363"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example.html#a47ae2930aa9226fd8c0a81a435619363">FiftyOne.DeviceDetection.Examples.OnPremise.UpdateDataFile.Program.Example.Run</a></div><div class="ttdeci">void Run(string dataFile, string licenseKey, bool interactive)</div><div class="ttdoc">Run the example.</div><div class="ttdef"><b>Definition</b> OnPremise/UpdateDataFile-Console/Program.cs:207</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example_html_a4bc9cd9ff7edb58e0858f5a43be79a82"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example.html#a4bc9cd9ff7edb58e0858f5a43be79a82">FiftyOne.DeviceDetection.Examples.OnPremise.UpdateDataFile.Program.Example.EngineBuilder</a></div><div class="ttdeci">DeviceDetectionHashEngineBuilder EngineBuilder</div><div class="ttdoc">Builder used to create an on-premise device detection engine.</div><div class="ttdef"><b>Definition</b> OnPremise/UpdateDataFile-Console/Program.cs:152</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example_html_a4d47068929eed40034dc8f0fe608beed"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example.html#a4d47068929eed40034dc8f0fe608beed">FiftyOne.DeviceDetection.Examples.OnPremise.UpdateDataFile.Program.Example.PipelineBuilder</a></div><div class="ttdeci">DeviceDetectionPipelineBuilder PipelineBuilder</div><div class="ttdoc">Builder used to create a Pipeline instance.</div><div class="ttdef"><b>Definition</b> OnPremise/UpdateDataFile-Console/Program.cs:148</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_device_detection_pipeline_builder_html_a9385d426782d4521a0f15877c9c19ab8"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_device_detection_pipeline_builder.html#a9385d426782d4521a0f15877c9c19ab8">FiftyOne.DeviceDetection.DeviceDetectionPipelineBuilder.UseOnPremise</a></div><div class="ttdeci">DeviceDetectionOnPremisePipelineBuilder UseOnPremise(string datafile, bool createTempDataCopy)</div><div class="ttdoc">Use a 51Degrees on-premise device detection engine to perform device detection.</div><div class="ttdef"><b>Definition</b> DeviceDetectionPipelineBuilder.cs:172</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_html_a8f32cf711c63f5734c4a082f58e932cc"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program.html#a8f32cf711c63f5734c4a082f58e932cc">FiftyOne.DeviceDetection.Examples.OnPremise.UpdateDataFile.Program.LicenseKeyFromEnvironment</a></div><div class="ttdeci">static string LicenseKeyFromEnvironment()</div><div class="ttdoc">The licence key from the environment, which is the value of &#39;_51DEGREES_LICENSE_KEY&#39;.</div><div class="ttdef"><b>Definition</b> OnPremise/UpdateDataFile-Console/Program.cs:491</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_def4d5a2feae03307c84f0f267559cf5bd_html_a301aa43e2b0458baf9791bcb593399ba"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_def4d5a2feae03307c84f0f267559cf5bd.html#a301aa43e2b0458baf9791bcb593399ba">FiftyOne.DeviceDetection.Hash.Engine.OnPremise.FlowElements.DeviceDetectionHashEngineBuilderBase-1-g.SetPerformanceProfile</a></div><div class="ttdeci">DeviceDetectionHashEngineBuilderBase&lt; TEngine &gt; SetPerformanceProfile(string profileName)</div><div class="ttdoc">Set the performance profile to use when constructing the data set.</div><div class="ttdef"><b>Definition</b> DeviceDetectionHashEngineBuilderBase.cs:294</div></div>
 <div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_deff5fc5dbd6983671e3e11d8a01321166_html"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_deff5fc5dbd6983671e3e11d8a01321166.html">FiftyOne.DeviceDetection.Hash.Engine.OnPremise.FlowElements.DeviceDetectionHashEngineBuilder</a></div><div class="ttdoc">Complete builder implementation for creating on premise DeviceDetectionHashEngine engines.</div><div class="ttdef"><b>Definition</b> DeviceDetectionHashEngineBuilder.cs:38</div></div>
 <div class="ttc" id="aclass_fifty_one_1_1_pipeline_1_1_engines_1_1_constants_html"><div class="ttname"><a href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_engines_1_1_constants.html">FiftyOne::Pipeline::Engines::Constants</a></div></div>
 <div class="ttc" id="aclass_fifty_one_1_1_pipeline_1_1_engines_1_1_exceptions_1_1_data_update_exception_html"><div class="ttname"><a href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_engines_1_1_exceptions_1_1_data_update_exception.html">FiftyOne::Pipeline::Engines::Exceptions::DataUpdateException</a></div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_pipeline_1_1_engines_1_1_fifty_one_1_1_data_1_1_fifty_one_url_formatter_html"><div class="ttname"><a href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_engines_1_1_fifty_one_1_1_data_1_1_fifty_one_url_formatter.html">FiftyOne::Pipeline::Engines::FiftyOne::Data::FiftyOneUrlFormatter</a></div></div>
 <div class="ttc" id="aclass_fifty_one_1_1_pipeline_1_1_engines_1_1_services_1_1_data_update_service_html"><div class="ttname"><a href="../../pipeline-dotnet/4.4/class_fifty_one_1_1_pipeline_1_1_engines_1_1_services_1_1_data_update_service.html">FiftyOne::Pipeline::Engines::Services::DataUpdateService</a></div></div>
-<div class="ttc" id="ainterface_fifty_one_1_1_pipeline_1_1_engines_1_1_services_1_1_i_data_update_service_html"><div class="ttname"><a href="../../pipeline-dotnet/4.4/interface_fifty_one_1_1_pipeline_1_1_engines_1_1_services_1_1_i_data_update_service.html">FiftyOne::Pipeline::Engines::Services::IDataUpdateService</a></div></div>
-<div class="ttc" id="anamespace_fifty_one_1_1_device_detection_1_1_example_html"><div class="ttname"><a href="namespace_fifty_one_1_1_device_detection_1_1_example.html">FiftyOne.DeviceDetection.Example</a></div><div class="ttdef"><b>Definition</b> OldEnvironmentNamesTests.cs:34</div></div>
+<div class="ttc" id="anamespace_fifty_one_1_1_device_detection_1_1_example_html"><div class="ttname"><a href="namespace_fifty_one_1_1_device_detection_1_1_example.html">FiftyOne.DeviceDetection.Example</a></div><div class="ttdef"><b>Definition</b> CloudExamplesWithoutKeyTests.cs:25</div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_device_detection_1_1_examples_1_1_on_premise_1_1_update_data_file_html"><div class="ttname"><a href="namespace_fifty_one_1_1_device_detection_1_1_examples_1_1_on_premise_1_1_update_data_file.html">FiftyOne.DeviceDetection.Examples.OnPremise.UpdateDataFile</a></div><div class="ttdef"><b>Definition</b> CompletionListener.cs:28</div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_flow_elements_html"><div class="ttname"><a href="namespace_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_flow_elements.html">FiftyOne.DeviceDetection.Hash.Engine.OnPremise.FlowElements</a></div><div class="ttdef"><b>Definition</b> DeviceDetectionHashEngine.cs:39</div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_pipeline_1_1_engines_1_1_exceptions_html"><div class="ttname"><a href="../../pipeline-dotnet/4.4/namespace_fifty_one_1_1_pipeline_1_1_engines_1_1_exceptions.html">FiftyOne::Pipeline::Engines::Exceptions</a></div></div>
+<div class="ttc" id="anamespace_fifty_one_1_1_pipeline_1_1_engines_1_1_fifty_one_1_1_data_html"><div class="ttname"><a href="../../pipeline-dotnet/4.4/namespace_fifty_one_1_1_pipeline_1_1_engines_1_1_fifty_one_1_1_data.html">FiftyOne::Pipeline::Engines::FiftyOne::Data</a></div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_pipeline_1_1_engines_1_1_services_html"><div class="ttname"><a href="../../pipeline-dotnet/4.4/namespace_fifty_one_1_1_pipeline_1_1_engines_1_1_services.html">FiftyOne::Pipeline::Engines::Services</a></div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_pipeline_1_1_engines_1_1_services_html_a4aa046e8af23a2d3b1ba050acd6c4eb4"><div class="ttname"><a href="../../pipeline-dotnet/4.4/namespace_fifty_one_1_1_pipeline_1_1_engines_1_1_services.html#a4aa046e8af23a2d3b1ba050acd6c4eb4">FiftyOne::Pipeline::Engines::Services::AutoUpdateStatus</a></div><div class="ttdeci">AutoUpdateStatus</div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_pipeline_1_1_engines_html"><div class="ttname"><a href="../../pipeline-dotnet/4.4/namespace_fifty_one_1_1_pipeline_1_1_engines.html">FiftyOne::Pipeline::Engines</a></div></div>

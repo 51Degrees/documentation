@@ -18,5 +18,9 @@ var class_fifty_one_1_1_pipeline_1_1_engines_1_1_constants =
     [ "DEFAULT_ASP_COOKIE_NAME", "class_fifty_one_1_1_pipeline_1_1_engines_1_1_constants.html#a7eaed52bf8f9d6cf8d76780a982a8efc", null ],
     [ "DEFAULT_JSON_ENDPOINT", "class_fifty_one_1_1_pipeline_1_1_engines_1_1_constants.html#aeb009293cfe867f8bb261222133f8327", null ],
     [ "FIFTYONE_COOKIE_PREFIX", "class_fifty_one_1_1_pipeline_1_1_engines_1_1_constants.html#a6c9f06556ac67fc696dcbf744977642e", null ],
-    [ "LAZY_LOADING_DEFAULT_TIMEOUT_MS", "class_fifty_one_1_1_pipeline_1_1_engines_1_1_constants.html#ab6f97c6123808afda1eea5c87aed0ec6", null ]
+    [ "LAZY_LOADING_DEFAULT_ENABLED", "class_fifty_one_1_1_pipeline_1_1_engines_1_1_constants.html#a4a0bfe51a719b0b9914b54016f50ec0f", null ],
+    [ "LAZY_LOADING_DEFAULT_TIMEOUT_MS", "class_fifty_one_1_1_pipeline_1_1_engines_1_1_constants.html#ab6f97c6123808afda1eea5c87aed0ec6", null ],
+    [ "LAZY_LOADING_DEFAULT_TIMEOUT_SECONDS", "class_fifty_one_1_1_pipeline_1_1_engines_1_1_constants.html#a57dbe84d5487b0c14c412e2b3d8591ae", null ],
+    [ "RESULTS_CACHE_DEFAULT_ENABLED", "class_fifty_one_1_1_pipeline_1_1_engines_1_1_constants.html#a32f4eff898721db87989c867cdc19769", null ],
+    [ "RESULTS_CACHE_DEFAULT_SIZE", "class_fifty_one_1_1_pipeline_1_1_engines_1_1_constants.html#aa9165adc64b0b54df9363a59fa481ab9", null ]
 ];

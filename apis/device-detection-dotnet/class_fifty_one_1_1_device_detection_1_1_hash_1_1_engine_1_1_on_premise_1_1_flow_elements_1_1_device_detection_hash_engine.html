@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_fifty_on
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
 <div class="textblock"><p><a class="el" href="namespace_fifty_one_1_1_device_detection_1_1_hash.html">Hash</a> device detection engine. </p>
 <p>This engine takes User-Agents and other relevant HTTP headers and returns properties about the device which produced them e.g. DeviceType or ReleaseDate. See the Specification</p>
-<dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="_on_premise_2_framework-_web_2_default_8aspx_8cs-example.html#_a2">OnPremise/Framework-Web/Default.aspx.cs</a>, <a class="el" href="_on_premise_2_getting_started-_console_2_program_8cs-example.html#_a9">OnPremise/GettingStarted-Console/Program.cs</a>, <a class="el" href="_on_premise_2_match_metrics-_console_2_program_8cs-example.html#_a11">OnPremise/MatchMetrics-Console/Program.cs</a>, <a class="el" href="_on_premise_2_metadata-_console_2_program_8cs-example.html#_a4">OnPremise/Metadata-Console/Program.cs</a>, <a class="el" href="_on_premise_2_offline_processing-_console_2_program_8cs-example.html#_a15">OnPremise/OfflineProcessing-Console/Program.cs</a>, <a class="el" href="_on_premise_2_performance-_console_2_program_8cs-example.html#_a11">OnPremise/Performance-Console/Program.cs</a>, <a class="el" href="_u_a_c_h-manual_2_startup_8cs-example.html#_a9">UACH-manual/Startup.cs</a>, and <a class="el" href="_u_a_c_h_2_startup_8cs-example.html#_a3">UACH/Startup.cs</a>.</dd>
+<dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="_on_premise_2_framework-_web_2_default_8aspx_8cs-example.html#_a2">OnPremise/Framework-Web/Default.aspx.cs</a>, <a class="el" href="_on_premise_2_getting_started-_console_2_program_8cs-example.html#_a9">OnPremise/GettingStarted-Console/Program.cs</a>, <a class="el" href="_on_premise_2_match_metrics-_console_2_program_8cs-example.html#_a9">OnPremise/MatchMetrics-Console/Program.cs</a>, <a class="el" href="_on_premise_2_metadata-_console_2_program_8cs-example.html#_a3">OnPremise/Metadata-Console/Program.cs</a>, <a class="el" href="_on_premise_2_offline_processing-_console_2_program_8cs-example.html#_a12">OnPremise/OfflineProcessing-Console/Program.cs</a>, <a class="el" href="_on_premise_2_performance-_console_2_program_8cs-example.html#_a9">OnPremise/Performance-Console/Program.cs</a>, <a class="el" href="_on_premise_2_performance_multi_property-_console_2_program_8cs-example.html#_a8">OnPremise/PerformanceMultiProperty-Console/Program.cs</a>, <a class="el" href="_on_premise_2_performance_sweep-_console_2_program_8cs-example.html#_a8">OnPremise/PerformanceSweep-Console/Program.cs</a>, <a class="el" href="_u_a_c_h-manual_2_startup_8cs-example.html#_a9">UACH-manual/Startup.cs</a>, and <a class="el" href="_u_a_c_h_2_startup_8cs-example.html#_a3">UACH/Startup.cs</a>.</dd>
 </dl>
 </div><h2 class="g-docs__section-heading">
 Inheritance diagram for FiftyOne.DeviceDetection.Hash.Engine.OnPremise.FlowElements.DeviceDetectionHashEngine:</h2>
@@ -101,7 +101,7 @@ Protected Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:aa95a1830cc0c5aa7389b316113790dee"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Perform processing for this engine.  <br /></td></tr>
 <tr class="c-table__row memitem:a3eb61fe29300e9c6caf0341295ef81bb" id="r_a3eb61fe29300e9c6caf0341295ef81bb"><td class="c-table__cell"><a id="a3eb61fe29300e9c6caf0341295ef81bb" name="a3eb61fe29300e9c6caf0341295ef81bb"></a>
 override&#160;void&#160;</td><td class="c-table__cell"><b>ManagedResourcesCleanup</b> ()</td></tr>
-<tr class="c-table__row memdesc:a3eb61fe29300e9c6caf0341295ef81bb"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Dispose of the property and component meta data, which own native copies of their entries. <br /></td></tr>
+<tr class="c-table__row memdesc:a3eb61fe29300e9c6caf0341295ef81bb"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Dispose of the data files, which waits for a refresh in progress, then the property and component meta data, which own native copies of their entries. <br /></td></tr>
 <tr class="c-table__row memitem:a9f208c075b694c05205d7ae3e93927ae" id="r_a9f208c075b694c05205d7ae3e93927ae"><td class="c-table__cell">override&#160;void&#160;</td><td class="c-table__cell"><a class="el" href="#a9f208c075b694c05205d7ae3e93927ae">UnmanagedResourcesCleanup</a> ()</td></tr>
 <tr class="c-table__row memdesc:a9f208c075b694c05205d7ae3e93927ae"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Dispose of the native engine, then the configuration it was built with.  <br /></td></tr>
 </table><table class="c-table c-table--directory">
@@ -292,6 +292,13 @@ override&#160;EventHandler&lt;&#160;EventArgs&#160;&gt;&#160;</td><td class="c-t
   </table>
   </dd>
 </dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">ApplicationException</td><td>The data file cannot be used. The engine goes on using the data it had, and the caller, usually the data update service, reports the failure. </td></tr>
+  </table>
+  </dd>
+</dl>
+<p>A refresh waits for one already in progress, so one runs at a time. RefreshCompleted is raised once the refresh has finished. </p>
 
 </div>
 </div>
@@ -327,6 +334,7 @@ override&#160;EventHandler&lt;&#160;EventArgs&#160;&gt;&#160;</td><td class="c-t
   </table>
   </dd>
 </dl>
+<p>A refresh waits for one already in progress, so one runs at a time, and the stream is read once the refresh has started. RefreshCompleted is raised once the refresh has finished. </p>
 
 </div>
 </div>

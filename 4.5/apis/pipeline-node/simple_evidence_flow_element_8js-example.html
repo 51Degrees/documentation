@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('simple_evidenc
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
 <p>This example demonstrates the creation of a custom flowElement which takes a birth date as evidence and uses it to check a lookup table for a starsign.</p>
-<p>This example demonstrates the creation of a custom flowElement which takes a birth date as evidence and uses it to check a lookup table for a starsign.</p>
+<p>This example demonstrates the creation of a custom flowElement which takes a birth date as evidence and uses it to check a lookup table for a starsign.Give a date of birth as YYYY-MM-DD to look up its star sign, for example <code>node simpleEvidenceFlowElement.js 1990-06-21</code>.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment">/* *********************************************************************</span></div>
 <div class="c-code__line"><span class="c-code__comment"> * This Original Work is copyright of 51 Degrees Mobile Experts Limited.</span></div>
 <div class="c-code__line"><span class="c-code__comment"> * Copyright 2026 51 Degrees Mobile Experts Limited, Davidson House,</span></div>
@@ -89,15 +89,29 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('simple_evidenc
 <div class="c-code__line"><span class="c-code__comment"> * ********************************************************************* */</span></div>
 <div class="c-code__line"></div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> path = require(<span class="c-code__stringliteral">&#39;path&#39;</span>);</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// First require the core Pipeline</span></div>
 <div class="c-code__line"><span class="c-code__comment">// Note that this example is designed to be run from within the</span></div>
 <div class="c-code__line"><span class="c-code__comment">// source repository. If this code has been copied to run standalone</span></div>
 <div class="c-code__line"><span class="c-code__comment">// then you&#39;ll need to replace the require below with the commented</span></div>
 <div class="c-code__line"><span class="c-code__comment">// out version below it.</span></div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> FiftyOnePipelineCore = require(</div>
-<div class="c-code__line">  (process.env.directory || __dirname) + <span class="c-code__stringliteral">&#39;/../../&#39;</span></div>
+<div class="c-code__line">  path.join(__dirname, <span class="c-code__stringliteral">&#39;../../&#39;</span>)</div>
 <div class="c-code__line">);</div>
 <div class="c-code__line"><span class="c-code__comment">// const FiftyOnePipelineCore = require(&quot;fiftyone.pipeline.core&quot;);</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Where to go next, printed at the end of the example.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> FIND_OUT_MORE = [</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__charliteral">&#39;=&#39;</span>.repeat(79),</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;Find out more:&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tThe Pipeline API: https://github.com/51Degrees/51degrees-node/tree/main/pipeline&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tFlow elements of your own: https://51degrees.com/documentation/_pipeline_api__examples__custom_element__index.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.pipeline.core-examples-customflowelements-simpleevidenceflowelement.js&amp;utm_term=find-out-more-custom-elements&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tPipeline API documentation: https://51degrees.com/documentation/_pipeline_api__concepts__pipeline_basics.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.pipeline.core-examples-customflowelements-simpleevidenceflowelement.js&amp;utm_term=find-out-more-documentation&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tBuild your own: https://51degrees.com/build-your-own?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.pipeline.core-examples-customflowelements-simpleevidenceflowelement.js&amp;utm_term=find-out-more-build-your-own&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tContact us: https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.pipeline.core-examples-customflowelements-simpleevidenceflowelement.js&amp;utm_term=find-out-more-contact&#39;</span></div>
+<div class="c-code__line">].join(<span class="c-code__charliteral">&#39;\n&#39;</span>);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// Function to get star sign from month and day</span></div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> getStarSign = (month, day) =&gt; {</div>
@@ -113,7 +127,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('simple_evidenc
 <div class="c-code__line">    <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&#39;taurus&#39;</span>;</div>
 <div class="c-code__line">  } <span class="c-code__keywordflow">else</span> <span class="c-code__keywordflow">if</span> ((month === 5 &amp;&amp; day &gt;= 21) || (month === 6 &amp;&amp; day &lt;= 20)) {</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&#39;gemini&#39;</span>;</div>
-<div class="c-code__line">  } <span class="c-code__keywordflow">else</span> <span class="c-code__keywordflow">if</span> ((month === 6 &amp;&amp; day &gt;= 22) || (month === 7 &amp;&amp; day &lt;= 22)) {</div>
+<div class="c-code__line">  } <span class="c-code__keywordflow">else</span> <span class="c-code__keywordflow">if</span> ((month === 6 &amp;&amp; day &gt;= 21) || (month === 7 &amp;&amp; day &lt;= 22)) {</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&#39;cancer&#39;</span>;</div>
 <div class="c-code__line">  } <span class="c-code__keywordflow">else</span> <span class="c-code__keywordflow">if</span> ((month === 7 &amp;&amp; day &gt;= 23) || (month === 8 &amp;&amp; day &lt;= 23)) {</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&#39;leo&#39;</span>;</div>
@@ -191,19 +205,22 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('simple_evidenc
 <div class="c-code__line"><span class="c-code__comment">// Create the flowData object used to set evidence on and get results from</span></div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> flowData = pipeline.createFlowData();</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__comment">// Add the date of birth evidence</span></div>
-<div class="c-code__line">flowData.evidence.add(<span class="c-code__stringliteral">&#39;query.dateOfBirth&#39;</span>, <span class="c-code__stringliteral">&#39;2019-09-26&#39;</span>);</div>
+<div class="c-code__line"><span class="c-code__comment">// Add the date of birth evidence, the one given as YYYY-MM-DD on the command</span></div>
+<div class="c-code__line"><span class="c-code__comment">// line, or 26 September 2019 when none is given</span></div>
+<div class="c-code__line">flowData.evidence.add(<span class="c-code__stringliteral">&#39;query.dateOfBirth&#39;</span>, process.argv[2] || <span class="c-code__stringliteral">&#39;2019-09-26&#39;</span>);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// Process the flowData</span></div>
 <div class="c-code__line">flowData.process().then(<span class="c-code__keyword">function</span> () {</div>
 <div class="c-code__line">  <span class="c-code__comment">// Get the starsign from the results</span></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">  console.log(flowData.astrology.starSign);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">  console.log(FIND_OUT_MORE);</div>
 <div class="c-code__line">});</div>
 <div class="c-code__line"></div>
-<div class="ttc" id="aclass_astrology_html"><div class="ttname"><a href="class_astrology.html">Astrology</a></div><div class="ttdef"><b>Definition</b> clientSideEvidenceFlowElement.js:79</div></div>
-<div class="ttc" id="aclass_astrology_html_a5ba6307dd1cef815b6dd75a09317a951"><div class="ttname"><a href="class_astrology.html#a5ba6307dd1cef815b6dd75a09317a951">Astrology::processInternal</a></div><div class="ttdeci">processInternal(flowData)</div><div class="ttdoc">[constructor]</div><div class="ttdef"><b>Definition</b> clientSideEvidenceFlowElement.js:115</div></div>
-<div class="ttc" id="aclass_flow_element_html"><div class="ttname"><a href="class_flow_element.html">FlowElement</a></div><div class="ttdoc">A FlowElement is placed inside a pipeline It receives Evidence via a FlowData object It uses this to ...</div><div class="ttdef"><b>Definition</b> flowElement.js:38</div></div>
+<div class="ttc" id="aclass_astrology_html"><div class="ttname"><a href="class_astrology.html">Astrology</a></div><div class="ttdef"><b>Definition</b> clientSideEvidenceFlowElement.js:92</div></div>
+<div class="ttc" id="aclass_astrology_html_a5ba6307dd1cef815b6dd75a09317a951"><div class="ttname"><a href="class_astrology.html#a5ba6307dd1cef815b6dd75a09317a951">Astrology::processInternal</a></div><div class="ttdeci">processInternal(flowData)</div><div class="ttdoc">[constructor]</div><div class="ttdef"><b>Definition</b> clientSideEvidenceFlowElement.js:128</div></div>
+<div class="ttc" id="aclass_flow_element_html"><div class="ttname"><a href="class_flow_element.html">FlowElement</a></div><div class="ttdoc">A FlowElement is placed inside a pipeline It receives Evidence via a FlowData object It uses this to ...</div><div class="ttdef"><b>Definition</b> flowElement.js:40</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

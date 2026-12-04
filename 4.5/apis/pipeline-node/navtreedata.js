@@ -26,6 +26,7 @@ var NAVTREE =
 [
   [ "51Degrees Pipeline Node.js", "index.html", [
     [ "General Docs", "/documentation/4.5/index.html", null ],
+    [ "Deprecated List", "deprecated.html", null ],
     [ "Classes", "annotated.html", "annotated" ],
     [ "Examples", "examples.html", "examples" ]
   ] ]
@@ -37,7 +38,8 @@ var NAVTREEHIDESYNC = true;
 
 var NAVTREEINDEX =
 [
-"/documentation/4.5/index.html"
+"/documentation/4.5/index.html",
+"class_share_usage_tracker.html#a4909e28eaa6b5136b7621d90fb9c1d88"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

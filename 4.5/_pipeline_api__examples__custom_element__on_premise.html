@@ -661,9 +661,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">  processInternal (flowData) {</div>
 <div class="c-code__line">    let dateOfBirth = flowData.evidence.get(&#39;query.dateOfBirth&#39;);</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    // Collect data to save back into the flowData under this engine</div>
+<div class="c-code__line">    // Collect data to save back into the flowData under this engine. The</div>
+<div class="c-code__line">    // star sign is in the data from the start, null until it is known, so</div>
+<div class="c-code__line">    // the page can read it when no date of birth was given.</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    const result = {};</div>
+<div class="c-code__line">    const result = { starSign: null };</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    // Lookup the date of birth using the provided and now parsed datafile</div>
 <div class="c-code__line"> </div>
@@ -865,7 +867,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 </div><!-- fragment --><p>to give an output of: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">With a date of birth of 18/12/1992, your star sign is Sagittarius.</div>
 </div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="node" style="display:none;">  This new <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> can now be added to a <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a> and used like:</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">const astrologyElement = new Astrology(</div>
-<div class="c-code__line">  { datafile: (process.env.directory || __dirname) + &#39;/astrology.json&#39; }</div>
+<div class="c-code__line">  { datafile: path.join(__dirname, &#39;astrology.json&#39;) }</div>
 <div class="c-code__line">);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">const http = require(&#39;http&#39;);</div>
@@ -876,7 +878,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line"> </div>
 <div class="c-code__line">const server = http.createServer((req, res) =&gt; {</div>
 <div class="c-code__line">  if (req.url !== &#39;/favicon.ico&#39;) {</div>
+<div class="c-code__line">    // A Flow Data holds the evidence and results of this one request. It</div>
+<div class="c-code__line">    // must not be used by two threads at once, so each request creates its</div>
+<div class="c-code__line">    // own, and any value handed to other work is read from it first.</div>
+<div class="c-code__line">    // Code that shares one Flow Data between tasks is responsible for any</div>
+<div class="c-code__line">    // locking.</div>
 <div class="c-code__line">    const flowData = pipeline.createFlowData();</div>
+<div class="c-code__line">    // Gives the Flow Data&#39;s Element Data back to the pools once the</div>
+<div class="c-code__line">    // response has been sent, after every value it needs has been read.</div>
+<div class="c-code__line">    // A request whose client goes away first is left to the garbage</div>
+<div class="c-code__line">    // collector, as its Flow Data may still be processing.</div>
+<div class="c-code__line">    res.on(&#39;finish&#39;, () =&gt; flowData.dispose());</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    // Add any information from the request</div>
 <div class="c-code__line">    // (headers, cookies and additional client side provided information)</div>
@@ -900,7 +912,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">            &lt;input type=&#39;date&#39; name=&#39;dateOfBirth&#39; id=&#39;dateOfBirth&#39;&gt;</div>
 <div class="c-code__line">            &lt;input type=&#39;submit&#39;&gt;</div>
 <div class="c-code__line">          &lt;/form&gt;</div>
-<div class="c-code__line">          </div>
+<div class="c-code__line">          ${FIND_OUT_MORE}</div>
 <div class="c-code__line">          `;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">      res.statusCode = 200;</div>
@@ -910,9 +922,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">  }</div>
 <div class="c-code__line">});</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">const portNum = process.env.PORT || 3000;</div>
+<div class="c-code__line">const portNum = process.env._51DEGREES_EXAMPLE_HTTP_PORTS || 5151;</div>
 <div class="c-code__line">console.info(&#39;To test this example, browse to http://localhost:&#39; + portNum);</div>
-<div class="c-code__line">server.listen(portNum);</div>
+<div class="c-code__line">// Only the machine the example runs on, at 127.0.0.1 rather than</div>
+<div class="c-code__line">// localhost, which can resolve to the IPv6 loopback alone.</div>
+<div class="c-code__line">server.listen(portNum, &#39;127.0.0.1&#39;);</div>
 </div><!-- fragment --><p>To print the star sign of the user.  </div>   </div> </p>
 <h2 class="doxsection" id="next-steps-3">Next steps<a class="headerlink" href="#next-steps-3" aria-label="Permalink to this section">🔗</a></h2>
 <p>The <a class="el" href="_pipeline_api__examples__custom_element__client_side_evidence.html" title="Custom engine using client-side evidence">Custom Client-Side Evidence</a> example shows how you can build a custom engine that can take evidence supplied by the client. </p>

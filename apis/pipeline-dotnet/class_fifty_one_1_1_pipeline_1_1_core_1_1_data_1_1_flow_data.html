@@ -69,6 +69,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_fifty_on
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
 <div class="textblock"><p>The <a class="el" href="class_fifty_one_1_1_pipeline_1_1_core_1_1_data_1_1_flow_data.html" title="The FlowData class contains the data that is used within a pipeline.">FlowData</a> class contains the data that is used within a pipeline. </p>
 <p>See the Specification</p>
+<p>A Flow <a class="el" href="namespace_fifty_one_1_1_pipeline_1_1_core_1_1_data.html">Data</a> is not safe to use from several threads at once, and the caller is responsible for any locking. It may pass from one thread to another, as an asynchronous continuation does, but a Flow <a class="el" href="namespace_fifty_one_1_1_pipeline_1_1_core_1_1_data.html">Data</a> cannot be used by two threads at once. Work handed to another thread or task gets the values it needs, read from the Flow <a class="el" href="namespace_fifty_one_1_1_pipeline_1_1_core_1_1_data.html">Data</a> first, not the Flow <a class="el" href="namespace_fifty_one_1_1_pipeline_1_1_core_1_1_data.html">Data</a>. </p>
 </div><h2 class="g-docs__section-heading">
 Inheritance diagram for FiftyOne.Pipeline.Core.Data.FlowData:</h2>
 <div class="dyncontent">
@@ -486,6 +487,7 @@ Properties</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Generate a DataKey that contains the evidence data from this instance that matches the specified filter. </p>
+<p>The key holds each included evidence key's name, in lower case, followed by its value, so requests that hold the same values under different keys get different keys, and key names that differ only in letter case give the same key.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">filter</td><td>An IEvidenceKeyFilter instance that defines the values to include in the generated key. </td></tr>
@@ -1495,7 +1497,7 @@ Properties</h2></td></tr>
 
 <p>The warnings that have been recorded during processing, in the order they were added. </p>
 <p>Empty if there are none.</p>
-<p>A snapshot rather than the live collection, so that a caller reading this while a concurrent element is still adding cannot observe a partially written list. </p>
+<p>A snapshot rather than the live collection, so that a caller reading this while a concurrent element is still adding cannot observe a partially written list. Takes no lock. </p>
 
 </div>
 </div>

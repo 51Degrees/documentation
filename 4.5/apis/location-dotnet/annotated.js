@@ -39,8 +39,5 @@ var annotated =
         [ "GeoLocationCloudPipelineBuilder", "class_fifty_one_1_1_geo_location_1_1_geo_location_cloud_pipeline_builder.html", "class_fifty_one_1_1_geo_location_1_1_geo_location_cloud_pipeline_builder" ],
         [ "GeoLocationPipelineBuilder", "class_fifty_one_1_1_geo_location_1_1_geo_location_pipeline_builder.html", "class_fifty_one_1_1_geo_location_1_1_geo_location_pipeline_builder" ]
       ] ]
-    ] ],
-    [ "GettingStarted", "namespace_getting_started.html", [
-      [ "Program", "class_getting_started_1_1_program.html", "class_getting_started_1_1_program" ]
     ] ]
 ];

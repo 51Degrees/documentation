@@ -67,11 +67,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <p>This example demonstrates using both Device Detection and IP Intelligence engines in a single web application pipeline.</p>
 <p>This example demonstrates using both Device Detection and IP Intelligence engines in a single web application pipeline. The pipeline runs both engines on the same evidence, one after the other.</p>
 <p>This example is available in full on <a href="https://github.com/51Degrees/51degrees-dotnet/blob/main/examples/ip-intelligence/OnPremise/Mixed/GettingStarted-Web/Program.cs">GitHub</a>.</p>
-<p>Required data files:</p><ul>
-<li>Device Detection data file (.hash format)</li>
-<li>IP Intelligence data file (.ipi format)</li>
-</ul>
-<p>The paths to the data files should be provided as command line parameters</p>
+<p>The example uses the free Lite data files, which it downloads when they are missing. Other data files can be named as the first (Device Detection) and second (IP Intelligence) command line parameters, in the <code>_51DEGREES_DD_PATH</code> and <code>_51DEGREES_IPI_PATH</code> environment variables, or in appsettings.json. With a free data file the page shows the properties that only the Enterprise data file has as needing it.</p>
 <p>Required NuGet Dependencies:</p><ul>
 <li><a href="https://www.nuget.org/packages/FiftyOne.DeviceDetection/">FiftyOne.DeviceDetection</a></li>
 <li><a href="https://www.nuget.org/packages/FiftyOne.IpIntelligence/">FiftyOne.IpIntelligence</a></li>
@@ -155,8 +151,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">        {</div>
 <div class="c-code__line">            var overrides = <span class="c-code__keyword">new</span> Dictionary&lt;string, string&gt;();</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">            <span class="c-code__comment">// Load the configuration file</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// Load the configuration file from the current directory, which is</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// where the web host reads it from.</span></div>
 <div class="c-code__line">            var config = <span class="c-code__keyword">new</span> ConfigurationBuilder()</div>
+<div class="c-code__line">                .SetBasePath(Directory.GetCurrentDirectory())</div>
 <div class="c-code__line">                .AddJsonFile(<span class="c-code__stringliteral">&quot;appsettings.json&quot;</span>)</div>
 <div class="c-code__line">                .Build();</div>
 <div class="c-code__line">            <span class="c-code__comment">// Bind the configuration to a pipeline options instance</span></div>
@@ -188,9 +186,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">            var dataFile = dataFileOverride;</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> (<span class="c-code__keywordtype">string</span>.IsNullOrWhiteSpace(dataFile))</div>
 <div class="c-code__line">            {</div>
-<div class="c-code__line">                dataFile = <a class="code hl_namespace" href="namespace_examples.html">Examples</a>.ExampleUtils.FromEnvironment(</div>
-<div class="c-code__line">                    <a class="code hl_namespace" href="namespace_examples.html">Examples</a>.Constants.IPI_PATH_ENV_VAR,</div>
-<div class="c-code__line">                    <a class="code hl_namespace" href="namespace_examples.html">Examples</a>.Constants.OLD_IP_INTELLIGENCE_DATA_FILE_ENV_VARS);</div>
+<div class="c-code__line">                dataFile = Environment.GetEnvironmentVariable(</div>
+<div class="c-code__line">                    <a class="code hl_namespace" href="namespace_examples.html">Examples</a>.Constants.IPI_PATH_ENV_VAR);</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> (<span class="c-code__keywordtype">string</span>.IsNullOrWhiteSpace(dataFile))</div>
 <div class="c-code__line">            {</div>
@@ -247,20 +244,33 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">            var dataFileConfigKey = $<span class="c-code__stringliteral">&quot;PipelineOptions:Elements:{hashEngineIndex}&quot;</span> +</div>
 <div class="c-code__line">                                    $<span class="c-code__stringliteral">&quot;:BuildParameters:DataFile&quot;</span>;</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">            <span class="c-code__comment">// Use the command line argument if provided, otherwise use the appsettings.json value.</span></div>
-<div class="c-code__line">            var dataFile = dataFileOverride ?? options.GetHashDataFile();</div>
+<div class="c-code__line">            <span class="c-code__comment">// Use the command line argument if provided. Otherwise, an explicit data file</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// path supplied in an environment variable takes precedence over the value in</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// the configuration file. The variable is &#39;_51DEGREES_DD_PATH&#39;.</span></div>
+<div class="c-code__line">            var dataFile = dataFileOverride;</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">if</span> (<span class="c-code__keywordtype">string</span>.IsNullOrWhiteSpace(dataFile))</div>
+<div class="c-code__line">            {</div>
+<div class="c-code__line">                dataFile = Environment.GetEnvironmentVariable(</div>
+<div class="c-code__line">                    <a class="code hl_namespace" href="namespace_examples.html">Examples</a>.Constants.DD_PATH_ENV_VAR);</div>
+<div class="c-code__line">            }</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">if</span> (<span class="c-code__keywordtype">string</span>.IsNullOrWhiteSpace(dataFile))</div>
+<div class="c-code__line">            {</div>
+<div class="c-code__line">                dataFile = options.GetHashDataFile();</div>
+<div class="c-code__line">            }</div>
 <div class="c-code__line">            var foundDataFile = <span class="c-code__keyword">false</span>;</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> (<span class="c-code__keywordtype">string</span>.IsNullOrEmpty(dataFile))</div>
 <div class="c-code__line">            {</div>
-<div class="c-code__line">                <span class="c-code__keywordflow">throw</span> <span class="c-code__keyword">new</span> Exception($<span class="c-code__stringliteral">&quot;A data file must be specified as a command line argument &quot;</span> +</div>
-<div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;or in the appsettings.json file.&quot;</span>);</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">throw</span> <span class="c-code__keyword">new</span> Exception($<span class="c-code__stringliteral">&quot;A data file must be specified as a command line &quot;</span> +</div>
+<div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;argument, in the appsettings.json file, or in the &quot;</span> +</div>
+<div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;&#39;{Examples.Constants.DD_PATH_ENV_VAR}&#39; environment &quot;</span> +</div>
+<div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;variable.&quot;</span>);</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line">            <span class="c-code__comment">// The data file location provided in the configuration may be using an absolute or</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// relative path. If it is relative then search for a matching file using the</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// ExampleUtils.FindFile function.</span></div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> (Path.IsPathRooted(dataFile) == <span class="c-code__keyword">false</span>)</div>
 <div class="c-code__line">            {</div>
-<div class="c-code__line">                var newPath = ExampleUtils.FindFile(dataFile);</div>
+<div class="c-code__line">                var newPath = <a class="code hl_namespace" href="namespace_examples.html">Examples</a>.ExampleUtils.FindFile(dataFile);</div>
 <div class="c-code__line">                <span class="c-code__keywordflow">if</span> (newPath != <span class="c-code__keyword">null</span>)</div>
 <div class="c-code__line">                {</div>
 <div class="c-code__line">                    <span class="c-code__comment">// Add an override for the absolute path to the data file.</span></div>
@@ -289,13 +299,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine_html"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine.html">FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements.IpiOnPremiseEngine</a></div><div class="ttdoc">IP intelligence engine.</div><div class="ttdef"><b>Definition</b> IpiOnPremiseEngine.cs:46</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine_html"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine.html">FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements.IpiOnPremiseEngine</a></div><div class="ttdoc">IP intelligence engine.</div><div class="ttdef"><b>Definition</b> IpiOnPremiseEngine.cs:48</div></div>
 <div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_constants_html"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_constants.html">FiftyOne.IpIntelligence.Examples.Constants</a></div><div class="ttdef"><b>Definition</b> Examples/Constants.cs:30</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_constants_html_ae57c252ee1e88e980e3699e63bdf9f12"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_constants.html#ae57c252ee1e88e980e3699e63bdf9f12">FiftyOne.IpIntelligence.Examples.Constants.AllUrls</a></div><div class="ttdeci">static string[] AllUrls</div><div class="ttdoc">The URLs that the web server should listen on.</div><div class="ttdef"><b>Definition</b> Examples/Constants.cs:140</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_program_html_a93387ff8740a20e7fac4ed6f11f4a32b"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_program.html#a93387ff8740a20e7fac4ed6f11f4a32b">FiftyOne.IpIntelligence.Examples.Mixed.OnPremise.GettingStartedWeb.Program.Run</a></div><div class="ttdeci">static Task Run(string[] args, CancellationToken stopToken=default)</div><div class="ttdoc">Used by unit tests to run the example in an almost identical manner to a developer using the example.</div><div class="ttdef"><b>Definition</b> OnPremise/Mixed/GettingStarted-Web/Program.cs:76</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_constants_html_ae57c252ee1e88e980e3699e63bdf9f12"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_constants.html#ae57c252ee1e88e980e3699e63bdf9f12">FiftyOne.IpIntelligence.Examples.Constants.AllUrls</a></div><div class="ttdeci">static string[] AllUrls</div><div class="ttdoc">The URLs that the web server should listen on.</div><div class="ttdef"><b>Definition</b> Examples/Constants.cs:117</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_program_html_a93387ff8740a20e7fac4ed6f11f4a32b"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_program.html#a93387ff8740a20e7fac4ed6f11f4a32b">FiftyOne.IpIntelligence.Examples.Mixed.OnPremise.GettingStartedWeb.Program.Run</a></div><div class="ttdeci">static Task Run(string[] args, CancellationToken stopToken=default)</div><div class="ttdoc">Used by unit tests to run the example in an almost identical manner to a developer using the example.</div><div class="ttdef"><b>Definition</b> OnPremise/Mixed/GettingStarted-Web/Program.cs:77</div></div>
 <div class="ttc" id="anamespace_examples_html"><div class="ttname"><a href="namespace_examples.html">Examples</a></div><div class="ttdef"><b>Definition</b> Calculations.cs:34</div></div>
-<div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements.html">FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements</a></div><div class="ttdef"><b>Definition</b> IpiOnPremiseEngine.cs:39</div></div>
-<div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web.html">FiftyOne.IpIntelligence.Examples.Mixed.OnPremise.GettingStartedWeb</a></div><div class="ttdef"><b>Definition</b> OnPremise/Mixed/GettingStarted-Web/Controllers/HomeController.cs:55</div></div>
+<div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements.html">FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements</a></div><div class="ttdef"><b>Definition</b> IpiOnPremiseEngine.cs:40</div></div>
+<div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web.html">FiftyOne.IpIntelligence.Examples.Mixed.OnPremise.GettingStartedWeb</a></div><div class="ttdef"><b>Definition</b> OnPremise/Mixed/GettingStarted-Web/Controllers/HomeController.cs:52</div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise.html">FiftyOne.IpIntelligence.Examples.OnPremise</a></div><div class="ttdef"><b>Definition</b> Examples.OnPremise/ExampleUtils.cs:36</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->

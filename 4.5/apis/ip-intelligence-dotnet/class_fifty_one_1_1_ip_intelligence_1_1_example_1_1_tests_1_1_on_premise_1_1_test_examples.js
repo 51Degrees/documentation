@@ -10,5 +10,7 @@ var class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_on_premise_1_1
     [ "Example_OnPremise_Performance", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_on_premise_1_1_test_examples.html#a10753eee065c0e6e360b62d89fedab1b", null ],
     [ "Example_OnPremise_Suspicious", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_on_premise_1_1_test_examples.html#ad9b449b9d4db43f0e85dde80468efaff", null ],
     [ "Example_OnPremise_UpdateDataFile", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_on_premise_1_1_test_examples.html#a015bc2a9220f0146f3c78fabbfab4eb1", null ],
+    [ "Example_OnPremise_UpdateDataFile_ProductArgument", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_on_premise_1_1_test_examples.html#ac85b16bd2ff3779a3924aa2f076936d3", null ],
+    [ "Example_OnPremise_UpdateDataFile_TooManyRequests", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_on_premise_1_1_test_examples.html#ab26b4bd986ec9fe4666bae408ba2eb4b", null ],
     [ "Init", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_on_premise_1_1_test_examples.html#a40575cb0e63085fae518b2d426c13f4a", null ]
 ];

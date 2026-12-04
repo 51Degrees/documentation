@@ -64,8 +64,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <h1 class="g-docs__page-title">OnPremise/Mixed/GettingStarted-API/Program.cs</h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
+<p>This example answers the same requests as the 51Degrees cloud service from Device Detection and IP Intelligence data files on this machine.</p>
+<p>This example answers the same requests as the 51Degrees cloud service from Device Detection and IP Intelligence data files on this machine.It uses the free Lite data files, which it downloads when they are missing. Other data files can be named as the first (Device Detection) and second (IP Intelligence) command line parameters, in the <code>_51DEGREES_DD_PATH</code> and <code>_51DEGREES_IPI_PATH</code> environment variables, or in appsettings.json. When it starts it says which of the properties it is asked for only the Enterprise data files have.</p>
 <p>This example is available in full on <a href="https://github.com/51Degrees/51degrees-dotnet/blob/main/examples/ip-intelligence/OnPremise/Mixed/GettingStarted-API/Program.cs">GitHub</a>.</p>
-<p>This example is available in full on <a href="https://github.com/51Degrees/51degrees-dotnet/blob/main/examples/ip-intelligence/OnPremise/Mixed/GettingStarted-API/Program.cs">GitHub</a>.Required NuGet Dependencies:</p><ul>
+<p>Required NuGet Dependencies:</p><ul>
 <li><a href="https://www.nuget.org/packages/FiftyOne.IpIntelligence/">FiftyOne.IpIntelligence</a></li>
 </ul>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment">/* *********************************************************************</span></div>
@@ -124,16 +126,71 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">        </div>
 <div class="c-code__line">        <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> Main(<span class="c-code__keywordtype">string</span>[] args)</div>
 <div class="c-code__line">        {</div>
-<div class="c-code__line">            var app = <span class="c-code__keyword">new</span> Program</div>
+<div class="c-code__line">            var program = <span class="c-code__keyword">new</span> Program</div>
 <div class="c-code__line">            {</div>
 <div class="c-code__line">                <a class="code hl_property" href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program.html#ae9dd59d4eee52e69b93a17261d278a1b">Args</a> = args,</div>
-<div class="c-code__line">            }.BuildWebApp();</div>
+<div class="c-code__line">            };</div>
+<div class="c-code__line">            var app = program.BuildWebApp();</div>
+<div class="c-code__line">            program.WriteNotes(</div>
+<div class="c-code__line">                app.Services.GetRequiredService&lt;IPipeline&gt;(),</div>
+<div class="c-code__line">                Console.Out);</div>
 <div class="c-code__line">            app.Run();</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">        <span class="c-code__keyword">private</span> <span class="c-code__keyword">const</span> <span class="c-code__keywordtype">string</span> ContactUs = <span class="c-code__stringliteral">&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-ip-intelligence-onpremise-mixed-gettingstarted-api-program.cs&amp;utm_term=enterprise-data-file&quot;</span>;</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">        <span class="c-code__keyword">private</span> <span class="c-code__keyword">const</span> <span class="c-code__keywordtype">string</span> ContentSlug =</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;examples-ip-intelligence-onpremise-mixed-gettingstarted-api-program.cs&quot;</span>;</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">        <span class="c-code__keyword">private</span> <span class="c-code__keyword">const</span> <span class="c-code__keywordtype">string</span> PropertiesSettingName = <span class="c-code__stringliteral">&quot;Properties&quot;</span>;</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">        <span class="c-code__keyword">private</span> readonly List&lt;string&gt; _askedFor = <span class="c-code__keyword">new</span>();</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">        <span class="c-code__keyword">public</span> <span class="c-code__keywordtype">void</span> <a id="a3" name="a3"></a><a class="code hl_function" href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program.html#aa7a035cfd9979265d6f0db4074d250a6">WriteNotes</a>(IPipeline pipeline, TextWriter output)</div>
+<div class="c-code__line">        {</div>
+<div class="c-code__line">            var engines = pipeline.FlowElements.OfType&lt;IAspectEngine&gt;().ToList();</div>
+<div class="c-code__line">            var available = <span class="c-code__keyword">new</span> HashSet&lt;string&gt;(</div>
+<div class="c-code__line">                engines.SelectMany(e =&gt; e.Properties).Select(p =&gt; p.Name),</div>
+<div class="c-code__line">                StringComparer.OrdinalIgnoreCase);</div>
+<div class="c-code__line">            var missing = _askedFor</div>
+<div class="c-code__line">                .Where(name =&gt; available.Contains(name) == <span class="c-code__keyword">false</span>)</div>
+<div class="c-code__line">                .ToList();</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">if</span> (missing.Count &gt; 0)</div>
+<div class="c-code__line">            {</div>
+<div class="c-code__line">                output.WriteLine();</div>
+<div class="c-code__line">                output.WriteLine(</div>
+<div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;The data files in use do not have {string.Join(&quot;</span>, <span class="c-code__stringliteral">&quot;, missing)}, &quot;</span> +</div>
+<div class="c-code__line">                    <span class="c-code__stringliteral">&quot;which only the Enterprise data files have, so the answers &quot;</span> +</div>
+<div class="c-code__line">                    <span class="c-code__stringliteral">&quot;leave them out. Contact us for a copy of the Enterprise &quot;</span> +</div>
+<div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;data files at {ContactUs}&quot;</span>);</div>
+<div class="c-code__line">            }</div>
+<div class="c-code__line">            <a class="code hl_namespace" href="namespace_examples.html">Examples</a>.ExampleUtils.WriteFindOutMore(</div>
+<div class="c-code__line">                output,</div>
+<div class="c-code__line">                ContentSlug,</div>
+<div class="c-code__line">                engines.OfType&lt;DeviceDetectionHashEngine&gt;().Any());</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">        <span class="c-code__keyword">private</span> <span class="c-code__keywordtype">void</span> KeepAskedFor(PipelineOptions options)</div>
+<div class="c-code__line">        {</div>
+<div class="c-code__line">            _askedFor.Clear();</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">foreach</span> (var element <span class="c-code__keywordflow">in</span> options.Elements)</div>
+<div class="c-code__line">            {</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">if</span> (element.BuildParameters != <span class="c-code__keyword">null</span> &amp;&amp;</div>
+<div class="c-code__line">                    element.BuildParameters.TryGetValue(</div>
+<div class="c-code__line">                        PropertiesSettingName, out var value) &amp;&amp;</div>
+<div class="c-code__line">                    value != <span class="c-code__keyword">null</span>)</div>
+<div class="c-code__line">                {</div>
+<div class="c-code__line">                    _askedFor.AddRange((value.ToString() ?? <span class="c-code__keywordtype">string</span>.Empty)</div>
+<div class="c-code__line">                        .Split(<span class="c-code__charliteral">&#39;,&#39;</span>)</div>
+<div class="c-code__line">                        .Select(name =&gt; name.Trim())</div>
+<div class="c-code__line">                        .Where(name =&gt; name.Length &gt; 0));</div>
+<div class="c-code__line">                }</div>
+<div class="c-code__line">            }</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line"></div>
 <div class="c-code__line">        <span class="c-code__comment">// ReSharper disable MemberCanBePrivate.Global</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// Made public to enable reusing in other repos.</span></div>
-<div class="c-code__line">        <span class="c-code__keyword">public</span> WebApplication <a id="a3" name="a3"></a><a class="code hl_function" href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program.html#af844cd3a709a79ab5dd466c546dc1fbb">BuildWebApp</a>()</div>
+<div class="c-code__line">        <span class="c-code__keyword">public</span> WebApplication <a id="a4" name="a4"></a><a class="code hl_function" href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program.html#af844cd3a709a79ab5dd466c546dc1fbb">BuildWebApp</a>()</div>
 <div class="c-code__line">        {</div>
 <div class="c-code__line">            <span class="c-code__keywordtype">string</span>? ddDataFileOverride = <span class="c-code__keyword">null</span>;</div>
 <div class="c-code__line">            <span class="c-code__keywordtype">string</span>? ipiDataFileOverride = <span class="c-code__keyword">null</span>;</div>
@@ -144,12 +201,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">            }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            var builder = WebApplication.CreateBuilder(<a class="code hl_property" href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program.html#ae9dd59d4eee52e69b93a17261d278a1b">Args</a>);</div>
-<div class="c-code__line">            builder.WebHost.UseUrls(<span class="c-code__stringliteral">&quot;http://0.0.0.0:5225&quot;</span>);</div>
+<div class="c-code__line">            builder.WebHost.UseUrls(<span class="c-code__stringliteral">&quot;http://0.0.0.0:5151&quot;</span>);</div>
 <div class="c-code__line">            AppendConfigOverrides(</div>
 <div class="c-code__line">                builder.Configuration,</div>
 <div class="c-code__line">                out var rawOptions,</div>
 <div class="c-code__line">                ddDataFileOverride: ddDataFileOverride,</div>
 <div class="c-code__line">                ipiDataFileOverride: ipiDataFileOverride);</div>
+<div class="c-code__line">            KeepAskedFor(rawOptions);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__comment">// Add services to the container.</span></div>
 <div class="c-code__line">            builder.Services.AddAuthorization();</div>
@@ -158,11 +216,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">            <span class="c-code__comment">// Add the hash engine builder to services so that the system can find the builder</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// when it needs to.</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// builder.Services.AddTransient&lt;IDataUpdateService, DataUpdateService&gt;();</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// The client does not follow redirects. The data update service</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// reads the answer that lists the products the license key</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// holds, which has a Location header.</span></div>
 <div class="c-code__line">            builder.Services.AddHttpClient&lt;IDataUpdateService, DataUpdateService&gt;(client =&gt;</div>
 <div class="c-code__line">            {</div>
 <div class="c-code__line">                client.Timeout = TimeSpan.FromMinutes(20);</div>
+<div class="c-code__line">            }).ConfigurePrimaryHttpMessageHandler(() =&gt; <span class="c-code__keyword">new</span> HttpClientHandler()</div>
+<div class="c-code__line">            {</div>
+<div class="c-code__line">                AllowAutoRedirect = <span class="c-code__keyword">false</span>,</div>
 <div class="c-code__line">            });</div>
-<div class="c-code__line">            builder.Services.AddSingleton&lt;<a id="_a4" name="_a4"></a><a class="code hl_class" href="class_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine_builder.html">IpiOnPremiseEngineBuilder</a>&gt;();</div>
+<div class="c-code__line">            builder.Services.AddSingleton&lt;<a id="_a5" name="_a5"></a><a class="code hl_class" href="class_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine_builder.html">IpiOnPremiseEngineBuilder</a>&gt;();</div>
 <div class="c-code__line">            builder.Services.AddSingleton&lt;DeviceDetectionHashEngineBuilder&gt;();</div>
 <div class="c-code__line">            <a class="code hl_property" href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program.html#a07f22fbe5f1550fb6c21213bd872bc18">ServiceInjector</a>?.Invoke(builder.Services);</div>
 <div class="c-code__line"> </div>
@@ -194,7 +258,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">            app.Map(<span class="c-code__stringliteral">&quot;/{resource}.json&quot;</span>, ProcessEvidence).WithName(nameof(ProcessEvidence) + <span class="c-code__stringliteral">&quot;WithResource&quot;</span>);</div>
 <div class="c-code__line">            </div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> (rawOptions.TryGetElementConfig(</div>
-<div class="c-code__line">                    nameof(<a id="_a5" name="_a5"></a><a class="code hl_class" href="class_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine.html">IpiOnPremiseEngine</a>),</div>
+<div class="c-code__line">                    nameof(<a id="_a6" name="_a6"></a><a class="code hl_class" href="class_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine.html">IpiOnPremiseEngine</a>),</div>
 <div class="c-code__line">                    out _))</div>
 <div class="c-code__line">            {</div>
 <div class="c-code__line">                app.MapGet(<span class="c-code__stringliteral">&quot;/download-ipi-gz&quot;</span>, GetDataFile).WithName(nameof(GetDataFile));</div>
@@ -399,6 +463,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">                aggregated[<span class="c-code__stringliteral">&quot;fiftyone.resource-key&quot;</span>] = resource;</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">            <span class="c-code__comment">// A Flow Data cannot be used by two threads at once. Work handed to</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// another thread or task gets the values it needs, read here on the</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// request&#39;s thread, not the Flow Data.</span></div>
 <div class="c-code__line">            <span class="c-code__keyword">using </span>var flowData = pipeline.CreateFlowData();</div>
 <div class="c-code__line">            flowData.AddEvidence(aggregated);</div>
 <div class="c-code__line">            flowData.Process();</div>
@@ -452,9 +519,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">            var dataFile = dataFileOverride;</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> (<span class="c-code__keywordtype">string</span>.IsNullOrWhiteSpace(dataFile))</div>
 <div class="c-code__line">            {</div>
-<div class="c-code__line">                dataFile = <a class="code hl_namespace" href="namespace_examples.html">Examples</a>.ExampleUtils.FromEnvironment(</div>
-<div class="c-code__line">                    <a class="code hl_namespace" href="namespace_examples.html">Examples</a>.Constants.IPI_PATH_ENV_VAR,</div>
-<div class="c-code__line">                    <a class="code hl_namespace" href="namespace_examples.html">Examples</a>.Constants.OLD_IP_INTELLIGENCE_DATA_FILE_ENV_VARS);</div>
+<div class="c-code__line">                dataFile = System.Environment.GetEnvironmentVariable(</div>
+<div class="c-code__line">                    <a class="code hl_namespace" href="namespace_examples.html">Examples</a>.Constants.IPI_PATH_ENV_VAR);</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> (<span class="c-code__keywordtype">string</span>.IsNullOrWhiteSpace(dataFile))</div>
 <div class="c-code__line">            {</div>
@@ -517,13 +583,26 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">            var dataFileConfigKey = $<span class="c-code__stringliteral">&quot;PipelineOptions:Elements:{hashEngineIndex}&quot;</span> +</div>
 <div class="c-code__line">                                    $<span class="c-code__stringliteral">&quot;:BuildParameters:DataFile&quot;</span>;</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">            <span class="c-code__comment">// Use the command line argument if provided, otherwise use the appsettings.json value.</span></div>
-<div class="c-code__line">            var dataFile = dataFileOverride ?? options.GetHashDataFile();</div>
+<div class="c-code__line">            <span class="c-code__comment">// Use the command line argument if provided. Otherwise, an explicit data file</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// path supplied in an environment variable takes precedence over the value in</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// the configuration file. The variable is &#39;_51DEGREES_DD_PATH&#39;.</span></div>
+<div class="c-code__line">            var dataFile = dataFileOverride;</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">if</span> (<span class="c-code__keywordtype">string</span>.IsNullOrWhiteSpace(dataFile))</div>
+<div class="c-code__line">            {</div>
+<div class="c-code__line">                dataFile = System.Environment.GetEnvironmentVariable(</div>
+<div class="c-code__line">                    <a class="code hl_namespace" href="namespace_examples.html">Examples</a>.Constants.DD_PATH_ENV_VAR);</div>
+<div class="c-code__line">            }</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">if</span> (<span class="c-code__keywordtype">string</span>.IsNullOrWhiteSpace(dataFile))</div>
+<div class="c-code__line">            {</div>
+<div class="c-code__line">                dataFile = options.GetHashDataFile();</div>
+<div class="c-code__line">            }</div>
 <div class="c-code__line">            var foundDataFile = <span class="c-code__keyword">false</span>;</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> (<span class="c-code__keywordtype">string</span>.IsNullOrEmpty(dataFile))</div>
 <div class="c-code__line">            {</div>
-<div class="c-code__line">                <span class="c-code__keywordflow">throw</span> <span class="c-code__keyword">new</span> Exception($<span class="c-code__stringliteral">&quot;A data file must be specified as a command line argument &quot;</span> +</div>
-<div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;or in the appsettings.json file.&quot;</span>);</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">throw</span> <span class="c-code__keyword">new</span> Exception($<span class="c-code__stringliteral">&quot;A data file must be specified as a command line &quot;</span> +</div>
+<div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;argument, in the appsettings.json file, or in the &quot;</span> +</div>
+<div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;&#39;{Examples.Constants.DD_PATH_ENV_VAR}&#39; environment &quot;</span> +</div>
+<div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;variable.&quot;</span>);</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line">            <span class="c-code__comment">// The data file location provided in the configuration may be using an absolute or</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// relative path. If it is relative then search for a matching file using the</span></div>
@@ -560,15 +639,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
 <div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine_builder_html"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine_builder.html">FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements.IpiOnPremiseEngineBuilder</a></div><div class="ttdoc">Builder for the IpiOnPremiseEngine.</div><div class="ttdef"><b>Definition</b> IpiOnPremiseEngineBuilder.cs:38</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine_html"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine.html">FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements.IpiOnPremiseEngine</a></div><div class="ttdoc">IP intelligence engine.</div><div class="ttdef"><b>Definition</b> IpiOnPremiseEngine.cs:46</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program_html_a07f22fbe5f1550fb6c21213bd872bc18"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program.html#a07f22fbe5f1550fb6c21213bd872bc18">FiftyOne.IpIntelligence.Examples.OnPremise.GettingStartedAPI.Program.ServiceInjector</a></div><div class="ttdeci">Action&lt; IServiceCollection &gt;? ServiceInjector</div><div class="ttdoc">Allows injecting additional element builders into WebApplicationBuilder.Services before building the ...</div><div class="ttdef"><b>Definition</b> OnPremise/Mixed/GettingStarted-API/Program.cs:78</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program_html_a7c57b6f2c8ef6239378701b19a641031"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program.html#a7c57b6f2c8ef6239378701b19a641031">FiftyOne.IpIntelligence.Examples.OnPremise.GettingStartedAPI.Program.UnconditionalEvidenceInjector</a></div><div class="ttdeci">Action&lt; IDictionary&lt; string, object &gt; &gt;? UnconditionalEvidenceInjector</div><div class="ttdoc">Intended to injecting additional evidence that might be present in more real environment (e....</div><div class="ttdef"><b>Definition</b> OnPremise/Mixed/GettingStarted-API/Program.cs:71</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program_html_ae9dd59d4eee52e69b93a17261d278a1b"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program.html#ae9dd59d4eee52e69b93a17261d278a1b">FiftyOne.IpIntelligence.Examples.OnPremise.GettingStartedAPI.Program.Args</a></div><div class="ttdeci">string[] Args</div><div class="ttdoc">Program args.</div><div class="ttdef"><b>Definition</b> OnPremise/Mixed/GettingStarted-API/Program.cs:64</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program_html_af844cd3a709a79ab5dd466c546dc1fbb"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program.html#af844cd3a709a79ab5dd466c546dc1fbb">FiftyOne.IpIntelligence.Examples.OnPremise.GettingStartedAPI.Program.BuildWebApp</a></div><div class="ttdeci">WebApplication BuildWebApp()</div><div class="ttdoc">Builds Cloud service emulator.</div><div class="ttdef"><b>Definition</b> OnPremise/Mixed/GettingStarted-API/Program.cs:106</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine_html"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine.html">FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements.IpiOnPremiseEngine</a></div><div class="ttdoc">IP intelligence engine.</div><div class="ttdef"><b>Definition</b> IpiOnPremiseEngine.cs:48</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program_html_a07f22fbe5f1550fb6c21213bd872bc18"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program.html#a07f22fbe5f1550fb6c21213bd872bc18">FiftyOne.IpIntelligence.Examples.OnPremise.GettingStartedAPI.Program.ServiceInjector</a></div><div class="ttdeci">Action&lt; IServiceCollection &gt;? ServiceInjector</div><div class="ttdoc">Allows injecting additional element builders into WebApplicationBuilder.Services before building the ...</div><div class="ttdef"><b>Definition</b> OnPremise/Mixed/GettingStarted-API/Program.cs:86</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program_html_a7c57b6f2c8ef6239378701b19a641031"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program.html#a7c57b6f2c8ef6239378701b19a641031">FiftyOne.IpIntelligence.Examples.OnPremise.GettingStartedAPI.Program.UnconditionalEvidenceInjector</a></div><div class="ttdeci">Action&lt; IDictionary&lt; string, object &gt; &gt;? UnconditionalEvidenceInjector</div><div class="ttdoc">Intended to injecting additional evidence that might be present in more real environment (e....</div><div class="ttdef"><b>Definition</b> OnPremise/Mixed/GettingStarted-API/Program.cs:79</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program_html_aa7a035cfd9979265d6f0db4074d250a6"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program.html#aa7a035cfd9979265d6f0db4074d250a6">FiftyOne.IpIntelligence.Examples.OnPremise.GettingStartedAPI.Program.WriteNotes</a></div><div class="ttdeci">void WriteNotes(IPipeline pipeline, TextWriter output)</div><div class="ttdoc">Says which of the properties the configuration asks for the data files in use do not have,...</div><div class="ttdef"><b>Definition</b> OnPremise/Mixed/GettingStarted-API/Program.cs:139</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program_html_ae9dd59d4eee52e69b93a17261d278a1b"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program.html#ae9dd59d4eee52e69b93a17261d278a1b">FiftyOne.IpIntelligence.Examples.OnPremise.GettingStartedAPI.Program.Args</a></div><div class="ttdeci">string[] Args</div><div class="ttdoc">Program args.</div><div class="ttdef"><b>Definition</b> OnPremise/Mixed/GettingStarted-API/Program.cs:72</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program_html_af844cd3a709a79ab5dd466c546dc1fbb"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program.html#af844cd3a709a79ab5dd466c546dc1fbb">FiftyOne.IpIntelligence.Examples.OnPremise.GettingStartedAPI.Program.BuildWebApp</a></div><div class="ttdeci">WebApplication BuildWebApp()</div><div class="ttdoc">Builds Cloud service emulator.</div><div class="ttdef"><b>Definition</b> OnPremise/Mixed/GettingStarted-API/Program.cs:198</div></div>
 <div class="ttc" id="anamespace_examples_html"><div class="ttname"><a href="namespace_examples.html">Examples</a></div><div class="ttdef"><b>Definition</b> Calculations.cs:34</div></div>
-<div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements.html">FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements</a></div><div class="ttdef"><b>Definition</b> IpiOnPremiseEngine.cs:39</div></div>
+<div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements.html">FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements</a></div><div class="ttdef"><b>Definition</b> IpiOnPremiseEngine.cs:40</div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise.html">FiftyOne.IpIntelligence.Examples.Mixed.OnPremise</a></div><div class="ttdef"><b>Definition</b> OnPremise/Mixed/GettingStarted-API/PipelineOptionsExtensions.cs:27</div></div>
-<div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i.html">FiftyOne.IpIntelligence.Examples.OnPremise.GettingStartedAPI</a></div><div class="ttdef"><b>Definition</b> OnPremise/Mixed/GettingStarted-API/Program.cs:49</div></div>
+<div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i.html">FiftyOne.IpIntelligence.Examples.OnPremise.GettingStartedAPI</a></div><div class="ttdef"><b>Definition</b> OnPremise/Mixed/GettingStarted-API/Program.cs:57</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

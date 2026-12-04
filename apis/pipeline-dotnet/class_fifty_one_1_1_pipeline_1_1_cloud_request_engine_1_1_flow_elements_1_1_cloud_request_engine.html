@@ -93,11 +93,15 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a1d39ad97a4b477648e55718e75df4bc0"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Default constructor.  <br /></td></tr>
 <tr class="c-table__row memitem:a1e658f423c39aebb74976f125c4e41d1" id="r_a1e658f423c39aebb74976f125c4e41d1"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="#a1e658f423c39aebb74976f125c4e41d1">WarmUp</a> ()</td></tr>
 <tr class="c-table__row memdesc:a1e658f423c39aebb74976f125c4e41d1"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Fetch PublicProperties and EvidenceKeyFilter from the cloud service so that the first call to Process does not have to pay the cost of these requests.  <br /></td></tr>
+<tr class="c-table__row memitem:a83fe0c221e513d36eb8b622db2cce608" id="r_a83fe0c221e513d36eb8b622db2cce608"><td class="c-table__cell">string&#160;</td><td class="c-table__cell"><a class="el" href="#a83fe0c221e513d36eb8b622db2cce608">GetDiscoveryResults</a> ()</td></tr>
+<tr class="c-table__row memdesc:a83fe0c221e513d36eb8b622db2cce608"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The discovery results, being the accessible properties and the accepted <a class="el" href="class_fifty_one_1_1_pipeline_1_1_core_1_1_data_1_1_evidence.html" title="This class contains the evidence that is passed in to a Pipeline as part of a FlowData object See the...">Evidence</a> keys, as JSON.  <br /></td></tr>
+<tr class="c-table__row memitem:a69fa895cd3bb6fd853250d81e2b81f4f" id="r_a69fa895cd3bb6fd853250d81e2b81f4f"><td class="c-table__cell">override&#160;void&#160;</td><td class="c-table__cell"><a class="el" href="#a69fa895cd3bb6fd853250d81e2b81f4f">SetCache</a> (<a class="el" href="interface_fifty_one_1_1_pipeline_1_1_engines_1_1_caching_1_1_i_flow_cache.html">IFlowCache</a> cache)</td></tr>
+<tr class="c-table__row memdesc:a69fa895cd3bb6fd853250d81e2b81f4f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Sets the results cache, which never serves or stores the answer to a request carrying a session id, a sequence, a JA4 or HTTP/2 settings, because that answer is made for one visitor, or a <code>51D_</code> query or cookie value the cloud service does not list, whose name changes each time the page script is served.  <br /></td></tr>
+<tr class="c-table__row memitem:a0e03608ff1903f7eaa6d7345116a0e34" id="r_a0e03608ff1903f7eaa6d7345116a0e34"><td class="c-table__cell"><a class="el" href="class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_human_confidence_page.html">HumanConfidencePage</a>&#160;</td><td class="c-table__cell"><a class="el" href="#a0e03608ff1903f7eaa6d7345116a0e34">IssueHumanConfidencePage</a> ()</td></tr>
+<tr class="c-table__row memdesc:a0e03608ff1903f7eaa6d7345116a0e34"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Issues a page for a page the server is about to render, and keeps a new transaction for it.  <br /></td></tr>
 <tr class="c-table__row inherit_header pub_methods_class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_aspect_engine_base-2-g"><td class="c-table__cell c-table__cell--parent" colspan="2"><h3 class="c-table__heading">Public Member Functions inherited from <a class="el" href="class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_aspect_engine_base-2-g.html">FiftyOne.Pipeline.Engines.FlowElements.AspectEngineBase&lt; T, TMeta &gt;</a></h3></td></tr>
 <tr class="c-table__row memitem:a492ebaf160a1ce442f8255300f63c045 pub_methods_class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_aspect_engine_base-2-g" id="r_a492ebaf160a1ce442f8255300f63c045"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_aspect_engine_base-2-g.html#a492ebaf160a1ce442f8255300f63c045">AspectEngineBase</a> (ILogger&lt; AspectEngineBase&lt; T, TMeta &gt; &gt; logger, Func&lt; <a class="el" href="interface_fifty_one_1_1_pipeline_1_1_core_1_1_flow_elements_1_1_i_pipeline.html">IPipeline</a>, <a class="el" href="class_fifty_one_1_1_pipeline_1_1_core_1_1_flow_elements_1_1_flow_element_base-2-g.html#ac11cd8f14a068fb28c5b4ec117bf224f">FlowElementBase</a>&lt; T, TMeta &gt;, T &gt; aspectDataFactory)</td></tr>
 <tr class="c-table__row memdesc:a492ebaf160a1ce442f8255300f63c045 pub_methods_class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_aspect_engine_base-2-g"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Constructor.  <br /></td></tr>
-<tr class="c-table__row memitem:a1f60af93a584efcdd3cca4bbcc065eac pub_methods_class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_aspect_engine_base-2-g" id="r_a1f60af93a584efcdd3cca4bbcc065eac"><td class="c-table__cell">virtual&#160;void&#160;</td><td class="c-table__cell"><a class="el" href="class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_aspect_engine_base-2-g.html#a1f60af93a584efcdd3cca4bbcc065eac">SetCache</a> (<a class="el" href="interface_fifty_one_1_1_pipeline_1_1_engines_1_1_caching_1_1_i_flow_cache.html">IFlowCache</a> cache)</td></tr>
-<tr class="c-table__row memdesc:a1f60af93a584efcdd3cca4bbcc065eac pub_methods_class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_aspect_engine_base-2-g"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Set the results cache.  <br /></td></tr>
 <tr class="c-table__row memitem:a8c656826c23399be967d26d138acec6f pub_methods_class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_aspect_engine_base-2-g" id="r_a8c656826c23399be967d26d138acec6f"><td class="c-table__cell">virtual&#160;void&#160;</td><td class="c-table__cell"><a class="el" href="class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_aspect_engine_base-2-g.html#a8c656826c23399be967d26d138acec6f">SetCacheHitOrMiss</a> (bool cacheHitOrMiss)</td></tr>
 <tr class="c-table__row memdesc:a8c656826c23399be967d26d138acec6f pub_methods_class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_aspect_engine_base-2-g"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Set the engine to flag when a cache hit occurs by setting a field on the cached aspect data.  <br /></td></tr>
 <tr class="c-table__row memitem:ae2e1a0393a106fe68975406c52cab1a1 pub_methods_class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_aspect_engine_base-2-g" id="r_ae2e1a0393a106fe68975406c52cab1a1"><td class="c-table__cell">virtual&#160;void&#160;</td><td class="c-table__cell"><a class="el" href="class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_aspect_engine_base-2-g.html#ae2e1a0393a106fe68975406c52cab1a1">SetLazyLoading</a> (<a class="el" href="class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_aspect_engine_base-2-g.html#af274eece2e46ef068dedf96c5d411c3b">LazyLoadingConfiguration</a> configuration)</td></tr>
@@ -120,10 +124,13 @@ Protected Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:aa6256afb6a60d0f8e2c82c780e954131" id="r_aa6256afb6a60d0f8e2c82c780e954131"><td class="c-table__cell">override&#160;void&#160;</td><td class="c-table__cell"><a class="el" href="#aa6256afb6a60d0f8e2c82c780e954131">ProcessEngine</a> (<a class="el" href="interface_fifty_one_1_1_pipeline_1_1_core_1_1_data_1_1_i_flow_data.html">IFlowData</a> data, <a class="el" href="class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_data_1_1_cloud_request_data.html">CloudRequestData</a> aspectData)</td></tr>
 <tr class="c-table__row memdesc:aa6256afb6a60d0f8e2c82c780e954131"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Send evidence to the cloud and get back a JSON result.  <br /></td></tr>
 <tr class="c-table__row memitem:a48608dfc6fef03381f07c2979377e8ea" id="r_a48608dfc6fef03381f07c2979377e8ea"><td class="c-table__cell">override&#160;bool&#160;</td><td class="c-table__cell"><a class="el" href="#a48608dfc6fef03381f07c2979377e8ea">CanCache</a> (<a class="el" href="class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_data_1_1_cloud_request_data.html">CloudRequestData</a> aspectData)</td></tr>
-<tr class="c-table__row memdesc:a48608dfc6fef03381f07c2979377e8ea"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A response with a top-level fodid member, in any letter case, holds a 51Did that the cloud service created for the one request, so it is never stored in the results cache or served from it.  <br /></td></tr>
+<tr class="c-table__row memdesc:a48608dfc6fef03381f07c2979377e8ea"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A response made for one visitor is never stored in the results cache or served from it, as MadeForOneVisitor decides.  <br /></td></tr>
 <tr class="c-table__row memitem:a69419ec08d44c69f5d52e06429294515" id="r_a69419ec08d44c69f5d52e06429294515"><td class="c-table__cell"><a id="a69419ec08d44c69f5d52e06429294515" name="a69419ec08d44c69f5d52e06429294515"></a>
 override&#160;void&#160;</td><td class="c-table__cell"><b>UnmanagedResourcesCleanup</b> ()</td></tr>
 <tr class="c-table__row memdesc:a69419ec08d44c69f5d52e06429294515"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Cleanup any unmanaged resources. <br /></td></tr>
+<tr class="c-table__row memitem:a81ea5bcf3cb6869d26f48aab4a5e4071" id="r_a81ea5bcf3cb6869d26f48aab4a5e4071"><td class="c-table__cell"><a id="a81ea5bcf3cb6869d26f48aab4a5e4071" name="a81ea5bcf3cb6869d26f48aab4a5e4071"></a>
+override&#160;void&#160;</td><td class="c-table__cell"><b>ManagedResourcesCleanup</b> ()</td></tr>
+<tr class="c-table__row memdesc:a81ea5bcf3cb6869d26f48aab4a5e4071"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Cleanup the managed resources, the transactions among them. <br /></td></tr>
 <tr class="c-table__row inherit_header pro_methods_class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_aspect_engine_base-2-g"><td class="c-table__cell c-table__cell--parent" colspan="2"><h3 class="c-table__heading">Protected Member Functions inherited from <a class="el" href="class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_aspect_engine_base-2-g.html">FiftyOne.Pipeline.Engines.FlowElements.AspectEngineBase&lt; T, TMeta &gt;</a></h3></td></tr>
 <tr class="c-table__row memitem:a4bbea2fc7e5ebc719170b3d9f9e2d7f1 pro_methods_class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_aspect_engine_base-2-g" id="r_a4bbea2fc7e5ebc719170b3d9f9e2d7f1"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_aspect_engine_base-2-g.html#a4bbea2fc7e5ebc719170b3d9f9e2d7f1">ProcessEngine</a> (<a class="el" href="interface_fifty_one_1_1_pipeline_1_1_core_1_1_data_1_1_i_flow_data.html">IFlowData</a> data, T aspectData)</td></tr>
 <tr class="c-table__row memdesc:a4bbea2fc7e5ebc719170b3d9f9e2d7f1 pro_methods_class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_aspect_engine_base-2-g"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Extending classes must implement this method.  <br /></td></tr>
@@ -264,9 +271,9 @@ IReadOnlyList&lt;&#160;<a class="el" href="interface_fifty_one_1_1_pipeline_1_1_
   <table class="params">
     <tr><td class="paramname">logger</td><td>The logger for this instance </td></tr>
     <tr><td class="paramname">aspectDataFactory</td><td>A factory function to use when creating new CloudRequestData instances. </td></tr>
-    <tr><td class="paramname">httpClient</td><td>The HttpClient instance to use when making requests </td></tr>
+    <tr><td class="paramname">httpClient</td><td>The HttpClient instance to use when making requests. The engine never follows a redirect, and an answer from 300 to 399 is a failure. Give a client whose handler does not follow redirects, as <code>new HttpClient(new HttpClientHandler { AllowAutoRedirect = false })</code> does, because one that follows them has done so before the engine sees the answer. </td></tr>
     <tr><td class="paramname">licenseKey</td><td>The license key to use when making requests. </td></tr>
-    <tr><td class="paramname">resourceKey</td><td>The resource key to use when making requests. A resource key encapsulates details such as any license keys, the properties that should be returned and the domains that requests are permitted from. A new resource key can be generated for free at <a href="https://configure.51degrees.com?utm_source=code&amp;amp;utm_medium=comment&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=fiftyone.pipeline.cloudrequestengine-flowelements-cloudrequestengine.cs&amp;amp;utm_term=cloudrequestengine">https://configure.51degrees.com?utm_source=code&amp;amp;utm_medium=comment&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=fiftyone.pipeline.cloudrequestengine-flowelements-cloudrequestengine.cs&amp;amp;utm_term=cloudrequestengine</a> </td></tr>
+    <tr><td class="paramname">resourceKey</td><td>The resource key to use when making requests. A resource key encapsulates details such as any license keys, the properties that should be returned and the domains that requests are permitted from. A new resource key can be generated for free at <a href="https://51degrees.com/configure?utm_source=code&amp;amp;utm_medium=comment&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=fiftyone.pipeline.cloudrequestengine-flowelements-cloudrequestengine.cs&amp;amp;utm_term=cloudrequestengine">https://51degrees.com/configure?utm_source=code&amp;amp;utm_medium=comment&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=fiftyone.pipeline.cloudrequestengine-flowelements-cloudrequestengine.cs&amp;amp;utm_term=cloudrequestengine</a> </td></tr>
     <tr><td class="paramname">dataEndpoint</td><td>The URL for the cloud endpoint that will take the supplied evidence and return JSON formatted data. </td></tr>
     <tr><td class="paramname">propertiesEndpoint</td><td>The URL for the cloud endpoint that will return meta-data on properties that will be populated when the data endpoint is called using the given resource key. </td></tr>
     <tr><td class="paramname">evidenceKeysEndpoint</td><td>The URL for the cloud endpoint that will return meta-data on the evidence that will be used when the data endpoint is called using the given resource key. </td></tr>
@@ -333,7 +340,7 @@ IReadOnlyList&lt;&#160;<a class="el" href="interface_fifty_one_1_1_pipeline_1_1_
   <table class="params">
     <tr><td class="paramname">logger</td><td>The logger for this instance </td></tr>
     <tr><td class="paramname">aspectDataFactory</td><td>A factory function to use when creating new CloudRequestData instances. </td></tr>
-    <tr><td class="paramname">httpClient</td><td>The HttpClient instance to use when making requests </td></tr>
+    <tr><td class="paramname">httpClient</td><td>The HttpClient instance to use when making requests. The engine never follows a redirect, and an answer from 300 to 399 is a failure. Give a client whose handler does not follow redirects, as <code>new HttpClient(new HttpClientHandler { AllowAutoRedirect = false })</code> does, because one that follows them has done so before the engine sees the answer. </td></tr>
     <tr><td class="paramname">endpointsAndKeys</td><td>Raw string properties that describe server destinations and query parameters. </td></tr>
     <tr><td class="paramname">timeout</td><td>The timeout for HTTP requests in seconds. </td></tr>
     <tr><td class="paramname">failHandler</td><td>Controls when to suspend requests due to recent query failures. You can pick InstantRecoveryStrategy, NoRecoveryStrategy or SimpleRecoveryStrategy and wrap them in SimpleFailHandler or provide your own implementation of IFailHandler</td></tr>
@@ -377,8 +384,58 @@ IReadOnlyList&lt;&#160;<a class="el" href="interface_fifty_one_1_1_pipeline_1_1_
 </table>
 </div><div class="c-member__body">
 
-<p>A response with a top-level fodid member, in any letter case, holds a 51Did that the cloud service created for the one request, so it is never stored in the results cache or served from it. </p>
+<p>A response made for one visitor is never stored in the results cache or served from it, as MadeForOneVisitor decides. </p>
 <p>Every other response is cached. The response is read without waiting, because under lazy loading this runs inside the processing task. </p>
+
+</div>
+</div>
+<a id="a83fe0c221e513d36eb8b622db2cce608" name="a83fe0c221e513d36eb8b622db2cce608"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a83fe0c221e513d36eb8b622db2cce608">&#9670;&#160;</a></span>GetDiscoveryResults()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">string FiftyOne.Pipeline.CloudRequestEngine.FlowElements.CloudRequestEngine.GetDiscoveryResults </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The discovery results, being the accessible properties and the accepted <a class="el" href="class_fifty_one_1_1_pipeline_1_1_core_1_1_data_1_1_evidence.html" title="This class contains the evidence that is passed in to a Pipeline as part of a FlowData object See the...">Evidence</a> keys, as JSON. </p>
+<p>They depend only on the keys and the endpoints, hold no key, and can be stored. Give them to CloudRequestEngineBuilder.SetDiscoveryResults to build an engine with the same keys and endpoints without asking the cloud service.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">The results, or null until both have been obtained. </dd></dl>
+
+</div>
+</div>
+<a id="a0e03608ff1903f7eaa6d7345116a0e34" name="a0e03608ff1903f7eaa6d7345116a0e34"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a0e03608ff1903f7eaa6d7345116a0e34">&#9670;&#160;</a></span>IssueHumanConfidencePage()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell"><a class="el" href="class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_human_confidence_page.html">HumanConfidencePage</a> FiftyOne.Pipeline.CloudRequestEngine.FlowElements.CloudRequestEngine.IssueHumanConfidencePage </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Issues a page for a page the server is about to render, and keeps a new transaction for it. </p>
+<p>The page loads the cloud service's client script from HumanConfidencePage.ScriptUrl, which carries the transaction, so the page sends the transaction to the cloud service itself. It sends HumanConfidencePage.Id back as humanconfidencepage beside its sealed result, and this engine redeems the sealed result with the transaction it kept, once. The transaction is never offered to the consumer. See the Specification</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">The page.</dd></dl>
 
 </div>
 </div>
@@ -432,6 +489,46 @@ IReadOnlyList&lt;&#160;<a class="el" href="interface_fifty_one_1_1_pipeline_1_1_
 
 </div>
 </div>
+<a id="a69fa895cd3bb6fd853250d81e2b81f4f" name="a69fa895cd3bb6fd853250d81e2b81f4f"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a69fa895cd3bb6fd853250d81e2b81f4f">&#9670;&#160;</a></span>SetCache()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">override void FiftyOne.Pipeline.CloudRequestEngine.FlowElements.CloudRequestEngine.SetCache </td>
+          <td>(</td>
+          <td class="c-table__cell"><a class="el" href="interface_fifty_one_1_1_pipeline_1_1_engines_1_1_caching_1_1_i_flow_cache.html">IFlowCache</a></td>          <td class="c-table__cell"><span class="paramname"><em>cache</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Sets the results cache, which never serves or stores the answer to a request carrying a session id, a sequence, a JA4 or HTTP/2 settings, because that answer is made for one visitor, or a <code>51D_</code> query or cookie value the cloud service does not list, whose name changes each time the page script is served. </p>
+<p>A <a class="el" href="namespace_fifty_one_1_1_pipeline.html">Pipeline</a> with the sequence element, which the web integration adds by default, gives every request a session id and a sequence, so there every request goes to the cloud service. See PageIterationAwareCache. Nor does it store or serve the result of a request that carries a sealed Human Confidence result to redeem, as SealedResultFlowCache decides. See the Specification</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cache</td><td>The cache.</td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Reimplemented from <a class="el" href="class_fifty_one_1_1_pipeline_1_1_engines_1_1_flow_elements_1_1_aspect_engine_base-2-g.html#a1f60af93a584efcdd3cca4bbcc065eac">FiftyOne.Pipeline.Engines.FlowElements.AspectEngineBase&lt; T, TMeta &gt;</a>.</p>
+
+</div>
+</div>
 <a id="a1e658f423c39aebb74976f125c4e41d1" name="a1e658f423c39aebb74976f125c4e41d1"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a1e658f423c39aebb74976f125c4e41d1">&#9670;&#160;</a></span>WarmUp()</h2>
 
@@ -452,10 +549,10 @@ IReadOnlyList&lt;&#160;<a class="el" href="interface_fifty_one_1_1_pipeline_1_1_
 </div><div class="c-member__body">
 
 <p>Fetch PublicProperties and EvidenceKeyFilter from the cloud service so that the first call to Process does not have to pay the cost of these requests. </p>
-<p>The two requests are made in parallel and this method blocks until both have completed. CloudRequestEngineBuilder.Build calls this before returning, so an engine created through the builder is ready to serve as soon as it is returned. A definitive configuration error from the cloud service (a 4xx response such as an invalid resource key) is thrown, as retrying would never succeed. A transient failure (the service being unreachable, a timeout or a 5xx response) is only logged as a warning, so a temporary cloud outage does not prevent the engine from being constructed - the discovery requests will be retried on first use, subject to the configured IRecoveryStrategy. Note that the failed warmup attempts count towards the failures-to-enter-recovery threshold, so with an aggressive threshold (1 or 2) the engine may throw CloudRequestEngineTemporarilyUnavailableException on use until the recovery period has passed.</p>
+<p>The two requests are made in parallel and this method blocks until both have completed. CloudRequestEngineBuilder.Build calls this before returning, so an engine created through the builder is ready to serve as soon as it is returned. A definitive configuration error from the cloud service (a 4xx response other than 429, such as an invalid resource key) is thrown, as retrying would never succeed. A transient failure (the service being unreachable, a timeout, a 429 or a 5xx response) is only logged as a warning, so a temporary cloud outage or rate limit does not prevent the engine from being constructed - the discovery requests will be retried on first use, subject to the configured IRecoveryStrategy. Note that the failed warmup attempts count towards the failures-to-enter-recovery threshold, so with an aggressive threshold (1 or 2) the engine may throw CloudRequestEngineTemporarilyUnavailableException on use until the recovery period has passed.</p>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_cloud_request_exception.html" title="Contains details about exceptions that occur when making requests to the cloud service.">CloudRequestException</a></td><td>Thrown if the cloud service definitively rejected a discovery request (4xx response), for example because the resource key is invalid. </td></tr>
+    <tr><td class="paramname"><a class="el" href="class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_cloud_request_exception.html" title="Contains details about exceptions that occur when making requests to the cloud service.">CloudRequestException</a></td><td>Thrown if the cloud service definitively rejected a discovery request (a 4xx response other than 429), for example because the resource key is invalid. </td></tr>
   </table>
   </dd>
 </dl>

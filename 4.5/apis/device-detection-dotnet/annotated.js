@@ -58,13 +58,17 @@ var annotated =
         [ "Example", "namespace_fifty_one_1_1_device_detection_1_1_example.html", [
           [ "Tests", "namespace_fifty_one_1_1_device_detection_1_1_example_1_1_tests.html", [
             [ "Cloud", "namespace_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud.html", [
-              [ "OldEnvironmentNamesTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_old_environment_names_tests.html", null ],
+              [ "CloudExamplesWithoutKeyTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_cloud_examples_without_key_tests.html", null ],
+              [ "HardwareLookupMatchingNothingTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_hardware_lookup_matching_nothing_tests.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_hardware_lookup_matching_nothing_tests" ],
+              [ "HardwareLookupOutputTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_hardware_lookup_output_tests.html", null ],
+              [ "HardwareLookupWithoutTheLookupTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_hardware_lookup_without_the_lookup_tests.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_hardware_lookup_without_the_lookup_tests" ],
               [ "PmpWebTemplateTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_pmp_web_template_tests.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_pmp_web_template_tests" ],
               [ "TestExamples", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_test_examples.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_test_examples" ]
             ] ],
             [ "OnPremise", "namespace_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_on_premise.html", [
+              [ "LicenceKeyNameTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_on_premise_1_1_licence_key_name_tests.html", null ],
               [ "TestExamples", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_on_premise_1_1_test_examples.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_on_premise_1_1_test_examples" ],
-              [ "TestExamplesWithoutSettings", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_on_premise_1_1_test_examples_without_settings.html", null ]
+              [ "TestExamplesWithoutSettings", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_on_premise_1_1_test_examples_without_settings.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_on_premise_1_1_test_examples_without_settings" ]
             ] ],
             [ "Shared", "namespace_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_shared.html", [
               [ "SeleniumProcessCleanup", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_shared_1_1_selenium_process_cleanup.html", null ],
@@ -73,6 +77,10 @@ var annotated =
             [ "Web", "namespace_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web.html", [
               [ "Cloud", "namespace_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud.html", [
                 [ "ClientOnly", "namespace_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_client_only.html", [
+                  [ "BrowserStallChromeTest", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_client_only_1_1_browser_stall_chrome_test.html", null ],
+                  [ "BrowserStallEdgeTest", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_client_only_1_1_browser_stall_edge_test.html", null ],
+                  [ "BrowserStallTest", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_client_only_1_1_browser_stall_test.html", null ],
+                  [ "CloudEndPointTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_client_only_1_1_cloud_end_point_tests.html", null ],
                   [ "GettingStartedChromeTest", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_client_only_1_1_getting_started_chrome_test.html", null ],
                   [ "GettingStartedEdgeTest", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_client_only_1_1_getting_started_edge_test.html", null ],
                   [ "GettingStartedFirefoxTest", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_client_only_1_1_getting_started_firefox_test.html", null ],
@@ -81,14 +89,15 @@ var annotated =
                 ] ],
                 [ "ClientHintsIntegratedTest", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_client_hints_integrated_test.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_client_hints_integrated_test" ],
                 [ "ClientHintsNonIntegratedTest", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_client_hints_non_integrated_test.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_client_hints_non_integrated_test" ],
-                [ "ClientHintsTest&lt; T &gt;", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_client_hints_test-1-g.html", null ],
+                [ "ClientHintsTest&lt; T &gt;", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_client_hints_test-1-g.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_client_hints_test-1-g" ],
                 [ "GettingStartedChromeTest", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_getting_started_chrome_test.html", null ],
                 [ "GettingStartedEdgeTest", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_getting_started_edge_test.html", null ],
                 [ "GettingStartedFirefoxTest", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_getting_started_firefox_test.html", null ],
                 [ "GettingStartedSeleniumTest", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_getting_started_selenium_test.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_getting_started_selenium_test" ],
                 [ "GettingStartedTest", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_getting_started_test.html", null ],
-                [ "LiveCloudKeyOldNamesTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_live_cloud_key_old_names_tests.html", null ],
-                [ "Parameters", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_parameters.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_parameters" ]
+                [ "LegacyWebWithoutKeyTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_legacy_web_without_key_tests.html", null ],
+                [ "Parameters", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_parameters.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_parameters" ],
+                [ "ParametersTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_parameters_tests.html", null ]
               ] ],
               [ "OnPremise", "namespace_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_on_premise.html", [
                 [ "ClientHintsIntegratedTest", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_on_premise_1_1_client_hints_integrated_test.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_on_premise_1_1_client_hints_integrated_test" ],
@@ -100,12 +109,16 @@ var annotated =
                 [ "GettingStartedFirefoxTest", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_on_premise_1_1_getting_started_firefox_test.html", null ],
                 [ "GettingStartedSeleniumTest", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_on_premise_1_1_getting_started_selenium_test.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_on_premise_1_1_getting_started_selenium_test" ],
                 [ "GettingStartedTest", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_on_premise_1_1_getting_started_test.html", null ],
+                [ "GettingStartedWebWithoutSettingsTest", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_on_premise_1_1_getting_started_web_without_settings_test.html", null ],
+                [ "LegacyWebWithoutSettingsTest", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_on_premise_1_1_legacy_web_without_settings_test.html", null ],
                 [ "Parameters", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_on_premise_1_1_parameters.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_on_premise_1_1_parameters" ]
               ] ],
               [ "BiDiCookie", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_bi_di_cookie.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_bi_di_cookie" ],
               [ "BiDiNetworkAdapter", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_bi_di_network_adapter.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_bi_di_network_adapter" ],
               [ "BiDiResponse", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_bi_di_response.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_bi_di_response" ],
               [ "ClientHintsExampleTestBase&lt; T &gt;", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_client_hints_example_test_base-1-g.html", null ],
+              [ "CloudExampleFactory&lt; T &gt;", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_example_factory-1-g.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_example_factory-1-g" ],
+              [ "ExampleResourceKey", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_example_resource_key.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_example_resource_key" ],
               [ "GettingStartedSeleniumTestBase", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_getting_started_selenium_test_base.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_getting_started_selenium_test_base" ],
               [ "GettingStartedTestBase&lt; T, TFactory &gt;", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_getting_started_test_base-2-g.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_getting_started_test_base-2-g" ],
               [ "GettingStartedTestOverrides&lt; T, TFactory &gt;", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_getting_started_test_overrides-2-g.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_getting_started_test_overrides-2-g" ],
@@ -265,7 +278,7 @@ var annotated =
     ] ],
     [ "Framework_Web", "namespace_framework___web.html", [
       [ "Default", "class_framework___web_1_1_default.html", null ],
-      [ "Global", "class_framework___web_1_1_global.html", null ]
+      [ "Global", "class_framework___web_1_1_global.html", "class_framework___web_1_1_global" ]
     ] ],
     [ "GettingStarted_Web_ClientOnly", "namespace_getting_started___web___client_only.html", [
       [ "Pages", "namespace_getting_started___web___client_only_1_1_pages.html", [

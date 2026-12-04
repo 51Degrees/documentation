@@ -68,7 +68,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_element_
 <div class="g-docs__primary" id="primary">
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
 <div class="textblock"><p>Stores information created by a flowElement based on flowData. </p>
-<p>Stored in flowData </p>
+<p>Stored in flowData. Element data is written only by the flow element that provides it, or the flow elements that share it, and only while they process. Once they have finished, a write through the element data, or into the contents object a dictionary keeps its values in, throws.</p>
+<p>Element data may come from a pool, and go back to it when the flow data that holds it is disposed. The pool may then give the same storage to another request, behind a new reference. A reference kept after its flow data is disposed throws on every read and write, so it never gives another request's values. Read the values you need before dispose. </p>
 </div><h2 class="g-docs__section-heading">
 Inheritance diagram for ElementData:</h2>
 <div class="dyncontent">
@@ -79,20 +80,149 @@ Inheritance diagram for ElementData:</h2>
 Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a7dd595647927f6722356f4a925dc8ca6" id="r_a7dd595647927f6722356f4a925dc8ca6"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a7dd595647927f6722356f4a925dc8ca6">constructor</a> ({ flowElement })</td></tr>
 <tr class="c-table__row memdesc:a7dd595647927f6722356f4a925dc8ca6"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Constructor for elementData.  <br /></td></tr>
+<tr class="c-table__row memitem:aa6f1e3430ebdccf5ec5c1dbeb8f01710" id="r_aa6f1e3430ebdccf5ec5c1dbeb8f01710"><td class="c-table__cell"><a class="el" href="#a3f4787327e32ab0d19721ca414d7019c">get</a>&#160;</td><td class="c-table__cell"><a class="el" href="#aa6f1e3430ebdccf5ec5c1dbeb8f01710">contents</a> ()</td></tr>
+<tr class="c-table__row memdesc:aa6f1e3430ebdccf5ec5c1dbeb8f01710"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The object a dictionary keeps its values in.  <br /></td></tr>
+<tr class="c-table__row memitem:a662fa9babbff72aaa89ddabdb78195d0" id="r_a662fa9babbff72aaa89ddabdb78195d0"><td class="c-table__cell">set&#160;</td><td class="c-table__cell"><a class="el" href="#a662fa9babbff72aaa89ddabdb78195d0">contents</a> (contents)</td></tr>
+<tr class="c-table__row memdesc:a662fa9babbff72aaa89ddabdb78195d0"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Sets the object a dictionary keeps its values in.  <br /></td></tr>
+<tr class="c-table__row memitem:adc9c1ba7ef8dd087ca2e0940332baf79" id="r_adc9c1ba7ef8dd087ca2e0940332baf79"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#adc9c1ba7ef8dd087ca2e0940332baf79">reset</a> ()</td></tr>
+<tr class="c-table__row memdesc:adc9c1ba7ef8dd087ca2e0940332baf79"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Returns the data to the state of a new instance, with no values and open for writing, before a pool gives it to another request.  <br /></td></tr>
 <tr class="c-table__row memitem:afc28b43960a3575af640424d12d89c9f" id="r_afc28b43960a3575af640424d12d89c9f"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#afc28b43960a3575af640424d12d89c9f">getInternal</a> (key)</td></tr>
 <tr class="c-table__row memdesc:afc28b43960a3575af640424d12d89c9f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Internal get method for elementData to retrieve an element from it called via the elementData's get method This method is overriden by classes inheriting from elementData.  <br /></td></tr>
 <tr class="c-table__row memitem:a02d933fac7808424eaf3565de639616e" id="r_a02d933fac7808424eaf3565de639616e"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a02d933fac7808424eaf3565de639616e">getInternalIgnoringCase</a> (key)</td></tr>
 <tr class="c-table__row memdesc:a02d933fac7808424eaf3565de639616e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Looks for a key again ignoring its letter case, after getInternal found nothing for the key as given, because property names are compared ignoring case.  <br /></td></tr>
 <tr class="c-table__row memitem:a3f4787327e32ab0d19721ca414d7019c" id="r_a3f4787327e32ab0d19721ca414d7019c"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a3f4787327e32ab0d19721ca414d7019c">get</a> (key)</td></tr>
 <tr class="c-table__row memdesc:a3f4787327e32ab0d19721ca414d7019c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A wrapper that performs actions before passing on processing (or skipping) the getInternal method.  <br /></td></tr>
+<tr class="c-table__row memitem:a5af090a5de4b57ea036a9c9eb323af44" id="r_a5af090a5de4b57ea036a9c9eb323af44"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a5af090a5de4b57ea036a9c9eb323af44">addLazyProperty</a> (key, task)</td></tr>
+<tr class="c-table__row memdesc:a5af090a5de4b57ea036a9c9eb323af44"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Adds a lazy property, whose value is the result of a task the Flow Element starts while it processes, such as a call to another resource.  <br /></td></tr>
+<tr class="c-table__row memitem:afc9e74bdc4502f65e200e5a59c4df809" id="r_afc9e74bdc4502f65e200e5a59c4df809"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#afc9e74bdc4502f65e200e5a59c4df809">isLazyProperty</a> (key)</td></tr>
+<tr class="c-table__row memdesc:afc9e74bdc4502f65e200e5a59c4df809"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Whether the property is lazy, in any letter case.  <br /></td></tr>
+<tr class="c-table__row memitem:afae1bc965c8da430ed72ea554e6eae1a" id="r_afae1bc965c8da430ed72ea554e6eae1a"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#afae1bc965c8da430ed72ea554e6eae1a">getAsync</a> (key)</td></tr>
+<tr class="c-table__row memdesc:afae1bc965c8da430ed72ea554e6eae1a"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Waits for the property's lazy task, where it has one, then gets the value as get does.  <br /></td></tr>
+<tr class="c-table__row memitem:ab37051ae232996392944e2dde9b2bdac" id="r_ab37051ae232996392944e2dde9b2bdac"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ab37051ae232996392944e2dde9b2bdac">lazySettled</a> ()</td></tr>
+<tr class="c-table__row memdesc:ab37051ae232996392944e2dde9b2bdac"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Waits for the tasks of every lazy property.  <br /></td></tr>
+<tr class="c-table__row memitem:a81a3d98014f611fa40bc4d91e9f35e58" id="r_a81a3d98014f611fa40bc4d91e9f35e58"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a81a3d98014f611fa40bc4d91e9f35e58">hasLazyProperties</a> ()</td></tr>
+<tr class="c-table__row memdesc:a81a3d98014f611fa40bc4d91e9f35e58"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Whether the data has a lazy property, whether or not its task has finished.  <br /></td></tr>
+<tr class="c-table__row memitem:ac0270a4e91677fe03bab7a27d4fb5008" id="r_ac0270a4e91677fe03bab7a27d4fb5008"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ac0270a4e91677fe03bab7a27d4fb5008">hasPendingLazyProperties</a> ()</td></tr>
+<tr class="c-table__row memdesc:ac0270a4e91677fe03bab7a27d4fb5008"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Whether a lazy property's task has not yet finished.  <br /></td></tr>
+<tr class="c-table__row memitem:ada5812ac117745a4b11266dcf9bf2ae3" id="r_ada5812ac117745a4b11266dcf9bf2ae3"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ada5812ac117745a4b11266dcf9bf2ae3">recordLazyFailures</a> (flowData)</td></tr>
+<tr class="c-table__row memdesc:ada5812ac117745a4b11266dcf9bf2ae3"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Records the failure of each lazy property's task in the Flow Data's errors, as an error of the Flow Element that provides this data, once however many readers meet it.  <br /></td></tr>
 <tr class="c-table__row memitem:afa947db6748b5de222df0c3e675b024c" id="r_afa947db6748b5de222df0c3e675b024c"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#afa947db6748b5de222df0c3e675b024c">getAsString</a> (key)</td></tr>
 <tr class="c-table__row memdesc:afa947db6748b5de222df0c3e675b024c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Return string value of property.  <br /></td></tr>
 <tr class="c-table__row memitem:a601af67746060b0d5d42a06d39e394a8" id="r_a601af67746060b0d5d42a06d39e394a8"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a601af67746060b0d5d42a06d39e394a8">getAsFloat</a> (key)</td></tr>
 <tr class="c-table__row memdesc:a601af67746060b0d5d42a06d39e394a8"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Return float value of property.  <br /></td></tr>
 <tr class="c-table__row memitem:a0b5d1c34eeccce5e311ff91cd2a85b11" id="r_a0b5d1c34eeccce5e311ff91cd2a85b11"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a0b5d1c34eeccce5e311ff91cd2a85b11">getAsInteger</a> (key)</td></tr>
 <tr class="c-table__row memdesc:a0b5d1c34eeccce5e311ff91cd2a85b11"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Return int value of property.  <br /></td></tr>
+</table><table class="c-table c-table--directory">
+<tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-static-methods" class="g-docs__section-heading"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="c-table__row memitem:ac647812a3c347607c2002abbc5665e1e" id="r_ac647812a3c347607c2002abbc5665e1e"><td class="c-table__cell">static&#160;</td><td class="c-table__cell"><a class="el" href="#ac647812a3c347607c2002abbc5665e1e">open</a> (data)</td></tr>
+<tr class="c-table__row memdesc:ac647812a3c347607c2002abbc5665e1e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A new reference to element data, for the request it is given to now.  <br /></td></tr>
+<tr class="c-table__row memitem:a8f5982575db226e1af16dec01c222663" id="r_a8f5982575db226e1af16dec01c222663"><td class="c-table__cell">static&#160;</td><td class="c-table__cell"><a class="el" href="#a8f5982575db226e1af16dec01c222663">close</a> (reference)</td></tr>
+<tr class="c-table__row memdesc:a8f5982575db226e1af16dec01c222663"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The element data behind a reference, ending the reference's lease so that it, and every other reference to the data, throws when used.  <br /></td></tr>
+</table><table class="c-table c-table--directory">
+<tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-attribs" class="g-docs__section-heading"><a id="pub-attribs" name="pub-attribs"></a>
+Data Fields</h2></td></tr>
+<tr class="c-table__row memitem:aa552d03b1e00213e11140f3a138b65d5" id="r_aa552d03b1e00213e11140f3a138b65d5"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#aa552d03b1e00213e11140f3a138b65d5">depth</a></td></tr>
+<tr class="c-table__row memdesc:aa552d03b1e00213e11140f3a138b65d5"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Shows the values to util.inspect and console.log, which read the data behind a proxy without its traps.  <br /></td></tr>
+<tr class="c-table__row memitem:a4e78271b94f80bec448b7872365a7f8c" id="r_a4e78271b94f80bec448b7872365a7f8c"><td class="c-table__cell"><a id="a4e78271b94f80bec448b7872365a7f8c" name="a4e78271b94f80bec448b7872365a7f8c"></a>
+&#160;</td><td class="c-table__cell"><b>options</b></td></tr>
+<tr class="c-table__row memitem:a00b7615a3f0a8f775e6632fb2a17cc08" id="r_a00b7615a3f0a8f775e6632fb2a17cc08"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a00b7615a3f0a8f775e6632fb2a17cc08">inspect</a></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
+<a id="a5af090a5de4b57ea036a9c9eb323af44" name="a5af090a5de4b57ea036a9c9eb323af44"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a5af090a5de4b57ea036a9c9eb323af44">&#9670;&#160;</a></span>addLazyProperty()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">ElementData::addLazyProperty </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>task</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Adds a lazy property, whose value is the result of a task the Flow Element starts while it processes, such as a call to another resource. </p>
+<p>The task never reads the Flow Data. Readers wait for it with getAsync, and the <a class="el" href="class_pipeline.html" title="Pipeline holding a list of flowElements for processing, can create flowData that will be passed throu...">Pipeline</a> waits for every task before processing finishes, so a read once processing has finished has the value or the task's error.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">{string}</td><td>key the property name </td></tr>
+    <tr><td class="paramname">{Promise}</td><td>task the work that gives the value </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">{Error}</td><td>once the flow elements that write the data have finished </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a8f5982575db226e1af16dec01c222663" name="a8f5982575db226e1af16dec01c222663"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a8f5982575db226e1af16dec01c222663">&#9670;&#160;</a></span>close()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">ElementData::close </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>reference</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The element data behind a reference, ending the reference's lease so that it, and every other reference to the data, throws when used. </p>
+<p>A pool calls this as it takes the data back.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">{ElementData}</td><td>reference a reference to element data </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{<a class="el" href="class_element_data.html" title="Stores information created by a flowElement based on flowData.">ElementData</a>} the element data </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">{Error}</td><td>if the lease has already ended </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a7dd595647927f6722356f4a925dc8ca6" name="a7dd595647927f6722356f4a925dc8ca6"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a7dd595647927f6722356f4a925dc8ca6">&#9670;&#160;</a></span>constructor()</h2>
 
@@ -125,6 +255,82 @@ Public Member Functions</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">{object}</td><td>options the options object </td></tr>
     <tr><td class="paramname">{FlowElement}</td><td>options.flowElement the <a class="el" href="class_flow_element.html" title="A FlowElement is placed inside a pipeline It receives Evidence via a FlowData object It uses this to ...">FlowElement</a> this data is part of </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">{Error}</td><td>'flowElement dataKey not found', when the <a class="el" href="class_flow_element.html" title="A FlowElement is placed inside a pipeline It receives Evidence via a FlowData object It uses this to ...">FlowElement</a> has no data key </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa6f1e3430ebdccf5ec5c1dbeb8f01710" name="aa6f1e3430ebdccf5ec5c1dbeb8f01710"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aa6f1e3430ebdccf5ec5c1dbeb8f01710">&#9670;&#160;</a></span>contents() <span class="c-member__count">[1/2]</span></h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell"><a class="el" href="#a3f4787327e32ab0d19721ca414d7019c">get</a> ElementData::contents </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The object a dictionary keeps its values in. </p>
+<p>Once the flow elements that write the data have finished, it is a view through which a write throws.</p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{object|undefined} the values </dd></dl>
+
+</div>
+</div>
+<a id="a662fa9babbff72aaa89ddabdb78195d0" name="a662fa9babbff72aaa89ddabdb78195d0"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a662fa9babbff72aaa89ddabdb78195d0">&#9670;&#160;</a></span>contents() <span class="c-member__count">[2/2]</span></h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">set ElementData::contents </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>contents</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Sets the object a dictionary keeps its values in. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">{object}</td><td>contents the values </td></tr>
   </table>
   </dd>
 </dl>
@@ -167,6 +373,12 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{<a class="el" href="class_flow_data.html" title="FlowData is created by a specific pipeline It collects evidence set by the user It passes evidence to...">FlowData</a>} value </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">{Error}</td><td>a message naming the property and the element, when the data has no value for the key in any case </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -284,6 +496,45 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="afae1bc965c8da430ed72ea554e6eae1a" name="afae1bc965c8da430ed72ea554e6eae1a"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#afae1bc965c8da430ed72ea554e6eae1a">&#9670;&#160;</a></span>getAsync()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">ElementData::getAsync </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>key</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Waits for the property's lazy task, where it has one, then gets the value as get does. </p>
+<p>Every reader of a lazy property waits for the same task, which runs once.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">{string}</td><td>key the property name </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{Promise&lt;*&gt;} the value, or the task's error </dd></dl>
+
+</div>
+</div>
 <a id="afc28b43960a3575af640424d12d89c9f" name="afc28b43960a3575af640424d12d89c9f"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#afc28b43960a3575af640424d12d89c9f">&#9670;&#160;</a></span>getInternal()</h2>
 
@@ -358,6 +609,300 @@ Public Member Functions</h2></td></tr>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{*} the value, or undefined if there is none </dd></dl>
 
+</div>
+</div>
+<a id="a81a3d98014f611fa40bc4d91e9f35e58" name="a81a3d98014f611fa40bc4d91e9f35e58"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a81a3d98014f611fa40bc4d91e9f35e58">&#9670;&#160;</a></span>hasLazyProperties()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">ElementData::hasLazyProperties </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Whether the data has a lazy property, whether or not its task has finished. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{boolean} true once addLazyProperty has added a property </dd></dl>
+
+</div>
+</div>
+<a id="ac0270a4e91677fe03bab7a27d4fb5008" name="ac0270a4e91677fe03bab7a27d4fb5008"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ac0270a4e91677fe03bab7a27d4fb5008">&#9670;&#160;</a></span>hasPendingLazyProperties()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">ElementData::hasPendingLazyProperties </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Whether a lazy property's task has not yet finished. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{boolean} true while a task is running </dd></dl>
+
+</div>
+</div>
+<a id="afc9e74bdc4502f65e200e5a59c4df809" name="afc9e74bdc4502f65e200e5a59c4df809"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#afc9e74bdc4502f65e200e5a59c4df809">&#9670;&#160;</a></span>isLazyProperty()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">ElementData::isLazyProperty </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>key</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Whether the property is lazy, in any letter case. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">{string}</td><td>key the property name </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{boolean} true if addLazyProperty added it </dd></dl>
+
+</div>
+</div>
+<a id="ab37051ae232996392944e2dde9b2bdac" name="ab37051ae232996392944e2dde9b2bdac"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ab37051ae232996392944e2dde9b2bdac">&#9670;&#160;</a></span>lazySettled()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">ElementData::lazySettled </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Waits for the tasks of every lazy property. </p>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{Promise&lt;boolean&gt;} true once every task has given its value, false once every task has finished and one or more failed </dd></dl>
+
+</div>
+</div>
+<a id="ac647812a3c347607c2002abbc5665e1e" name="ac647812a3c347607c2002abbc5665e1e"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ac647812a3c347607c2002abbc5665e1e">&#9670;&#160;</a></span>open()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">ElementData::open </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>data</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>A new reference to element data, for the request it is given to now. </p>
+<p>A reference made earlier stops working once the data's lease ends.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">{ElementData}</td><td>data the element data, not a reference to it </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{<a class="el" href="class_element_data.html" title="Stores information created by a flowElement based on flowData.">ElementData</a>} the reference </dd></dl>
+
+</div>
+</div>
+<a id="ada5812ac117745a4b11266dcf9bf2ae3" name="ada5812ac117745a4b11266dcf9bf2ae3"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ada5812ac117745a4b11266dcf9bf2ae3">&#9670;&#160;</a></span>recordLazyFailures()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">ElementData::recordLazyFailures </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>flowData</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Records the failure of each lazy property's task in the Flow Data's errors, as an error of the Flow Element that provides this data, once however many readers meet it. </p>
+<p>A reader that meets a failure while the Flow Data is processed calls this, and the <a class="el" href="class_pipeline.html" title="Pipeline holding a list of flowElements for processing, can create flowData that will be passed throu...">Pipeline</a> calls it before processing finishes.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">{FlowData}</td><td>flowData the Flow Data being processed </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="adc9c1ba7ef8dd087ca2e0940332baf79" name="adc9c1ba7ef8dd087ca2e0940332baf79"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#adc9c1ba7ef8dd087ca2e0940332baf79">&#9670;&#160;</a></span>reset()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">ElementData::reset </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Returns the data to the state of a new instance, with no values and open for writing, before a pool gives it to another request. </p>
+<p>Classes inheriting from elementData that hold values override this and call it. </p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="g-docs__section-heading">Field Documentation</h2>
+<a id="aa552d03b1e00213e11140f3a138b65d5" name="aa552d03b1e00213e11140f3a138b65d5"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aa552d03b1e00213e11140f3a138b65d5">&#9670;&#160;</a></span>depth</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">ElementData::depth</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Shows the values to util.inspect and console.log, which read the data behind a proxy without its traps. </p>
+<p>Reached through the proxy, so a reference kept after dispose throws here too.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">{number}</td><td>depth how deep to show nested objects </td></tr>
+    <tr><td class="paramname">{object}</td><td>options the options util.inspect was given </td></tr>
+    <tr><td class="paramname">{Function}</td><td>inspect util.inspect </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">{string} the data as util.inspect shows it </dd></dl>
+
+</div>
+</div>
+<a id="a00b7615a3f0a8f775e6632fb2a17cc08" name="a00b7615a3f0a8f775e6632fb2a17cc08"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a00b7615a3f0a8f775e6632fb2a17cc08">&#9670;&#160;</a></span>inspect</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">ElementData::inspect</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">{</div>
+<div class="c-code__line">    <span class="c-code__keyword">const</span> data = <span class="c-code__keyword">this</span>[storage]</div>
+</div><!-- fragment -->
 </div>
 </div>
 </div><!-- primary -->

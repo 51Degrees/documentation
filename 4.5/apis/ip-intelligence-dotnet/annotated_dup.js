@@ -50,19 +50,26 @@ var annotated_dup =
         [ "Example", "namespace_fifty_one_1_1_ip_intelligence_1_1_example.html", [
           [ "Tests", "namespace_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests.html", [
             [ "Cloud", "namespace_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_cloud.html", [
-              [ "OldEnvironmentNamesTests", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_cloud_1_1_old_environment_names_tests.html", null ],
+              [ "CloudExamplesWithoutKeyTests", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_cloud_1_1_cloud_examples_without_key_tests.html", null ],
               [ "TestCloudExamples", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_cloud_1_1_test_cloud_examples.html", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_cloud_1_1_test_cloud_examples" ],
               [ "TestCloudMixedWebExample", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_cloud_1_1_test_cloud_mixed_web_example.html", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_cloud_1_1_test_cloud_mixed_web_example" ],
               [ "TestCloudWebExample", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_cloud_1_1_test_cloud_web_example.html", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_cloud_1_1_test_cloud_web_example" ]
             ] ],
             [ "OnPremise", "namespace_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_on_premise.html", [
+              [ "LicenceKeyNameTests", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_on_premise_1_1_licence_key_name_tests.html", null ],
               [ "TestAreas", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_on_premise_1_1_test_areas.html", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_on_premise_1_1_test_areas" ],
               [ "TestCategories", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_on_premise_1_1_test_categories.html", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_on_premise_1_1_test_categories" ],
               [ "TestCompareBadTruths", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_on_premise_1_1_test_compare_bad_truths.html", null ],
               [ "TestCompareOddIps", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_on_premise_1_1_test_compare_odd_ips.html", null ],
               [ "TestExamples", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_on_premise_1_1_test_examples.html", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_on_premise_1_1_test_examples" ],
               [ "TestExamplesWithoutSettings", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_on_premise_1_1_test_examples_without_settings.html", null ],
-              [ "TestGettingStartedOnPremise", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_on_premise_1_1_test_getting_started_on_premise.html", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_on_premise_1_1_test_getting_started_on_premise" ]
+              [ "TestGettingStartedOnPremise", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_on_premise_1_1_test_getting_started_on_premise.html", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_on_premise_1_1_test_getting_started_on_premise" ],
+              [ "TestWorkerExitCode", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_on_premise_1_1_test_worker_exit_code.html", null ]
+            ] ],
+            [ "Web", "namespace_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_web.html", [
+              [ "OnPremise", "namespace_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_web_1_1_on_premise.html", [
+                [ "TestWebExamplesWithoutSettings", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_web_1_1_on_premise_1_1_test_web_examples_without_settings.html", null ]
+              ] ]
             ] ]
           ] ]
         ] ],
@@ -126,7 +133,7 @@ var annotated_dup =
                 ] ],
                 [ "Model", "namespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_model.html", [
                   [ "EvidenceModel", "class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_model_1_1_evidence_model.html", null ],
-                  [ "IndexModel", "class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_model_1_1_index_model.html", null ]
+                  [ "IndexModel", "class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_model_1_1_index_model.html", "class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_model_1_1_index_model" ]
                 ] ],
                 [ "Program", "class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_program.html", "class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_program" ],
                 [ "Startup", "class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_mixed_1_1_on_premise_1_1_getting_started_web_1_1_startup.html", null ]
@@ -141,7 +148,8 @@ var annotated_dup =
             [ "GettingStartedAPI", "namespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i.html", [
               [ "Tests", "namespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_tests.html", [
                 [ "LocalMockingTest", "class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_tests_1_1_local_mocking_test.html", null ],
-                [ "NativeEngineLoadTests", "class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_te238a80fcffcee3327327f931f4b856bf.html", "class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_te238a80fcffcee3327327f931f4b856bf" ]
+                [ "NativeEngineLoadTests", "class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_te238a80fcffcee3327327f931f4b856bf.html", "class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_te238a80fcffcee3327327f931f4b856bf" ],
+                [ "WithoutSettingsTest", "class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_tests_1_1_without_settings_test.html", null ]
               ] ],
               [ "Program", "class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program.html", "class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_getting_started_a_p_i_1_1_program" ]
             ] ],
@@ -204,6 +212,6 @@ var annotated_dup =
     ] ],
     [ "Framework_Web", "namespace_framework___web.html", [
       [ "Default", "class_framework___web_1_1_default.html", null ],
-      [ "Global", "class_framework___web_1_1_global.html", null ]
+      [ "Global", "class_framework___web_1_1_global.html", "class_framework___web_1_1_global" ]
     ] ]
 ];

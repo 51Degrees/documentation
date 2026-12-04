@@ -127,7 +127,7 @@ You can create a Resource Key at
 <div class="c-code__line">        &quot;BuilderName&quot;: &quot;CloudRequestEngine&quot;,</div>
 <div class="c-code__line">        &quot;BuildParameters&quot;: {</div>
 <div class="c-code__line">          // Obtain a resource key with the properties required to test this </div>
-<div class="c-code__line">          // example for free: https://configure.51degrees.com/v399y42f?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-cloud-aspnetcore-appsettings.json&amp;utm_term=buildparameters</div>
+<div class="c-code__line">          // example for free: https://51degrees.com/configure/v399y42f?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-cloud-aspnetcore-appsettings.json&amp;utm_term=buildparameters</div>
 <div class="c-code__line">          // The properties used in this example are:</div>
 <div class="c-code__line">          // Country, State, County, Town, JavaScript</div>
 <div class="c-code__line">          &quot;ResourceKey&quot;: &quot;!!ENTER_YOUR_RESOURCE_KEY_HERE!!&quot;</div>
@@ -193,6 +193,9 @@ You can create a Resource Key at
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__keyword">public</span> IActionResult Index()</div>
 <div class="c-code__line">        {</div>
+<div class="c-code__line">            <span class="c-code__comment">// A Flow Data cannot be used by two threads at once. Work handed to</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// another thread or task gets the values it needs, read here on the</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// request&#39;s thread, not the Flow Data.</span></div>
 <div class="c-code__line">            var data = _flow.<a id="a1" name="a1"></a><a class="code hl_functionRef" href="../../pipeline-dotnet/4.4/interface_fifty_one_1_1_pipeline_1_1_web_1_1_services_1_1_i_flow_data_provider.html#a490f8b75b90a1565cacf9425f46f2e47">GetFlowData</a>().Get&lt;<a id="_a2" name="_a2"></a><a class="code hl_interface" href="interface_fifty_one_1_1_geo_location_1_1_core_1_1_data_1_1_i_geo_data.html">IGeoData</a>&gt;();</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">return</span> View(data);</div>
 <div class="c-code__line">        }</div>
@@ -310,6 +313,19 @@ You can create a Resource Key at
 <div class="c-code__line">        element.appendChild(list);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">&lt;/script&gt;</div>
+<div class="c-code__line">&lt;hr /&gt;</div>
+<div class="c-code__line">&lt;h3&gt;Find out more&lt;/h3&gt;</div>
+<div class="c-code__line">&lt;ul&gt;</div>
+<div class="c-code__line">    &lt;li&gt;&lt;a href=&quot;https://51degrees.com/documentation/_reverse_geocoding__quickstart.html?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-cloud-aspnetcore-views-home-index.cshtml&amp;amp;utm_term=find-out-more&quot;&gt;Reverse geocoding quick start&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">    &lt;li&gt;&lt;a href=&quot;https://51degrees.com/documentation/_services__cloud__resource_keys.html?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-cloud-aspnetcore-views-home-index.cshtml&amp;amp;utm_term=find-out-more&quot;&gt;Resource keys, which say what the cloud service returns&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">    &lt;li&gt;&lt;a href=&quot;https://51degrees.com/pricing?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-cloud-aspnetcore-views-home-index.cshtml&amp;amp;utm_term=find-out-more&quot;&gt;Plans and prices&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">    &lt;li&gt;&lt;a href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-cloud-aspnetcore-views-home-index.cshtml&amp;amp;utm_term=find-out-more&quot;&gt;Talk to 51Degrees about using reverse geocoding&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">&lt;/ul&gt;</div>
+<div class="c-code__line">&lt;p&gt;The source code for this demo and what it uses.&lt;/p&gt;</div>
+<div class="c-code__line">&lt;ul&gt;</div>
+<div class="c-code__line">    &lt;li&gt;&lt;a href=&quot;https://github.com/51Degrees/51degrees-dotnet/tree/main/location&quot;&gt;https://github.com/51Degrees/51degrees-dotnet/tree/main/location&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">    &lt;li&gt;&lt;a href=&quot;https://github.com/51Degrees/51degrees-dotnet/tree/main/pipeline&quot;&gt;https://github.com/51Degrees/51degrees-dotnet/tree/main/pipeline&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">&lt;/ul&gt;</div>
 </div><!-- fragment --><h2>Startup</h2>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment">/* *********************************************************************</span></div>
 <div class="c-code__line"><span class="c-code__comment"> * This Original Work is copyright of 51 Degrees Mobile Experts Limited.</span></div>
@@ -378,7 +394,7 @@ You can create a Resource Key at
 <div class="c-code__line">                     resourceKey.ToString().StartsWith(<span class="c-code__stringliteral">&quot;!!&quot;</span>)))</div>
 <div class="c-code__line">                {</div>
 <div class="c-code__line">                    <span class="c-code__keywordflow">throw</span> <span class="c-code__keyword">new</span> Exception(<span class="c-code__stringliteral">&quot;You need to create a resource key at &quot;</span> +</div>
-<div class="c-code__line">                        <span class="c-code__stringliteral">&quot;https://configure.51degrees.com?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-cloud-aspnetcore-startup.cs&amp;utm_term=resource-key-required and paste it into the &quot;</span> +</div>
+<div class="c-code__line">                        <span class="c-code__stringliteral">&quot;https://51degrees.com/configure?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-cloud-aspnetcore-startup.cs&amp;utm_term=resource-key-required and paste it into the &quot;</span> +</div>
 <div class="c-code__line">                        <span class="c-code__stringliteral">&quot;appsettings.json file in this example.&quot;</span>);</div>
 <div class="c-code__line">                }</div>
 <div class="c-code__line">            }</div>
@@ -412,6 +428,9 @@ You can create a Resource Key at
 <div class="c-code__line">                <span class="c-code__comment">// The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.</span></div>
 <div class="c-code__line">                app.UseHsts();</div>
 <div class="c-code__line">            }</div>
+<div class="c-code__line">            <span class="c-code__comment">// A Flow Data cannot be used by two threads at once. Work handed</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// to another thread or task gets the values it needs, read on the</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// request&#39;s thread, not the Flow Data.</span></div>
 <div class="c-code__line">            app.UseFiftyOne();</div>
 <div class="c-code__line">            app.UseHttpsRedirection();</div>
 <div class="c-code__line">            app.UseStaticFiles();</div>

@@ -79,8 +79,8 @@ Collaboration diagram for FiftyOne.DeviceDetection.Examples.OnPremise.UpdateData
 Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a0181f34c8792d54852cd95efebe3a35d" id="r_a0181f34c8792d54852cd95efebe3a35d"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a0181f34c8792d54852cd95efebe3a35d">Example</a> (<a class="el" href="class_fifty_one_1_1_device_detection_1_1_device_detection_pipeline_builder.html">DeviceDetectionPipelineBuilder</a> pipelineBuilder, <a class="el" href="class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_deff5fc5dbd6983671e3e11d8a01321166.html">DeviceDetectionHashEngineBuilder</a> engineBuilder, CompletionListener completionListener, ILogger&lt; Example &gt; logger)</td></tr>
 <tr class="c-table__row memdesc:a0181f34c8792d54852cd95efebe3a35d"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Constructor.  <br /></td></tr>
-<tr class="c-table__row memitem:a47ae2930aa9226fd8c0a81a435619363" id="r_a47ae2930aa9226fd8c0a81a435619363"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="#a47ae2930aa9226fd8c0a81a435619363">Run</a> (string dataFile, string licenseKey, bool interactive)</td></tr>
-<tr class="c-table__row memdesc:a47ae2930aa9226fd8c0a81a435619363"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Run the example.  <br /></td></tr>
+<tr class="c-table__row memitem:a8128c87af889884bac5ced5ae997ecbe" id="r_a8128c87af889884bac5ced5ae997ecbe"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="#a8128c87af889884bac5ced5ae997ecbe">Run</a> (string dataFile, string licenseKey, bool interactive, string product=null, string dataUpdateUrl=null)</td></tr>
+<tr class="c-table__row memdesc:a8128c87af889884bac5ced5ae997ecbe"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Run the example.  <br /></td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-properties" class="g-docs__section-heading"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
@@ -158,8 +158,8 @@ static&#160;void&#160;</td><td class="c-table__cell"><b>OutputException</b> (Exc
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
-<a id="a47ae2930aa9226fd8c0a81a435619363" name="a47ae2930aa9226fd8c0a81a435619363"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a47ae2930aa9226fd8c0a81a435619363">&#9670;&#160;</a></span>Run()</h2>
+<a id="a8128c87af889884bac5ced5ae997ecbe" name="a8128c87af889884bac5ced5ae997ecbe"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a8128c87af889884bac5ced5ae997ecbe">&#9670;&#160;</a></span>Run()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -179,7 +179,17 @@ static&#160;void&#160;</td><td class="c-table__cell"><b>OutputException</b> (Exc
         <tr class="c-table__row">
           <td class="c-table__cell"></td>
           <td></td>
-          <td class="c-table__cell">bool</td>          <td class="c-table__cell"><span class="paramname"><em>interactive</em></span>&#160;)</td>
+          <td class="c-table__cell">bool</td>          <td class="c-table__cell"><span class="paramname"><em>interactive</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>product</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>dataUpdateUrl</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>&#160;)</td>
         </tr>
           </table>
         </div>
@@ -192,10 +202,10 @@ static&#160;void&#160;</td><td class="c-table__cell"><b>OutputException</b> (Exc
     <tr><td class="paramname">dataFile</td><td>Path to a data file to use in this example. May be absolute or relative. If relative, the example will search for a matching file in the project directories. </td></tr>
     <tr><td class="paramname">licenseKey</td><td>The license key to use when requesting a data file update. </td></tr>
     <tr><td class="paramname">interactive</td><td>If this example is being run in an interactive session, set this to true. </td></tr>
+    <tr><td class="paramname">product</td><td>The name of the product to download, such as 'V4TAC'. If null, the data update service asks for the product of the data file. </td></tr>
+    <tr><td class="paramname">dataUpdateUrl</td><td>The address to download updates from. If null, the Distributor's is used. </td></tr>
   </table>
   </dd>
-</dl>
-<dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="_on_premise_2_update_data_file-_console_2_program_8cs-example.html#a4">OnPremise/UpdateDataFile-Console/Program.cs</a>.</dd>
 </dl>
 
 </div>

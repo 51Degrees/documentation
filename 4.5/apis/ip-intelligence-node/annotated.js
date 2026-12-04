@@ -2,6 +2,7 @@ var annotated =
 [
     [ "Component", "class_component.html", "class_component" ],
     [ "DataExtension", "class_data_extension.html", "class_data_extension" ],
+    [ "ExampleOutput", "class_example_output.html", "class_example_output" ],
     [ "ExampleUtils", "class_example_utils.html", null ],
     [ "IpIntelligenceCloud", "class_ip_intelligence_cloud.html", "class_ip_intelligence_cloud" ],
     [ "IpIntelligenceCloudPipelineBuilder", "class_ip_intelligence_cloud_pipeline_builder.html", "class_ip_intelligence_cloud_pipeline_builder" ],

@@ -78,7 +78,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2get
 </div><!-- fragment --><p>The results of detection can be accessed by querying the <code>device</code> property of a <a class="elRef" href="../../pipeline-node/4.5/class_flow_data.html">FlowData</a> object. This can then be used to interrogate the data. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">var flowData = pipeline.createFlowData();</div>
 <div class="c-code__line">var deviceData = pipeline.device;</div>
 <div class="c-code__line">var hardwareVendor = deviceData.hardwarevendor;</div>
-</div><!-- fragment --><p>Results can also be accessed in client-side code by using the <code>fod</code> object. See the <a href="/documentation/4.5/apis/pipeline-node/class_java_script_builder_element.html">JavaScriptBuilderElement</a> for details on available settings such as changing the <code>fod</code> name. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">window.onload = <span class="c-code__keyword">function</span> () {</div>
+</div><!-- fragment --><p>A Flow Data holds the evidence and results of one request. It must not be used by two threads at once, so the example creates one for each request and reads any value it hands to other work into its own variables first.</p>
+<p>Results can also be accessed in client-side code by using the <code>fod</code> object. See the <a href="/documentation/4.5/apis/pipeline-node/class_java_script_builder_element.html">JavaScriptBuilderElement</a> for details on available settings such as changing the <code>fod</code> name. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">window.onload = <span class="c-code__keyword">function</span> () {</div>
 <div class="c-code__line">    fod.complete(<span class="c-code__keyword">function</span>(data) {</div>
 <div class="c-code__line">        var hardwareName = data.device.hardwarename;</div>
 <div class="c-code__line">        alert(hardwareName.join(<span class="c-code__stringliteral">&quot;, &quot;</span>));</div>
@@ -175,10 +176,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2get
 <div class="c-code__line"><span class="c-code__keyword">const</span> core = require51(<span class="c-code__stringliteral">&#39;fiftyone.pipeline.core&#39;</span>);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> optionsExtension =</div>
-<div class="c-code__line">  require51(<span class="c-code__stringliteral">&#39;fiftyone.devicedetection.shared&#39;</span>).optionsExtension;</div>
+<div class="c-code__line">  require(path.join(__dirname, <span class="c-code__stringliteral">&#39;../../../../fiftyone.devicedetection.shared&#39;</span>)).optionsExtension;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> dataExtension =</div>
-<div class="c-code__line">  require51(<span class="c-code__stringliteral">&#39;fiftyone.devicedetection.shared&#39;</span>).dataExtension;</div>
+<div class="c-code__line">  require(path.join(__dirname, <span class="c-code__stringliteral">&#39;../../../../fiftyone.devicedetection.shared&#39;</span>)).dataExtension;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> {</div>
 <div class="c-code__line">  DATA_FILE_AGE_WARNING,</div>
@@ -199,8 +200,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2get
 <div class="c-code__line">  }</div>
 <div class="c-code__line">  <span class="c-code__keyword">const</span> dataFilePath = optionsExtension.getDataFilePath(options);</div>
 <div class="c-code__line">  <span class="c-code__keywordflow">if</span> (!dataFilePath) {</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">throw</span> <span class="c-code__stringliteral">&#39;A data file must be specified in the 51d.json file or the &#39;</span> +</div>
-<div class="c-code__line">      `<span class="c-code__stringliteral">&#39;${DATA_FILE_PATH_VARIABLE}&#39;</span> environment variable.`;</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">throw</span> <span class="c-code__keyword">new</span> Error(<span class="c-code__stringliteral">&#39;A data file must be specified in the 51d.json file or the &#39;</span> +</div>
+<div class="c-code__line">      `<span class="c-code__stringliteral">&#39;${DATA_FILE_PATH_VARIABLE}&#39;</span> environment variable.`);</div>
 <div class="c-code__line">  }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">  <span class="c-code__keywordflow">if</span> (!fs.existsSync(dataFilePath)) {</div>
@@ -211,11 +212,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2get
 <div class="c-code__line">        `at the specified path <span class="c-code__stringliteral">&#39;${dataFilePath}&#39;</span>. Use <span class="c-code__stringliteral">&#39;${newDataFilePath}&#39;</span> ` +</div>
 <div class="c-code__line">        <span class="c-code__stringliteral">&#39;instead.&#39;</span>);</div>
 <div class="c-code__line">    } <span class="c-code__keywordflow">else</span> {</div>
-<div class="c-code__line">      <span class="c-code__keywordflow">throw</span> <span class="c-code__stringliteral">&#39;Failed to find a device detection data file at &#39;</span> +</div>
-<div class="c-code__line">        `<span class="c-code__stringliteral">&#39;${dataFilePath}&#39;</span>. If <span class="c-code__keyword">using </span>the lite file, then make sure the ` +</div>
+<div class="c-code__line">      <span class="c-code__keywordflow">throw</span> <span class="c-code__keyword">new</span> Error(<span class="c-code__stringliteral">&#39;Failed to find a device detection data file at &#39;</span> +</div>
+<div class="c-code__line">        `<span class="c-code__stringliteral">&#39;${dataFilePath}&#39;</span>. If <span class="c-code__keyword">using</span> the lite file, then make sure the ` +</div>
 <div class="c-code__line">        <span class="c-code__stringliteral">&#39;cxx/data submodule has been fetched by running &#39;</span> +</div>
 <div class="c-code__line">        <span class="c-code__charliteral">&#39;\&#39;</span>git submodule update --init --recursive\<span class="c-code__stringliteral">&#39;. Otherwise, ensure &#39;</span> +</div>
-<div class="c-code__line">        <span class="c-code__stringliteral">&#39;that the filename is correct in 51d.json.&#39;</span>;</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&#39;that the filename is correct in 51d.json.&#39;</span>);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">  }</div>
 <div class="c-code__line"> </div>
@@ -236,6 +237,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2get
 <div class="c-code__line">  <span class="c-code__comment">// Logging of errors and other messages.</span></div>
 <div class="c-code__line">  <span class="c-code__comment">// Valid logs types are info, debug, warn, error</span></div>
 <div class="c-code__line">  pipeline.on(<span class="c-code__stringliteral">&#39;error&#39;</span>, console.error);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">  <span class="c-code__keywordflow">return</span> pipeline;</div>
 <div class="c-code__line">};</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> server = http.createServer(async (req, res) =&gt; {</div>
@@ -252,7 +255,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2get
 <div class="c-code__line">  <span class="c-code__comment">// and usually consists of a number of HTTP Header field</span></div>
 <div class="c-code__line">  <span class="c-code__comment">// values, in this case represented by a</span></div>
 <div class="c-code__line">  <span class="c-code__comment">// Object of header name/value entries.</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// A Flow Data holds the evidence and results of this one request. It</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// must not be used by two threads at once, so each request creates its</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// own, and any value handed to other work is read from it first.</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// Code that shares one Flow Data between tasks is responsible for any</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// locking.</span></div>
 <div class="c-code__line">  <span class="c-code__keyword">const</span> flowData = pipeline.createFlowData();</div>
+<div class="c-code__line">  <span class="c-code__comment">// Gives the Flow Data&#39;s Element Data back to the pools once the</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// response has been sent, after every value it needs has been read.</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// A request whose client goes away first is left to the garbage</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// collector, as its Flow Data may still be processing.</span></div>
+<div class="c-code__line">  res.on(<span class="c-code__stringliteral">&#39;finish&#39;</span>, () =&gt; flowData.dispose());</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">  <span class="c-code__comment">// Extract required evidence from the Http request. The client script</span></div>
 <div class="c-code__line">  <span class="c-code__comment">// sends the results of its snippets, the session id and the sequence as</span></div>
@@ -268,8 +281,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2get
 <div class="c-code__line"> </div>
 <div class="c-code__line">  <span class="c-code__comment">// Handle report from client side separately</span></div>
 <div class="c-code__line">  <span class="c-code__keywordflow">if</span> (req.url.startsWith(<span class="c-code__stringliteral">&#39;/json&#39;</span>)) {</div>
+<div class="c-code__line">    <span class="c-code__comment">// A matching If-None-Match gets its 304 without processing.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (core.Helpers.writeClientSideNotModified(req, res, flowData)) {</div>
+<div class="c-code__line">      <span class="c-code__keywordflow">return</span>;</div>
+<div class="c-code__line">    }</div>
 <div class="c-code__line">    flowData.process().then(<span class="c-code__keyword">function</span> () {</div>
-<div class="c-code__line">      <span class="c-code__comment">// Sends the caching headers, and a 304 to a matching If-None-Match.</span></div>
+<div class="c-code__line">      <span class="c-code__comment">// Sends the caching headers.</span></div>
 <div class="c-code__line">      core.Helpers.writeClientSideResponse(req, res, flowData,</div>
 <div class="c-code__line">        <span class="c-code__stringliteral">&#39;application/json&#39;</span>, JSON.stringify(flowData.jsonbundler.json));</div>
 <div class="c-code__line">    });</div>
@@ -281,8 +298,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2get
 <div class="c-code__line">    <span class="c-code__comment">// detection. Query parameters, such as &#39;fod-js-enable-cookies&#39;, are</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// evidence like any other and are already in the flow data via</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// addFromRequest.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (core.Helpers.writeClientSideNotModified(req, res, flowData)) {</div>
+<div class="c-code__line">      <span class="c-code__keywordflow">return</span>;</div>
+<div class="c-code__line">    }</div>
 <div class="c-code__line">    flowData.process().then(<span class="c-code__keyword">function</span> () {</div>
-<div class="c-code__line">      <span class="c-code__comment">// Sends the caching headers, and a 304 to a matching If-None-Match.</span></div>
+<div class="c-code__line">      <span class="c-code__comment">// Sends the caching headers.</span></div>
 <div class="c-code__line">      core.Helpers.writeClientSideResponse(req, res, flowData,</div>
 <div class="c-code__line">        <span class="c-code__stringliteral">&#39;application/x-javascript&#39;</span>, flowData.javascriptbuilder.javascript);</div>
 <div class="c-code__line">    });</div>
@@ -306,14 +326,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2get
 <div class="c-code__line">      <span class="c-code__comment">// Compile a response</span></div>
 <div class="c-code__line">      res.end(compiledFunction(</div>
 <div class="c-code__line">        {</div>
-<div class="c-code__line">          dataFilePublishedTime: <span class="c-code__keyword">new</span> Date().getTime(),</div>
+<div class="c-code__line">          dataFileOld: <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.<a id="a3" name="a3"></a>isDataFileOld(pipeline),</div>
 <div class="c-code__line">          dataFileAgeWarning: DATA_FILE_AGE_WARNING,</div>
 <div class="c-code__line">          responseHeaders: res.getHeaders(),</div>
 <div class="c-code__line">          evidenceUsed: evidences,</div>
 <div class="c-code__line">          allEvidence,</div>
-<div class="c-code__line">          dataSourceTier: <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.<a id="a3" name="a3"></a>getDataTier(pipeline),</div>
+<div class="c-code__line">          dataSourceTier: <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.<a id="a4" name="a4"></a>getDataTier(pipeline),</div>
 <div class="c-code__line">          coreJsPath,</div>
-<div class="c-code__line">          hardwareVendor: <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.<a id="a4" name="a4"></a>getEnterpriseValue(device, flowData.device, <span class="c-code__stringliteral">&#39;hardwarevendor&#39;</span>),</div>
+<div class="c-code__line">          hardwareVendor: <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.<a id="a5" name="a5"></a>getEnterpriseValue(device, flowData.device, <span class="c-code__stringliteral">&#39;hardwarevendor&#39;</span>),</div>
 <div class="c-code__line">          hardwareName: <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.getEnterpriseValue(device, flowData.device, <span class="c-code__stringliteral">&#39;hardwarename&#39;</span>),</div>
 <div class="c-code__line">          deviceType: <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.getEnterpriseValue(device, flowData.device, <span class="c-code__stringliteral">&#39;devicetype&#39;</span>),</div>
 <div class="c-code__line">          platformVendor: <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.getEnterpriseValue(device, flowData.device, <span class="c-code__stringliteral">&#39;platformvendor&#39;</span>),</div>
@@ -339,9 +359,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2get
 <div class="c-code__line">  <span class="c-code__keyword">const</span> options = JSON.parse(fs.readFileSync(path.join(__dirname, <span class="c-code__stringliteral">&#39;/51d.json&#39;</span>)));</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">  setPipeline(options);</div>
-<div class="c-code__line">  <span class="c-code__comment">// The port can be set with the &#39;PORT&#39; environment variable, as in the</span></div>
-<div class="c-code__line">  <span class="c-code__comment">// cloud example, so that the example can be run alongside others.</span></div>
-<div class="c-code__line">  <span class="c-code__keyword">const</span> port = process.env.PORT || 3001;</div>
+<div class="c-code__line">  <span class="c-code__comment">// The port can be set with the &#39;_51DEGREES_EXAMPLE_HTTP_PORTS&#39;</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// environment variable, as in the cloud example, so that the example can</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// be run alongside others.</span></div>
+<div class="c-code__line">  <span class="c-code__keyword">const</span> port = process.env._51DEGREES_EXAMPLE_HTTP_PORTS || 5151;</div>
 <div class="c-code__line">  <span class="c-code__keyword">const</span> hostname = <span class="c-code__stringliteral">&#39;localhost&#39;</span>;</div>
 <div class="c-code__line">  server.listen(port, hostname);</div>
 <div class="c-code__line">  console.log(`Server listening on: http:<span class="c-code__comment">//${hostname}:${port}`);</span></div>
@@ -352,7 +373,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2get
 <div class="c-code__line">  server,</div>
 <div class="c-code__line">  setPipeline</div>
 <div class="c-code__line">};</div>
-<div class="ttc" id="aclass_example_utils_html"><div class="ttname"><a href="class_example_utils.html">ExampleUtils</a></div><div class="ttdef"><b>Definition</b> fiftyone.devicedetection.onpremise/examples/onpremise/exampleUtils.js:190</div></div>
+<div class="ttc" id="aclass_example_utils_html"><div class="ttname"><a href="class_example_utils.html">ExampleUtils</a></div><div class="ttdef"><b>Definition</b> fiftyone.devicedetection.onpremise/examples/onpremise/exampleUtils.js:128</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

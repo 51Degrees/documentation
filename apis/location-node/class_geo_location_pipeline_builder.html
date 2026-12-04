@@ -127,12 +127,12 @@ Collaboration diagram for GeoLocationPipelineBuilder:</h2>
 <table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-methods" class="g-docs__section-heading"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="c-table__row memitem:a1a0280daea0fbbd07185f950b79ca937" id="r_a1a0280daea0fbbd07185f950b79ca937"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a1a0280daea0fbbd07185f950b79ca937">constructor</a> ({ shareUsage=true, resourceKey=null, licenceKeys=null, requestedProperties=null, locationProvider='fiftyonedegrees', baseURL=null, cloudRequestOrigin=null })</td></tr>
-<tr class="c-table__row memdesc:a1a0280daea0fbbd07185f950b79ca937"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Extension of pipelineBuilder class that allows for the quick generation of a geo-location pipeline.  <br /></td></tr>
+<tr class="c-table__row memitem:aca886cd3d7ded198c16f1585c215f600" id="r_aca886cd3d7ded198c16f1585c215f600"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#aca886cd3d7ded198c16f1585c215f600">constructor</a> ({ shareUsage=true, resourceKey=null, licenceKeys=null, requestedProperties=null, locationProvider='fiftyonedegrees', baseURL=null, cloudRequestOrigin=null, timeoutSeconds=null, recoverySeconds=null })</td></tr>
+<tr class="c-table__row memdesc:aca886cd3d7ded198c16f1585c215f600"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Extension of pipelineBuilder class that allows for the quick generation of a geo-location pipeline.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
-<a id="a1a0280daea0fbbd07185f950b79ca937" name="a1a0280daea0fbbd07185f950b79ca937"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a1a0280daea0fbbd07185f950b79ca937">&#9670;&#160;</a></span>constructor()</h2>
+<a id="aca886cd3d7ded198c16f1585c215f600" name="aca886cd3d7ded198c16f1585c215f600"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aca886cd3d7ded198c16f1585c215f600">&#9670;&#160;</a></span>constructor()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -145,7 +145,7 @@ Public Member Functions</h2></td></tr>
             <tr class="c-table__row">
               <td class="c-table__cell">GeoLocationPipelineBuilder::constructor </td>
           <td>(</td>
-          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>{ shareUsage=true, resourceKey=null, licenceKeys=null, requestedProperties=null, locationProvider='fiftyonedegrees', baseURL=null, cloudRequestOrigin=null }</em></span></td><td>)</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>{ shareUsage=true, resourceKey=null, licenceKeys=null, requestedProperties=null, locationProvider='fiftyonedegrees', baseURL=null, cloudRequestOrigin=null, timeoutSeconds=null, recoverySeconds=null }</em></span></td><td>)</td>
           <td></td>
         </tr>
           </table>
@@ -169,6 +169,8 @@ Public Member Functions</h2></td></tr>
     <tr><td class="paramname">{String}</td><td>options.locationProvider // the provider to request data from. Either "fiftyonedegrees" or "digitalelement". </td></tr>
     <tr><td class="paramname">{string}</td><td>options.cloudRequestOrigin The value to set the Origin header to when making requests to the cloud service </td></tr>
     <tr><td class="paramname">{string}</td><td>options.baseURL base URL for cloud request </td></tr>
+    <tr><td class="paramname">{number}</td><td>[options.timeoutSeconds] the longest each request to the cloud service may take before it is stopped and fails. 2 by default, and zero or less means no limit. </td></tr>
+    <tr><td class="paramname">{number}</td><td>[options.recoverySeconds] how long the cloud request engine waits before it tries discovery again, once 10 requests within 100 seconds have failed discovery with no answer or a 5xx. Requests in that time fail at once. 60 by default, and zero or less means there is no wait. </td></tr>
   </table>
   </dd>
 </dl>

@@ -92,12 +92,14 @@ Public Member Functions</h2></td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pro-methods" class="g-docs__section-heading"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
+<tr class="c-table__row memitem:ac13ab24e639058dbda241e1b700e6d6f" id="r_ac13ab24e639058dbda241e1b700e6d6f"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ac13ab24e639058dbda241e1b700e6d6f">EvidenceKeyFilterShareUsage</a> (bool includeSession, string aspSessionCookieName)</td></tr>
+<tr class="c-table__row memdesc:ac13ab24e639058dbda241e1b700e6d6f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Creates a filter that allows all evidence but what Include never shares, for a filter that derives from this one and keys on the asp.net session cookie.  <br /></td></tr>
 <tr class="c-table__row memitem:a3c438f49a21a814c120467872e001435" id="r_a3c438f49a21a814c120467872e001435"><td class="c-table__cell">bool&#160;</td><td class="c-table__cell"><a class="el" href="#a3c438f49a21a814c120467872e001435">IsIncludedSessionCookie</a> (string key)</td></tr>
 <tr class="c-table__row memdesc:a3c438f49a21a814c120467872e001435"><td class="c-table__cell">&#160;</td><td class="c-table__cell">True if the key is the asp.net session cookie and the filter was given the setting to include the session.  <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="g-docs__section-heading">Constructor &amp; Destructor Documentation</h2>
 <a id="a97c9039eb7e90e3cf7b5e3139469af82" name="a97c9039eb7e90e3cf7b5e3139469af82"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a97c9039eb7e90e3cf7b5e3139469af82">&#9670;&#160;</a></span>EvidenceKeyFilterShareUsage() <span class="c-member__count">[1/2]</span></h2>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a97c9039eb7e90e3cf7b5e3139469af82">&#9670;&#160;</a></span>EvidenceKeyFilterShareUsage() <span class="c-member__count">[1/3]</span></h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -116,12 +118,54 @@ Protected Member Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Constructor Using this constructor will create a filter that allows all evidence. </p>
-<p>I.e. All evidence will be shared, except for the hard-coded exceptions that Include never shares regardless of this setting (such as caller-supplied personal data). </p>
+<p>I.e. All evidence will be shared, except for the hard-coded exceptions that Include never shares regardless of this setting, such as caller-supplied personal data and every cookie whose name does not start 51D_. </p>
+
+</div>
+</div>
+<a id="ac13ab24e639058dbda241e1b700e6d6f" name="ac13ab24e639058dbda241e1b700e6d6f"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ac13ab24e639058dbda241e1b700e6d6f">&#9670;&#160;</a></span>EvidenceKeyFilterShareUsage() <span class="c-member__count">[2/3]</span></h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">FiftyOne.Pipeline.Engines.FiftyOne.Data.EvidenceKeyFilterShareUsage.EvidenceKeyFilterShareUsage </td>
+          <td>(</td>
+          <td class="c-table__cell">bool</td>          <td class="c-table__cell"><span class="paramname"><em>includeSession</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>aspSessionCookieName</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Creates a filter that allows all evidence but what Include never shares, for a filter that derives from this one and keys on the asp.net session cookie. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">includeSession</td><td>If true then a filter that derives from this one keys on the session cookie. This filter does not share it either way. </td></tr>
+    <tr><td class="paramname">aspSessionCookieName</td><td>The name of the cookie that contains the asp.net session id. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
 <a id="a3a8a9e1cedb3147778c965030d4655b2" name="a3a8a9e1cedb3147778c965030d4655b2"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a3a8a9e1cedb3147778c965030d4655b2">&#9670;&#160;</a></span>EvidenceKeyFilterShareUsage() <span class="c-member__count">[2/2]</span></h2>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a3a8a9e1cedb3147778c965030d4655b2">&#9670;&#160;</a></span>EvidenceKeyFilterShareUsage() <span class="c-member__count">[3/3]</span></h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -157,7 +201,7 @@ Protected Member Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">blockedHttpHeaders</td><td>A list of the names of the HTTP headers that share usage should not send to 51Degrees. </td></tr>
-    <tr><td class="paramname">includedQueryStringParams</td><td>A list of the names of query string parameters that share usage should send to 51Degrees. If this value is null, all query string parameters are shared. </td></tr>
+    <tr><td class="paramname">includedQueryStringParams</td><td>Deprecated and has no effect. A query string or form parameter is shared only when its name starts 51D_ or a Flow Element in the <a class="el" href="namespace_fifty_one_1_1_pipeline.html">Pipeline</a> accepts it. </td></tr>
     <tr><td class="paramname">includeSession</td><td>If true then the repeat tracker's filter, which derives from this one, keys on the asp.net session cookie. This filter does not share the cookie either way, because only cookies starting 51D_ are shared. </td></tr>
     <tr><td class="paramname">aspSessionCookieName</td><td>The name of the cookie that contains the asp.net session id. </td></tr>
   </table>

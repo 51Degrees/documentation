@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_metad
 <p>In addition, the evidence keys that are accepted by the service are listed. These are the keys that, when added to the evidence collection in flow data, could have some impact on the result that is returned.</p>
 <p>Bear in mind that this is a list of ALL evidence keys accepted by all products offered by the cloud. If you are only using a single product (for example - device detection) then not all of these keys will be relevant.</p>
 <p>This example is available in full on <a href="https://github.com/51Degrees/51degrees-dotnet/blob/main/examples/ip-intelligence/Cloud/Metadata-Console/Program.cs">GitHub</a>.</p>
-<p>To run this example, create a Resource Key for free at <a href="https://configure.51degrees.com?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-cloud-metadata-console-program.cs&amp;amp;utm_term=header">https://configure.51degrees.com?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-cloud-metadata-console-program.cs&amp;amp;utm_term=header</a> and supply it as the first command-line argument or via the _51DEGREES_RESOURCE_KEY environment variable. By default the pipeline talks to cloud.51degrees.com; set _51DEGREES_CLOUD_ENDPOINT to point at a self-hosted Cloud service instead.</p>
+<p>To run this example, create a Resource Key for free at <a href="https://51degrees.com/configure?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-cloud-metadata-console-program.cs&amp;amp;utm_term=header">https://51degrees.com/configure?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-cloud-metadata-console-program.cs&amp;amp;utm_term=header</a> and supply it as the first command-line argument or via the _51DEGREES_RESOURCE_KEY environment variable. By default the pipeline talks to cloud.51degrees.com; set _51DEGREES_CLOUD_ENDPOINT to point at a self-hosted Cloud service instead.</p>
 <p>Required NuGet Dependencies:</p><ul>
 <li><a href="https://www.nuget.org/packages/FiftyOne.IpIntelligence/">FiftyOne.IpIntelligence</a></li>
 <li><a href="https://www.nuget.org/packages/Microsoft.Extensions.Logging.Console/">Microsoft.Extensions.Logging.Console</a></li>
@@ -121,9 +121,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_metad
 <div class="c-code__line"> </div>
 <div class="c-code__line">                <span class="c-code__comment">// Optional custom cloud endpoint via env var. If unset, the SDK</span></div>
 <div class="c-code__line">                <span class="c-code__comment">// defaults to cloud.51degrees.com.</span></div>
-<div class="c-code__line">                var cloudEndPoint = ExampleUtils.FromEnvironment(</div>
-<div class="c-code__line">                    ExampleUtils.CLOUD_ENDPOINT_ENV_VAR,</div>
-<div class="c-code__line">                    ExampleUtils.OLD_CLOUD_END_POINT_ENV_VARS);</div>
+<div class="c-code__line">                var cloudEndPoint = Environment.GetEnvironmentVariable(</div>
+<div class="c-code__line">                    ExampleUtils.CLOUD_ENDPOINT_ENV_VAR);</div>
 <div class="c-code__line">                <span class="c-code__keywordflow">if</span> (<span class="c-code__keywordtype">string</span>.IsNullOrWhiteSpace(cloudEndPoint) == <span class="c-code__keyword">false</span>)</div>
 <div class="c-code__line">                {</div>
 <div class="c-code__line">                    builder.SetEndPoint(cloudEndPoint);</div>
@@ -206,13 +205,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_metad
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> (<span class="c-code__keywordtype">string</span>.IsNullOrEmpty(resourceKey))</div>
 <div class="c-code__line">            {</div>
-<div class="c-code__line">                logger.LogError($<span class="c-code__stringliteral">&quot;No resource key specified in the configuration file &quot;</span> +</div>
-<div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;&#39;appsettings.json&#39; or the environment variable &quot;</span> +</div>
+<div class="c-code__line">                logger.LogWarning($<span class="c-code__stringliteral">&quot;No resource key specified on the command line or in &quot;</span> +</div>
+<div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;the environment variable &quot;</span> +</div>
 <div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;&#39;{ExampleUtils.RESOURCE_KEY_ENV_VAR}&#39;. The 51Degrees Cloud service is &quot;</span> +</div>
 <div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;accessed using a &#39;ResourceKey&#39;. For more information see &quot;</span> +</div>
 <div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;https://51degrees.com/documentation/_services__cloud__resource_keys.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-cloud-metadata-console-program.cs&amp;utm_term=resource-key-required. &quot;</span> +</div>
 <div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;A resource key with the properties required by this example can be &quot;</span> +</div>
-<div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;created for free at https://configure.51degrees.com/1QWJwHxl?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-cloud-metadata-console-program.cs&amp;utm_term=resource-key-required. &quot;</span> +</div>
+<div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;created for free at https://51degrees.com/configure/1QWJwHxl?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-cloud-metadata-console-program.cs&amp;utm_term=resource-key-required. &quot;</span> +</div>
 <div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;Once complete, supply the resource key as a command line argument or via &quot;</span> +</div>
 <div class="c-code__line">                    $<span class="c-code__stringliteral">&quot;the environment variable mentioned at the start of this message.&quot;</span>);</div>
 <div class="c-code__line">            }</div>
@@ -223,7 +222,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_metad
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__comment">// Dispose the logger to ensure any messages get flushed</span></div>
 <div class="c-code__line">            loggerFactory.Dispose();</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">            ExampleUtils.WriteFindOutMore(</div>
+<div class="c-code__line">                Console.Out, ContentSlug, onPremise: <span class="c-code__keyword">false</span>);</div>
 <div class="c-code__line">        }</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">        <span class="c-code__keyword">private</span> <span class="c-code__keyword">const</span> <span class="c-code__keywordtype">string</span> ContentSlug =</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;examples-cloud-metadata-console-program.cs&quot;</span>;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> AppendPrettyTypeName(Type type, StringBuilder typeNameBuilder)</div>
 <div class="c-code__line">        {</div>
@@ -257,7 +262,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_metad
 <div class="c-code__line">}</div>
 <div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_cloud_1_1_flow_elements_1_1_ipi_cloud_engine_html"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_cloud_1_1_flow_elements_1_1_ipi_cloud_engine.html">FiftyOne.IpIntelligence.Cloud.FlowElements.IpiCloudEngine</a></div><div class="ttdoc">Engine that takes the JSON response from the CloudRequestEngine and uses it populate a IpDataCloud in...</div><div class="ttdef"><b>Definition</b> IpiCloudEngine.cs:45</div></div>
 <div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_ipi_pipeline_builder_html"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_pipeline_builder.html">FiftyOne.IpIntelligence.IpiPipelineBuilder</a></div><div class="ttdoc">Builder used to create a Pipeline with a IP intelligence engine.</div><div class="ttdef"><b>Definition</b> IpiPipelineBuilder.cs:34</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_ipi_pipeline_builder_html_a9baf99b6659b404cc5249041d90463c0"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_pipeline_builder.html#a9baf99b6659b404cc5249041d90463c0">FiftyOne.IpIntelligence.IpiPipelineBuilder.UseCloud</a></div><div class="ttdeci">IpiCloudPipelineBuilder UseCloud(string resourceKey)</div><div class="ttdoc">Use the 51Degrees Cloud service to perform IP intelligence.</div><div class="ttdef"><b>Definition</b> IpiPipelineBuilder.cs:110</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_ipi_pipeline_builder_html_a9baf99b6659b404cc5249041d90463c0"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_pipeline_builder.html#a9baf99b6659b404cc5249041d90463c0">FiftyOne.IpIntelligence.IpiPipelineBuilder.UseCloud</a></div><div class="ttdeci">IpiCloudPipelineBuilder UseCloud(string resourceKey)</div><div class="ttdoc">Use the 51Degrees Cloud service to perform IP intelligence.</div><div class="ttdef"><b>Definition</b> IpiPipelineBuilder.cs:123</div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_cloud_1_1_flow_elements_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_cloud_1_1_flow_elements.html">FiftyOne.IpIntelligence.Cloud.FlowElements</a></div><div class="ttdef"><b>Definition</b> CloudCountriesTranslationEngine.cs:40</div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_cloud_1_1_metadata_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_cloud_1_1_metadata.html">FiftyOne.IpIntelligence.Examples.Cloud.Metadata</a></div><div class="ttdef"><b>Definition</b> Cloud/Metadata-Console/Program.cs:60</div></div>
 </div><!-- fragment --> </div><!-- primary -->

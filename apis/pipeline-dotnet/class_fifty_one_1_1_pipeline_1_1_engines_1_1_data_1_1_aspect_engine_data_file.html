@@ -120,6 +120,8 @@ Properties</h2></td></tr>
 <tr class="c-table__row memdesc:a3d024e027afcf5801ff0a075c3e34a16"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the data update URL complete with any query string parameters that are needed to retrieve the data.  <br /></td></tr>
 <tr class="c-table__row memitem:a9e96e121d4cc894881d8791c74da1735" id="r_a9e96e121d4cc894881d8791c74da1735"><td class="c-table__cell">virtual&#160;Uri&#160;</td><td class="c-table__cell"><a class="el" href="#a9e96e121d4cc894881d8791c74da1735">FormattedUri</a><code> [get]</code></td></tr>
 <tr class="c-table__row memdesc:a9e96e121d4cc894881d8791c74da1735"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the data update URL complete with any query string parameters that are needed to retrieve the data.  <br /></td></tr>
+<tr class="c-table__row memitem:a56bec2aebfba4da8013d6fb9de5f4a04" id="r_a56bec2aebfba4da8013d6fb9de5f4a04"><td class="c-table__cell">virtual&#160;string&#160;</td><td class="c-table__cell"><a class="el" href="#a56bec2aebfba4da8013d6fb9de5f4a04">DataUpdateProduct</a><code> [get]</code></td></tr>
+<tr class="c-table__row memdesc:a56bec2aebfba4da8013d6fb9de5f4a04"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The name the data update service gives the product of the data this file holds, or null if it is not known.  <br /></td></tr>
 <tr class="c-table__row memitem:a44136a98bf701fbe8828484b4db91a18" id="r_a44136a98bf701fbe8828484b4db91a18"><td class="c-table__cell">bool&#160;</td><td class="c-table__cell"><a class="el" href="#a44136a98bf701fbe8828484b4db91a18">IsRegistered</a><code> [get]</code></td></tr>
 <tr class="c-table__row memdesc:a44136a98bf701fbe8828484b4db91a18"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Returns true if this file has been registered with the data update service.  <br /></td></tr>
 </table>
@@ -341,6 +343,35 @@ Properties</h2></td></tr>
 <p>The data/time that this data was published. </p>
 
 <p>Implements <a class="el" href="interface_fifty_one_1_1_pipeline_1_1_engines_1_1_data_1_1_i_aspect_engine_data_file.html#a2f31a255afc61b5b5b553e90b28c94b2">FiftyOne.Pipeline.Engines.Data.IAspectEngineDataFile</a>.</p>
+
+</div>
+</div>
+<a id="a56bec2aebfba4da8013d6fb9de5f4a04" name="a56bec2aebfba4da8013d6fb9de5f4a04"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a56bec2aebfba4da8013d6fb9de5f4a04">&#9670;&#160;</a></span>DataUpdateProduct</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">virtual string FiftyOne.Pipeline.Engines.Data.AspectEngineDataFile.DataUpdateProduct</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The name the data update service gives the product of the data this file holds, or null if it is not known. </p>
+<p>The data update service asks for this product when the license keys hold several products and the request named none. When it is not known or not offered, the service takes the first product listed and logs a warning. By default, no product name is known. </p>
 
 </div>
 </div>

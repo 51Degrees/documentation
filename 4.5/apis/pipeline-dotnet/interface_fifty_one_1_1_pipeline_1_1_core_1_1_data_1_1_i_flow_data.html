@@ -67,6 +67,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interface_fift
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
 <div class="textblock"><p>The <a class="el" href="interface_fifty_one_1_1_pipeline_1_1_core_1_1_data_1_1_i_flow_data.html" title="The IFlowData represents the data that is used within a pipeline.">IFlowData</a> represents the data that is used within a pipeline. </p>
 <p>See the Specification</p>
+<p>A Flow <a class="el" href="namespace_fifty_one_1_1_pipeline_1_1_core_1_1_data.html">Data</a> is not safe to use from several threads at once, and the caller is responsible for any locking. It may pass from one thread to another, as an asynchronous continuation does, but a Flow <a class="el" href="namespace_fifty_one_1_1_pipeline_1_1_core_1_1_data.html">Data</a> cannot be used by two threads at once. Work handed to another thread or task gets the values it needs, read from the Flow <a class="el" href="namespace_fifty_one_1_1_pipeline_1_1_core_1_1_data.html">Data</a> first, not the Flow <a class="el" href="namespace_fifty_one_1_1_pipeline_1_1_core_1_1_data.html">Data</a>. </p>
 </div><h2 class="g-docs__section-heading">
 Inheritance diagram for FiftyOne.Pipeline.Core.Data.IFlowData:</h2>
 <div class="dyncontent">
@@ -133,7 +134,7 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a406c6b0ab50a5b6b66f78b05d4a832f2" id="r_a406c6b0ab50a5b6b66f78b05d4a832f2"><td class="c-table__cell">IEnumerable&lt;&#160;<a class="el" href="interface_fifty_one_1_1_pipeline_1_1_core_1_1_data_1_1_i_element_data.html">IElementData</a>&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#a406c6b0ab50a5b6b66f78b05d4a832f2">ElementDataAsEnumerable</a> ()</td></tr>
 <tr class="c-table__row memdesc:a406c6b0ab50a5b6b66f78b05d4a832f2"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the element data for this instance as an enumerable.  <br /></td></tr>
 <tr class="c-table__row memitem:adc7c436742afccbab4ccfee42b78836c" id="r_adc7c436742afccbab4ccfee42b78836c"><td class="c-table__cell"><a class="el" href="class_fifty_one_1_1_pipeline_1_1_core_1_1_data_1_1_data_key.html">DataKey</a>&#160;</td><td class="c-table__cell"><a class="el" href="#adc7c436742afccbab4ccfee42b78836c">GenerateKey</a> (<a class="el" href="interface_fifty_one_1_1_pipeline_1_1_core_1_1_data_1_1_i_evidence_key_filter.html">IEvidenceKeyFilter</a> filter)</td></tr>
-<tr class="c-table__row memdesc:adc7c436742afccbab4ccfee42b78836c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Generate a DataKey that contains the evidence data from this instance that matches the specified filter.  <br /></td></tr>
+<tr class="c-table__row memdesc:adc7c436742afccbab4ccfee42b78836c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Generate a DataKey that contains the evidence data from this instance that matches the specified filter, being the name and value of each included evidence key.  <br /></td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-properties" class="g-docs__section-heading"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
@@ -369,7 +370,7 @@ Properties</h2></td></tr>
       </div>
 </div><div class="c-member__body">
 
-<p>Generate a DataKey that contains the evidence data from this instance that matches the specified filter. </p>
+<p>Generate a DataKey that contains the evidence data from this instance that matches the specified filter, being the name and value of each included evidence key. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">filter</td><td>An IEvidenceKeyFilter instance that defines the values to include in the generated key. </td></tr>

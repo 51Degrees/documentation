@@ -71,6 +71,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_fifty_on
 Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a3ea49a567229b71bc33b4a101c275395" id="r_a3ea49a567229b71bc33b4a101c275395"><td class="c-table__cell"><a id="a3ea49a567229b71bc33b4a101c275395" name="a3ea49a567229b71bc33b4a101c275395"></a>
 &#160;</td><td class="c-table__cell"><b>CompletionListener</b> (IDataUpdateService dataUpdateService)</td></tr>
+<tr class="c-table__row memitem:a20464480e6c87dd3a7cb64180bfd99d4" id="r_a20464480e6c87dd3a7cb64180bfd99d4"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="#a20464480e6c87dd3a7cb64180bfd99d4">WatchStartup</a> ()</td></tr>
+<tr class="c-table__row memdesc:a20464480e6c87dd3a7cb64180bfd99d4"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Records the result of the update on start-up.  <br /></td></tr>
 <tr class="c-table__row memitem:a5ae83661712b55b9a6f0a5ea3b59f223" id="r_a5ae83661712b55b9a6f0a5ea3b59f223"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="#a5ae83661712b55b9a6f0a5ea3b59f223">WaitForComplete</a> (TimeSpan timeout)</td></tr>
 <tr class="c-table__row memdesc:a5ae83661712b55b9a6f0a5ea3b59f223"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Blocks the calling thread until the data update is complete.  <br /></td></tr>
 <tr class="c-table__row memitem:a21f57072cb8cc8161cd01804cae85122" id="r_a21f57072cb8cc8161cd01804cae85122"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="#a21f57072cb8cc8161cd01804cae85122">Reset</a> ()</td></tr>
@@ -82,6 +84,8 @@ Properties</h2></td></tr>
 DataUpdateCompleteArgs&#160;</td><td class="c-table__cell"><b>Result</b><code> [get]</code></td></tr>
 <tr class="c-table__row memitem:afb543eb80008605b506605ce7a707fa5" id="r_afb543eb80008605b506605ce7a707fa5"><td class="c-table__cell"><a id="afb543eb80008605b506605ce7a707fa5" name="afb543eb80008605b506605ce7a707fa5"></a>
 bool&#160;</td><td class="c-table__cell"><b>Complete</b><code> [get]</code></td></tr>
+<tr class="c-table__row memitem:ab9bcbfc27c8d8156d86ae7c6101515fb" id="r_ab9bcbfc27c8d8156d86ae7c6101515fb"><td class="c-table__cell">DataUpdateCompleteArgs&#160;</td><td class="c-table__cell"><a class="el" href="#ab9bcbfc27c8d8156d86ae7c6101515fb">StartupResult</a><code> [get]</code></td></tr>
+<tr class="c-table__row memdesc:ab9bcbfc27c8d8156d86ae7c6101515fb"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The result of the update on start-up, or null until it is reported.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
 <a id="a21f57072cb8cc8161cd01804cae85122" name="a21f57072cb8cc8161cd01804cae85122"></a>
@@ -143,6 +147,60 @@ bool&#160;</td><td class="c-table__cell"><b>Complete</b><code> [get]</code></td>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a20464480e6c87dd3a7cb64180bfd99d4" name="a20464480e6c87dd3a7cb64180bfd99d4"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a20464480e6c87dd3a7cb64180bfd99d4">&#9670;&#160;</a></span>WatchStartup()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">void FiftyOne.IpIntelligence.Examples.OnPremise.UpdateDataFile.CompletionListener.WatchStartup </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Records the result of the update on start-up. </p>
+<p>Call it on the thread that builds the pipeline, before the pipeline is built. </p>
+
+</div>
+</div>
+<a name="doc-property-members" id="doc-property-members"></a><h2 id="header-doc-property-members" class="g-docs__section-heading">Property Documentation</h2>
+<a id="ab9bcbfc27c8d8156d86ae7c6101515fb" name="ab9bcbfc27c8d8156d86ae7c6101515fb"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ab9bcbfc27c8d8156d86ae7c6101515fb">&#9670;&#160;</a></span>StartupResult</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">DataUpdateCompleteArgs FiftyOne.IpIntelligence.Examples.OnPremise.UpdateDataFile.CompletionListener.StartupResult</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The result of the update on start-up, or null until it is reported. </p>
+<p>The data update service reports it on the thread that builds the pipeline, so a check by the polling timer or the file watcher, which runs on another thread, does not replace it. </p>
 
 </div>
 </div>

@@ -79,7 +79,7 @@ Directories</h2></td></tr>
 <div class="textblock"><p>The examples provided demonstrate how to use the 51Degrees device detection in both cloud-based and on-premise environments. They showcase different aspects of device detection, including retrieving device details based on User-Agent and User-Agent Client Hints HTTP header values, accessing meta-data, performing TAC and native model lookups, viewing match metrics, offline processing, and performance optimization. These examples serve as practical guides for developers to understand and implement device detection capabilities within their applications.</p>
 <h1>Cloud resource keys</h1>
 <p>The cloud property tiers changed in May 2026. The examples and this documentation now reflect what is free and what needs a paid subscription.</p>
-<p>A free resource key that selects the free tier properties can be created <a href="https://configure.51degrees.com/Wkqxf3Bs?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-dotnet&amp;utm_content=readme.md&amp;utm_term=cloud-resource-keys">here</a>. A resource key that also includes the paid properties used by the examples can be created <a href="https://configure.51degrees.com/hYzn3TV3?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-dotnet&amp;utm_content=readme.md&amp;utm_term=cloud-resource-keys">here</a>. See <a href="https://51degrees.com/pricing?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-dotnet&amp;utm_content=readme.md&amp;utm_term=cloud-resource-keys">https://51degrees.com/pricing?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-dotnet&amp;utm_content=readme.md&amp;utm_term=cloud-resource-keys</a> to get a paid subscription with more properties.</p>
+<p>A free resource key that selects the free tier properties can be created <a href="https://51degrees.com/configure/Wkqxf3Bs?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-dotnet&amp;utm_content=readme.md&amp;utm_term=cloud-resource-keys">here</a>. A resource key that also includes the paid properties used by the examples can be created <a href="https://51degrees.com/configure/hYzn3TV3?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-dotnet&amp;utm_content=readme.md&amp;utm_term=cloud-resource-keys">here</a>. See <a href="https://51degrees.com/pricing?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-dotnet&amp;utm_content=readme.md&amp;utm_term=cloud-resource-keys">https://51degrees.com/pricing?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-dotnet&amp;utm_content=readme.md&amp;utm_term=cloud-resource-keys</a> to get a paid subscription with more properties.</p>
 <p>Of the properties the examples display, the free tier includes:</p>
 <ul>
 <li>IsMobile, DeviceType, IsCrawler, DeviceId, UserAgents</li>
@@ -106,8 +106,8 @@ Directories</h2></td></tr>
 </ol>
 <h1>Running examples with changes to Pipeline packages</h1>
 <p>A common use case is to make a change to the Device Detection or Pipeline packages in this repository and then use these examples to observe the results of the change.</p>
-<p>By default, the examples use the packages published to NuGet. To build them against the projects in this repository instead, set <code>FiftyOneReferences</code> to <code>Project</code>, as the <a href="../../README.md#package-and-project-references">root README</a> describes, for example from the root of the repository:</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line">dotnet build FiftyOne.slnx -p:FiftyOneReferences=Project</div>
+<p>By default, the examples use the packages published to NuGet. To build them against the projects in this repository instead, set <code>_51DEGREES_REFERENCES</code> to <code>Project</code>, as the <a href="../../README.md#package-and-project-references">root README</a> describes, for example from the root of the repository:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">dotnet build FiftyOne.slnx -p:_51DEGREES_REFERENCES=Project</div>
 </div><!-- fragment --><p>The tables below describe the examples available in this repository.</p>
 <h2>Cloud</h2>
 <table class="c-table">
@@ -165,6 +165,8 @@ Directories</h2></td></tr>
 <tr class="c-table__row">
 <td class="c-table__cell">Framework-Web  </td><td class="c-table__cell">How to use the 51Degrees on-premise service to determine details about a device as part of a simple ASP Framework website using System.Web.  </td></tr>
 </table>
+<h1>Flow Data and threads</h1>
+<p>A Flow Data cannot be used by two threads at once. The web examples handle each request one step at a time, and read the Flow Data there. An application that hands work from a request to another thread or task reads the values that work needs from the Flow Data on the request's thread, into its own variables, and passes those values, not the Flow Data. The Flow Data is disposed of when the request ends, so work that outlives the request must not keep it either. The <a href="../../pipeline/README.md#flow-data-and-threads">pipeline README</a> shows such a hand-off. </p>
 </div></div><!-- primary -->
 </div><!-- inner -->
 <div id="page-nav" class="page-nav-panel">

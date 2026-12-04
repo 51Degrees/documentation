@@ -162,14 +162,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2use
 <div class="c-code__line">  <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">true</span>;</div>
 <div class="c-code__line">};</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__comment">// Load in a datafile, which is downloaded into the cxx/data submodule if</span></div>
+<div class="c-code__line"><span class="c-code__comment">// Load in a datafile, named by the _51DEGREES_DD_PATH environment</span></div>
+<div class="c-code__line"><span class="c-code__comment">// variable when it is set, or downloaded into the cxx/data submodule if</span></div>
 <div class="c-code__line"><span class="c-code__comment">// it is missing.</span></div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__keyword">const</span> datafile = <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.<a id="a2" name="a2"></a>findFile(<span class="c-code__stringliteral">&#39;51Degrees-LiteV4.1.hash&#39;</span>);</div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> datafile = <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.<a id="a2" name="a2"></a>findDataFile(<span class="c-code__stringliteral">&#39;51Degrees-LiteV4.1.hash&#39;</span>);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keywordflow">if</span> (datafile === undefined) {</div>
 <div class="c-code__line">  console.error(<span class="c-code__stringliteral">&quot;The datafile required by this example is not present. Please ensure that the &#39;cxx/data&#39; submodule has been fetched.&quot;</span>);</div>
-<div class="c-code__line">  <span class="c-code__keywordflow">throw</span> (<span class="c-code__stringliteral">&#39;No data file found&#39;</span>);</div>
+<div class="c-code__line">  <span class="c-code__keywordflow">throw</span> <span class="c-code__keyword">new</span> Error(<span class="c-code__stringliteral">&#39;No data file found&#39;</span>);</div>
 <div class="c-code__line">}</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// Helper function to read property values from flowData</span></div>
@@ -220,7 +221,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2use
 <div class="c-code__line">    <span class="c-code__keywordflow">return</span>;</div>
 <div class="c-code__line">  }</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">  <span class="c-code__comment">// A Flow Data holds the evidence and results of this one request. It</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// must not be used by two threads at once, so each request creates its</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// own, and any value handed to other work is read from it first.</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// Code that shares one Flow Data between tasks is responsible for any</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// locking.</span></div>
 <div class="c-code__line">  <span class="c-code__keyword">const</span> flowData = pipeline.createFlowData();</div>
+<div class="c-code__line">  <span class="c-code__comment">// Gives the Flow Data&#39;s Element Data back to the pools once the</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// response has been sent, after every value it needs has been read.</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// A request whose client goes away first is left to the garbage</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// collector, as its Flow Data may still be processing.</span></div>
+<div class="c-code__line">  res.on(<span class="c-code__stringliteral">&#39;finish&#39;</span>, () =&gt; flowData.dispose());</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">  <span class="c-code__comment">// Add any information from the request</span></div>
 <div class="c-code__line">  <span class="c-code__comment">// (headers, cookies and additional client side provided information,</span></div>
@@ -274,7 +285,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2use
 <div class="c-code__line"><span class="c-code__comment">// Don&#39;t run the server if under TEST</span></div>
 <div class="c-code__line"><span class="c-code__keywordflow">if</span> (process.env.JEST_WORKER_ID === undefined) {</div>
 <div class="c-code__line">  setPipeline(<span class="c-code__keyword">null</span>);</div>
-<div class="c-code__line">  <span class="c-code__keyword">const</span> port = 3001;</div>
+<div class="c-code__line">  <span class="c-code__keyword">const</span> port = 5151;</div>
 <div class="c-code__line">  <span class="c-code__keyword">const</span> hostname = <span class="c-code__stringliteral">&#39;localhost&#39;</span>;</div>
 <div class="c-code__line">  server.listen(port, hostname);</div>
 <div class="c-code__line">  console.log(`Server listening on: http:<span class="c-code__comment">//${hostname}:${port}`);</span></div>
@@ -286,7 +297,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2use
 <div class="c-code__line">  setPipeline</div>
 <div class="c-code__line">};</div>
 <div class="ttc" id="aclass_device_detection_on_premise_pipeline_builder_html"><div class="ttname"><a href="class_device_detection_on_premise_pipeline_builder.html">DeviceDetectionOnPremisePipelineBuilder</a></div><div class="ttdef"><b>Definition</b> deviceDetectionOnPremisePipelineBuilder.js:35</div></div>
-<div class="ttc" id="aclass_example_utils_html"><div class="ttname"><a href="class_example_utils.html">ExampleUtils</a></div><div class="ttdef"><b>Definition</b> fiftyone.devicedetection.onpremise/examples/onpremise/exampleUtils.js:190</div></div>
+<div class="ttc" id="aclass_example_utils_html"><div class="ttname"><a href="class_example_utils.html">ExampleUtils</a></div><div class="ttdef"><b>Definition</b> fiftyone.devicedetection.onpremise/examples/onpremise/exampleUtils.js:128</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

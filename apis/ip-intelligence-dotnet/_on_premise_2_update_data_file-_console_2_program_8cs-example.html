@@ -87,14 +87,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <li>First argument: Data file path (optional - checks the _51DEGREES_IPI_PATH environment variable, then defaults to Constants.ENTERPRISE_IPI_DATA_FILE_NAME)</li>
 <li>Second argument: License key (optional when using &ndash;data-update-url)</li>
 <li>Option: &ndash;data-update-url for custom URL</li>
+<li>Option: &ndash;data-update-product for the name of the product to download, such as 'IPIV4Enterprise'. Without it, the data update service asks for the product of the data file at the location given, which it reads from the file's header before the engine loads it. A license key that holds more than one product needs the option only when there is no data file there yet. The example names the product with the URL formatter, <code>.SetDataUpdateUrlFormatter(new FiftyOneUrlFormatter("IPIV4Enterprise"))</code></li>
 </ol>
 <p>With neither a license key nor a custom URL, the example shows the free Asn data file, which it downloads when it is missing, says what an update needs and where to ask for a key, and stops.</p>
 <p>So to run the example, you would use:</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__preprocessor"># With data file path and custom URL (no license key needed)</span></div>
-<div class="c-code__line">./UpdateDataFile /path/to/datafile.ipi --data-update-url http:<span class="c-code__comment">//localhost:5225/download-ipi-gz</span></div>
+<div class="c-code__line">./UpdateDataFile /path/to/datafile.ipi --data-update-url http:<span class="c-code__comment">//localhost:5151/download-ipi-gz</span></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__preprocessor"># With just custom URL (uses default data file name)  </span></div>
-<div class="c-code__line">./UpdateDataFile --data-update-url http:<span class="c-code__comment">//localhost:5225/download-ipi-gz</span></div>
+<div class="c-code__line">./UpdateDataFile --data-update-url http:<span class="c-code__comment">//localhost:5151/download-ipi-gz</span></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__preprocessor"># With license key (no custom URL)</span></div>
 <div class="c-code__line">./UpdateDataFile /path/to/datafile.ipi your-license-key</div>
@@ -176,6 +177,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">using </span><a class="code hl_namespace" href="namespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements.html">FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements</a>;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>FiftyOne.Pipeline.Engines;</div>
+<div class="c-code__line"><span class="c-code__keyword">using </span>FiftyOne.Pipeline.Engines.FiftyOne.Data;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>FiftyOne.Pipeline.Engines.Services;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>Microsoft.Extensions.DependencyInjection;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>Microsoft.Extensions.Logging;</div>
@@ -194,8 +196,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">    {</div>
 <div class="c-code__line">        <span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>Example : ExampleBase</div>
 <div class="c-code__line">        {</div>
-<div class="c-code__line">            <span class="c-code__keyword">public</span> <a id="_a0" name="_a0"></a><a class="code hl_class" href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_pipeline_builder.html">IpiPipelineBuilder</a> <a id="a1" name="a1"></a><a class="code hl_property" href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example.html#a387cdf45f0686b5b7aabe27de70ee037">PipelineBuilder</a> { <span class="c-code__keyword">get</span>; <span class="c-code__keyword">private</span> <span class="c-code__keyword">set</span>; }</div>
-<div class="c-code__line">            <span class="c-code__keyword">public</span> <a id="_a2" name="_a2"></a><a class="code hl_class" href="class_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine_builder.html">IpiOnPremiseEngineBuilder</a> <a id="a3" name="a3"></a><a class="code hl_property" href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example.html#aaabdbc303798f9067605834598c6c25e">EngineBuilder</a> { <span class="c-code__keyword">get</span>; <span class="c-code__keyword">private</span> <span class="c-code__keyword">set</span>; }</div>
+<div class="c-code__line">            <span class="c-code__keyword">public</span> <a id="_a0" name="_a0"></a><a class="code hl_class" href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_pipeline_builder.html">IpiPipelineBuilder</a> PipelineBuilder { <span class="c-code__keyword">get</span>; <span class="c-code__keyword">private</span> <span class="c-code__keyword">set</span>; }</div>
+<div class="c-code__line">            <span class="c-code__keyword">public</span> <a id="_a1" name="_a1"></a><a class="code hl_class" href="class_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine_builder.html">IpiOnPremiseEngineBuilder</a> EngineBuilder { <span class="c-code__keyword">get</span>; <span class="c-code__keyword">private</span> <span class="c-code__keyword">set</span>; }</div>
 <div class="c-code__line">            <span class="c-code__keyword">public</span> ILogger&lt;Example&gt; Logger { <span class="c-code__keyword">get</span>; <span class="c-code__keyword">private</span> <span class="c-code__keyword">set</span>; }</div>
 <div class="c-code__line"></div>
 <div class="c-code__line">            <span class="c-code__keyword">private</span> readonly TimeSpan _updateTimeout = <span class="c-code__keyword">new</span> TimeSpan(0, 0, 20);</div>
@@ -207,13 +209,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">                CompletionListener completionListener,</div>
 <div class="c-code__line">                ILogger&lt;Example&gt; logger)</div>
 <div class="c-code__line">            {</div>
-<div class="c-code__line">                <a class="code hl_property" href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example.html#a387cdf45f0686b5b7aabe27de70ee037">PipelineBuilder</a> = pipelineBuilder;</div>
-<div class="c-code__line">                <a class="code hl_property" href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example.html#aaabdbc303798f9067605834598c6c25e">EngineBuilder</a> = engineBuilder;</div>
+<div class="c-code__line">                PipelineBuilder = pipelineBuilder;</div>
+<div class="c-code__line">                EngineBuilder = engineBuilder;</div>
 <div class="c-code__line">                _completionListener = completionListener;</div>
 <div class="c-code__line">                Logger = logger;</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line"></div>
-<div class="c-code__line">            <span class="c-code__keyword">public</span> <span class="c-code__keywordtype">void</span> <a id="a4" name="a4"></a><a class="code hl_function" href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example.html#a772c252b195512b46c5cb9119586623c">Run</a>(<span class="c-code__keywordtype">string</span> dataFile, <span class="c-code__keywordtype">string</span> licenseKey, <span class="c-code__keywordtype">string</span>? dataUpdateUrl, <span class="c-code__keywordtype">bool</span> interactive)</div>
+<div class="c-code__line">            <span class="c-code__keyword">public</span> <span class="c-code__keywordtype">void</span> Run(<span class="c-code__keywordtype">string</span> dataFile, <span class="c-code__keywordtype">string</span> licenseKey, <span class="c-code__keywordtype">string</span>? dataUpdateUrl, <span class="c-code__keywordtype">bool</span> interactive,</div>
+<div class="c-code__line">                <span class="c-code__keywordtype">string</span>? product = <span class="c-code__keyword">null</span>)</div>
 <div class="c-code__line">            {</div>
 <div class="c-code__line">                Logger.LogInformation(<span class="c-code__stringliteral">&quot;Starting example&quot;</span>);</div>
 <div class="c-code__line"> </div>
@@ -228,7 +231,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">                <span class="c-code__keywordflow">if</span> (File.Exists(dataFile))</div>
 <div class="c-code__line">                {</div>
 <div class="c-code__line">                    <span class="c-code__comment">// Let&#39;s check this file out</span></div>
-<div class="c-code__line">                    var metadata = ExampleUtils.GetDataFileInfo(dataFile, <a class="code hl_property" href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example.html#aaabdbc303798f9067605834598c6c25e">EngineBuilder</a>);</div>
+<div class="c-code__line">                    var metadata = ExampleUtils.GetDataFileInfo(dataFile, EngineBuilder);</div>
 <div class="c-code__line">                    <span class="c-code__comment">// and output the results</span></div>
 <div class="c-code__line">                    <a class="code hl_namespace" href="namespace_examples.html">Examples</a>.ExampleUtils.LogDataFileInfo(metadata, Logger);</div>
 <div class="c-code__line">                    <span class="c-code__keywordflow">if</span> (metadata.Free)</div>
@@ -271,7 +274,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">                <span class="c-code__comment">// automatic updates.</span></div>
 <div class="c-code__line">                <span class="c-code__keywordflow">try</span></div>
 <div class="c-code__line">                {</div>
-<div class="c-code__line">                    var builder = <a class="code hl_property" href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example.html#a387cdf45f0686b5b7aabe27de70ee037">PipelineBuilder</a></div>
+<div class="c-code__line">                    var builder = PipelineBuilder</div>
 <div class="c-code__line">                        <span class="c-code__comment">// specify the filename for the data file. When using update on start-up</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// the file need not exist, but the directory it is in must exist.</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// Any file that is present is overwritten. Because the file will be</span></div>
@@ -281,41 +284,62 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">                        <span class="c-code__comment">// For automatic updates from the distributor service you will need to provide a license key.</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// Contact us for a license key at https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-onpremise-updatedatafile-console-program.cs&amp;utm_term=run</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// For testing with a custom URL, no license key is required.</span></div>
-<div class="c-code__line">                        .<a id="a5" name="a5"></a><a class="code hl_function" href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_pipeline_builder.html#ad920b2c94710f454fda9e3f873420950">UseOnPremise</a>(dataFile, licenseKey ?? <span class="c-code__keywordtype">string</span>.Empty, <span class="c-code__keyword">true</span>)</div>
+<div class="c-code__line">                        .<a id="a2" name="a2"></a><a class="code hl_function" href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_pipeline_builder.html#ad920b2c94710f454fda9e3f873420950">UseOnPremise</a>(dataFile, licenseKey ?? <span class="c-code__keywordtype">string</span>.Empty, <span class="c-code__keyword">true</span>)</div>
+<div class="c-code__line">                        <span class="c-code__comment">// Usage sharing is off because the evidence in this</span></div>
+<div class="c-code__line">                        <span class="c-code__comment">// console example is not from real requests. A</span></div>
+<div class="c-code__line">                        <span class="c-code__comment">// production deployment should leave it on, as what</span></div>
+<div class="c-code__line">                        <span class="c-code__comment">// it shares improves the quality of the service.</span></div>
+<div class="c-code__line">                        .<a id="a3" name="a3"></a><a class="code hl_function" href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#a50a041ce1ad7be4428a4fe6f874ef63c">SetShareUsage</a>(<span class="c-code__keyword">false</span>)</div>
 <div class="c-code__line">                        <span class="c-code__comment">// LowMemory keeps the multi-gigabyte Enterprise data</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// file on disk rather than loading it into memory.</span></div>
-<div class="c-code__line">                        .<a id="a6" name="a6"></a><a class="code hl_function" href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#a98696554aeeabdd8325e5d8fba768207">SetPerformanceProfile</a>(PerformanceProfiles.LowMemory)</div>
+<div class="c-code__line">                        .<a id="a4" name="a4"></a><a class="code hl_function" href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#a98696554aeeabdd8325e5d8fba768207">SetPerformanceProfile</a>(PerformanceProfiles.LowMemory)</div>
 <div class="c-code__line">                        <span class="c-code__comment">// Enable update on startup, the auto update system</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// will be used to check for an update before the</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// IP Intelligence engine is created. This will block</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// creation of the pipeline until the data file is downloaded.</span></div>
-<div class="c-code__line">                        .<a id="a7" name="a7"></a><a class="code hl_function" href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#a545d6d6a4ce899eeaf4f1dbe374a6e16">SetDataUpdateOnStartUp</a>(<span class="c-code__keyword">true</span>)</div>
+<div class="c-code__line">                        .<a id="a5" name="a5"></a><a class="code hl_function" href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#a545d6d6a4ce899eeaf4f1dbe374a6e16">SetDataUpdateOnStartUp</a>(<span class="c-code__keyword">true</span>)</div>
 <div class="c-code__line">                        <span class="c-code__comment">// Enable automatic updates once the pipeline has started.</span></div>
-<div class="c-code__line">                        .<a id="a8" name="a8"></a><a class="code hl_function" href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#a75bc7d9800029d78c8f8bbc0db71f78a">SetAutoUpdate</a>(<span class="c-code__keyword">true</span>)</div>
+<div class="c-code__line">                        .<a id="a6" name="a6"></a><a class="code hl_function" href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#a75bc7d9800029d78c8f8bbc0db71f78a">SetAutoUpdate</a>(<span class="c-code__keyword">true</span>)</div>
 <div class="c-code__line">                        <span class="c-code__comment">// Watch the data file on disk and refresh the engine</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// as soon as that file is updated.</span></div>
-<div class="c-code__line">                        .<a id="a9" name="a9"></a><a class="code hl_function" href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#a0b69fac2b72561db2a17e6da736e2ae6">SetDataFileSystemWatcher</a>(<span class="c-code__keyword">true</span>)</div>
+<div class="c-code__line">                        .<a id="a7" name="a7"></a><a class="code hl_function" href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#a0b69fac2b72561db2a17e6da736e2ae6">SetDataFileSystemWatcher</a>(<span class="c-code__keyword">true</span>)</div>
 <div class="c-code__line">                        <span class="c-code__comment">// For the purposes of this example we are setting the time</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// between checks to see if the file has changed to 1 second.</span></div>
 <div class="c-code__line">                        <span class="c-code__comment">// By default, this is 30 mins.</span></div>
-<div class="c-code__line">                        .<a id="a10" name="a10"></a><a class="code hl_function" href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#a2dc73c500b5bcf1e58c94a0d9bcf878f">SetUpdatePollingInterval</a>(1);</div>
+<div class="c-code__line">                        .<a id="a8" name="a8"></a><a class="code hl_function" href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#a2dc73c500b5bcf1e58c94a0d9bcf878f">SetUpdatePollingInterval</a>(1);</div>
 <div class="c-code__line">                    </div>
 <div class="c-code__line">                    <span class="c-code__keywordflow">if</span> (dataUpdateUrl is not <span class="c-code__keyword">null</span>)</div>
 <div class="c-code__line">                    {</div>
 <div class="c-code__line">                        builder.SetDataUpdateUrl(dataUpdateUrl);</div>
 <div class="c-code__line">                        builder.SetDataUpdateVerifyMd5(<span class="c-code__keyword">false</span>);</div>
 <div class="c-code__line">                    }</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">                    <span class="c-code__keywordflow">if</span> (!<span class="c-code__keywordtype">string</span>.IsNullOrWhiteSpace(product))</div>
+<div class="c-code__line">                    {</div>
+<div class="c-code__line">                        <span class="c-code__comment">// Name the product to download. Without this, the</span></div>
+<div class="c-code__line">                        <span class="c-code__comment">// data update service asks for the product of the</span></div>
+<div class="c-code__line">                        <span class="c-code__comment">// data file, which it reads from the file&#39;s header.</span></div>
+<div class="c-code__line">                        builder.SetDataUpdateUrlFormatter(</div>
+<div class="c-code__line">                            <span class="c-code__keyword">new</span> FiftyOneUrlFormatter(product));</div>
+<div class="c-code__line">                    }</div>
 <div class="c-code__line">                    </div>
+<div class="c-code__line">                    <span class="c-code__comment">// Record the result of the update on start-up, which the</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// data update service reports on this thread while it</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// builds the pipeline. A check by the polling timer can</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// end at any time and must not be taken for it.</span></div>
+<div class="c-code__line">                    _completionListener.WatchStartup();</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">                    <span class="c-code__comment">// Build the pipeline.</span></div>
-<div class="c-code__line">                    <span class="c-code__keyword">using </span>var pipeline = builder.<a id="a11" name="a11"></a><a class="code hl_function" href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#aef31e941c2052b1633f6c742980a7f12">Build</a>();</div>
-<div class="c-code__line">                    </div>
+<div class="c-code__line">                    <span class="c-code__keyword">using </span>var pipeline = builder.<a id="a9" name="a9"></a><a class="code hl_function" href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#aef31e941c2052b1633f6c742980a7f12">Build</a>();</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">                    <span class="c-code__comment">// thread blocks till update checking is complete - or if there is an</span></div>
 <div class="c-code__line">                    <span class="c-code__comment">// exception we don&#39;t get this far</span></div>
+<div class="c-code__line">                    var startup = _completionListener.StartupResult?.Status;</div>
 <div class="c-code__line">                    Logger.LogInformation(<span class="c-code__stringliteral">&quot;Update on start-up complete - status - &quot;</span> +</div>
-<div class="c-code__line">                                          _completionListener.Result.Status);</div>
+<div class="c-code__line">                                          startup);</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">                    <span class="c-code__keywordflow">if</span> (_completionListener.Result.Status == AutoUpdateStatus.AUTO_UPDATE_SUCCESS ||</div>
-<div class="c-code__line">                        _completionListener.Result.Status == AutoUpdateStatus.AUTO_UPDATE_NOT_NEEDED)</div>
+<div class="c-code__line">                    <span class="c-code__keywordflow">if</span> (startup == AutoUpdateStatus.AUTO_UPDATE_SUCCESS ||</div>
+<div class="c-code__line">                        startup == AutoUpdateStatus.AUTO_UPDATE_NOT_NEEDED)</div>
 <div class="c-code__line">                    {</div>
 <div class="c-code__line">                        Logger.LogInformation(<span class="c-code__stringliteral">&quot;Modifying downloaded file to trigger reload ... &quot;</span> +</div>
 <div class="c-code__line">                                              <span class="c-code__stringliteral">&quot;please wait for that to complete&quot;</span>);</div>
@@ -346,11 +370,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">                            Logger.LogError(<span class="c-code__stringliteral">&quot;Timeout waiting for engine to refresh data.&quot;</span>);</div>
 <div class="c-code__line">                        }</div>
 <div class="c-code__line">                    }</div>
+<div class="c-code__line">                    <span class="c-code__keywordflow">else</span> <span class="c-code__keywordflow">if</span> (startup ==</div>
+<div class="c-code__line">                        AutoUpdateStatus.AUTO_UPDATE_ERR_429_TOO_MANY_ATTEMPTS)</div>
+<div class="c-code__line">                    {</div>
+<div class="c-code__line">                        <span class="c-code__comment">// The pipeline was built from the existing data</span></div>
+<div class="c-code__line">                        <span class="c-code__comment">// file, as a failed update on start-up leaves it.</span></div>
+<div class="c-code__line">                        Logger.LogWarning(<span class="c-code__stringliteral">&quot;Auto update failed with 429 status code, &quot;</span> +</div>
+<div class="c-code__line">                                          <span class="c-code__stringliteral">&quot;abandoning example&quot;</span>);</div>
+<div class="c-code__line">                    }</div>
 <div class="c-code__line">                    <span class="c-code__keywordflow">else</span></div>
 <div class="c-code__line">                    {</div>
 <div class="c-code__line">                        Logger.LogError(<span class="c-code__stringliteral">&quot;Auto update was not successful, abandoning example&quot;</span>);</div>
 <div class="c-code__line">                        <span class="c-code__keywordflow">throw</span> <span class="c-code__keyword">new</span> InvalidOperationException(<span class="c-code__stringliteral">&quot;Auto update failed: &quot;</span> +</div>
-<div class="c-code__line">                                                            _completionListener.Result.Status);</div>
+<div class="c-code__line">                                                            startup);</div>
 <div class="c-code__line">                    }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">                    Logger.LogInformation(<span class="c-code__stringliteral">&quot;Finished Example&quot;</span>);</div>
@@ -370,7 +402,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">            {</div>
 <div class="c-code__line">                <span class="c-code__keywordflow">if</span> (licenseKey == <span class="c-code__keyword">null</span>)</div>
 <div class="c-code__line">                {</div>
-<div class="c-code__line">                    licenseKey = Environment.GetEnvironmentVariable(Constants.LICENSE_KEY_ENV_VAR);</div>
+<div class="c-code__line">                    licenseKey = LicenseKeyFromEnvironment();</div>
 <div class="c-code__line">                }</div>
 <div class="c-code__line">                <span class="c-code__keywordflow">if</span> (licenseKey == <span class="c-code__keyword">null</span>)</div>
 <div class="c-code__line">                {</div>
@@ -420,7 +452,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">            }</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">        </div>
-<div class="c-code__line">        <span class="c-code__keyword">private</span> <span class="c-code__keyword">const</span> <span class="c-code__keywordtype">string</span> KEY_SUBMISSION_ALT_PATH = $<span class="c-code__stringliteral">&quot;as an environment variable named &#39;{Constants.LICENSE_KEY_ENV_VAR}&#39;&quot;</span>;</div>
+<div class="c-code__line">        <span class="c-code__keyword">private</span> <span class="c-code__keyword">const</span> <span class="c-code__keywordtype">string</span> KEY_SUBMISSION_ALT_PATH = $<span class="c-code__stringliteral">&quot;as an environment variable named &#39;{Constants.DATA_UPDATE_LICENSE_KEY_ENV_VAR}&#39;&quot;</span>;</div>
 <div class="c-code__line">        <span class="c-code__keyword">private</span> <span class="c-code__keyword">const</span> <span class="c-code__keywordtype">string</span> KEY_SUBMISSION_PATHS = <span class="c-code__stringliteral">&quot;as the second command line argument to this program, or &quot;</span> + KEY_SUBMISSION_ALT_PATH;</div>
 <div class="c-code__line"></div>
 <div class="c-code__line">        <span class="c-code__keyword">private</span> <span class="c-code__keyword">const</span> <span class="c-code__keywordtype">string</span> ContactUs = <span class="c-code__stringliteral">&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-ip-intelligence-onpremise-updatedatafile-console-program.cs&amp;utm_term=licence-key&quot;</span>;</div>
@@ -451,14 +483,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line"></div>
 <div class="c-code__line">        <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">string</span> DefaultDataFilePath()</div>
 <div class="c-code__line">        {</div>
-<div class="c-code__line">            var dataFile = <a class="code hl_namespace" href="namespace_examples.html">Examples</a>.ExampleUtils.FromEnvironment(</div>
-<div class="c-code__line">                Constants.IPI_PATH_ENV_VAR,</div>
-<div class="c-code__line">                Constants.OLD_IP_INTELLIGENCE_DATA_FILE_ENV_VARS);</div>
+<div class="c-code__line">            var dataFile = Environment.GetEnvironmentVariable(</div>
+<div class="c-code__line">                Constants.IPI_PATH_ENV_VAR);</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> (<span class="c-code__keywordtype">string</span>.IsNullOrWhiteSpace(dataFile))</div>
 <div class="c-code__line">            {</div>
 <div class="c-code__line">                dataFile = Constants.ENTERPRISE_IPI_DATA_FILE_NAME;</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">return</span> dataFile;</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">        <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">string</span> <a id="a10" name="a10"></a><a class="code hl_function" href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program.html#a97e9e7ce2ba7c054671e1911d2e20b82">LicenseKeyFromEnvironment</a>()</div>
+<div class="c-code__line">        {</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span> <a class="code hl_namespace" href="namespace_examples.html">Examples</a>.ExampleUtils.FromEnvironment(</div>
+<div class="c-code__line">                Constants.DATA_UPDATE_LICENSE_KEY_ENV_VAR);</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">int</span> Main(<span class="c-code__keywordtype">string</span>[] args)</div>
@@ -489,22 +526,30 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">                }</div>
 <div class="c-code__line">            });</div>
 <div class="c-code__line">            </div>
+<div class="c-code__line">            Option&lt;string?&gt; dataUpdateProduct = <span class="c-code__keyword">new</span>(<span class="c-code__stringliteral">&quot;--data-update-product&quot;</span>)</div>
+<div class="c-code__line">            {</div>
+<div class="c-code__line">                Description = <span class="c-code__stringliteral">&quot;Name of the product to download, in place of&quot;</span></div>
+<div class="c-code__line">                              + <span class="c-code__stringliteral">&quot; the product of the data file.&quot;</span>,</div>
+<div class="c-code__line">            };</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">            var rootCommand = <span class="c-code__keyword">new</span> RootCommand(<span class="c-code__stringliteral">&quot;Data file update sample.&quot;</span>);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            rootCommand.Arguments.Add(dataFile);</div>
 <div class="c-code__line">            rootCommand.Arguments.Add(licenseKey);</div>
 <div class="c-code__line">            rootCommand.Options.Add(dataUpdateUrl);</div>
+<div class="c-code__line">            rootCommand.Options.Add(dataUpdateProduct);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            rootCommand.SetAction(parseResult =&gt;</div>
 <div class="c-code__line">            {</div>
 <div class="c-code__line">                <span class="c-code__keywordtype">string</span> dataFilePath = parseResult.GetValue(dataFile)!;</div>
 <div class="c-code__line">                <span class="c-code__keywordtype">string</span>? licenseKeyValue = parseResult.GetValue(licenseKey);</div>
 <div class="c-code__line">                <span class="c-code__keywordtype">string</span>? dataUpdateUrlValue = parseResult.GetValue(dataUpdateUrl);</div>
+<div class="c-code__line">                <span class="c-code__keywordtype">string</span>? dataUpdateProductValue = parseResult.GetValue(dataUpdateProduct);</div>
 <div class="c-code__line">                </div>
 <div class="c-code__line">                <span class="c-code__comment">// Validate license key only if no custom data update URL is provided</span></div>
 <div class="c-code__line">                <span class="c-code__keywordflow">if</span> (<span class="c-code__keywordtype">string</span>.IsNullOrWhiteSpace(licenseKeyValue))</div>
 <div class="c-code__line">                {</div>
-<div class="c-code__line">                    licenseKeyValue = Environment.GetEnvironmentVariable(Constants.LICENSE_KEY_ENV_VAR);</div>
+<div class="c-code__line">                    licenseKeyValue = <a class="code hl_function" href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program.html#a97e9e7ce2ba7c054671e1911d2e20b82">LicenseKeyFromEnvironment</a>();</div>
 <div class="c-code__line">                }</div>
 <div class="c-code__line">                </div>
 <div class="c-code__line">                <span class="c-code__keywordflow">if</span> (<span class="c-code__keywordtype">string</span>.IsNullOrWhiteSpace(licenseKeyValue) &amp;&amp; <span class="c-code__keywordtype">string</span>.IsNullOrWhiteSpace(dataUpdateUrlValue))</div>
@@ -524,15 +569,28 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">                    dataFilePath,</div>
 <div class="c-code__line">                    licenseKeyValue!,</div>
 <div class="c-code__line">                    dataUpdateUrlValue,</div>
-<div class="c-code__line">                    <span class="c-code__keyword">true</span>);</div>
+<div class="c-code__line">                    <span class="c-code__keyword">true</span>,</div>
+<div class="c-code__line">                    dataUpdateProductValue);</div>
 <div class="c-code__line">                <span class="c-code__keywordflow">return</span> 0;</div>
 <div class="c-code__line">            });</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">            <span class="c-code__keywordflow">return</span> rootCommand.Parse(args).Invoke();</div>
+<div class="c-code__line">            <span class="c-code__comment">// A failure, such as an exception or arguments that cannot be</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// read, gives an exit code other than zero.</span></div>
+<div class="c-code__line">            var exitCode = rootCommand.Parse(args).Invoke();</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">if</span> (exitCode == 0)</div>
+<div class="c-code__line">            {</div>
+<div class="c-code__line">                <a class="code hl_namespace" href="namespace_examples.html">Examples</a>.ExampleUtils.WriteFindOutMore(</div>
+<div class="c-code__line">                    Console.Out, ContentSlug);</div>
+<div class="c-code__line">            }</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span> exitCode;</div>
 <div class="c-code__line">        }</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">        <span class="c-code__keyword">private</span> <span class="c-code__keyword">const</span> <span class="c-code__keywordtype">string</span> ContentSlug =</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;examples-ip-intelligence-onpremise-updatedatafile-console-program.cs&quot;</span>;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> Initialize(</div>
-<div class="c-code__line">            <span class="c-code__keywordtype">string</span> dataFile, <span class="c-code__keywordtype">string</span> licenseKey, <span class="c-code__keywordtype">string</span>? dataUpdateUrl, <span class="c-code__keywordtype">bool</span> interactive)</div>
+<div class="c-code__line">            <span class="c-code__keywordtype">string</span> dataFile, <span class="c-code__keywordtype">string</span> licenseKey, <span class="c-code__keywordtype">string</span>? dataUpdateUrl, <span class="c-code__keywordtype">bool</span> interactive,</div>
+<div class="c-code__line">            <span class="c-code__keywordtype">string</span>? product = <span class="c-code__keyword">null</span>)</div>
 <div class="c-code__line">        {</div>
 <div class="c-code__line">            <span class="c-code__comment">// Initialize a service collection, which will be used to create the services</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// required by the Pipeline and manage their lifetimes.</span></div>
@@ -550,8 +608,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">                             &amp;&amp; (c?.StartsWith(progName) == <span class="c-code__keyword">true</span> &amp;&amp; l &gt;= LogLevel.Information))))</div>
 <div class="c-code__line">                )</div>
 <div class="c-code__line">                <span class="c-code__comment">// Add an HttpClient instance. This is used for making requests to the</span></div>
-<div class="c-code__line">                <span class="c-code__comment">// data update end point.</span></div>
-<div class="c-code__line">                .AddSingleton&lt;HttpClient&gt;()</div>
+<div class="c-code__line">                <span class="c-code__comment">// data update end point. It does not follow redirects, so the</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// data update service reads the answer that lists the</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// products the license key holds, which has a Location header.</span></div>
+<div class="c-code__line">                .AddSingleton(_ =&gt; <span class="c-code__keyword">new</span> HttpClient(<span class="c-code__keyword">new</span> HttpClientHandler()</div>
+<div class="c-code__line">                {</div>
+<div class="c-code__line">                    AllowAutoRedirect = <span class="c-code__keyword">false</span>,</div>
+<div class="c-code__line">                }))</div>
 <div class="c-code__line">                <span class="c-code__comment">// We want to use the standard data update service</span></div>
 <div class="c-code__line">                .AddSingleton&lt;IDataUpdateService, DataUpdateService&gt;()</div>
 <div class="c-code__line">                <span class="c-code__comment">// Add the builders we&#39;re going to need.</span></div>
@@ -564,24 +627,23 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line"> </div>
 <div class="c-code__line">            serviceProvider.GetRequiredService&lt;HttpClient&gt;().Timeout = TimeSpan.FromMinutes(20);</div>
 <div class="c-code__line">            var example = serviceProvider.GetRequiredService&lt;Example&gt;();</div>
-<div class="c-code__line">            example.Run(dataFile, licenseKey, dataUpdateUrl, interactive);</div>
+<div class="c-code__line">            example.Run(dataFile, licenseKey, dataUpdateUrl, interactive, product);</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
 <div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine_builder_html"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_1_1_ipi_on_premise_engine_builder.html">FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements.IpiOnPremiseEngineBuilder</a></div><div class="ttdoc">Builder for the IpiOnPremiseEngine.</div><div class="ttdef"><b>Definition</b> IpiOnPremiseEngineBuilder.cs:38</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example_html_a387cdf45f0686b5b7aabe27de70ee037"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example.html#a387cdf45f0686b5b7aabe27de70ee037">FiftyOne.IpIntelligence.Examples.OnPremise.UpdateDataFile.Program.Example.PipelineBuilder</a></div><div class="ttdeci">IpiPipelineBuilder PipelineBuilder</div><div class="ttdoc">Builder used to create a Pipeline instance.</div><div class="ttdef"><b>Definition</b> OnPremise/UpdateDataFile-Console/Program.cs:165</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example_html_a772c252b195512b46c5cb9119586623c"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example.html#a772c252b195512b46c5cb9119586623c">FiftyOne.IpIntelligence.Examples.OnPremise.UpdateDataFile.Program.Example.Run</a></div><div class="ttdeci">void Run(string dataFile, string licenseKey, string? dataUpdateUrl, bool interactive)</div><div class="ttdoc">Run the example.</div><div class="ttdef"><b>Definition</b> OnPremise/UpdateDataFile-Console/Program.cs:227</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example_html_aaabdbc303798f9067605834598c6c25e"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_1_1_example.html#aaabdbc303798f9067605834598c6c25e">FiftyOne.IpIntelligence.Examples.OnPremise.UpdateDataFile.Program.Example.EngineBuilder</a></div><div class="ttdeci">IpiOnPremiseEngineBuilder EngineBuilder</div><div class="ttdoc">Builder used to create an on-premise IP Intelligence engine.</div><div class="ttdef"><b>Definition</b> OnPremise/UpdateDataFile-Console/Program.cs:169</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder_html_a0b69fac2b72561db2a17e6da736e2ae6"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#a0b69fac2b72561db2a17e6da736e2ae6">FiftyOne.IpIntelligence.IpiOnPremisePipelineBuilder.SetDataFileSystemWatcher</a></div><div class="ttdeci">IpiOnPremisePipelineBuilder SetDataFileSystemWatcher(bool enabled)</div><div class="ttdoc">The DataUpdateService has the ability to watch a file on disk and refresh the engine as soon as that ...</div><div class="ttdef"><b>Definition</b> IpiOnPremisePipelineBuilder.cs:449</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder_html_a2dc73c500b5bcf1e58c94a0d9bcf878f"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#a2dc73c500b5bcf1e58c94a0d9bcf878f">FiftyOne.IpIntelligence.IpiOnPremisePipelineBuilder.SetUpdatePollingInterval</a></div><div class="ttdeci">IpiOnPremisePipelineBuilder SetUpdatePollingInterval(int pollingIntervalSeconds)</div><div class="ttdoc">Set the time between checks for a new data file made by the FiftyOne.Pipeline.Engines....</div><div class="ttdef"><b>Definition</b> IpiOnPremisePipelineBuilder.cs:257</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder_html_a545d6d6a4ce899eeaf4f1dbe374a6e16"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#a545d6d6a4ce899eeaf4f1dbe374a6e16">FiftyOne.IpIntelligence.IpiOnPremisePipelineBuilder.SetDataUpdateOnStartUp</a></div><div class="ttdeci">IpiOnPremisePipelineBuilder SetDataUpdateOnStartUp(bool enabled)</div><div class="ttdoc">Enable/Disable update on startup.</div><div class="ttdef"><b>Definition</b> IpiOnPremisePipelineBuilder.cs:224</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder_html_a75bc7d9800029d78c8f8bbc0db71f78a"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#a75bc7d9800029d78c8f8bbc0db71f78a">FiftyOne.IpIntelligence.IpiOnPremisePipelineBuilder.SetAutoUpdate</a></div><div class="ttdeci">IpiOnPremisePipelineBuilder SetAutoUpdate(bool enabled)</div><div class="ttdoc">Enable/Disable auto update.</div><div class="ttdef"><b>Definition</b> IpiOnPremisePipelineBuilder.cs:203</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder_html_a98696554aeeabdd8325e5d8fba768207"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#a98696554aeeabdd8325e5d8fba768207">FiftyOne.IpIntelligence.IpiOnPremisePipelineBuilder.SetPerformanceProfile</a></div><div class="ttdeci">IpiOnPremisePipelineBuilder SetPerformanceProfile(PerformanceProfiles profile)</div><div class="ttdoc">Set the performance profile for the IP intelligence engine.</div><div class="ttdef"><b>Definition</b> IpiOnPremisePipelineBuilder.cs:323</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder_html_aef31e941c2052b1633f6c742980a7f12"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#aef31e941c2052b1633f6c742980a7f12">FiftyOne.IpIntelligence.IpiOnPremisePipelineBuilder.Build</a></div><div class="ttdeci">override IPipeline Build()</div><div class="ttdoc">Build and return a pipeline that can perform IP intelligence.</div><div class="ttdef"><b>Definition</b> IpiOnPremisePipelineBuilder.cs:459</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program_html_a97e9e7ce2ba7c054671e1911d2e20b82"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_update_data_file_1_1_program.html#a97e9e7ce2ba7c054671e1911d2e20b82">FiftyOne.IpIntelligence.Examples.OnPremise.UpdateDataFile.Program.LicenseKeyFromEnvironment</a></div><div class="ttdeci">static string LicenseKeyFromEnvironment()</div><div class="ttdoc">The licence key from the environment, which is the value of &#39;_51DEGREES_LICENSE_KEY&#39;.</div><div class="ttdef"><b>Definition</b> OnPremise/UpdateDataFile-Console/Program.cs:533</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder_html_a0b69fac2b72561db2a17e6da736e2ae6"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#a0b69fac2b72561db2a17e6da736e2ae6">FiftyOne.IpIntelligence.IpiOnPremisePipelineBuilder.SetDataFileSystemWatcher</a></div><div class="ttdeci">IpiOnPremisePipelineBuilder SetDataFileSystemWatcher(bool enabled)</div><div class="ttdoc">The DataUpdateService has the ability to watch a file on disk and refresh the engine as soon as that ...</div><div class="ttdef"><b>Definition</b> IpiOnPremisePipelineBuilder.cs:450</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder_html_a2dc73c500b5bcf1e58c94a0d9bcf878f"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#a2dc73c500b5bcf1e58c94a0d9bcf878f">FiftyOne.IpIntelligence.IpiOnPremisePipelineBuilder.SetUpdatePollingInterval</a></div><div class="ttdeci">IpiOnPremisePipelineBuilder SetUpdatePollingInterval(int pollingIntervalSeconds)</div><div class="ttdoc">Set the time between checks for a new data file made by the FiftyOne.Pipeline.Engines....</div><div class="ttdef"><b>Definition</b> IpiOnPremisePipelineBuilder.cs:258</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder_html_a50a041ce1ad7be4428a4fe6f874ef63c"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#a50a041ce1ad7be4428a4fe6f874ef63c">FiftyOne.IpIntelligence.IpiOnPremisePipelineBuilder.SetShareUsage</a></div><div class="ttdeci">IpiOnPremisePipelineBuilder SetShareUsage(bool enabled)</div><div class="ttdoc">Set share usage enabled/disabled.</div><div class="ttdef"><b>Definition</b> IpiOnPremisePipelineBuilder.cs:168</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder_html_a545d6d6a4ce899eeaf4f1dbe374a6e16"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#a545d6d6a4ce899eeaf4f1dbe374a6e16">FiftyOne.IpIntelligence.IpiOnPremisePipelineBuilder.SetDataUpdateOnStartUp</a></div><div class="ttdeci">IpiOnPremisePipelineBuilder SetDataUpdateOnStartUp(bool enabled)</div><div class="ttdoc">Enable/Disable update on startup.</div><div class="ttdef"><b>Definition</b> IpiOnPremisePipelineBuilder.cs:225</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder_html_a75bc7d9800029d78c8f8bbc0db71f78a"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#a75bc7d9800029d78c8f8bbc0db71f78a">FiftyOne.IpIntelligence.IpiOnPremisePipelineBuilder.SetAutoUpdate</a></div><div class="ttdeci">IpiOnPremisePipelineBuilder SetAutoUpdate(bool enabled)</div><div class="ttdoc">Enable/Disable auto update.</div><div class="ttdef"><b>Definition</b> IpiOnPremisePipelineBuilder.cs:204</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder_html_a98696554aeeabdd8325e5d8fba768207"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#a98696554aeeabdd8325e5d8fba768207">FiftyOne.IpIntelligence.IpiOnPremisePipelineBuilder.SetPerformanceProfile</a></div><div class="ttdeci">IpiOnPremisePipelineBuilder SetPerformanceProfile(PerformanceProfiles profile)</div><div class="ttdoc">Set the performance profile for the IP intelligence engine.</div><div class="ttdef"><b>Definition</b> IpiOnPremisePipelineBuilder.cs:324</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder_html_aef31e941c2052b1633f6c742980a7f12"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_on_premise_pipeline_builder.html#aef31e941c2052b1633f6c742980a7f12">FiftyOne.IpIntelligence.IpiOnPremisePipelineBuilder.Build</a></div><div class="ttdeci">override IPipeline Build()</div><div class="ttdoc">Build and return a pipeline that can perform IP intelligence.</div><div class="ttdef"><b>Definition</b> IpiOnPremisePipelineBuilder.cs:460</div></div>
 <div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_ipi_pipeline_builder_html"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_pipeline_builder.html">FiftyOne.IpIntelligence.IpiPipelineBuilder</a></div><div class="ttdoc">Builder used to create a Pipeline with a IP intelligence engine.</div><div class="ttdef"><b>Definition</b> IpiPipelineBuilder.cs:34</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_ipi_pipeline_builder_html_ad920b2c94710f454fda9e3f873420950"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_pipeline_builder.html#ad920b2c94710f454fda9e3f873420950">FiftyOne.IpIntelligence.IpiPipelineBuilder.UseOnPremise</a></div><div class="ttdeci">IpiOnPremisePipelineBuilder UseOnPremise(string datafile, bool createTempDataCopy)</div><div class="ttdoc">Use a 51Degrees on-premise IP intelligence engine to perform IP intelligence.</div><div class="ttdef"><b>Definition</b> IpiPipelineBuilder.cs:160</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_ipi_pipeline_builder_html_ad920b2c94710f454fda9e3f873420950"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_ipi_pipeline_builder.html#ad920b2c94710f454fda9e3f873420950">FiftyOne.IpIntelligence.IpiPipelineBuilder.UseOnPremise</a></div><div class="ttdeci">IpiOnPremisePipelineBuilder UseOnPremise(string datafile, bool createTempDataCopy)</div><div class="ttdoc">Use a 51Degrees on-premise IP intelligence engine to perform IP intelligence.</div><div class="ttdef"><b>Definition</b> IpiPipelineBuilder.cs:173</div></div>
 <div class="ttc" id="anamespace_examples_html"><div class="ttname"><a href="namespace_examples.html">Examples</a></div><div class="ttdef"><b>Definition</b> Calculations.cs:34</div></div>
-<div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements.html">FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements</a></div><div class="ttdef"><b>Definition</b> IpiOnPremiseEngine.cs:39</div></div>
+<div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise_1_1_flow_elements.html">FiftyOne.IpIntelligence.Engine.OnPremise.FlowElements</a></div><div class="ttdef"><b>Definition</b> IpiOnPremiseEngine.cs:40</div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_update_data_file_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_on_premise_1_1_update_data_file.html">FiftyOne.IpIntelligence.Examples.OnPremise.UpdateDataFile</a></div><div class="ttdef"><b>Definition</b> CompletionListener.cs:28</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->

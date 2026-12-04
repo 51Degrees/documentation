@@ -594,7 +594,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">  // The processInternal function is the core working of a</div>
 <div class="c-code__line">  // flowElement. It takes flowData, reads evidence and returns data.</div>
 <div class="c-code__line">  processInternal (flowData) {</div>
-<div class="c-code__line">    const result = {};</div>
+<div class="c-code__line">    // The star sign and the hemisphere are in the data from the start,</div>
+<div class="c-code__line">    // null until they are known, so the page can read them before then.</div>
+<div class="c-code__line">    const result = { starSign: null, hemisphere: null };</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    // Get the date of birth from the query string</div>
 <div class="c-code__line">    // (submitted through a form on the client side)</div>
@@ -744,6 +746,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">        <span class="c-code__keyword">public</span> IActionResult Index()</div>
 <div class="c-code__line">        {</div>
 <div class="c-code__line">            <span class="c-code__comment">// Get the flow data for this request.</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// A Flow Data cannot be used by two threads at once. Work handed to</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// another thread or task gets the values it needs, read here on the</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// request&#39;s thread, not the Flow Data.</span></div>
 <div class="c-code__line">            var flowData = _flowDataProvider.GetFlowData();</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__comment">// Set the message to be displayed in the view. The JavaScript is</span></div>
@@ -839,20 +844,41 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">  .build();</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">const server = http.createServer((req, res) =&gt; {</div>
+<div class="c-code__line">  // A Flow Data holds the evidence and results of this one request. It</div>
+<div class="c-code__line">  // must not be used by two threads at once, so each request creates its</div>
+<div class="c-code__line">  // own, and any value handed to other work is read from it first.</div>
+<div class="c-code__line">  // Code that shares one Flow Data between tasks is responsible for any</div>
+<div class="c-code__line">  // locking.</div>
 <div class="c-code__line">  const flowData = pipeline.createFlowData();</div>
+<div class="c-code__line">  // Gives the Flow Data&#39;s Element Data back to the pools once the</div>
+<div class="c-code__line">  // response has been sent, after every value it needs has been read.</div>
+<div class="c-code__line">  // A request whose client goes away first is left to the garbage</div>
+<div class="c-code__line">  // collector, as its Flow Data may still be processing.</div>
+<div class="c-code__line">  res.on(&#39;finish&#39;, () =&gt; flowData.dispose());</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">  // Add any information from the request</div>
 <div class="c-code__line">  // (headers, cookies and additional client side</div>
 <div class="c-code__line">  // provided information). The client side script sends its information</div>
 <div class="c-code__line">  // in a form body, so the asynchronous form reads that body as well.</div>
 <div class="c-code__line">  flowData.evidence.addFromRequestAsync(req).then(function () {</div>
-<div class="c-code__line">    return flowData.process();</div>
-<div class="c-code__line">  }).then(function () {</div>
+<div class="c-code__line">    // A matching If-None-Match on the JSON endpoint gets its 304 without</div>
+<div class="c-code__line">    // processing.</div>
+<div class="c-code__line">    if (req.url.indexOf(&#39;/json&#39;) !== -1 &amp;&amp;</div>
+<div class="c-code__line">      FiftyOnePipelineCore.Helpers.writeClientSideNotModified(</div>
+<div class="c-code__line">        req, res, flowData)) {</div>
+<div class="c-code__line">      return false;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    return flowData.process().then(() =&gt; true);</div>
+<div class="c-code__line">  }).then(function (processed) {</div>
+<div class="c-code__line">    if (processed === false) {</div>
+<div class="c-code__line">      return;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">    // Send back JSON if requesting it from the client side</div>
 <div class="c-code__line">    // via the JavaScriptBuilder</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    if (req.url.indexOf(&#39;/json&#39;) !== -1) {</div>
-<div class="c-code__line">      // Sends the caching headers, and a 304 to a matching If-None-Match.</div>
+<div class="c-code__line">      // Sends the caching headers.</div>
 <div class="c-code__line">      FiftyOnePipelineCore.Helpers.writeClientSideResponse(req, res, flowData,</div>
 <div class="c-code__line">        &#39;application/json&#39;, JSON.stringify(flowData.jsonbundler.json));</div>
 <div class="c-code__line"> </div>
@@ -925,7 +951,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">        }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        &lt;/script&gt;</div>
-<div class="c-code__line">        </div>
+<div class="c-code__line">        ${FIND_OUT_MORE}</div>
 <div class="c-code__line">        `;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    res.statusCode = 200;</div>
@@ -934,9 +960,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">  });</div>
 <div class="c-code__line">});</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">const portNum = process.env.PORT || 3000;</div>
+<div class="c-code__line">const portNum = process.env._51DEGREES_EXAMPLE_HTTP_PORTS || 5151;</div>
 <div class="c-code__line">console.info(&#39;To test this example, browse to http://localhost:&#39; + portNum);</div>
-<div class="c-code__line">server.listen(portNum);</div>
+<div class="c-code__line">// Only the machine the example runs on, at 127.0.0.1 rather than</div>
+<div class="c-code__line">// localhost, which can resolve to the IPv6 loopback alone.</div>
+<div class="c-code__line">server.listen(portNum, &#39;127.0.0.1&#39;);</div>
 </div><!-- fragment --><p>  </div>   </div>  </p>
 </div></div><!-- primary -->
 </div><!-- inner -->

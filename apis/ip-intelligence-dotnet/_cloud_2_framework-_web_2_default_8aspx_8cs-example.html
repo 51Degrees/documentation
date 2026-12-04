@@ -86,18 +86,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_frame
 <p>If you require access to properties and features that are not available through <code>BrowserCapabilitiesProvider</code>, you will need to cast browser capabilities to our <code>PipelineCapabilities</code> class in order to access the <code>IFlowData</code> instance directly:</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">var flowData = ((PipelineCapabilities)Request.Browser).FlowData;</div>
 <div class="c-code__line">var deviceData = flowData.Get&lt;IDeviceData&gt;();</div>
-</div><!-- fragment --><p>The 'IPipeline' instance that is being used can also be accessed through the static <code>WebPipeline</code> class:</p>
+</div><!-- fragment --><p>A Flow Data cannot be used by two threads at once. Read the values that work on another thread or task needs from the Flow Data on the request's thread, and hand it those values, not the Flow Data.</p>
+<p>The 'IPipeline' instance that is being used can also be accessed through the static <code>WebPipeline</code> class:</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">var IpIntelligencePipeline = WebPipeline.GetInstance();</div>
 </div><!-- fragment --><h2>Configuration</h2>
 <p>By default, a 51Degrees.json file is used to supply the Pipeline configuration. For more details about the available options, check the relevant builder classes. For example, the CloudRequestEngineBuilder. The methods available on the builder are the same as those that will be available in the configuration file.</p>
-<p>Note that you will need to create a 'resource key' using our <a href="https://configure.51degrees.com/1QWJwHxl?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-cloud-framework-web-default.aspx.cs&amp;utm_term=header">configurator</a> site in order to get this example to work. The previous link will pre-populate the key with the properties that are used in this example. See our <a href="https://51degrees.com/documentation/_services__configurator.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-cloud-framework-web-default.aspx.cs&amp;utm_term=header">documentation</a> for more detail on resource keys and the configurator site. Once created, the key will need to be copied into the configuration file:</p>
+<p>Note that you will need to create a 'resource key' using our <a href="https://51degrees.com/configure/1QWJwHxl?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-cloud-framework-web-default.aspx.cs&amp;utm_term=header">configuration page</a> in order to get this example to work. The previous link will pre-populate the key with the properties that are used in this example. See our <a href="https://51degrees.com/documentation/_services__configurator.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-cloud-framework-web-default.aspx.cs&amp;utm_term=header">documentation</a> for more detail on resource keys and the configurator site. Once created, set the key in the '_51DEGREES_RESOURCE_KEY' environment variable before the site starts, or copy it into the configuration file in place of '!!ENTER_YOUR_RESOURCE_KEY_HERE!!'. With neither, the page says how to get a key rather than showing results. The configuration file:</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">{</div>
 <div class="c-code__line">  &quot;PipelineOptions&quot;: {</div>
 <div class="c-code__line">    &quot;Elements&quot;: [</div>
 <div class="c-code__line">      {</div>
 <div class="c-code__line">        &quot;BuilderName&quot;: &quot;CloudRequestEngine&quot;,</div>
 <div class="c-code__line">        // Obtain a resource key with the properties required to run this </div>
-<div class="c-code__line">        // example for free: https://configure.51degrees.com/1QWJwHxl?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-cloud-framework-web-app_data-51degrees.json&amp;utm_term=elements</div>
+<div class="c-code__line">        // example for free: https://51degrees.com/configure/1QWJwHxl?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-cloud-framework-web-app_data-51degrees.json&amp;utm_term=elements</div>
 <div class="c-code__line">        &quot;BuildParameters&quot;: {</div>
 <div class="c-code__line">          &quot;ResourceKey&quot;: &quot;!!ENTER_YOUR_RESOURCE_KEY_HERE!!&quot;,</div>
 <div class="c-code__line">          &quot;CloudRequestOrigin&quot;: &quot;51Degrees.example.com&quot;</div>
@@ -178,34 +179,70 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_frame
 <div class="c-code__line"><span class="c-code__comment"> * ********************************************************************* */</span></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">using </span><a class="code hl_namespace" href="namespace_fifty_one_1_1_ip_intelligence_1_1_cloud_1_1_flow_elements.html">FiftyOne.IpIntelligence.Cloud.FlowElements</a>;</div>
+<div class="c-code__line"><span class="c-code__keyword">using </span><a class="code hl_namespace" href="namespace_fifty_one_1_1_ip_intelligence_1_1_examples.html">FiftyOne.IpIntelligence.Examples</a>;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>FiftyOne.Pipeline.CloudRequestEngine.FlowElements;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>FiftyOne.Pipeline.Engines.FiftyOne.FlowElements;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>FiftyOne.Pipeline.JavaScriptBuilder.FlowElement;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>FiftyOne.Pipeline.JsonBuilder.FlowElement;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>System;</div>
+<div class="c-code__line"><span class="c-code__keyword">using </span>System.IO;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>System.Web;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">namespace </span><a class="code hl_namespace" href="namespace_framework___web.html">Framework_Web</a></div>
 <div class="c-code__line">{</div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>Global : HttpApplication</div>
 <div class="c-code__line">    {</div>
+<div class="c-code__line">        <span class="c-code__keyword">private</span> <span class="c-code__keyword">const</span> <span class="c-code__keywordtype">string</span> KeyPlaceholder = <span class="c-code__stringliteral">&quot;!!ENTER_YOUR_RESOURCE_KEY_HERE!!&quot;</span>;</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">        <span class="c-code__keyword">private</span> <span class="c-code__keyword">const</span> <span class="c-code__keywordtype">string</span> OptionsWithoutKey =</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;{ \&quot;PipelineOptions\&quot;: { \&quot;Elements\&quot;: [] } }&quot;</span>;</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">        <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">bool</span> <a id="a0" name="a0"></a><a class="code hl_property" href="class_framework___web_1_1_global.html#a485fab69e767cabeac5debfac5b22fdf">ResourceKeyMissing</a> { <span class="c-code__keyword">get</span>; <span class="c-code__keyword">private</span> <span class="c-code__keyword">set</span>; }</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__keywordtype">void</span> Application_Start(<span class="c-code__keywordtype">object</span> sender, EventArgs e)</div>
 <div class="c-code__line">        {</div>
+<div class="c-code__line">            UseResourceKey(HttpContext.Current.Server.MapPath(<span class="c-code__stringliteral">&quot;~/App_Data&quot;</span>));</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__comment">// Make sure the assemblies that are needed by the pipeline are loaded into the</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// app domain.</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// This is needed in order from BuildFromConfiguration to be able to find the</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// relevant builder types when using reflection.</span></div>
 <div class="c-code__line">            AppDomain.CurrentDomain.Load(typeof(CloudRequestEngine).Assembly.GetName());</div>
-<div class="c-code__line">            AppDomain.CurrentDomain.Load(typeof(<a id="_a0" name="_a0"></a><a class="code hl_class" href="class_fifty_one_1_1_ip_intelligence_1_1_cloud_1_1_flow_elements_1_1_ipi_cloud_engine.html">IpiCloudEngine</a>).Assembly.GetName());</div>
+<div class="c-code__line">            AppDomain.CurrentDomain.Load(typeof(<a id="_a1" name="_a1"></a><a class="code hl_class" href="class_fifty_one_1_1_ip_intelligence_1_1_cloud_1_1_flow_elements_1_1_ipi_cloud_engine.html">IpiCloudEngine</a>).Assembly.GetName());</div>
 <div class="c-code__line">            AppDomain.CurrentDomain.Load(typeof(JavaScriptBuilderElement).Assembly.GetName());</div>
 <div class="c-code__line">            AppDomain.CurrentDomain.Load(typeof(JsonBuilderElement).Assembly.GetName());</div>
 <div class="c-code__line">            AppDomain.CurrentDomain.Load(typeof(SequenceElementBuilder).Assembly.GetName());</div>
 <div class="c-code__line">        }</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">        <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> UseResourceKey(<span class="c-code__keywordtype">string</span> appData)</div>
+<div class="c-code__line">        {</div>
+<div class="c-code__line">            var options = File.ReadAllText(Path.Combine(appData, <span class="c-code__stringliteral">&quot;51Degrees.json&quot;</span>));</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">if</span> (options.Contains(KeyPlaceholder) == <span class="c-code__keyword">false</span>)</div>
+<div class="c-code__line">            {</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">return</span>;</div>
+<div class="c-code__line">            }</div>
+<div class="c-code__line">            var key = ExampleUtils.GetResourceKeyFromEnv();</div>
+<div class="c-code__line">            <a class="code hl_property" href="class_framework___web_1_1_global.html#a485fab69e767cabeac5debfac5b22fdf">ResourceKeyMissing</a> = <span class="c-code__keywordtype">string</span>.IsNullOrWhiteSpace(key);</div>
+<div class="c-code__line">            var folder = Path.Combine(</div>
+<div class="c-code__line">                Path.GetTempPath(),</div>
+<div class="c-code__line">                <span class="c-code__stringliteral">&quot;51Degrees&quot;</span>,</div>
+<div class="c-code__line">                <span class="c-code__stringliteral">&quot;IpIntelligence-Cloud-Framework-Web&quot;</span>);</div>
+<div class="c-code__line">            Directory.CreateDirectory(folder);</div>
+<div class="c-code__line">            File.WriteAllText(</div>
+<div class="c-code__line">                Path.Combine(folder, <span class="c-code__stringliteral">&quot;51Degrees.json&quot;</span>),</div>
+<div class="c-code__line">                <a class="code hl_property" href="class_framework___web_1_1_global.html#a485fab69e767cabeac5debfac5b22fdf">ResourceKeyMissing</a> ?</div>
+<div class="c-code__line">                    OptionsWithoutKey :</div>
+<div class="c-code__line">                    options.Replace(KeyPlaceholder, key));</div>
+<div class="c-code__line">            FiftyOne.Pipeline.Web.Framework.Configuration.Extensions</div>
+<div class="c-code__line">                .BaseDirectory = () =&gt; folder;</div>
+<div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
 <div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_cloud_1_1_flow_elements_1_1_ipi_cloud_engine_html"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_cloud_1_1_flow_elements_1_1_ipi_cloud_engine.html">FiftyOne.IpIntelligence.Cloud.FlowElements.IpiCloudEngine</a></div><div class="ttdoc">Engine that takes the JSON response from the CloudRequestEngine and uses it populate a IpDataCloud in...</div><div class="ttdef"><b>Definition</b> IpiCloudEngine.cs:45</div></div>
+<div class="ttc" id="aclass_framework___web_1_1_global_html_a485fab69e767cabeac5debfac5b22fdf"><div class="ttname"><a href="class_framework___web_1_1_global.html#a485fab69e767cabeac5debfac5b22fdf">Framework_Web.Global.ResourceKeyMissing</a></div><div class="ttdeci">static bool ResourceKeyMissing</div><div class="ttdoc">True when neither the options file nor the environment holds a resource key.</div><div class="ttdef"><b>Definition</b> Cloud/Framework-Web/Global.asax.cs:55</div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_cloud_1_1_flow_elements_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_cloud_1_1_flow_elements.html">FiftyOne.IpIntelligence.Cloud.FlowElements</a></div><div class="ttdef"><b>Definition</b> CloudCountriesTranslationEngine.cs:40</div></div>
-<div class="ttc" id="anamespace_framework___web_html"><div class="ttname"><a href="namespace_framework___web.html">Framework_Web</a></div><div class="ttdef"><b>Definition</b> Cloud/Framework-Web/Default.aspx.cs:147</div></div>
+<div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_examples_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_examples.html">FiftyOne.IpIntelligence.Examples</a></div><div class="ttdef"><b>Definition</b> Cloud/GetAllProperties-Console/Program.cs:44</div></div>
+<div class="ttc" id="anamespace_framework___web_html"><div class="ttname"><a href="namespace_framework___web.html">Framework_Web</a></div><div class="ttdef"><b>Definition</b> Cloud/Framework-Web/Default.aspx.cs:153</div></div>
 </div><!-- fragment --><h2>Results</h2>
 <p>This example includes a simple demonstration page that shows how to access different values from the results. This page also demonstrates how to use client-side evidence to determine the model of Apple devices.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">&lt;%@ Page Language=&quot;C#&quot; AutoEventWireup=&quot;true&quot; CodeBehind=&quot;Default.aspx.cs&quot; Inherits=&quot;Framework_Web.Default&quot; %&gt;</div>
@@ -275,6 +312,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_frame
 <div class="c-code__line">        &lt;/noscript&gt;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        &lt;div id=&quot;content&quot;&gt;</div>
+<div class="c-code__line">            &lt;% if (Framework_Web.Global.ResourceKeyMissing) { %&gt;</div>
+<div class="c-code__line">            &lt;h3 class=&quot;c-eg-page__heading&quot;&gt;No resource key&lt;/h3&gt;</div>
+<div class="c-code__line">            &lt;div class=&quot;c-eg-alert&quot;&gt;</div>
+<div class="c-code__line">                No resource key is set in App_Data/51Degrees.json or in the environment variable</div>
+<div class="c-code__line">                &#39;&lt;%: ExampleUtils.RESOURCE_KEY_ENV_VAR %&gt;&#39;, so this site has not asked the 51Degrees cloud</div>
+<div class="c-code__line">                service for any results. A free resource key can be created at</div>
+<div class="c-code__line">                &lt;a href=&quot;https://51degrees.com/configure/1QWJwHxl?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-cloud-framework-web-default.aspx&amp;amp;utm_term=resource-key-required&quot;&gt;51degrees.com/configure/1QWJwHxl&lt;/a&gt; and populates the properties this example uses.</div>
+<div class="c-code__line">                Set the environment variable to the key, or put the key in App_Data/51Degrees.json,</div>
+<div class="c-code__line">                then start the site again.</div>
+<div class="c-code__line">            &lt;/div&gt;</div>
+<div class="c-code__line">            &lt;% } else { %&gt;</div>
 <div class="c-code__line">            &lt;h3 class=&quot;c-eg-page__heading&quot;&gt;Detection results&lt;/h3&gt;</div>
 <div class="c-code__line">            &lt;p class=&quot;c-eg-page__lead&quot;&gt;</div>
 <div class="c-code__line">                The following values are determined by server-side IP intelligence</div>
@@ -311,6 +359,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_frame
 <div class="c-code__line">                &lt;%</div>
 <div class="c-code__line">                    // Put the flow data and device data instances into local variables so we don&#39;t</div>
 <div class="c-code__line">                    // have to keep grabbing them.</div>
+<div class="c-code__line">                    // A Flow Data cannot be used by two threads at once. Work handed to</div>
+<div class="c-code__line">                    // another thread or task gets the values it needs, read here on the</div>
+<div class="c-code__line">                    // request&#39;s thread, not the Flow Data.</div>
 <div class="c-code__line">                    var flowData = ((PipelineCapabilities)Request.Browser).FlowData;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">                    var errors = flowData.Errors;</div>
@@ -434,11 +485,30 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_frame
 <div class="c-code__line">                client-side values below will appear in the evidence values used and server-side results</div>
 <div class="c-code__line">                after the refresh.</div>
 <div class="c-code__line">            &lt;/p&gt;</div>
+<div class="c-code__line">            &lt;% } %&gt;</div>
 <div class="c-code__line">        &lt;/div&gt;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        &lt;div class=&quot;c-eg-message&quot;&gt;</div>
 <div class="c-code__line">          &lt;p class=&quot;c-eg-message__text&quot;&gt;Want to try on-premise? &lt;a href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-cloud-framework-web-default.aspx&amp;amp;utm_term=try-on-premise&quot;&gt;Contact us&lt;/a&gt; to discuss requirements.&lt;/p&gt;</div>
 <div class="c-code__line">          &lt;a class=&quot;b-btn c-eg-message__cta&quot; href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-cloud-framework-web-default.aspx&amp;amp;utm_term=try-on-premise&quot;&gt;Contact us&lt;/a&gt;</div>
+<div class="c-code__line">        &lt;/div&gt;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        &lt;%-- Kept outside #content, which the client-side results are appended to,</div>
+<div class="c-code__line">            so this section stays at the end of the page. --%&gt;</div>
+<div class="c-code__line">        &lt;div class=&quot;c-eg-section&quot; id=&quot;find-out-more&quot;&gt;</div>
+<div class="c-code__line">            &lt;hr /&gt;</div>
+<div class="c-code__line">            &lt;h3 class=&quot;c-eg-page__heading&quot;&gt;Find out more&lt;/h3&gt;</div>
+<div class="c-code__line">            &lt;ul&gt;</div>
+<div class="c-code__line">                &lt;li&gt;&lt;a href=&quot;https://51degrees.com/ip-intelligence?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-cloud-framework-web-default.aspx&amp;amp;utm_term=find-out-more&quot;&gt;IP intelligence&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">                &lt;li&gt;&lt;a href=&quot;https://51degrees.com/pricing?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-cloud-framework-web-default.aspx&amp;amp;utm_term=find-out-more&quot;&gt;Plans and prices&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">                &lt;li&gt;&lt;a href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-cloud-framework-web-default.aspx&amp;amp;utm_term=find-out-more&quot;&gt;Talk to 51Degrees about using it&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">            &lt;/ul&gt;</div>
+<div class="c-code__line">            &lt;p class=&quot;c-eg-page__lead&quot;&gt;The source code for this demo and what it uses.&lt;/p&gt;</div>
+<div class="c-code__line">            &lt;ul&gt;</div>
+<div class="c-code__line">                &lt;li&gt;&lt;a href=&quot;https://github.com/51Degrees/51degrees-dotnet/tree/main/examples/ip-intelligence&quot;&gt;https://github.com/51Degrees/51degrees-dotnet/tree/main/examples/ip-intelligence&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">                &lt;li&gt;&lt;a href=&quot;https://github.com/51Degrees/51degrees-dotnet/tree/main/ip-intelligence&quot;&gt;https://github.com/51Degrees/51degrees-dotnet/tree/main/ip-intelligence&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">                &lt;li&gt;&lt;a href=&quot;https://github.com/51Degrees/51degrees-dotnet/tree/main/pipeline&quot;&gt;https://github.com/51Degrees/51degrees-dotnet/tree/main/pipeline&lt;/a&gt;&lt;/li&gt;</div>
+<div class="c-code__line">            &lt;/ul&gt;</div>
 <div class="c-code__line">        &lt;/div&gt;</div>
 <div class="c-code__line">    &lt;/div&gt;</div>
 <div class="c-code__line"> </div>
