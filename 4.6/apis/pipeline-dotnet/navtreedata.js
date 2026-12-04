@@ -25,6 +25,7 @@
 var NAVTREE =
 [
   [ "51Degrees Pipeline .NET", "index.html", [
+    [ "51Degrees Pipeline API", "index.html", null ],
     [ "General Docs", "/documentation/4.5/index.html", null ],
     [ "Classes", "annotated.html", "annotated" ],
     [ "Examples", "examples.html", "examples" ]
@@ -45,7 +46,7 @@ var NAVTREEINDEX =
 "class_fifty_one_1_1_pipeline_1_1_engines_1_1_fifty_one_1_1_flow_elements_1_1_set_headers_element_1_1_pipeline_config.html",
 "class_fifty_one_1_1_pipeline_1_1_java_script_builder_1_1_constants.html#a49294b2c168547c5a17a6878adb228e9",
 "class_fifty_one_1_1_pipeline_1_1_web_1_1_shared_1_1_pipeline_web_integration_options.html#a2acb43503781492c1c942917268dd534",
-"interface_fifty_one_1_1_pipeline_1_1_engines_1_1_fifty_one_1_1_data_1_1_i_profile_meta_data.html#a8992ad2d5db096c4c5ce496ad2a1bc8e"
+"interface_fifty_one_1_1_pipeline_1_1_engines_1_1_fifty_one_1_1_data_1_1_i_profile_meta_data.html#a6826177172e05e10b82164d29ad15671"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

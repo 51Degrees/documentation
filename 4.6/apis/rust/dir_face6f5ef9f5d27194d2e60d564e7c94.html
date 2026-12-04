@@ -76,8 +76,9 @@ Directories</h2></td></tr>
 <tr class="c-table__row memitem:src" id="r_src"><td class="c-table__cell"><span class="iconfolder"><div class="folder-icon"></div></span>&#160;</td><td class="c-table__cell"><a class="el" href="dir_6ffc8c1f7540ed55f34715b3587b12f9.html">src</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
-<div class="textblock"><p>Runnable 51Did examples for the 51Degrees Rust SDK. The crate is a member of the <code>examples</code> workspace, beside the device detection, IP intelligence and pipeline example crates, which is where CI builds and tests every runnable example. The single-file offline reader example lives with the <code>fodid</code> crate at <code>fodid/examples/parse_and_verify.rs</code>.</p>
-<h1>Creator context web demo</h1>
+<div class="textblock"><h1 class="doxsection" id="autotoc_md51did-examples">51Did examples</h1>
+<p>Runnable 51Did examples for the 51Degrees Rust SDK. The crate is a member of the <code>examples</code> workspace, beside the device detection, IP intelligence and pipeline example crates, which is where CI builds and tests every runnable example. The single-file offline reader example lives with the <code>fodid</code> crate at <code>fodid/examples/parse_and_verify.rs</code>.</p>
+<h1 class="doxsection" id="creator-context-web-demo">Creator context web demo</h1>
 <p><code><a class="el" href="fodid-web-creator-context_8rs.html">src/bin/fodid-web-creator-context.rs</a></code> serves <code>assets/page.html</code> from a small axum web server. Every 51Did the 51Degrees cloud issues carries a creator context, which binds the identifier to the browser and connection it was created on. The page runs the full flow the way production does:</p>
 <ol type="1">
 <li><b>Create</b> a 51Did by calling the cloud <code><a class="el" href="dd-cloud-options-file_8rs.html#a9ff443a58ba578c5fe35d5125a69481a">json</a></code> endpoint from the browser, which issues an identifier for the browser's own connection. The request asks for every kind of identifier at once and the page shows all six.</li>
@@ -88,7 +89,7 @@ Directories</h2></td></tr>
 <p>The page carries the licensed probabilistic identifier through verification where the account holds licence keys, otherwise the global one. Both carry the creator context where the issuing cloud emits it. An account holding no licence keys returns no licensed identifier at all.</p>
 <p>The context verdict is whatever the cloud decided, and <code>nocontext</code> is a normal one rather than an error. A self-hosted container may be configured not to emit the creator context, so an identifier it issued redeems as <code>nocontext</code>, and the page shows that verdict the way it shows any other. Only a transport failure or an answer other than a 2xx status is an error, which the page reports as a failure with the status and body the cloud sent. The demo server answers the page with the cloud's status and a JSON body in the cloud's own shape (<code>signature</code>, <code>context</code>, <code>factors</code> when present, <code>verifiedAt</code>, <code>secondsSinceVerified</code>), built from the client's typed result, plus one extra field, <code>serverSignature</code>, with <code>verified</code> or <code>invalid</code> from the server's own offline signature check. The page ignores fields it does not know, so the page is the same in every language. The server answers 502 with a JSON error of its own only when the cloud cannot be reached.</p>
 <p>A 404 from <code>verify-full</code> or <code><a class="el" href="human__confidence__web_8rs.html#a9015c22e25005b1014ef10470531d0dd">redeem</a></code> means the host answering does not offer the creator context at all, which is a service without the feature rather than a failed check, and the page says so, naming the service and asking to be pointed at one that does. The demo server answers that case with a 404 of its own.</p>
-<h2>Environment variables</h2>
+<h2 class="doxsection" id="environment-variables">Environment variables</h2>
 <table class="c-table">
 <tr class="c-table__row--heading">
 <td class="c-table__cell">Variable  </td><td class="c-table__cell">Meaning  </td></tr>
@@ -101,13 +102,13 @@ Directories</h2></td></tr>
 <tr class="c-table__row">
 <td class="c-table__cell"><code>_51DEGREES_EXAMPLE_HTTP_PORTS</code>  </td><td class="c-table__cell">Optional. The port to listen on, defaulting to <code>5100</code>. The first of a list is taken.  </td></tr>
 </table>
-<h2>Running</h2>
+<h2 class="doxsection" id="running">Running</h2>
 <p>From the <code>examples</code> directory:</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">export _51DEGREES_RESOURCE_KEY=&quot;&lt;your resource key&gt;&quot;</div>
 <div class="c-code__line">cargo run -p fodid-examples --bin fodid-web-creator-context</div>
 </div><!-- fragment --><p>Then open <a href="http://localhost:5100/">http://localhost:5100/</a>. The server listens on every interface, so to demonstrate across two devices open the page by this machine's network address and copy the link from there.</p>
 <p>To build against the local source tree rather than the published crates, add <code>--config source.toml</code> as for the other example crates.</p>
-<h2>The server-side step, for your own server</h2>
+<h2 class="doxsection" id="the-server-side-step-for-your-own-server">The server-side step, for your own server</h2>
 <p>The one part of this demo a developer copies into their own server is the redeem step, which is the <code><a class="el" href="fodid-web-creator-context_8rs.html#a407db93a61b6666eb19ed48546410a12" title="The lines a developer copies into their own server.">redeem_with</a></code> function in <code><a class="el" href="fodid-web-creator-context_8rs.html">src/bin/fodid-web-creator-context.rs</a></code>. The page sends it the 51Did, the encrypted result from <code>verify-full</code> and the challenge the page was served with, and the server's <code><a class="el" href="fodid-web-creator-context_8rs.html#a2bf24c93d1195dabf1a29fd882091b65" title="What every handler needs, carried as the router&#39;s state.">DidClient</a></code> adds the licence key, which is the only thing the browser must never see. The client is built once at start-up from the same environment variables the demo reads, and its essential lines are these.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">use fodid_client::DidClient;</div>
 <div class="c-code__line">use fodid::FodId;</div>
@@ -128,11 +129,11 @@ Directories</h2></td></tr>
 <div class="c-code__line">    .redeem(&amp;fod_id, &amp;query.result, Some(&amp;query.challenge))</div>
 <div class="c-code__line">    .await?;</div>
 </div><!-- fragment --><p><code>redeemed</code> is a typed <code>RedeemResult</code> with the signature outcome, the creator context verdict, the factors where the verdict is a mismatch, <code>verified_at</code> and <code>seconds_since_verified</code>, and the handler answers the page with those in the cloud's own shape plus <code>serverSignature</code>. A host without the creator context raises <code>ClientError::NotSupported</code>, which the handler turns into a 404, and a cloud that cannot be reached raises <code>ClientError::Transport</code>, which becomes a 502. A production server would also check that the challenge is one it issued and has not been redeemed before.</p>
-<h2>What a run costs</h2>
+<h2 class="doxsection" id="what-a-run-costs">What a run costs</h2>
 <p>Every call the page or the server makes to the cloud is one use against the subscription behind the resource key. A browser checking a 51Did makes two, <code>verify-full</code> from the page and <code><a class="el" href="human__confidence__web_8rs.html#a9015c22e25005b1014ef10470531d0dd">redeem</a></code> from the server, so a browser-based context check is two uses every time. Checking only the signature with <code>verify</code> is one use. The server's own offline signature check costs nothing per identifier, because the public keys are fetched once and cached.</p>
-<h2>The copy-and-paste proof</h2>
+<h2 class="doxsection" id="the-copy-and-paste-proof">The copy-and-paste proof</h2>
 <p>Once the 51Did has fully validated, the page shows a copy-and-paste section with a link carrying the same 51Did, and an explanation of what will happen next. Open that link in a <b>different browser</b> and the same page loads with the same identifier. The signature still verifies and the identifier unpacks, because it is genuine, but the creator context does <b>not</b> validate, because the context binds the identifier to the browser and connection it was created on. That visible failure is the demonstration that matters, a copied or stolen identifier caught at presentation with nothing stored server side. Opening the link in the same browser is not the demonstration, since the same browser presents the same context and may still verify.</p>
-<h2>The stylesheet</h2>
+<h2 class="doxsection" id="the-stylesheet">The stylesheet</h2>
 <p>The page is styled with the shared 51Degrees example design system and holds no styles of its own. The page stays byte for byte identical to the other language versions and loads <code>examples-main.min.css</code> through a relative URL. The server answers that URL with the copy embedded by the <code>examples-web-shared</code> crate, which every Rust web example shares. That copy is refreshed by the weekly example assets update workflow, so the demo does not drift from the design system. </p>
 </div></div><!-- primary -->
 </div><!-- inner -->

@@ -6,8 +6,8 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="Main Page - Device detection services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>Main Page | 51Degrees Device Detection On-Premise PHP</title>
+<meta name="description" content="51Degrees PHP Device Detection On-Premise - Device detection services for 51Degrees Pipeline - 51Degrees documentation."/>
+<title>51Degrees PHP Device Detection On-Premise | 51Degrees Device Detection On-Premise PHP</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -60,10 +60,180 @@
 document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html','',''); });
 </script>
 <div id="doc-content" class="g-docs__content">
-<div class="g-docs__header">
-<h1 class="g-docs__page-title">51Degrees Device Detection On-Premise PHP Documentation</h1></div><!--header-->
+<div><div class="g-docs__header">
+<h1 class="g-docs__page-title">51Degrees PHP Device Detection On-Premise </h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
+<div class="textblock"><p><span class="anchor" id="md__2home_2runner_2work_2documentation_2documentation_2apis_251degrees-php_2device-detection_2onpremise_2readme"></span></p>
+<p><img src="https://raw.githubusercontent.com/51Degrees/51degrees-php/main/.github/images/logo-160.png" alt="51Degrees" title="Data rewards the curious" class="inline"/> <b>PHP Pipeline API</b></p>
+<p><a href="https://51degrees.com/documentation/_device_detection__quickstart.html?utm_source=packagist&amp;utm_medium=package&amp;utm_campaign=51degrees-php&amp;utm_content=fiftyone.devicedetection&amp;utm_term=51degrees-php-device-detection-on-premise" title="developer documentation">Developer Documentation</a></p>
+<h1 class="doxsection" id="introduction">Introduction</h1>
+<p>This project contains the on-premise version of 51Degrees Device Detection for the Pipeline API.</p>
+<p>When using on-premise device detection engines in the PHP pipeline, the appropriate extensions will need to be installed.</p>
+<h1 class="doxsection" id="dependencies">Dependencies</h1>
+<p>The <a href="https://51degrees.com/documentation/_product_summaries__tested_versions.html?utm_source=packagist&amp;utm_medium=package&amp;utm_campaign=51degrees-php&amp;utm_content=fiftyone.devicedetection&amp;utm_term=dependencies">tested versions</a> page shows the PHP versions that we currently test against. The software may run fine against other versions, but additional caution should be applied.</p>
+<h2 class="doxsection" id="data-file">Data file</h2>
+<p>In order to perform device detection on-premise, you will need to use a 51Degrees data file. The 'data' sub-module of 'cxx' has a script that downloads a free, 'lite' file. That file has a significantly reduced set of properties. The Enterprise data file has every device property, and the examples show the properties it adds as needing it. <a href="https://51degrees.com/contact-us?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-php&amp;utm_content=readme.md&amp;utm_term=data-file">Contact us</a> for a copy. To download the lite file into 'cxx/data/device-detection', run this from the root of the repository:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">sh cxx/data/get-data-files.sh 51Degrees-LiteV4.1.hash</div>
+</div><!-- fragment --><p>On Windows, run <code>cxx/data/get-data-files.ps1 51Degrees-LiteV4.1.hash</code> in PowerShell instead. Then set <code>FiftyOneDegreesHashEngine.data_file</code> in php.ini to that file, as <a class="el" href="#configuration" title="Configuration">Configuration</a>Configuration describes. The engine loads the file when PHP starts. When the setting names no file, or a file the engine cannot be built from, PHP still starts, with no engine, and <code>DeviceDetectionOnPremise</code> refuses with a message naming the setting. A file named by the setting that is missing or cannot be loaded also gives a warning when PHP starts, with the reason.</p>
+<h1 class="doxsection" id="install">Install</h1>
+<p>Device detection on-premise uses a native binary. (i.e. compiled from C code to target a specific platform/architecture). This section explains how to build the binary and how to build the PHP extension that uses it.</p>
+<h2 class="doxsection" id="pre-requisites">Pre-requisites</h2>
+<ul>
+<li>php &amp; php-dev<ul>
+<li><code>sudo apt-get install php php-dev</code></li>
+</ul>
+</li>
+<li>Install C build tools:<ul>
+<li>Windows:<ul>
+<li>You will need either Visual Studio 2019 or the <a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/">C++ Build Tools</a> installed.<ul>
+<li>Minimum platform toolset version is <code>v142</code></li>
+<li>Minimum Windows SDK version is <code>10.0.18362.0</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Linux/MacOS:<ul>
+<li><code>sudo apt-get install g++ make libatomic1</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Pull git submodules:<ul>
+<li><code>git submodule update --init --recursive</code></li>
+</ul>
+</li>
+</ul>
+<h2 class="doxsection" id="build-steps">Build Steps</h2>
+<p>Now, we can create the extension. The build looks for the C sources under <code>on-premise/cxx/src</code>, so copy them there from the <code>cxx</code> submodule at the root of the repository first. <code>ci/build-project.ps1</code> does the same. Navigate to the <code>on-premise</code> directory and install it with:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">mkdir -p cxx &amp;&amp; cp -R ../../../cxx/src cxx/</div>
+<div class="c-code__line">phpize</div>
+<div class="c-code__line">./configure</div>
+<div class="c-code__line">make</div>
+<div class="c-code__line">sudo make install</div>
+</div><!-- fragment --><p>The build shows any compiler warnings and does not stop on them. Set the environment variable <code>_51DEGREES_WARNINGS_AS_ERRORS</code> to <code>true</code> before <code>./configure</code> to make them errors, as the builds 51Degrees runs do.</p>
+<p>The Hash engine extension will then be installed into the PHP extensions directory and can then be added to the active php.ini file.</p>
+<h2 class="doxsection" id="regenerating-swig-wrapper-files">Regenerating swig wrapper files.</h2>
+<p>The wrapper files in <code>on-premise/src/php8</code> are generated from <code>on-premise/hash-php.i</code> and are never edited by hand. When <code>hash-php.i</code> or the <code>cxx</code> submodule changes, install SWIG 4.5.1, the version that generated the committed files and the IP Intelligence wrapper, and Perl, and run this from the root of the repository with the <code>cxx</code> submodule checked out. The script passes SWIG's output through <code>ip-intelligence/on-premise/fix-wrapper.pl</code>, which removes the code nothing uses, so that GCC and Clang build it without an unused warning.</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">git clone --depth 1 --branch v4.5.1 https://github.com/swig/swig.git</div>
+<div class="c-code__line">cd swig</div>
+<div class="c-code__line">./autogen.sh</div>
+<div class="c-code__line">./configure</div>
+<div class="c-code__line">make</div>
+<div class="c-code__line">sudo make install</div>
+<div class="c-code__line">cd ..</div>
+<div class="c-code__line">sh device-detection/onpremise/on-premise/generate-wrapper.sh</div>
+</div><!-- fragment --><p>Commit the changed <code>hash_wrap.cxx</code> and <code>php_FiftyOneDegreesHashEngine.h</code>. The <code>PHP wrapper check</code> workflow runs the same script with <code>--check</code> and fails when the committed files differ from what it generates.</p>
+<h2 class="doxsection" id="windows">Windows</h2>
+<p>Although building extensions on Windows is possible, we recommend using the <a href="https://docs.microsoft.com/en-us/windows/wsl/install-win10">Windows Subsystem for Linux</a> and following the instructions for Linux above.</p>
+<h1 class="doxsection" id="configuration">Configuration</h1>
+<p>The minimum configuration needed for the extensions is to add it to the active php.ini file, and set the data file. For example:</p>
+<pre>
+<code>extension=/usr/lib/php/<span style="background-color: #FFFF00">20170718</span>/FiftyOneDegreesHashEngine.so
+FiftyOneDegreesHashEngine.data_file=/<span style="background-color: #FFFF00">path to your file</span>/51Degrees-LiteV4.1.hash
+</code> </pre><p> is enough to set up the Hash extension with default configuration options.</p>
+<p>NOTE: Make sure to check the highlighted parts. The first is dependent on the PHP version. This location will be printed when installing. The second is the path to where you have stored your 51Degrees data file.</p>
+<h2 class="doxsection" id="more-options">More Options</h2>
+<table class="c-table">
+<tr class="c-table__row--heading">
+<td class="c-table__cell">Option  </td><td class="c-table__cell">Type  </td><td class="c-table__cell">Description  </td><td class="c-table__cell">Default  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>required_properties</code>  </td><td class="c-table__cell"><code>string</code>  </td><td class="c-table__cell">List of properties which are required. Properties not in this list will not be returned.  </td><td class="c-table__cell"><code>""</code> (all properties)  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>performance_profile</code>  </td><td class="c-table__cell"><code>string</code>  </td><td class="c-table__cell">PHP on premise can only run with the in-memory <code>MaxPerformance</code> profile, because it is the only profile that is safe under a process manager such as <code>Apache MPM</code> or <code>php-fpm</code>. See <a class="el" href="#running-under-process-manager" title="Running Under Process Manager">Running Under Process Manager</a>Running Under Process Manager. Leave this unset or set it to <code>MaxPerformance</code>. Configuring any other value raises an exception explaining that in-memory is the only supported configuration.  </td><td class="c-table__cell"><code>MaxPerformance</code> (enforced)  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>difference</code>  </td><td class="c-table__cell"><code>int</code>  </td><td class="c-table__cell">The difference value to allow when matching (<code>-1</code> to disable).  </td><td class="c-table__cell"><code>0</code>  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>drift</code>  </td><td class="c-table__cell"><code>int</code>  </td><td class="c-table__cell">The drift to allow when matching (<code>-1</code> to disable).  </td><td class="c-table__cell"><code>0</code>  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>allow_unmatched</code>  </td><td class="c-table__cell">on or off  </td><td class="c-table__cell">On if evidence that cannot be matched should give the values of the default profile for each component, rather than no values.  </td><td class="c-table__cell">off  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>use_predictive_graph</code>  </td><td class="c-table__cell">on or off  </td><td class="c-table__cell">On if the predictive optimized graph should be used for processing.  </td><td class="c-table__cell">on  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>use_performance_graph</code>  </td><td class="c-table__cell">on or off  </td><td class="c-table__cell">On if the performance optimized graph should be used for processing.  </td><td class="c-table__cell">off  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>concurrency</code>  </td><td class="c-table__cell"><code>int</code>  </td><td class="c-table__cell">Maximum number of potential concurrent threads that the engine will be used with. We recommend that this should not be set higher than the number of CPUs available on your machine and this should never be set to be less than or equal to 0. <code>NOTE</code>: If a value which is less than or equal to 0 is specified, default value will be used.  </td><td class="c-table__cell"><code>10</code>  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>update_matched_useragent</code>  </td><td class="c-table__cell">on or off  </td><td class="c-table__cell">On if the detection should record the matched characters from the target User-Agent.  </td><td class="c-table__cell">on  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>max_matched_useragent_length</code>  </td><td class="c-table__cell"><code>int</code>  </td><td class="c-table__cell">Number of characters to consider in the matched User-Agent. Ignored if <code>update_matched_useragent</code> is off.  </td><td class="c-table__cell"><code>500</code>  </td></tr>
+</table>
+<p>The on or off settings are read the way PHP reads its own. <code>on</code>, <code>yes</code> and <code>true</code> in any case, and a number other than <code>0</code>, are on, written with or without quotes, so <code>FiftyOneDegreesHashEngine.use_performance_graph = true</code> turns the performance graph on. Anything else, an empty value included, is off. A setting left out of php.ini keeps the default in the table.</p>
+<p>The engine needs at least one of the two graphs. Turning <code>use_predictive_graph</code> off without turning <code>use_performance_graph</code> on leaves PHP with no engine, and PHP gives a warning when it starts, beginning "No device detection engine was
+built from" and giving the reason.</p>
+<h2 class="doxsection" id="running-under-process-manager">Running Under Process Manager</h2>
+<p>When a <code>PHP</code> program is run under a process manager such as <code>Apache MPM</code>, <code>php-fpm</code> or any other process manager, the whole data file must be loaded into memory. The engine is therefore always built with the in-memory <code>MaxPerformance</code> profile, and no action is required to be safe under a process manager. Configuring any other <code>performance_profile</code> raises a clear exception explaining that <code>MaxPerformance</code> is the only supported configuration, so the misconfiguration cannot be missed.</p>
+<p>The reason enforcement is needed is that, in other profiles such as <code>Balanced</code>, <code>BalancedTemp</code>, <code>LowMemory</code> or <code>Default</code>, only a part of the data file is loaded into memory so from time to time, calls to read data from disk are required. These calls use file handles from a file handle pool which was designed to optimise the performance. However, this pool was created when the Device Detection engine module is loaded in the main process, so when the process manager spawns child processes in response to incoming requests by forking the main process, this pool is copied to the child processes, causing the file handles to be shared. When multiple processes call to load data from file using shared file handles, problems can occur such as the file position being changed unwantedly by another child process. For this reason the engine always uses <code>MaxPerformance</code>, where no call to the data file is required.</p>
+<h3 class="doxsection" id="apache-mpm">Apache MPM</h3>
+<p>When running under Apache MPM, only <code>prefork</code> mode is supported, because the engine is built in memory when PHP starts and each worker is forked from that process. The extension is enabled in <code>php.ini</code> as described above.</p>
+<h3 class="doxsection" id="thread-safe-php">Thread-safe PHP</h3>
+<p>The extension needs a non-thread-safe (NTS) PHP, which is what Apache <code>prefork</code> with mod_php and php-fpm use. A thread-safe (ZTS) PHP, which mod_php needs under the Apache <code>worker</code> or <code>event</code> MPM, would share the engine between the threads of one process, so building the extension against one stops with an error that names the supported setups. <code>php -v</code> shows <code>NTS</code> or <code>ZTS</code> after the version.</p>
+<h3 class="doxsection" id="refresh-internal-data">Refresh Internal Data</h3>
+<p>To reload the data file, <em>refreshData()</em> needs to be called as described in this <a href="https://51degrees.com/documentation/_device_detection__data_file_updates.html?utm_source=packagist&amp;utm_medium=package&amp;utm_campaign=51degrees-php&amp;utm_content=fiftyone.devicedetection&amp;utm_term=refresh-internal-data">example</a> . Thus, unless a reload is performed in the main process and all child processes, the data will not be updated. There is not a proven solution to do so yet, so we recommend a full server restart to be performed instead.</p>
+<h3 class="doxsection" id="results-and-threads">Results and threads</h3>
+<p>The results of a detection, and the <code>SwigData</code> that reads values from them, are not safe to use from several threads at once. Reading a value writes into the native results, and neither the extension nor <code>SwigData</code> takes a lock. The caller is responsible for thread-safe access, so code that shares results between threads coordinates that itself.</p>
+<h1 class="doxsection" id="examples">Examples</h1>
+<p>The examples need the extension, built as <a class="el" href="#install" title="Install">Install</a>Install describes and loaded from php.ini or with <code>-d extension=...</code>. A console example runs with no data file setting. It takes the data file its first argument names, then the one the <code>_51DEGREES_DD_PATH</code> environment variable names, then the free Lite file in <code>cxx/data/device-detection</code>, which it downloads with the data repository's script when it is missing. It then runs again in a PHP started with that file, and says so on standard error with the command. Set <code>FiftyOneDegreesHashEngine.data_file</code> in php.ini, as <a class="el" href="#configuration" title="Configuration">Configuration</a>Configuration describes, so that PHP builds the engine once when it starts. A web example cannot start PHP again, so start it with the launcher, <code>examples/onpremise/serve.php</code>, which finds the data file in the same way and starts the PHP built-in server on port 5151 with it, as below. A data file or a port can follow the example's name. A web example started some other way with no data file setting answers with a page giving the launcher command and the setting.</p>
+<p>The gettingStartedWeb example uses the data file named by the <code>_51DEGREES_DD_PATH</code> environment variable in place of the php.ini one, when it is set. If that is a free file in <code>cxx/data</code> that has not been downloaded yet, the example runs the download script for it first.</p>
+<p>To run the examples, you will need PHP and composer installed. Once these are available, install the dependencies required by the examples. The examples load the <code>vendor/autoload.php</code> of this package, which the <code>composer install</code> at the repository root does not create, so navigate to <code>device-detection/onpremise</code> and execute:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">composer install</div>
+</div><!-- fragment --><p>This will create the vendor directory containing autoload.php. Now, still in <code>device-detection/onpremise</code>, start a web example with the launcher. For example:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">php examples/onpremise/serve.php gettingStartedWeb.php</div>
+</div><!-- fragment --><p>This will start a local web server listening on port 5151. Open your web browser and browse to <a href="http://localhost:5151/">http://localhost:5151/</a> to see the example in action. Run a console example from the same folder, for example <code>php examples/onpremise/gettingStartedConsole.php</code>. Every example ends with a "Find out more" section that lists where to go next.</p>
+<p>The table below describes the examples that are available.</p>
+<table class="c-table">
+<tr class="c-table__row--heading">
+<td class="c-table__cell">Example  </td><td class="c-table__cell">Description  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">gettingStartedConsole  </td><td class="c-table__cell">How to use the 51Degrees on-premise device detection API to determine details about a device based on its User-Agent and User-Agent Client Hints HTTP header values.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">gettingStartedWeb  </td><td class="c-table__cell">How to use on-premise device detection to determine details about a device as part of a simple PHP website.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">metadataConsole  </td><td class="c-table__cell">How to access the meta-data that relates to the device detection algorithm.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">manualDataUpdate  </td><td class="c-table__cell">How to update the device detection data file when a new one is available.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">matchMetrics  </td><td class="c-table__cell">Demonstrate the metrics that supply information such as confidence in the result.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">failureToMatch  </td><td class="c-table__cell">Demonstrates the functionality available when device detection is unable to identify the details of the device.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">userAgentClientHints-Web  </td><td class="c-table__cell">Legacy example. Retained for the associated automated tests. See GettingStarted-Web instead.  </td></tr>
+</table>
+<p>With php.ini naming the free Lite data file, the examples show each property only the Enterprise data file has, such as HardwareVendor, HardwareName and DeviceType, as needing it, and give a link to contact us about a copy.</p>
+<h1 class="doxsection" id="tests">Tests</h1>
+<h2 class="doxsection" id="phpunit">PHPUnit</h2>
+<p>This repo has tests for the examples. To run the tests, make sure PHPUnit 9.6 is installed then, in the root of this repo, call:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">phpunit --fail-on-warning --log-junit test-results.xml</div>
+</div><!-- fragment --><h2 class="doxsection" id="performance">Performance</h2>
+<p>Performance tests for the engine can be found in the <code>performance-tests</code> directory. To build this, the dependencies listed on <a href="https://github.com/51degrees/apachebench">ApacheBench</a> must be installed.</p>
+<p>To build the tests, enter the <code>performance-tests</code> directory and run the following.</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">mkdir build</div>
+<div class="c-code__line">cd build</div>
+<div class="c-code__line">cmake ..</div>
+<div class="c-code__line">cmake --build .</div>
+</div><!-- fragment --><p>Once the build is completed, ensure that the <code>php.ini</code> file is correctly configured, and run the tests from the build directory with:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">./runPerf.sh</div>
+</div><!-- fragment --><p>This will give two output files: <code>calibrate.out</code> and <code>process.out</code>. These detail the performance for a calibration page where there is no pipeline processing, and for a page which processes the request through a pipeline containing the device detection on-premise engine, and fetches properties.</p>
+<h1 class="doxsection" id="development">Development</h1>
+<p>When making changes to this repository, it may be necessary to link to a local development version of pipeline dependencies. For information on this, see <a href="https://getcomposer.org/doc/05-repositories.md#path">Composer local path</a>.</p>
+<p>For exmaple, if a development version of <code>51degrees/fiftyone.pipeline.core</code> was stored locally, the location would be added with:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">&quot;repositories&quot;: [</div>
+<div class="c-code__line">    {</div>
+<div class="c-code__line">        &quot;type&quot;: &quot;path&quot;,</div>
+<div class="c-code__line">        &quot;url&quot;: &quot;../../path/to/packages/pipeline-php-core&quot;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">]</div>
+</div><!-- fragment --><p>then the dependency changed to:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">&quot;51degrees/fiftyone.pipeline.core&quot;: &quot;*&quot;</div>
+</div><!-- fragment --><h1 class="doxsection" id="find-out-more">Find out more</h1>
+<ul>
+<li><a href="https://51degrees.com/device-detection?utm_source=packagist&amp;utm_medium=package&amp;utm_campaign=51degrees-php&amp;utm_content=fiftyone.devicedetection&amp;utm_term=find-out-more-device-detection">Device Detection</a></li>
+<li><a href="https://51degrees.com/documentation/_device_detection__quickstart.html?utm_source=packagist&amp;utm_medium=package&amp;utm_campaign=51degrees-php&amp;utm_content=fiftyone.devicedetection&amp;utm_term=find-out-more-documentation">Device Detection documentation</a></li>
+<li><a href="https://51degrees.com/pricing?utm_source=packagist&amp;utm_medium=package&amp;utm_campaign=51degrees-php&amp;utm_content=fiftyone.devicedetection&amp;utm_term=find-out-more-pricing">Pricing</a></li>
+<li><a href="https://github.com/51Degrees/51degrees-php">https://github.com/51Degrees/51degrees-php</a></li>
+<li><a href="https://github.com/51Degrees/51degrees-cxx">https://github.com/51Degrees/51degrees-cxx</a> </li>
+</ul>
+</div></div><!-- PageDoc -->
 </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

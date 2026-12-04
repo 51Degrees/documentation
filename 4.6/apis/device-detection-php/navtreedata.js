@@ -25,6 +25,15 @@
 var NAVTREE =
 [
   [ "51Degrees Device Detection PHP", "index.html", [
+    [ "51Degrees PHP Device Detection", "index.html#autotoc_md51degrees-php-device-detection", [
+      [ "Introduction", "index.html#introduction", null ],
+      [ "Dependencies", "index.html#dependencies", null ],
+      [ "Examples", "index.html#examples", null ],
+      [ "Tests", "index.html#tests", null ],
+      [ "On-premise device detection", "index.html#on-premise-device-detection", null ],
+      [ "Development", "index.html#development", null ],
+      [ "Find out more", "index.html#find-out-more", null ]
+    ] ],
     [ "General Docs", "/documentation/4.5/index.html", null ],
     [ "Deprecated List", "deprecated.html", null ],
     [ "Classes", "annotated.html", "annotated" ],

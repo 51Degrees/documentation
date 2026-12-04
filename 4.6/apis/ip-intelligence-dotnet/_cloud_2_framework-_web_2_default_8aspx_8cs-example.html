@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_frame
 <li><a href="https://www.nuget.org/packages/FiftyOne.IpIntelligence/">FiftyOne.IpIntelligence</a></li>
 <li><a href="https://www.nuget.org/packages/FiftyOne.Pipeline.Web/">FiftyOne.Pipeline.Web</a></li>
 </ul>
-<h2>Overview</h2>
+<h2 class="doxsection" id="overview">Overview</h2>
 <p>The FiftyOne.Pipeline.Web package includes an IHttpModule implementation called 'PipelineModule'. This is inserted into the start of the ASP.NET processing pipeline so that it can intercept the request and perform IP Intelligence.</p>
 <p>The module replaces the default <code>HttpCapabilitiesBase.BrowserCapabilitiesProvider</code> with a 51Degrees version. This means that when values are requested (e.g. Request.Browser.IsMobileDevice), we can intercept that request and supply a result from our device detection.</p>
 <p>If you require access to properties and features that are not available through <code>BrowserCapabilitiesProvider</code>, you will need to cast browser capabilities to our <code>PipelineCapabilities</code> class in order to access the <code>IFlowData</code> instance directly:</p>
@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_frame
 </div><!-- fragment --><p>A Flow Data cannot be used by two threads at once. Read the values that work on another thread or task needs from the Flow Data on the request's thread, and hand it those values, not the Flow Data.</p>
 <p>The 'IPipeline' instance that is being used can also be accessed through the static <code>WebPipeline</code> class:</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">var IpIntelligencePipeline = WebPipeline.GetInstance();</div>
-</div><!-- fragment --><h2>Configuration</h2>
+</div><!-- fragment --><h2 class="doxsection" id="configuration">Configuration</h2>
 <p>By default, a 51Degrees.json file is used to supply the Pipeline configuration. For more details about the available options, check the relevant builder classes. For example, the CloudRequestEngineBuilder. The methods available on the builder are the same as those that will be available in the configuration file.</p>
 <p>Note that you will need to create a 'resource key' using our <a href="https://51degrees.com/configure/1QWJwHxl?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-cloud-framework-web-default.aspx.cs&amp;utm_term=header">configuration page</a> in order to get this example to work. The previous link will pre-populate the key with the properties that are used in this example. See our <a href="https://51degrees.com/documentation/_services__configurator.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-cloud-framework-web-default.aspx.cs&amp;utm_term=header">documentation</a> for more detail on resource keys and the configurator site. Once created, set the key in the '_51DEGREES_RESOURCE_KEY' environment variable before the site starts, or copy it into the configuration file in place of '!!ENTER_YOUR_RESOURCE_KEY_HERE!!'. With neither, the page says how to get a key rather than showing results. The configuration file:</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">{</div>
@@ -130,7 +130,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_frame
 <div class="c-code__line">    }</div>
 <div class="c-code__line">  }</div>
 <div class="c-code__line">}</div>
-</div><!-- fragment --><h3>Web.config</h3>
+</div><!-- fragment --><h3 class="doxsection" id="webconfig">Web.config</h3>
 <p>The 51Degrees API mostly targets .NET Standard. This means you may get an error like:</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">CS0012: The type <span class="c-code__stringliteral">&#39;System.Object&#39;</span> is defined in an assembly that is not referenced. You must add </div>
 <div class="c-code__line">a reference to assembly <span class="c-code__stringliteral">&#39;netstandard, Version=2.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51&#39;</span>.</div>
@@ -152,7 +152,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_frame
 <div class="c-code__line">    &lt;/dependentAssembly&gt;</div>
 <div class="c-code__line">  &lt;/assemblyBinding&gt;</div>
 <div class="c-code__line">&lt;/runtime&gt;</div>
-</div><!-- fragment --><h2>Load Assemblies</h2>
+</div><!-- fragment --><h2 class="doxsection" id="load-assemblies">Load Assemblies</h2>
 <p>Any builders that are specified in configuration must also have their assemblies loaded into the AppDomain. This is handled in Global.asax:</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment">/* *********************************************************************</span></div>
 <div class="c-code__line"><span class="c-code__comment"> * This Original Work is copyright of 51 Degrees Mobile Experts Limited.</span></div>
@@ -241,7 +241,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_frame
 <div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_cloud_1_1_flow_elements_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_cloud_1_1_flow_elements.html">FiftyOne.IpIntelligence.Cloud.FlowElements</a></div><div class="ttdef"><b>Definition</b> CloudCountriesTranslationEngine.cs:40</div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_examples_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_examples.html">FiftyOne.IpIntelligence.Examples</a></div><div class="ttdef"><b>Definition</b> Cloud/GetAllProperties-Console/Program.cs:44</div></div>
 <div class="ttc" id="anamespace_framework___web_html"><div class="ttname"><a href="namespace_framework___web.html">Framework_Web</a></div><div class="ttdef"><b>Definition</b> Cloud/Framework-Web/Default.aspx.cs:153</div></div>
-</div><!-- fragment --><h2>Results</h2>
+</div><!-- fragment --><h2 class="doxsection" id="results">Results</h2>
 <p>This example includes a simple demonstration page that shows how to access different values from the results. This page also demonstrates how to use client-side evidence to determine the model of Apple devices.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">&lt;%@ Page Language=&quot;C#&quot; AutoEventWireup=&quot;true&quot; CodeBehind=&quot;Default.aspx.cs&quot; Inherits=&quot;Framework_Web.Default&quot; %&gt;</div>
 <div class="c-code__line"> </div>

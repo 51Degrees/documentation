@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <li>Filesystem Watcher</li>
 <li>Daily auto-update</li>
 </ul>
-<h1>Testing Requirements</h1>
+<h1 class="doxsection" id="testing-requirements">Testing Requirements</h1>
 <p>To test this example, you need to:</p><ol type="1">
 <li>Host an IP Intelligence data file (.ipi) at a custom URL accessible to this application</li>
 <li>Provide that custom URL using the &ndash;data-update-url parameter</li>
@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <p>For local testing, you can use the GettingStarted-API example which exposes a local URL for downloading the gzipped data file. See the Command Line Usage section below for examples.</p>
 <p>For production use, you will eventually need to use a Distributor service and license key to keep your data file updated.</p>
 <p>To obtain access to enterprise data files for hosting, please contact us at <a href="https://51degrees.com/contact-us?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-onpremise-updatedatafile-console-program.cs&amp;amp;utm_term=header">https://51degrees.com/contact-us?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-onpremise-updatedatafile-console-program.cs&amp;amp;utm_term=header</a></p>
-<h1>Command Line Usage</h1>
+<h1 class="doxsection" id="command-line-usage">Command Line Usage</h1>
 <p>The data file path is provided via the first command line argument. Here's how it works:</p>
 <ol type="1">
 <li>First argument: Data file path (optional - checks the _51DEGREES_IPI_PATH environment variable, then defaults to Constants.ENTERPRISE_IPI_DATA_FILE_NAME)</li>
@@ -97,9 +97,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__preprocessor"># With license key (no custom URL)</span></div>
 <div class="c-code__line">./UpdateDataFile /path/to/datafile.ipi your-license-key</div>
-</div><!-- fragment --><h1>Update on Start-Up</h1>
+</div><!-- fragment --><h1 class="doxsection" id="update-on-start-up">Update on Start-Up</h1>
 <p>You can configure the pipeline builder to download an Enterprise data file on start-up.</p>
-<h2>Pre-Requisites</h2>
+<h2 class="doxsection" id="pre-requisites-1">Pre-Requisites</h2>
 <ul>
 <li>a license key</li>
 <li>a file location for the download<ul>
@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 </ul>
 </li>
 </ul>
-<h2>Configuration</h2>
+<h2 class="doxsection" id="configuration-4">Configuration</h2>
 <ul>
 <li>the pipeline must be configured to use a temp file <div class="c-code__block c-code__block--outline"><div class="c-code__line">{c#} </div>
 <div class="c-code__line">       .UseOnPremise(dataFilename, <span class="c-code__keyword">true</span>)</div>
@@ -117,27 +117,27 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">         .setDataUpdateOnStartup(<span class="c-code__keyword">true</span>)</div>
 </div><!-- fragment --></li>
 </ul>
-<h1>File System Watcher</h1>
+<h1 class="doxsection" id="file-system-watcher">File System Watcher</h1>
 <p>You can configure the pipeline builder to watch for changes to the currently loaded IP Intelligence data file, and to replace the file currently in use with the new one. This is useful, for example, if you wish to download and update the IP Intelligence file "manually" - i.e. you would download it then drop it into place with the same path as the currently loaded file.</p>
-<h2>Pre-Requisites</h2>
+<h2 class="doxsection" id="pre-requisites-2">Pre-Requisites</h2>
 <ul>
 <li>a license key</li>
 <li>the file location of the existing file</li>
 </ul>
-<h2>Configuration</h2>
+<h2 class="doxsection" id="configuration-5">Configuration</h2>
 <ul>
 <li>the pipeline must be configured to use a temp file <div class="c-code__block c-code__block--outline"><div class="c-code__line">{c#} </div>
 <div class="c-code__line">       .UseOnPremise(dataFilename, <span class="c-code__keyword">true</span>)</div>
 </div><!-- fragment --></li>
 </ul>
-<h2>Daily auto-update</h2>
+<h2 class="doxsection" id="daily-auto-update">Daily auto-update</h2>
 <p>Enterprise data files are usually created four times a week. Each data file contains a date for when the next data file is expected. You can configure the pipeline so that it starts looking for a newer data file after that time, by connecting to the 51Degrees distributor to see if an update is available. If one is, then it is downloaded and will replace the existing IP Intelligence file, which is currently in use.</p>
-<h2>Pre-Requisites</h2>
+<h2 class="doxsection" id="pre-requisites-3">Pre-Requisites</h2>
 <ul>
 <li>a license key</li>
 <li>the file location of the existing file</li>
 </ul>
-<h2>Configuration</h2>
+<h2 class="doxsection" id="configuration-6">Configuration</h2>
 <ul>
 <li>the pipeline must be configured with a license key and the 'use temp file' flag must be set. <div class="c-code__block c-code__block--outline"><div class="c-code__line">{c#} </div>
 <div class="c-code__line">       .UseOnPremise(dataFile, licenseKey, <span class="c-code__keyword">true</span>)</div>
@@ -149,7 +149,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_on_premise_2_
 <div class="c-code__line">       .SetUpdateRandomisationMax(10*60)</div>
 </div><!-- fragment --></li>
 </ul>
-<h1>Location</h1>
+<h1 class="doxsection" id="location">Location</h1>
 <p>This example is available in full on <a href="https://github.com/51Degrees/51degrees-dotnet/blob/main/examples/ip-intelligence/OnPremise/UpdateDataFile-Console/Program.cs">GitHub</a>.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment">/* *********************************************************************</span></div>
 <div class="c-code__line"><span class="c-code__comment"> * This Original Work is copyright of 51 Degrees Mobile Experts Limited.</span></div>

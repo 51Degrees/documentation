@@ -6,8 +6,8 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="Main Page - Geo-location services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>Main Page | 51Degrees Geo-Location Java</title>
+<meta name="description" content="51Degrees Geo-Location Engines - Geo-location services for 51Degrees Pipeline - 51Degrees documentation."/>
+<title>51Degrees Geo-Location Engines | 51Degrees Geo-Location Java</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -108,10 +108,65 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 </div>
 </div>
 
-<div class="g-docs__header">
-<h1 class="g-docs__page-title">51Degrees Geo-Location Java Documentation</h1></div><!--header-->
+<div><div class="g-docs__header">
+<h1 class="g-docs__page-title">51Degrees Geo-Location Engines </h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
+<div class="textblock"><p><span class="anchor" id="md__2home_2runner_2work_2documentation_2documentation_2apis_251degrees-java_2location_2_r_e_a_d_m_e"></span></p>
+<p><img src="https://raw.githubusercontent.com/51Degrees/51degrees-java/main/.github/images/logo-160.png" alt="51Degrees" title="Data rewards the curious" class="inline"/> <b>Pipeline API</b></p>
+<p><a href="https://51degrees.com/documentation/_reverse_geocoding__quickstart.html?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-java&amp;utm_content=readme.md&amp;utm_term=51degrees-geo-location-engines" title="developer documentation">Developer Documentation</a></p>
+<h1>Introduction</h1>
+<p>This repository contains the geo-location engines for the Java implementation of the Pipeline API.</p>
+<h1>Dependencies</h1>
+<p>The <a href="https://51degrees.com/documentation/_product_summaries__tested_versions.html?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-java&amp;utm_content=readme.md&amp;utm_term=dependencies">tested versions</a> page shows the JDK versions that we currently test against. The software may run fine against other versions, but additional caution should be applied.</p>
+<h2>Data</h2>
+<p>You will require a <a href="https://51degrees.com/documentation/_services__cloud__resource_keys.html?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-java&amp;utm_content=readme.md&amp;utm_term=data">resource key</a> to use the Cloud API. You can create resource keys using our <a href="https://51degrees.com/configure/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-java&amp;utm_content=readme.md&amp;utm_term=data">configuration page</a>, see our <a href="https://51degrees.com/documentation/_services__configurator.html?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-java&amp;utm_content=readme.md&amp;utm_term=data">documentation</a> on how to use this.</p>
+<h1>Installation</h1>
+<p>You can either reference the projects in this repository or you can reference the <a href="https://central.sonatype.com/artifact/com.51degrees/geo-location">Maven</a> packages in your project:</p>
+<h2>Maven</h2>
+<p>The 51Degrees Java Geo Location package is available on maven. Make sure to select the <a href="https://mvnrepository.com/artifact/com.51degrees/geo-location">latest version</a>.</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment">&lt;!-- Make sure to select the latest version from https://mvnrepository.com/artifact/com.51degrees/pipeline.geo-location --&gt;</span></div>
+<div class="c-code__line">&lt;<span class="c-code__keywordtype">dependency</span>&gt;</div>
+<div class="c-code__line">    &lt;<span class="c-code__keywordtype">groupId</span>&gt;<span class="c-code__keyword">com.51degrees</span>&lt;/<span class="c-code__keywordtype">groupId</span>&gt;</div>
+<div class="c-code__line">    &lt;<span class="c-code__keywordtype">artifactId</span>&gt;<span class="c-code__keyword">pipeline.geo-location</span>&lt;/<span class="c-code__keywordtype">artifactId</span>&gt;</div>
+<div class="c-code__line">    &lt;<span class="c-code__keywordtype">version</span>&gt;4.3.9&lt;/<span class="c-code__keywordtype">version</span>&gt;</div>
+<div class="c-code__line">    &lt;<span class="c-code__keywordtype">type</span>&gt;<span class="c-code__keyword">pom</span>&lt;/<span class="c-code__keywordtype">type</span>&gt;</div>
+<div class="c-code__line">&lt;/<span class="c-code__keywordtype">dependency</span>&gt;</div>
+</div><!-- fragment --><h1>Packages</h1>
+<ul>
+<li><b>pipeline.geo-location</b> - Geo-location engines and related projects.</li>
+<li><b>geo-location.core</b> - Shared classes used by the geo-location engines.</li>
+<li><b>geo-location.cloud</b> - A Java engine which retrieves geo-location results by consuming data from the 51Degrees cloud service.</li>
+<li><b>geo-location.digital-element</b> - A Java engine which retrieves geo-location results by consuming data from a DigitalElement endpoint.</li>
+<li><b>geo-location.nominatim</b> - A Java engine which retrieves geo-location results by consuming data from a Nominatim endpoint.</li>
+<li><b>geo-location</b> - Contains the geo-location engine builders.</li>
+</ul>
+<p>The following examples are "no longer" distributed as maven jars or installed by the default build, and need to be built by you:</p>
+<ul>
+<li><b>geo-location.shell.examples</b> - Geo location examples to be run from the command line.</li>
+<li><b>geo-location.web.examples</b> - Geo location examples to be run via Tomcat, servlets etc.</li>
+</ul>
+<h1>Tests</h1>
+<p>Tests can be run in the project source by calling <code>mvn test</code></p>
+<h1>Examples</h1>
+<p>Examples can be found in the <code>geo-location.shell.examples</code> and <code>geo-location.web.examples</code> folders. See below for a list of the examples available.</p>
+<table class="c-table">
+<tr class="c-table__row--heading">
+<td class="c-table__cell">Example  </td><td class="c-table__cell">Description  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">GettingStarted  </td><td class="c-table__cell">This example uses the 51Degrees cloud to determine the country from a longitude and latitude.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">CombiningServices  </td><td class="c-table__cell">This example uses geo-location alongside device detection to determine the country and device.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">Servlet  </td><td class="c-table__cell">Demonstrates a simple servlet-based website that uses latitude and longitude gathered from the client device to perform a location lookup.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">MVC  </td><td class="c-table__cell">Demonstrates a simple mvc-based website that uses latitude and longitude gathered from the client device to perform a location lookup.  </td></tr>
+</table>
+<h1>Project documentation</h1>
+<p>For complete documentation on the Pipeline API and associated engines, see the <a href="https://51degrees.com/documentation/index.html?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-java&amp;utm_content=readme.md&amp;utm_term=project-documentation">51Degrees documentation site</a>.</p>
+<h1>Flow Data and threads</h1>
+<p>A Flow Data cannot be used by two threads at once. The web examples handle each request on one thread, and read the Flow Data there. An application that hands work from a request to another thread or task reads the values that work needs from the Flow Data on the request's thread, into its own variables, and passes those values, not the Flow Data. The Flow Data is closed when the request ends, so work that outlives the request must not keep it either. The <a href="../pipeline/README.md#flow-data-and-threads">pipeline README</a> shows such a hand-off. </p>
+</div></div><!-- PageDoc -->
 </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

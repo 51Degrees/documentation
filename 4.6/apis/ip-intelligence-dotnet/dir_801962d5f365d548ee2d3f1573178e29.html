@@ -78,21 +78,22 @@ Directories</h2></td></tr>
 <tr class="c-table__row memitem:Examples_2EOnPremise" id="r_Examples_2EOnPremise"><td class="c-table__cell"><span class="iconfolder"><div class="folder-icon"></div></span>&#160;</td><td class="c-table__cell"><a class="el" href="dir_be57a6b718fbd76f2a9496248557f7d1.html">Examples.OnPremise</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
-<div class="textblock"><p><img src="https://raw.githubusercontent.com/51Degrees/51degrees-dotnet/main/.github/images/logo-160.png" alt="51Degrees" title="Data rewards the curious" class="inline"/></p>
+<div class="textblock"><h1 class="doxsection" id="ip-intelligence-engine-examples">IP Intelligence Engine Examples</h1>
+<p><img src="https://raw.githubusercontent.com/51Degrees/51degrees-dotnet/main/.github/images/logo-160.png" alt="51Degrees" title="Data rewards the curious" class="inline"/></p>
 <p>This repository contains the examples for [<a href="https://github.com/51Degrees/51degrees-dotnet/tree/main/ip-intelligence">ip-intelligence-dotnet</a>].</p>
 <p>Projects can be found in the <code>Examples/</code> folder. Currently, only on-premise examples are available. See below for a list of examples.</p>
-<h1>Cloud (coming soon)</h1>
+<h1 class="doxsection" id="cloud-coming-soon-1">Cloud (coming soon)</h1>
 <p>Cloud examples will be added once the Cloud service for IP Intelligence becomes available.</p>
-<h1>⚠️ Required files</h1>
+<h1 class="doxsection" id="️-required-files">⚠️ Required files</h1>
 <p>See the <a href="https://github.com/51Degrees/data">data</a> repository, which is the <code>cxx/data</code> submodule, on how to download and generate the necessary files.</p>
-<h2>Mixed <a class="el" href="namespace_examples.html">Examples</a> Data Files</h2>
+<h2 class="doxsection" id="mixed-examples-data-files">Mixed Examples Data Files</h2>
 <p>For the <b>Mixed examples</b> that combine Device Detection and IP Intelligence:</p>
 <ol type="1">
 <li><b>IP Intelligence data file</b>: The examples use the free <code>51Degrees-LiteV41.ipi</code>, which the data repository's scripts download into <code>cxx/data/ip-intelligence/</code>. To use another file, such as the Enterprise file <code>51Degrees-EnterpriseIpiV41.ipi</code>, give its path in the <code>_51DEGREES_IPI_PATH</code> environment variable.</li>
 <li><b>Device Detection data file</b>: The examples use the free <code>51Degrees-LiteV4.1.hash</code>, which the data repository's scripts download into <code>cxx/data/device-detection/</code>. To use another file, give its path in the <code>_51DEGREES_DD_PATH</code> environment variable.</li>
 </ol>
 <p>Each mixed example downloads the free files itself when it needs them and they are missing. With a free file, an example shows the properties that only the Enterprise file has as needing it, and says where to ask for a copy.</p>
-<h1>On-premise data file</h1>
+<h1 class="doxsection" id="on-premise-data-file">On-premise data file</h1>
 <p>The on-premise examples need an IP Intelligence data file. The examples locate the file in the following order:</p>
 <ol type="1">
 <li>The "_51DEGREES_IPI_PATH" environment variable, which can be set to an explicit path to the data file.</li>
@@ -100,7 +101,7 @@ Directories</h2></td></tr>
 <li>A search of the folder hierarchy, walking up from the working directory, for the expected data file name.</li>
 </ol>
 <p>The examples ask for a free file, which is <code>51Degrees-LiteV41.ipi</code> for most of them. The Enterprise file, <code>51Degrees-EnterpriseIpiV41.ipi</code>, is not free and has to be supplied through the environment variable. An example that runs on a free file says which of the properties it shows need the Enterprise file, and where to ask for a copy.</p>
-<h1>📦 NuGet Package</h1>
+<h1 class="doxsection" id="autotoc_md-nuget-package">📦 NuGet Package</h1>
 <p><a class="el" href="namespace_examples.html">Examples</a> currently depend on a pre-release version of the <a href="https://www.nuget.org/packages/FiftyOne.IpIntelligence">FiftyOne.IpIntelligence</a> package. <br  />
 </p>
 <p>❗Make sure to enable pre-release packages when installing it:</p><ul>
@@ -108,7 +109,7 @@ Directories</h2></td></tr>
 </div><!-- fragment --></li>
 <li>In Visual Studio: check the “Include prerelease” box in the NuGet Package Manager UI.</li>
 </ul>
-<h1>On-Premise</h1>
+<h1 class="doxsection" id="on-premise-1">On-Premise</h1>
 <table class="c-table">
 <tr class="c-table__row--heading">
 <td class="c-table__cell">Example  </td><td class="c-table__cell">Target  </td><td class="c-table__cell">Use case  </td></tr>
@@ -161,7 +162,7 @@ Directories</h2></td></tr>
 <p>The data file holds two kinds of network profile: the ranges the example needs are on registration profiles carrying <code>IpRangeStart</code>, <code>IpRangeEnd</code> and who the range is registered to, and those are followed by a much larger set of location profiles carrying the geographic detail but no range at all. Once the scan has left the registration profiles there are no more ranges to find, so it stops rather than reading through the rest. Measured on an enterprise file, that is 601,443 ranges in the first 603,531 profiles followed by 993,628 profiles that can add nothing.</p>
 <p><code>LowMemory</code>, the default, pages the data file from disk, so the example runs on a machine with less free RAM than the data file is large. <code>MaxPerformance</code> holds the data file in memory instead. Reading a profile's values measured 166 a second under <code>LowMemory</code> against 2,013 under <code>MaxPerformance</code>, so the scan is far more sensitive to the profile than detection is. Pass <code>MaxPerformance</code> for speed where the machine has as much free RAM as the data file is large.</p>
 <p>Lower the range percentage on top of these when an approximate analysis is enough. Discarding a range before its values are read takes almost all of its cost with it.</p>
-<h1>Cloud</h1>
+<h1 class="doxsection" id="cloud">Cloud</h1>
 <p>A resource key configured with the properties needed to run the cloud examples can be created for free <a href="https://51degrees.com/configure/1QWJwHxl?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-dotnet&amp;utm_content=readme.md&amp;utm_term=cloud">here</a>. To use the resource key in the examples it can be supplied as an environment variable called "_51DEGREES_RESOURCE_KEY".</p>
 <ul>
 <li>In order to test cloud examples against a custom endpoint - you need to launch <code>OnPremise/Mixed/GettingStarted-API</code> example and keep it running while launching other examples. Depending on the IDE you use this can be either done conveniently from the IDE, or just using <code>dotnet run</code> in the <code>OnPremise/Mixed/GettingStarted-API</code> directory from the command line. <br  />
@@ -185,7 +186,7 @@ Directories</h2></td></tr>
 <tr class="c-table__row">
 <td class="c-table__cell"><b>Mixed/GettingStarted-Web</b>  </td><td class="c-table__cell"><b>.NET 10.0</b>  </td><td class="c-table__cell"><b>Combined Device Detection and IP Intelligence ASP.NET Core project.</b>  </td></tr>
 </table>
-<h2>Mixed <a class="el" href="namespace_examples.html">Examples</a></h2>
+<h2 class="doxsection" id="mixed-examples">Mixed Examples</h2>
 <p>The <b>Mixed examples</b> demonstrate how to combine Device Detection and IP Intelligence engines within a single application:</p>
 <ul>
 <li><b>Mixed/GettingStarted-Console</b>: A console application that processes both device detection (from User-Agent / User-Agent Client Hints) and IP intelligence (from IP address), one after the other, using the 51Degrees Pipeline API.</li>
@@ -198,9 +199,9 @@ Directories</h2></td></tr>
 </ul>
 </li>
 </ul>
-<h1>Flow Data and threads</h1>
-<p>A Flow Data cannot be used by two threads at once. The web examples handle each request one step at a time, and read the Flow Data there. An application that hands work from a request to another thread or task reads the values that work needs from the Flow Data on the request's thread, into its own variables, and passes those values, not the Flow Data. The Flow Data is disposed of when the request ends, so work that outlives the request must not keep it either. The <a href="../../pipeline/README.md#flow-data-and-threads">pipeline README</a> shows such a hand-off.</p>
-<h1>Testing</h1>
+<h1 class="doxsection" id="flow-data-and-threads">Flow Data and threads</h1>
+<p>A Flow Data cannot be used by two threads at once. The web examples handle each request one step at a time, and read the Flow Data there. An application that hands work from a request to another thread or task reads the values that work needs from the Flow Data on the request's thread, into its own variables, and passes those values, not the Flow Data. The Flow Data is disposed of when the request ends, so work that outlives the request must not keep it either. The <a href="https://github.com/51Degrees/51degrees-dotnet/blob/main/pipeline/README.md#flow-data-and-threads">pipeline README</a> shows such a hand-off.</p>
+<h1 class="doxsection" id="testing">Testing</h1>
 <p>Automated tests live in the <code>Tests/</code> folder and run as part of CI:</p>
 <table class="c-table">
 <tr class="c-table__row--heading">
@@ -219,10 +220,10 @@ Directories</h2></td></tr>
 <li><b><code>Cloud/Framework-Web</code> and <code>OnPremise/Framework-Web</code></b> are legacy <b>.NET Framework 4.6.2</b> ASP.NET (MVC / full-framework) applications. They are excluded from the cross-platform <code>net10.0</code> solution filter (<code>FiftyOne.IpIntelligence.Examples.Core.slnf</code>) and from the CI test run (which targets .NET on Linux, macOS and Windows), cannot be hosted in-process by the <code>net10.0</code> test harness, and are therefore verified by compilation only.</li>
 <li><b><code>OnPremise/GettingStarted-Web</code> and <code>OnPremise/Mixed/GettingStarted-Web</code></b> are each started from their own folder with no settings, as a fresh clone runs them, and asked for their page. The tests check that the page is served from the free data files and shows the properties only the Enterprise file has as needing it. They are not tested with the Enterprise file.</li>
 </ul>
-<h2>Test prerequisites</h2>
+<h2 class="doxsection" id="test-prerequisites">Test prerequisites</h2>
 <p>The example tests are integration tests and need the same inputs the examples do:</p>
 <ul>
-<li><b>Cloud example tests</b> require a resource key that carries every property in the <code>_51DEGREES_RESOURCE_KEY_BESPOKE</code> environment variable, and give it to each example the way the example takes a key, as <code>_51DEGREES_RESOURCE_KEY</code> for the examples that read the environment (see the CloudCloud</li>
+<li><b>Cloud example tests</b> require a resource key that carries every property in the <code>_51DEGREES_RESOURCE_KEY_BESPOKE</code> environment variable, and give it to each example the way the example takes a key, as <code>_51DEGREES_RESOURCE_KEY</code> for the examples that read the environment (see the <a class="el" href="#cloud" title="Cloud">Cloud</a>Cloud</li>
 </ul>
 <p>section). Without it these tests are skipped, naming the variable.</p><ul>
 <li><b>On-premise example tests</b> require the enterprise IP Intelligence data file (located automatically, or via <code>_51DEGREES_IPI_PATH</code>) and the <b>Mixed</b> examples additionally require a device detection data file. When a required data file is absent, those tests report <b>inconclusive</b> rather than failing, so the gap is visible without being masked as a regression. The tests that run an example with no settings need only the free data files, which the examples download when they are missing. </li>

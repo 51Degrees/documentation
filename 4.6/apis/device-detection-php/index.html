@@ -6,8 +6,8 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="Main Page - Device detection services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>Main Page | 51Degrees Device Detection PHP</title>
+<meta name="description" content="51Degrees Device Detection PHP - Device detection services for 51Degrees Pipeline - 51Degrees documentation."/>
+<title>51Degrees Device Detection PHP | 51Degrees Device Detection PHP</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -60,10 +60,76 @@
 document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html','',''); });
 </script>
 <div id="doc-content" class="g-docs__content">
-<div class="g-docs__header">
-<h1 class="g-docs__page-title">51Degrees Device Detection PHP Documentation</h1></div><!--header-->
+<div><div class="g-docs__header">
+<h1 class="g-docs__page-title">51Degrees Device Detection PHP </h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
+<div class="textblock"><p><span class="anchor" id="md__2home_2runner_2work_2documentation_2documentation_2apis_251degrees-php_2device-detection_2cloud_2readme"></span> </p><dl class="c-list-definition section important"><dt class="c-list-definition__title">Important</dt><dd class="c-list-definition__desc">This package is developed in the monorepo <a href="https://github.com/51Degrees/51degrees-php">https://github.com/51Degrees/51degrees-php</a>, under <code>device-detection/cloud/</code>. The repository <code>device-detection-php</code> is now the read-only Packagist mirror of <code>51degrees/fiftyone.devicedetection</code>, published from the monorepo from version 4.5.203. Please refer to the monorepo for issues and PRs.</dd></dl>
+<h1 class="doxsection" id="autotoc_md51degrees-php-device-detection">51Degrees PHP Device Detection</h1>
+<p><img src="https://raw.githubusercontent.com/51Degrees/51degrees-php/main/.github/images/logo-160.png" alt="51Degrees" title="Data rewards the curious" class="inline"/> <b>PHP Device Detection</b></p>
+<p><a href="https://51degrees.com/documentation/_device_detection__quickstart.html?utm_source=packagist&amp;utm_medium=package&amp;utm_campaign=51degrees-php&amp;utm_content=fiftyone.devicedetection&amp;utm_term=51degrees-php-device-detection" title="developer documentation">Developer Documentation</a></p>
+<h2 class="doxsection" id="introduction">Introduction</h2>
+<p>This project contains the source code for the PHP implementation of 51Degrees' cloud-based device detection engine for use with the <a href="https://github.com/51Degrees/51degrees-php/tree/main/pipeline/core">Pipeline API</a>.</p>
+<h2 class="doxsection" id="dependencies">Dependencies</h2>
+<p>The <a href="https://51degrees.com/documentation/_product_summaries__tested_versions.html?utm_source=packagist&amp;utm_medium=package&amp;utm_campaign=51degrees-php&amp;utm_content=fiftyone.devicedetection&amp;utm_term=dependencies">tested versions</a> page shows the PHP versions that we currently test against. The software may run fine against other versions, but additional caution should be applied.</p>
+<p>You will require a <a href="https://51degrees.com/documentation/_services__cloud__resource_keys.html?utm_source=packagist&amp;utm_medium=package&amp;utm_campaign=51degrees-php&amp;utm_content=fiftyone.devicedetection&amp;utm_term=dependencies">resource key</a> to use the Cloud API. You can create resource keys using our <a href="https://51degrees.com/configure/?utm_source=packagist&amp;utm_medium=package&amp;utm_campaign=51degrees-php&amp;utm_content=fiftyone.devicedetection&amp;utm_term=dependencies">configuration page</a>, see our <a href="https://51degrees.com/documentation/_services__configurator.html?utm_source=packagist&amp;utm_medium=package&amp;utm_campaign=51degrees-php&amp;utm_content=fiftyone.devicedetection&amp;utm_term=dependencies">documentation</a> on how to use this.</p>
+<h2 class="doxsection" id="examples">Examples</h2>
+<p><b>Note: Examples run on Linux and macOS. We don't test on Windows environments as it is a rare choice for PHP.</b></p>
+<p>The examples and tests are in the <a href="https://github.com/51Degrees/51degrees-php/tree/main/device-detection/cloud">51degrees-php repository</a>, not in the package Composer installs, so clone the repository to run them.</p>
+<p>To run the examples, you will need PHP and composer installed. Once these are available, install (or update) the dependencies required by the examples. Navigate to the repository root and execute:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">composer install</div>
+</div><!-- fragment --><p> or</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">composer update</div>
+</div><!-- fragment --><p> if dependencies were install previously.</p>
+<p>This will create the vendor directory containing autoload.php.</p>
+<p>Ensure the <code>_51DEGREES_RESOURCE_KEY</code> environment variable is set to your resource key prior to running the example scripts. Now navigate to the examples directory and start a PHP server with the relevant file. For example:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">_51DEGREES_RESOURCE_KEY=YOUR_RESOURCE_KEY php -S localhost:5151 cloud/gettingStartedWeb.php</div>
+</div><!-- fragment --><p>or to run in a terminal</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">_51DEGREES_RESOURCE_KEY=YOUR_RESOURCE_KEY php cloud/gettingStartedConsole.php</div>
+</div><!-- fragment --><p>This will start a local web server listening on port 5151. Open your web browser and browse to <a href="http://localhost:5151/">http://localhost:5151/</a> to see the example in action.</p>
+<p>The table below describes the examples that are available.</p>
+<table class="c-table">
+<tr class="c-table__row--heading">
+<td class="c-table__cell">Example  </td><td class="c-table__cell">Description  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">gettingStartedConsole  </td><td class="c-table__cell">How to use the 51Degrees Cloud service to determine details about a device based on its User-Agent and User-Agent Client Hints HTTP header values.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">gettingStartedWeb  </td><td class="c-table__cell">How to use the 51Degrees Cloud service to determine details about a device as part of a simple ASP.NET website.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">tacLookupConsole  </td><td class="c-table__cell">How to get device details from a TAC (Type Allocation Code) using the 51Degrees cloud service.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">nativeModelLookupConsole  </td><td class="c-table__cell">How to get device details from a native model name using the 51Degrees cloud service.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">metaDataConsole  </td><td class="c-table__cell">Demonstrates how to access meta-data relating to the properties that device detection can populate.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">failureToMatch  </td><td class="c-table__cell">Demonstrates the functionality available when device detection is unable to identify the details of the device.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">userAgentClientHints-Web  </td><td class="c-table__cell">Legacy example. Retained for the associated automated tests. See GettingStarted-Web instead.  </td></tr>
+</table>
+<h2 class="doxsection" id="tests">Tests</h2>
+<p>This repo has tests for the examples. To run the tests, make sure PHPUnit 9.6 is installed then, in the root of this repo, call:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">phpunit --fail-on-warning --log-junit test-results.xml</div>
+</div><!-- fragment --><h2 class="doxsection" id="on-premise-device-detection">On-premise device detection</h2>
+<p>The on-premise implementation of device detection is much faster but requires more memory and processing power than the cloud version. Unfortunately, distributing the on-premise package via composer would require the inclusion of binary executables (.so/.dll) that are not permitted. If you wish to use the on-premise version then you will need to clone the <a href="https://github.com/51Degrees/51degrees-php/tree/main/device-detection/onpremise">on-premise repository</a> and follow the instructions in the readme to build the required modules. This is a fairly involved process so feel free to <a href="#" onclick="location.href='mai'+'lto:'+'sup'+'po'+'rt@'+'51'+'deg'+'re'+'es.'+'co'+'m'; return false;">contact us</a> if you are having difficulties.</p>
+<h2 class="doxsection" id="development">Development</h2>
+<p>When making changes to this repository, it may be necessary to link to a local development version of pipeline dependencies. For information on this, see <a href="https://getcomposer.org/doc/05-repositories.md#path">Composer local path</a>.</p>
+<p>For exmaple, if a development version of <code>51degrees/fiftyone.pipeline.core</code> was stored locally, the location would be added with:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">&quot;repositories&quot;: [</div>
+<div class="c-code__line">    {</div>
+<div class="c-code__line">        &quot;type&quot;: &quot;path&quot;,</div>
+<div class="c-code__line">        &quot;url&quot;: &quot;../../path/to/packages/pipeline-php-core&quot;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">]</div>
+</div><!-- fragment --><p> then the dependency changed to:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">&quot;51degrees/fiftyone.pipeline.core&quot;: &quot;*&quot;</div>
+</div><!-- fragment --><h2 class="doxsection" id="find-out-more">Find out more</h2>
+<ul>
+<li><a href="https://51degrees.com/device-detection?utm_source=packagist&amp;utm_medium=package&amp;utm_campaign=51degrees-php&amp;utm_content=fiftyone.devicedetection&amp;utm_term=find-out-more-device-detection">Device Detection</a></li>
+<li><a href="https://51degrees.com/documentation/_device_detection__quickstart.html?utm_source=packagist&amp;utm_medium=package&amp;utm_campaign=51degrees-php&amp;utm_content=fiftyone.devicedetection&amp;utm_term=find-out-more-documentation">Device Detection documentation</a></li>
+<li><a href="https://51degrees.com/pricing?utm_source=packagist&amp;utm_medium=package&amp;utm_campaign=51degrees-php&amp;utm_content=fiftyone.devicedetection&amp;utm_term=find-out-more-pricing">Pricing</a></li>
+<li><a href="https://github.com/51Degrees/51degrees-php">https://github.com/51Degrees/51degrees-php</a> </li>
+</ul>
+</div></div><!-- PageDoc -->
 </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

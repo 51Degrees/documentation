@@ -25,6 +25,7 @@
 var NAVTREE =
 [
   [ "51Degrees Device Detection On-Premise PHP", "index.html", [
+    [ "51Degrees PHP Device Detection On-Premise", "index.html", "index" ],
     [ "General Docs", "/documentation/4.5/index.html", null ],
     [ "Deprecated List", "deprecated.html", null ],
     [ "Classes", "annotated.html", "annotated" ],

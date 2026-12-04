@@ -8,8 +8,8 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="Main Page - Device detection services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>Main Page | 51Degrees Device Detection .NET</title>
+<meta name="description" content="51Degrees Device Detection Engines - Device detection services for 51Degrees Pipeline - 51Degrees documentation."/>
+<title>51Degrees Device Detection Engines | 51Degrees Device Detection .NET</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -62,10 +62,149 @@
 document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html','',''); });
 </script>
 <div id="doc-content" class="g-docs__content">
-<div class="g-docs__header">
-<h1 class="g-docs__page-title">51Degrees Device Detection .NET Documentation</h1></div><!--header-->
+<div><div class="g-docs__header">
+<h1 class="g-docs__page-title">51Degrees Device Detection Engines </h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
+<div class="textblock"><p><span class="anchor" id="md__2home_2runner_2work_2documentation_2documentation_2apis_251degrees-dotnet_2device-detection_2_r_e_a_d_m_e"></span></p>
+<p><img src="https://raw.githubusercontent.com/51Degrees/51degrees-dotnet/main/.github/images/logo-160.png" alt="51Degrees" title="Data rewards the curious" class="inline"/> <b>Pipeline API</b></p>
+<p><a href="https://51degrees.com/documentation/_device_detection__quickstart.html?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.devicedetection&amp;utm_term=51degrees-device-detection-engines">Developer Documentation</a></p>
+<h1>Introduction</h1>
+<p>This repository contains the device detection engines for the .NET implementation of the Pipeline API.</p>
+<p>The <a href="https://github.com/51Degrees/specifications/blob/main/device-detection-specification/README.md">specification</a> is also available on GitHub and is recommended reading if you wish to understand the concepts and design of this API.</p>
+<h1>Dependencies</h1>
+<p>Visual Studio 2022 or later is recommended. Although Visual Studio Code can be used for working with most of the projects.</p>
+<p>The core device detection projects are written in C and C++. The Pipeline engines are written in C# and target .NET Standard 2.0 and .NET 10. <code>FiftyOne.DeviceDetection.PropertyKeyed</code> targets .NET Standard 2.1 and .NET 10, and the two robots.txt packages target .NET 10 only. The examples target .NET 10, apart from the two <code>Framework-Web</code> examples, which target .NET Framework 4.6.2. The tests run under .NET 10. On Windows the Hash tests also run under .NET Framework 4.6.2.</p>
+<p>For the .NET versions we test against, see the <a href="https://51degrees.com/documentation/_product_summaries__tested_versions.html?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.devicedetection&amp;utm_term=dependencies">tested versions</a> page. The <code>ci/options.json</code> file lists the tested and packaged .NET versions and operating systems automatic tests are performed with. The solution will likely operate with other versions.</p>
+<h2>Data</h2>
+<p>The API can either use our cloud service to get its data or it can use a local (on-premise) copy of the data.</p>
+<h3>Cloud</h3>
+<p>You will require a <a href="https://51degrees.com/documentation/_services__cloud__resource_keys.html?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.devicedetection&amp;utm_term=cloud">resource key</a> to use the Cloud API. You can create resource keys using our <a href="https://51degrees.com/configure/?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.devicedetection&amp;utm_term=cloud">configuration page</a>, see our <a href="https://51degrees.com/documentation/_services__configurator.html?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.devicedetection&amp;utm_term=cloud">documentation</a> on how to use this.</p>
+<p>The cloud property tiers changed in May 2026, so the examples and documentation now reflect what is free and what needs a paid subscription. A free resource key created <a href="https://51degrees.com/configure/Wkqxf3Bs?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.devicedetection&amp;utm_term=51degrees-device-detection-engines">here</a> selects the free tier properties, whilst a key created <a href="https://51degrees.com/configure/hYzn3TV3?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.devicedetection&amp;utm_term=51degrees-device-detection-engines">here</a> also includes the paid properties used by the examples. See <a href="https://51degrees.com/pricing?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.devicedetection&amp;utm_term=51degrees-device-detection-engines">pricing</a> to get a paid subscription with more properties.</p>
+<h3>On-Premise</h3>
+<p>In order to perform device detection on-premise, you will need to use a 51Degrees data file. The free 'lite' file has a significantly reduced set of properties. To obtain a file with a more complete set of device properties see the <a href="https://51degrees.com/pricing?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-dotnet&amp;utm_content=readme.md&amp;utm_term=on-premise">51Degrees website</a>.</p>
+<p>The lite file is downloaded by the scripts in the <a href="https://github.com/51Degrees/data">data</a> repository, which is the <code>cxx/data</code> submodule. From the repository root, run:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">pwsh cxx/data/get-data-files.ps1 51Degrees-LiteV4.1.hash</div>
+</div><!-- fragment --><p>or, with curl and gzip installed:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">sh cxx/data/get-data-files.sh 51Degrees-LiteV4.1.hash</div>
+</div><!-- fragment --><p>The examples in the <a href="https://github.com/51Degrees/51degrees-dotnet/tree/main/examples/device-detection">device-detection-dotnet-examples</a> repository resolve the data file in the following order:</p>
+<ol type="1">
+<li>The <code>_51DEGREES_DD_PATH</code> environment variable, set to an explicit path to the data file.</li>
+<li>The <code>cxx/data</code> submodule, where the example downloads the free 'Lite' file when it is missing.</li>
+<li>A search of the folder hierarchy for the expected data file name.</li>
+</ol>
+<h1>Solutions and projects</h1>
+<ul>
+<li><b><a class="el" href="namespace_fifty_one_1_1_device_detection.html">FiftyOne.DeviceDetection</a></b> - Device detection engines and related projects.<ul>
+<li><b><a class="el" href="namespace_fifty_one_1_1_device_detection.html">FiftyOne.DeviceDetection</a></b> - Contains device detection engine builders.</li>
+<li><b><a class="el" href="namespace_fifty_one_1_1_device_detection_1_1_cloud.html">FiftyOne.DeviceDetection.Cloud</a></b> - A .NET engine which retrieves device detection results by consuming the 51Degrees cloud service. This can be swapped out with either the hash or pattern engines seamlessly.</li>
+<li><b><a class="el" href="namespace_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise.html">FiftyOne.DeviceDetection.Hash.Engine.OnPremise</a></b> - .NET implementation of the device detection hash engine. CMake is used to build the native binaries.</li>
+<li><b>FiftyOne.DeviceDetection.Shared</b> - Shared classes used by the device detection engines.</li>
+</ul>
+</li>
+</ul>
+<h1>Installation</h1>
+<h2>Nuget</h2>
+<p>The easiest way to install is to use NuGet to add the reference to the package:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">Install-Package FiftyOne.DeviceDetection</div>
+</div><!-- fragment --><h2>Build from Source</h2>
+<p>Device detection on-premise uses a native binary (i.e. compiled from C code to target a specific platform/architecture). The NuGet package contains several binaries for common platforms. However, in some cases, you'll need to build the native binaries yourself for your target platform. This section explains how to do this.</p>
+<h3>Pre-requisites</h3>
+<ul>
+<li>Install C build tools:<ul>
+<li>Windows:<ul>
+<li>You will need either Visual Studio 2022 or the <a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/">C++ Build Tools</a> installed.<ul>
+<li>Minimum platform toolset version is <code>v143</code></li>
+<li>Minimum Windows SDK version is <code>10.0.18362.0</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Linux/MacOS:<ul>
+<li><code>sudo apt-get install g++ make libatomic1</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>If you have not already done so, pull the git submodules that contain the native code:<ul>
+<li><code>git submodule update --init --recursive</code></li>
+</ul>
+</li>
+</ul>
+<p>Visual studio should now be able to build the native binaries as part of its normal build process.</p>
+<h3>Packaging</h3>
+<p>You can package a project into NuGet <code>*.nupkg</code> file by running a command like:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">dotnet pack [Project] -o &quot;[PackagesFolder]&quot; /p:PackageVersion=0.0.0 -c [Configuration] /p:Platform=[Architecture]</div>
+</div><!-- fragment --><h4>⚠️ Notes on packaging <code><a class="el" href="namespace_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise.html">FiftyOne.DeviceDetection.Hash.Engine.OnPremise</a></code></h4>
+<p>📝 Using <code>AnyCPU</code> might prevent the unmanaged (C++) code from being built into <code>.Native.dll</code> library. Use <code>x86</code>/<code>x64</code>/<code>arm64</code> specifically.</p>
+<p>📝 If creating cross-platform package from multiple native dlls, put all 6x <code>FiftyOne.DeviceDetection.Hash.Engine.OnPremise.Native.dll</code> into respective folders:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">../</div>
+<div class="c-code__line">    macos/</div>
+<div class="c-code__line">        arm64/</div>
+<div class="c-code__line">        x64/</div>
+<div class="c-code__line">    linux/</div>
+<div class="c-code__line">        x64/</div>
+<div class="c-code__line">        x86/</div>
+<div class="c-code__line">    windows/</div>
+<div class="c-code__line">        x64/</div>
+<div class="c-code__line">        x86/</div>
+</div><!-- fragment --><p>and add to the packaging command:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">/p:_51DEGREES_BUILT_ON_CI=true</div>
+</div><!-- fragment --><p>related CI scripts:</p>
+<ul>
+<li><code>_51DEGREES_BUILT_ON_CI</code>, which these scripts set:<ul>
+<li>[<a href="https://github.com/51Degrees/51degrees-dotnet/blob/main/ci/build-project.ps1">https://github.com/51Degrees/51degrees-dotnet/blob/main/ci/build-project.ps1</a>]</li>
+<li>[<a href="https://github.com/51Degrees/51degrees-dotnet/blob/main/ci/build-package.ps1">https://github.com/51Degrees/51degrees-dotnet/blob/main/ci/build-package.ps1</a>]</li>
+<li>[<a href="https://github.com/51Degrees/51degrees-dotnet/blob/main/ci/install-package.ps1">https://github.com/51Degrees/51degrees-dotnet/blob/main/ci/install-package.ps1</a>]</li>
+<li>[<a href="https://github.com/51Degrees/51degrees-dotnet/blob/main/ci/run-performance-tests.ps1">https://github.com/51Degrees/51degrees-dotnet/blob/main/ci/run-performance-tests.ps1</a>]</li>
+</ul>
+</li>
+<li>Copying native binaries:<ul>
+<li>[<a href="https://github.com/51Degrees/51degrees-dotnet/blob/main/ci/build-package.ps1">https://github.com/51Degrees/51degrees-dotnet/blob/main/ci/build-package.ps1</a>]</li>
+</ul>
+</li>
+</ul>
+<h3>Strong naming</h3>
+<p>All NuGet packages published from this repository are <a href="https://learn.microsoft.com/en-us/dotnet/standard/library-guidance/strong-naming">strong-name</a> signed so they can be referenced by strong-named consumer applications.</p>
+<p>Local developer builds use the <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/compiler-options/security#publicsign">PublicSign</a> pattern with the committed <code>51Degrees.publickey</code> (no secrets required). Production builds run in CI and use the matching private key from a GitHub organization secret to produce a real cryptographic signature.</p>
+<p>See the <a href="https://github.com/51Degrees/51degrees-dotnet/blob/main/pipeline/README.md#strong-naming">Strong naming section in the pipeline-dotnet README</a> for the full mechanics — the same setup is applied across every 51Degrees .NET shipping repo so the dependency chain remains consistent under strong-name identity checks.</p>
+<h4>Upgrading from non-strong-named to strong-named packages</h4>
+<p>Strong-name signing changes the assembly identity (it now carries a public key token), so when upgrading from an older unsigned version:</p>
+<ul>
+<li>Recompile anything that references the 51Degrees/Pipeline assemblies directly. Binding redirects cannot bridge unsigned to signed; only a rebuild can.</li>
+<li>Upgrade all 51Degrees packages to matching versions, then add binding redirects to reconcile versions across the signed assemblies (auto-generated with <code>PackageReference</code>; with <code>packages.config</code> enable <code>AutoGenerateBindingRedirects</code> or run <code>Add-BindingRedirect</code>).</li>
+<li>Update any hardcoded assembly-qualified names (<code>Assembly.Load</code>, <code>Type.GetType</code>, <code>.config</code>) to include the new public key token.</li>
+<li>Do a clean rebuild: clear <code>bin</code>/<code>obj</code> and remove any stale unsigned 51Degrees DLLs from output/deploy folders.</li>
+</ul>
+<p>For a working .NET Framework reference, see the <a href="https://github.com/51Degrees/51degrees-dotnet/blob/main/examples/device-detection/Cloud/Framework-Web/Web.config">Cloud/Framework-Web example</a>, whose <code>Web.config</code> already contains the full <code>&lt;assemblyBinding&gt;</code> redirect block.</p>
+<h1><a class="elRef" href="../../pipeline-dotnet/4.4/namespace_examples.html">Examples</a></h1>
+<p><a class="elRef" href="../../pipeline-dotnet/4.4/namespace_examples.html">Examples</a> can be found in <a href="https://github.com/51Degrees/51degrees-dotnet/tree/main/examples/device-detection">device-detection-dotnet-examples</a> repository.</p>
+<h1>Tests</h1>
+<p>Tests can be found in the <code>Tests/</code> folder. These can all be run from within Visual Studio or by using the <code>dotnet test</code> command line tool.</p>
+<p>Some tests require additional resources to run. These will either fail or return an 'inconclusive' result if these resources are not provided.</p>
+<ul>
+<li>Some tests require an 'Enterprise' data file. This can be obtained by <a href="https://51degrees.com/pricing?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.devicedetection&amp;utm_term=tests">purchasing a license</a>.<ul>
+<li>Once available, place the data file within the repository folder structure. The tests locate it by searching the folder hierarchy for the expected file name.</li>
+</ul>
+</li>
+<li>Tests using the cloud service require resource keys with specific properties to be provided using environment variables:<ul>
+<li>The <code>_51DEGREES_RESOURCE_KEY_BESPOKE</code> environment variable should be populated with a key that includes all properties. A <a href="https://51degrees.com/pricing?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.devicedetection&amp;utm_term=tests-2">license</a> is required in order to access some properties.</li>
+</ul>
+</li>
+</ul>
+<h1>Project documentation</h1>
+<p>For complete documentation on the Pipeline API and associated engines, see the <a href="https://51degrees.com/documentation/index.html?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.devicedetection&amp;utm_term=project-documentation">51Degrees documentation site</a>.</p>
+<h1>Find out more</h1>
+<ul>
+<li><a href="https://51degrees.com/device-detection?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.devicedetection&amp;utm_term=find-out-more-device-detection">Device Detection</a></li>
+<li><a href="https://51degrees.com/documentation/_device_detection__quickstart.html?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.devicedetection&amp;utm_term=find-out-more-documentation">Device Detection documentation</a></li>
+<li><a href="https://51degrees.com/documentation/_device_detection__quickstart.html?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.devicedetection&amp;utm_term=find-out-more-getting-started">Getting started</a></li>
+<li><a href="https://51degrees.com/pricing?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.devicedetection&amp;utm_term=find-out-more-pricing">Pricing</a></li>
+<li><a href="https://51degrees.com/robots-txt?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.devicedetection&amp;utm_term=find-out-more-robots-txt">robots.txt</a></li>
+<li><a href="https://github.com/51Degrees/51degrees-dotnet">https://github.com/51Degrees/51degrees-dotnet</a></li>
+<li><a href="https://github.com/51Degrees/51degrees-cxx">https://github.com/51Degrees/51degrees-cxx</a> </li>
+</ul>
+</div></div><!-- PageDoc -->
 </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

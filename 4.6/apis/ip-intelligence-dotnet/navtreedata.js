@@ -25,6 +25,7 @@
 var NAVTREE =
 [
   [ "51Degrees IP Intelligence .NET", "index.html", [
+    [ "51Degrees IP Intelligence Engines", "index.html", "index" ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
       [ "Class Index", "classes.html", null ],

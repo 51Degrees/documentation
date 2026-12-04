@@ -6,8 +6,8 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="Main Page - Device Detection services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>Main Page | 51Degrees Device Detection Python</title>
+<meta name="description" content="51Degrees Device Detection Engines - Device Detection services for 51Degrees Pipeline - 51Degrees documentation."/>
+<title>51Degrees Device Detection Engines | 51Degrees Device Detection Python</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -60,10 +60,171 @@
 document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html','',''); });
 </script>
 <div id="doc-content" class="g-docs__content">
-<div class="g-docs__header">
-<h1 class="g-docs__page-title">51Degrees Device Detection Python Documentation</h1></div><!--header-->
+<div><div class="g-docs__header">
+<h1 class="g-docs__page-title">51Degrees Device Detection Engines </h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
+<div class="textblock"><p><span class="anchor" id="md__2home_2runner_2work_2documentation_2documentation_2apis_251degrees-python_2device-detection_2readme"></span></p>
+<p><img src="https://raw.githubusercontent.com/51Degrees/51degrees-python/main/.github/images/logo-160.png" alt="51Degrees" title="Data rewards the curious" class="inline"/> <b>v4 Device Detection Python</b></p>
+<p><a href="https://51degrees.com/documentation/_device_detection__quickstart.html?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-python&amp;utm_content=readme.md&amp;utm_term=51degrees-device-detection-engines" title="Developer Documentation">Developer Documentation</a> | <a href="https://51degrees.com/resources/property-dictionary?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-python&amp;utm_content=readme.md&amp;utm_term=51degrees-device-detection-engines" title="View all available properties and values">Available Properties</a></p>
+<h1>Introduction</h1>
+<p>This project contains 51Degrees Device Detection engines that can be used with the Pipeline API.</p>
+<p>The Pipeline is a generic web request intelligence and data processing solution with the ability to add a range of 51Degrees and/or custom plug ins (Engines)</p>
+<p>This git repository uses submodules, to clone the git repository run:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">git clone --recurse-submodules https://github.com/51Degrees/51degrees-python.git</div>
+</div><!-- fragment --><p>or if already cloned run the following to obtain all sub modules:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">git submodule update --init --recursive</div>
+</div><!-- fragment --><h1>Dependencies</h1>
+<p>The <a href="https://51degrees.com/documentation/_product_summaries__tested_versions.html?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-python&amp;utm_content=readme.md&amp;utm_term=dependencies">tested versions</a> page shows the Python versions that we currently test against. The software may run fine against other versions, but additional caution should be applied.</p>
+<h2>Data</h2>
+<p>The API can either use our cloud service to get its data or it can use a local (on-premise) copy of the data.</p>
+<h3>Cloud</h3>
+<p>You will require a <a href="https://51degrees.com/documentation/_services__cloud__resource_keys.html?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-python&amp;utm_content=readme.md&amp;utm_term=cloud">resource key</a> to use the Cloud API. You can create resource keys using our <a href="https://51degrees.com/configure/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-python&amp;utm_content=readme.md&amp;utm_term=cloud">configuration page</a>, see our <a href="https://51degrees.com/documentation/_services__configurator.html?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-python&amp;utm_content=readme.md&amp;utm_term=cloud">documentation</a> on how to use this.</p>
+<h3>On-Premise</h3>
+<p>In order to perform device detection on-premise, you will need to use a 51Degrees data file. A free, 'lite' file is available, with a significantly reduced set of properties. To obtain a file with a more complete set of device properties see the <a href="https://51degrees.com/pricing?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-python&amp;utm_content=readme.md&amp;utm_term=on-premise">51Degrees website</a>.</p>
+<p>The lite file is not stored in a repository. The <a href="https://github.com/51Degrees/data">data</a> repository, which is the <code>cxx/data</code> submodule, links to it from <code>cxx/data/device-detection</code>. Download it from the root of this repository by running:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">sh cxx/data/get-data-files.sh 51Degrees-LiteV4.1.hash</div>
+</div><!-- fragment --><p>or, in PowerShell:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">./cxx/data/get-data-files.ps1 51Degrees-LiteV4.1.hash</div>
+</div><!-- fragment --><p>The examples run this for themselves when the file is missing.</p>
+<h1>Folders</h1>
+<ul>
+<li><code><a class="el" href="namespacefiftyone__devicedetection.html">fiftyone_devicedetection</a></code> - references both cloud and on-premise packages, contains generic Device-Detection Pipeline Builder.<ul>
+<li><code><a class="elRef" href="../pipeline-python/namespaceexamples.html">examples</a></code> - examples for switching between cloud and on-premise.</li>
+</ul>
+</li>
+<li><code><a class="el" href="namespacefiftyone__devicedetection__cloud.html">fiftyone_devicedetection_cloud</a></code> - cloud implementation of the engines.<ul>
+<li><code><a class="elRef" href="../pipeline-python/namespacetests.html">tests</a></code> - tests for the cloud engine and examples.</li>
+</ul>
+</li>
+<li><code><a class="el" href="namespacefiftyone__devicedetection__onpremise.html">fiftyone_devicedetection_onpremise</a></code> - uses a native library which is built during setup to provide optimal performance and low latency device detections.<ul>
+<li><code><a class="elRef" href="../pipeline-python/namespacetests.html">tests</a></code> - tests for the on-premise engine.</li>
+</ul>
+</li>
+<li><code><a class="el" href="namespacefiftyone__devicedetection__shared.html">fiftyone_devicedetection_shared</a></code> - common components used by the cloud and on-premise packages.</li>
+<li><code><a class="el" href="namespacefiftyone__devicedetection__examples.html">fiftyone_devicedetection_examples</a></code> - cloud and on-premise examples.<ul>
+<li><code><a class="elRef" href="../pipeline-python/namespacetests.html">tests</a></code> - tests for the examples.</li>
+</ul>
+</li>
+</ul>
+<h1>Installation</h1>
+<h2>PyPi</h2>
+<p>To install all packages, run:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">python -m pip install fiftyone-devicedetection</div>
+</div><!-- fragment --><p>The <code>fiftyone-devicedetection</code> package references both cloud and on-premise packages. If you do not want the on-premise engine or cannot meet the requirements for installing on-premise then install the cloud package on its own:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">python -m pip install fiftyone-devicedetection-cloud</div>
+</div><!-- fragment --><p> or </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">python -m pip install fiftyone-devicedetection-onpremise</div>
+</div><!-- fragment --><p>See the <a class="el" href="dir_34c99fffec50a0346a213b971d9dfb97.html" title="/home/runner/work/documentation/documentation/apis/51degrees-python/device-detection/fiftyone_devicedetection_cloud/readme.md">cloud</a> and <a class="el" href="dir_a0f26586b665805f5f6ab19b156fc63f.html" title="/home/runner/work/documentation/documentation/apis/51degrees-python/device-detection/fiftyone_devicedetection_onpremise/readme.md">onpremise</a> package readmes for more detail.</p>
+<h2>Build from Source</h2>
+<p>Device detection on-premise uses a native binary. (i.e. compiled from C code to target a specific platform/architecture) This section explains how to build this binary.</p>
+<h3>Pre-requisites</h3>
+<ul>
+<li>Install C build tools:<ul>
+<li>Windows:<ul>
+<li>You will need either Visual Studio 2019 or the <a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/">C++ Build Tools</a> installed.<ul>
+<li>Minimum platform toolset version is <code>v142</code></li>
+<li>Minimum Windows SDK version is <code>10.0.18362.0</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Linux/MacOS:<ul>
+<li><code>sudo apt-get install g++ make libatomic1</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>If you have not already done so, pull the git submodules that contain the native code:<ul>
+<li><code>git submodule update --init --recursive</code></li>
+</ul>
+</li>
+</ul>
+<h3>Build steps</h3>
+<p>It is recommended to use Pipenv when building packages. Pipenv will ensure all the required packages for building and testing are available e.g. <code>cython</code> and <code>flask</code>.</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">python -m pip install pipenv</div>
+<div class="c-code__line">pipenv install</div>
+<div class="c-code__line">pipenv shell</div>
+</div><!-- fragment --><p>We use <code>make</code> to manage the build process. There are several targets for the make process. If unsure, you probably want to use the <code>install</code> target:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">make install</div>
+</div><!-- fragment --><p>other make targets:</p>
+<ul>
+<li><code>cloud</code> - only setup packages required for cloud</li>
+<li><code>onpremise</code> - only setup packages required for onpremise</li>
+<li><code>test</code> - run package tests</li>
+<li><code>clean</code> - remove temporary files created when building extensions</li>
+</ul>
+<p>Make can be installed on Windows. Alternatively, there is also a powershell setup script called <code>setup.ps1</code>. To run it, you may need to update the execution policy to allow unsigned scripts to execute:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">Set-ExecutionPolicy -Scope CurrentUser Bypass</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">.\setup.ps1</div>
+</div><!-- fragment --><p>Finally, if the make or powershell scripts fail, or you want to perform the steps manually for some other reason, these are the commands to build the native on-premise library and install the packages.</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">python -m pip install -e fiftyone_devicedetection_shared/</div>
+<div class="c-code__line">python -m pip install -e fiftyone_devicedetection_cloud/</div>
+<div class="c-code__line">cd fiftyone_devicedetection_onpremise/</div>
+<div class="c-code__line">python setup.py build_clib build_ext</div>
+<div class="c-code__line">cd ../</div>
+<div class="c-code__line">python -m pip install -e fiftyone_devicedetection_onpremise/</div>
+<div class="c-code__line">python -m pip install -e fiftyone_devicedetection/</div>
+</div><!-- fragment --><h1>Examples</h1>
+<h2>Prerequisites</h2>
+<p>Please install the pre-requisites listed above as well as the examples themselves as a package: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">python -m pip install -e fiftyone_devicedetection_examples/</div>
+<div class="c-code__line">python -m pip install -e fiftyone_devicedetection_shared/</div>
+</div><!-- fragment --><h2>Running examples</h2>
+<p>To run an example - run a corresponding Python module specifying its full namespace. <br  />
+ For cloud examples please provide a <code>_51DEGREES_RESOURCE_KEY</code> as an environment variable, f.e.:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">_51DEGREES_RESOURCE_KEY=&lt;your_resource_key&gt; python -m fiftyone_devicedetection_examples.cloud.gettingstarted_console</div>
+</div><!-- fragment --><p>For some of the onpremise examples you might need to provide a <code>_51DEGREES_LICENSE_KEY</code> as an environment variable, f.e.: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">_51DEGREES_LICENSE_KEY=&lt;your_license_key&gt; python -m fiftyone_devicedetection_examples.onpremise.datafileupdate_console</div>
+</div><!-- fragment --><div class="c-code__block c-code__block--outline"><div class="c-code__line">python -m fiftyone_devicedetection_examples.cloud.gettingstarted_console</div>
+</div><!-- fragment --><p>Please see a full list of provided cloud and onpremise examples below.</p>
+<h2>Cloud</h2>
+<table class="c-table">
+<tr class="c-table__row--heading">
+<td class="c-table__cell">Example  </td><td class="c-table__cell">Description  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">gettingstarted_console  </td><td class="c-table__cell">How to use the 51Degrees Cloud service to determine details about a device based on its User-Agent and User-Agent Client Hints HTTP header values.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">gettingstarted_web  </td><td class="c-table__cell">How to use the 51Degrees Cloud service to determine details about a device as part of a simple ASP.NET website.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">taclookup_console  </td><td class="c-table__cell">How to get device details from a TAC (Type Allocation Code) using the 51Degrees cloud service.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">nativemodellookup_console  </td><td class="c-table__cell">How to get device details from a native model name using the 51Degrees cloud service.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">failuretomatch  </td><td class="c-table__cell">Demonstrate the features that are available when a match cannot be found.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">metadata_console  </td><td class="c-table__cell">How to access the meta-data for the device detection data model. For example, information about the available properties.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">useragentclienthints_web  </td><td class="c-table__cell">How to use the 51Degrees Cloud service to perform device detection from User-Agent Client Hints, including the Accept-CH header round trip, in a simple Flask website.  </td></tr>
+</table>
+<h2>On-Premise</h2>
+<table class="c-table">
+<tr class="c-table__row--heading">
+<td class="c-table__cell">Example  </td><td class="c-table__cell">Description  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">gettingstarted_console  </td><td class="c-table__cell">How to use the 51Degrees on-premise device detection API to determine details about a device based on its User-Agent and User-Agent Client Hints HTTP header values.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">gettingstarted_web  </td><td class="c-table__cell">How to use the 51Degrees Cloud service to determine details about a device as part of a simple ASP.NET website.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">failuretomatch  </td><td class="c-table__cell">Demonstrate the features that are available when a match cannot be found.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">match_metrics  </td><td class="c-table__cell">How to access the metrics that relate to the device detection algorithm.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">metadata_console  </td><td class="c-table__cell">How to access the meta-data for the device detection data model. For example, information about the available properties.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">offlineprocessing  </td><td class="c-table__cell">Example showing how to ingest a file containing data from web requests and perform detection against the entries.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">performance  </td><td class="c-table__cell">How to configure the various performance options and run a simple performance test.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">useragentclienthints_web  </td><td class="c-table__cell">How to use the 51Degrees on-premise device detection API to perform device detection from User-Agent Client Hints, including the Accept-CH header round trip, in a simple Flask website.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">datafileupdate_console  </td><td class="c-table__cell">How to automatically update data file  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">profile_metadata_console  </td><td class="c-table__cell">How to iterate through all hardware profiles in a data file and extract device properties (TAC, HardwareVendor, HardwareName, etc.) via the SWIG metadata API.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">csv_profile_metadata  </td><td class="c-table__cell">How to read hardware profile data from the 51Degrees HardwarePlatform CSV export file and output selected properties as JSON. Much faster than the metadata API approach.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">shareusage  </td><td class="c-table__cell">How to use the ShareUsage element directly to send evidence data to 51Degrees for usage sharing.  </td></tr>
+</table>
+</div></div><!-- PageDoc -->
 </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

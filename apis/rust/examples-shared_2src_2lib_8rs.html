@@ -190,10 +190,10 @@ Variables</h2></td></tr>
         </div>
       </div>
 </div><div class="c-member__body">
-<h1>Shared example and test helpers</h1>
+<h1 class="doxsection" id="shared-example-and-test-helpers">Shared example and test helpers</h1>
 <p>The helper library used by every runnable example and example test in the workspace. It gathers the shared example utilities (data-file location, resource-key resolution, sample evidence and property formatting) into one small crate so the examples themselves stay focused on the feature they show.</p>
 <p>It deliberately keeps a minimal dependency surface, only [<code>fiftyone_pipeline_core</code>] and [<code>fiftyone_pipeline_engines</code>], so it can be shared by Device Detection, IP Intelligence and pipeline examples alike without pulling in either detection facade.</p>
-<h2>What it provides</h2>
+<h2 class="doxsection" id="what-it-provides">What it provides</h2>
 <ul>
 <li>[<code><a class="el" href="#a3318bd30180c568677da15879816ef81">find_file</a></code>] / [<code><a class="el" href="find__file_8rs.html#a03e8da51526eb16a4c7003c661c2b7de" title="Find name by walking up from start instead of the current working directory.">find_file_from</a></code>]. Walk up the directory tree to locate a data or resource file, so it resolves whether an example runs from an IDE, its own crate directory, or a CI checkout.</li>
 <li>[<code><a class="el" href="keys_8rs.html#aefce3bb4e002698333c04bbb182d318d" title="Read a cloud resource key from [RESOURCE_KEY_ENV_VAR], trimmed of surrounding whitespace.">resource_key_from_env</a></code>], [<code><a class="el" href="keys_8rs.html#a334fff405dc367e23834a28d358708ff" title="Read a license key from [LICENSE_KEY_ENV_VAR], trimmed of surrounding whitespace.">license_key_from_env</a></code>] and [<code><a class="el" href="keys_8rs.html#aa1a3fde0758672ce2aaefca992332e03" title="Report whether key is definitely an invalid resource or license key.">is_invalid_key</a></code>]. Read a cloud resource key from <code>_51DEGREES_RESOURCE_KEY</code>, read a license key, and screen out obvious placeholders. [<code><a class="el" href="keys_8rs.html#a589aa14394f125509c9578d1fdcb746c" title="Read the resource key an example&#39;s own live test runs the example with, from [LIVE_TEST_RESOURCE_KEY_...">live_test_resource_key</a></code>] reads the key an example's own live test runs the example with.</li>

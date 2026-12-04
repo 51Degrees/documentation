@@ -25,6 +25,16 @@
 var NAVTREE =
 [
   [ "51Degrees Geo-Location PHP", "index.html", [
+    [ "51Degrees Geo-Location Engines", "index.html#autotoc_md51degrees-geo-location-engines", [
+      [ "Introduction", "index.html#introduction", null ],
+      [ "Prerequisites", "index.html#prerequisites", null ],
+      [ "Packages", "index.html#packages", null ],
+      [ "Installation", "index.html#installation", null ],
+      [ "Examples", "index.html#examples", null ],
+      [ "Tests", "index.html#tests", null ],
+      [ "Project documentation", "index.html#project-documentation", null ],
+      [ "Find out more", "index.html#find-out-more", null ]
+    ] ],
     [ "General Docs", "/documentation/4.5/index.html", null ],
     [ "Deprecated List", "deprecated.html", null ],
     [ "Classes", "annotated.html", "annotated" ],

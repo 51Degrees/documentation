@@ -6,8 +6,8 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="Main Page - Reverse Geo-Location services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>Main Page | 51Degrees Location Python</title>
+<meta name="description" content="51Degrees Geo-Location Engines - Reverse Geo-Location services for 51Degrees Pipeline - 51Degrees documentation."/>
+<title>51Degrees Geo-Location Engines | 51Degrees Location Python</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -60,10 +60,55 @@
 document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html','',''); });
 </script>
 <div id="doc-content" class="g-docs__content">
-<div class="g-docs__header">
-<h1 class="g-docs__page-title">51Degrees Location Python Documentation</h1></div><!--header-->
+<div><div class="g-docs__header">
+<h1 class="g-docs__page-title">51Degrees Geo-Location Engines </h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
+<div class="textblock"><p><span class="anchor" id="md__2home_2runner_2work_2documentation_2documentation_2apis_251degrees-python_2location_2readme"></span></p>
+<p><img src="https://raw.githubusercontent.com/51Degrees/51degrees-python/main/.github/images/logo-160.png" alt="51Degrees" title="Data rewards the curious" class="inline"/> <b>v4 Location Python</b></p>
+<p><a href="https://51degrees.com/documentation/_reverse_geocoding__quickstart.html?utm_source=pypi&amp;utm_medium=package&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_location&amp;utm_term=51degrees-geo-location-engines" title="Developer documentation">Developer Documentation</a></p>
+<h1>Introduction</h1>
+<p>This project contains the geo-location engines for the Python implementation of the 51Degrees Pipeline API.</p>
+<p>The Pipeline is a generic web request intelligence and data processing solution with the ability to add a range of 51Degrees and/or custom plug ins (Engines)</p>
+<h1>Dependencies</h1>
+<p>The <a href="https://51degrees.com/documentation/_product_summaries__tested_versions.html?utm_source=pypi&amp;utm_medium=package&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_location&amp;utm_term=dependencies">tested versions</a> page shows the Python versions that we currently test against. The software may run fine against other versions, but additional caution should be applied.</p>
+<h1>Installation and Examples</h1>
+<h2>From PyPI</h2>
+<p><code>pip install fiftyone-location</code></p>
+<p>You can confirm this is working with the following micro-example.</p>
+<ul>
+<li>Create a resource key for free with the 51Degrees <a href="https://51degrees.com/configure/6CTsmbPx?utm_source=pypi&amp;utm_medium=package&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_location&amp;utm_term=from-pypi">configuration page</a>. This defines the properties you want to access.</li>
+<li>On the 'implement' page of the configurator, copy the resource key and replace YOUR_RESOURCE_KEY in the example below. Save this as examplelocation.py</li>
+<li>Run the example with <code>python examplelocation.py</code></li>
+<li>Feel free to try different locations and property values.</li>
+</ul>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">from fiftyone_location.location_pipelinebuilder import LocationPipelineBuilder</div>
+<div class="c-code__line">pipeline = LocationPipelineBuilder(resource_key=&quot;YOUR_RESOURCE_KEY&quot;).build()</div>
+<div class="c-code__line">fd = pipeline.create_flowdata()</div>
+<div class="c-code__line">fd.evidence.add(&quot;query.51D_Pos_latitude&quot;, &quot;40.730610&quot;)</div>
+<div class="c-code__line">fd.evidence.add(&quot;query.51D_Pos_longitude&quot;, &quot;-73.935242&quot;)</div>
+<div class="c-code__line">fd.process()</div>
+<div class="c-code__line">print(fd.location.town.value())</div>
+</div><!-- fragment --><p>For more in-depth examples, the following are included with this repository:</p>
+<p>| Example | Description | | gettingstarted.py | Demonstrates the basics of using the service to get postal address information from coordinates. | | web.py | Shows how to use the location service as part of a simple website. |</p>
+<h2>From GitHub</h2>
+<p>If you've cloned the GitHub repository, you will be able to run the examples directly:</p>
+<p><code>python -m examples.cloud.gettingstarted</code></p>
+<p>To run the web example navigate into Examples folder:</p>
+<h3>Linux</h3>
+<p>Execute <code>export FLASK_APP=web</code> where <code>web</code> is the example file, and start your application via <code>flask run --port 5151</code>.</p>
+<h3>Windows</h3>
+<p>Execute <code>$env:FLASK_APP = "web"</code> where <code>web</code> is the example file, and start your application via <code>flask run --port 5151</code>.</p>
+<p>A Flow Data cannot be used by two threads at once, so the web example creates a Flow Data for each request, uses it only in the code that handles that request, and closes it before the request ends. To hand work to another thread or task, read the values it needs from the Flow Data first and pass those values, not the Flow Data.</p>
+<h1>Find out more</h1>
+<ul>
+<li><a href="https://51degrees.com/geolocation?utm_source=pypi&amp;utm_medium=package&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_location&amp;utm_term=find-out-more-geolocation">Geolocation</a></li>
+<li><a href="https://51degrees.com/documentation/index.html?utm_source=pypi&amp;utm_medium=package&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_location&amp;utm_term=find-out-more-documentation">Reverse geocoding documentation</a></li>
+<li><a href="https://51degrees.com/documentation/_reverse_geocoding__quickstart.html?utm_source=pypi&amp;utm_medium=package&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_location&amp;utm_term=find-out-more-getting-started">Getting started</a></li>
+<li><a href="https://51degrees.com/pricing?utm_source=pypi&amp;utm_medium=package&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_location&amp;utm_term=find-out-more-pricing">Pricing</a></li>
+<li><a href="https://github.com/51Degrees/51degrees-python">https://github.com/51Degrees/51degrees-python</a> </li>
+</ul>
+</div></div><!-- PageDoc -->
 </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

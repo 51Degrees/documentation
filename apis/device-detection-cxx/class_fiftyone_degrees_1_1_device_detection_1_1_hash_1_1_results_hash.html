@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_fiftyone
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// Delete the results</span></div>
 <div class="c-code__line"><span class="c-code__keyword">delete</span> results;</div>
-<div class="ttc" id="aclass_fiftyone_degrees_1_1_device_detection_1_1_hash_1_1_results_hash_html_a45ef4202f375c5b6e9b342184ad86474"><div class="ttname"><a href="#a45ef4202f375c5b6e9b342184ad86474">FiftyoneDegrees::DeviceDetection::Hash::ResultsHash::ResultsHash</a></div><div class="ttdeci">ResultsHash(fiftyoneDegreesResultsHash *results, shared_ptr&lt; fiftyoneDegreesResourceManager &gt; manager)</div></div>
+<div class="ttc" id="aclass_fiftyone_degrees_1_1_device_detection_1_1_hash_1_1_results_hash_html_a45ef4202f375c5b6e9b342184ad86474"><div class="ttname"><a href="#a45ef4202f375c5b6e9b342184ad86474">FiftyoneDegrees::DeviceDetection::Hash::ResultsHash::ResultsHash</a></div><div class="ttdeci">ResultsHash(fiftyoneDegreesResultsHash *results, shared_ptr&lt; fiftyoneDegreesResourceManager &gt; manager)</div><div class="ttdoc">Create a new instance of Results from the results structure provided.</div></div>
 <div class="ttc" id="anamespace_fiftyone_degrees_1_1_device_detection_1_1_hash_html"><div class="ttname"><a href="namespace_fiftyone_degrees_1_1_device_detection_1_1_hash.html">FiftyoneDegrees::DeviceDetection::Hash</a></div><div class="ttdoc">Hash Device Detection specific classes.</div><div class="ttdef"><b>Definition</b> ComponentMetaDataBuilderHash.hpp:35</div></div>
 </div><!-- fragment --> <dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="_hash_2_getting_started_8cpp-example.html#_a13">Hash/GettingStarted.cpp</a>, and <a class="el" href="_hash_2_strongly_typed_8cpp-example.html#_a5">Hash/StronglyTyped.cpp</a>.</dd>
 </dl>
@@ -102,6 +102,7 @@ Collaboration diagram for FiftyoneDegrees::DeviceDetection::Hash::ResultsHash:</
 Public Member Functions</h2></td></tr>
 <tr id="pub-methods-0" class="c-table__row"><td class="c-table__cell" colspan="2"><h3 class="c-table__heading">Constructors and Destructors</h3></td></tr>
 <tr class="c-table__row memitem:a45ef4202f375c5b6e9b342184ad86474" id="r_a45ef4202f375c5b6e9b342184ad86474"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a45ef4202f375c5b6e9b342184ad86474">ResultsHash</a> (<a class="el" href="group___fifty_one_degrees_hash_api.html#ga3a08e540ab36bec35d1939e9547e8c10">fiftyoneDegreesResultsHash</a> *results, shared_ptr&lt; <a class="el" href="structfiftyone_degrees_resource_manager.html">fiftyoneDegreesResourceManager</a> &gt; manager)</td></tr>
+<tr class="c-table__row memdesc:a45ef4202f375c5b6e9b342184ad86474"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Create a new instance of Results from the results structure provided.     <br /></td></tr>
 <tr class="c-table__row memitem:ad43a923199b5186a01dfe20d968a2656" id="r_ad43a923199b5186a01dfe20d968a2656"><td class="c-table__cell"><a id="ad43a923199b5186a01dfe20d968a2656" name="ad43a923199b5186a01dfe20d968a2656"></a>
 virtual&#160;</td><td class="c-table__cell"><b>~ResultsHash</b> ()</td></tr>
 <tr class="c-table__row memdesc:ad43a923199b5186a01dfe20d968a2656"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Release the reference to the underlying results and and associated data set. <br /></td></tr>
@@ -269,7 +270,14 @@ Additional Inherited Members</h2></td></tr>
       </div>
 </div><div class="c-member__body">
 
-<p></p>
+<p>Create a new instance of Results from the results structure provided.    </p>
+<p>This method should only be called from inside an engine's process method. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">results</td><td>pointer to the underlying results structure </td></tr>
+    <tr><td class="paramname">manager</td><td>shared pointer to the manager which manages the data set used to create the results. This is needed for thread-safe operation, see local variable description for more info.    </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

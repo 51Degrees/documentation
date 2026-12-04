@@ -6,8 +6,8 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="Main Page - IP intelligence services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>Main Page | 51Degrees IP Intelligence .NET</title>
+<meta name="description" content="51Degrees IP Intelligence Engines - IP intelligence services for 51Degrees Pipeline - 51Degrees documentation."/>
+<title>51Degrees IP Intelligence Engines | 51Degrees IP Intelligence .NET</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -60,10 +60,128 @@
 document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html','',''); });
 </script>
 <div id="doc-content" class="g-docs__content">
-<div class="g-docs__header">
-<h1 class="g-docs__page-title">51Degrees IP Intelligence .NET Documentation</h1></div><!--header-->
+<div><div class="g-docs__header">
+<h1 class="g-docs__page-title">51Degrees IP Intelligence Engines </h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
+<div class="textblock"><p><span class="anchor" id="md__2home_2runner_2work_2documentation_2documentation_2apis_251degrees-dotnet_2ip-intelligence_2_r_e_a_d_m_e"></span></p>
+<p><img src="https://raw.githubusercontent.com/51Degrees/51degrees-dotnet/main/.github/images/logo-160.png" alt="51Degrees" title="Data rewards the curious" class="inline"/> <b>Pipeline API</b></p>
+<p><a href="https://51degrees.com/documentation/_ip_intelligence__quickstart.html?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.ipintelligence&amp;utm_term=51degrees-ip-intelligence-engines" title="developer documentation">Developer Documentation</a></p>
+<h1 class="doxsection" id="introduction">Introduction</h1>
+<p>This repository contains the IP intelligence engines for the .NET implementation of the Pipeline API.</p>
+<p>The <a href="https://github.com/51Degrees/specifications/blob/main/ip-intelligence-specification/README.md">specification</a> is also available on GitHub and is recommended reading if you wish to understand the concepts and design of this API.</p>
+<h1 class="doxsection" id="dependencies">Dependencies</h1>
+<p>Visual Studio 2019 or later is recommended. Although Visual Studio Code can be used for working with most of the projects.</p>
+<p>The core IP intelligence projects are written in C and C++. The Pipeline engines are written in C# and target .NET Standard 2.0 and .NET 10. The examples target .NET 10, apart from the two <code>Framework-Web</code> examples, which target .NET Framework 4.6.2. The tests run under .NET 10.</p>
+<p>For the .NET versions we test against, see the <a href="https://51degrees.com/documentation/_product_summaries__tested_versions.html?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.ipintelligence&amp;utm_term=dependencies">tested versions</a> page. The <code>ci/options.json</code> file lists the tested and packaged .NET versions and operating systems automatic tests are performed with. The solution will likely operate with other versions.</p>
+<h2 class="doxsection" id="data">Data</h2>
+<p>The API does detections using a local (on-premise) data file or cloud service (coming soon).</p>
+<h3 class="doxsection" id="on-premise">On-Premise</h3>
+<p>In order to perform IP intelligence on-premise, you will need to use a data file.</p>
+<p>The scripts in the <a href="https://github.com/51Degrees/data">data</a> repository, which is the <code>cxx/data</code> submodule, download the free 'Lite' data file, for example with <code>pwsh cxx/data/get-data-files.ps1 51Degrees-LiteV41.ipi</code> from the repository root. Otherwise <a href="https://51degrees.com/contact-us?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-dotnet&amp;utm_content=readme.md&amp;utm_term=on-premise">contact us</a> to obtain an 'Enterprise' data file.</p>
+<p>Tests that need a data file locate it in the following order:</p>
+<ol type="1">
+<li>The "_51DEGREES_IPI_PATH" environment variable, which can be set to an explicit path to the data file.</li>
+<li>A search of the folder hierarchy, walking up from the working directory, for the expected data file name.</li>
+<li>The free 'Lite' data file in its expected location, which is <code>cxx/data/ip-intelligence</code>.</li>
+</ol>
+<h3 class="doxsection" id="cloud-coming-soon">Cloud (coming soon)</h3>
+<p>You will require <a href="https://51degrees.com/documentation/_services__cloud__resource_keys.html?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.ipintelligence&amp;utm_term=cloud-coming-soon">resource keys</a> to use the Cloud API, as described on our website. Get resource keys from our <a href="https://51degrees.com/configure/?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.ipintelligence&amp;utm_term=cloud-coming-soon">configuration page</a>, see our <a href="https://51degrees.com/documentation/_services__configurator.html?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.ipintelligence&amp;utm_term=cloud-coming-soon">documentation</a> on how to use this.</p>
+<p>The cloud property tiers changed in May 2026. Of the IP intelligence properties the examples display, the free tier includes only Country, LocationConfidence, Ip and IpV6, with a paid subscription needed for the rest, such as CountryCode, Region, Town, RegisteredName, Latitude and Longitude. A resource key selecting only the free tier properties can be <a href="https://51degrees.com/configure/Wkqxf3Bs?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.ipintelligence&amp;utm_term=cloud-coming-soon">created here</a>, whilst <a href="https://51degrees.com/configure/hYzn3TV3?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.ipintelligence&amp;utm_term=cloud-coming-soon">this configuration</a> also includes the paid properties used by the examples. See our <a href="https://51degrees.com/pricing?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.ipintelligence&amp;utm_term=cloud-coming-soon">pricing page</a> to get a paid subscription with more properties.</p>
+<p><a class="el" href="namespace_examples.html">Examples</a> read the resource key from an environment variable called "_51DEGREES_RESOURCE_KEY". The tests that call the live cloud read a key that carries every property from "_51DEGREES_RESOURCE_KEY_BESPOKE".</p>
+<h1 class="doxsection" id="solutions-and-projects">Solutions and projects</h1>
+<ul>
+<li><b><a class="el" href="namespace_fifty_one_1_1_ip_intelligence.html">FiftyOne.IpIntelligence</a></b> - Ip intelligence engines and related projects.<ul>
+<li><b><a class="el" href="namespace_fifty_one_1_1_ip_intelligence_1_1_engine_1_1_on_premise.html">FiftyOne.IpIntelligence.Engine.OnPremise</a></b> - .NET implementation of the IP intelligence on-premise engine.</li>
+<li><b>FiftyOne.IpIntelligence.Shared</b> - Shared classes used by the IP intelligence engines.</li>
+<li><b><a class="el" href="namespace_fifty_one_1_1_ip_intelligence.html">FiftyOne.IpIntelligence</a></b> - Contains IP intelligence engine builders.</li>
+<li><b><a class="el" href="namespace_fifty_one_1_1_ip_intelligence_1_1_cloud.html">FiftyOne.IpIntelligence.Cloud</a></b> - A .NET engine which retrieves IP intelligence results by consuming the 51Degrees Cloud service. This can be swapped out with either the on-premise engine seamlessly.</li>
+</ul>
+</li>
+</ul>
+<h1 class="doxsection" id="installation">Installation</h1>
+<h2 class="doxsection" id="nuget">Nuget</h2>
+<p>The easiest way to install is to use NuGet to add the reference to the package:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">Install-Package FiftyOne.IpIntelligence</div>
+</div><!-- fragment --><h2 class="doxsection" id="build-from-source">Build from Source</h2>
+<p>IP Intelligence on-premise uses a native binary (i.e. compiled from C code to target a specific platform/architecture). The NuGet package contains several binaries for common platforms. However, in some cases, you'll need to build the native binaries yourself for your target platform. This section explains how to do this.</p>
+<h3 class="doxsection" id="pre-requisites">Pre-requisites</h3>
+<ul>
+<li>Install C build tools:<ul>
+<li>Windows:<ul>
+<li>You will need either Visual Studio 2022 or the <a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/">C++ Build Tools</a> installed.<ul>
+<li>Minimum platform toolset version is <code>v143</code></li>
+<li>Minimum Windows SDK version is <code>10.0.18362.0</code></li>
+</ul>
+</li>
+<li>Linux/MacOS:<ul>
+<li><code>sudo apt-get install g++ make libatomic1</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>If you have not already done so, pull the git submodules that contain the native code:<ul>
+<li><code>git submodule update --init --recursive</code></li>
+</ul>
+</li>
+</ul>
+<p>Visual studio should now be able to build the native binaries as part of its normal build process.</p>
+<h3 class="doxsection" id="packaging">Packaging</h3>
+<p>You can package a project into NuGet <code>*.nupkg</code> file by running a command like:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">dotnet pack [Project] -o &quot;[PackagesFolder]&quot; /p:PackageVersion=0.0.0 -c [Configuration] /p:Platform=[Architecture]</div>
+</div><!-- fragment --><h4 class="doxsection" id="️-notes-on-packaging-fiftyoneipintelligenceengineonpremise">⚠️ Notes on packaging <code>FiftyOne.IpIntelligence.Engine.OnPremise</code></h4>
+<p>📝 Using <code>AnyCPU</code> might prevent the unmanaged (C++) code from being built into <code>.Native.dll</code> library. Use <code>x64</code>/<code>arm64</code> specifically.</p>
+<p>📝 If creating cross-platform package from multiple native dlls, put all 4x <code>FiftyOne.IpIntelligence.Engine.OnPremise.Native.dll</code> into respective folders:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">../</div>
+<div class="c-code__line">    macos/</div>
+<div class="c-code__line">        arm64/</div>
+<div class="c-code__line">        x64/</div>
+<div class="c-code__line">    linux/</div>
+<div class="c-code__line">        x64/</div>
+<div class="c-code__line">    windows/</div>
+<div class="c-code__line">        x64/</div>
+</div><!-- fragment --><p>and add to the packaging command:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">/p:_51DEGREES_BUILT_ON_CI=true</div>
+</div><!-- fragment --><p>related CI scripts:</p>
+<ul>
+<li><code>_51DEGREES_BUILT_ON_CI</code>, which these scripts set:<ul>
+<li>[<a href="https://github.com/51Degrees/51degrees-dotnet/blob/main/ci/build-project.ps1">https://github.com/51Degrees/51degrees-dotnet/blob/main/ci/build-project.ps1</a>]</li>
+<li>[<a href="https://github.com/51Degrees/51degrees-dotnet/blob/main/ci/build-package.ps1">https://github.com/51Degrees/51degrees-dotnet/blob/main/ci/build-package.ps1</a>]</li>
+<li>[<a href="https://github.com/51Degrees/51degrees-dotnet/blob/main/ci/install-package.ps1">https://github.com/51Degrees/51degrees-dotnet/blob/main/ci/install-package.ps1</a>]</li>
+<li>[<a href="https://github.com/51Degrees/51degrees-dotnet/blob/main/ci/run-performance-tests.ps1">https://github.com/51Degrees/51degrees-dotnet/blob/main/ci/run-performance-tests.ps1</a>]</li>
+</ul>
+</li>
+<li>Copying native binaries:<ul>
+<li>[<a href="https://github.com/51Degrees/51degrees-dotnet/blob/main/ci/build-package.ps1">https://github.com/51Degrees/51degrees-dotnet/blob/main/ci/build-package.ps1</a>]</li>
+</ul>
+</li>
+</ul>
+<h3 class="doxsection" id="strong-naming">Strong naming</h3>
+<p>We currently do not <a href="https://learn.microsoft.com/en-us/dotnet/standard/library-guidance/strong-naming#create-strong-named-net-libraries">strong name</a> assemblies due to downsides for developers. The main of which is that .NET Framework on Windows enables strict loading of assemblies once an assembly is strong named. A strong-named assembly reference must exactly match the version of the loaded assembly, forcing developers to configure binding redirects when using the assembly.</p>
+<p>If it is absolutely critical for your use case to integrate a strong-named assembly - please create a feature request <a href="https://github.com/51Degrees/51degrees-dotnet/issues/new">issue</a>.</p>
+<h1 class="doxsection" id="examples">Examples</h1>
+<p><a class="el" href="namespace_examples.html">Examples</a> can be found in <a href="https://github.com/51Degrees/51degrees-dotnet/tree/main/examples/ip-intelligence">ip-intelligence-dotnet-examples</a> repository.</p>
+<h1 class="doxsection" id="tests">Tests</h1>
+<p>Tests can be found in the <code>Tests/</code> folder. These can all be run from within Visual Studio or by using the <code>dotnet test</code> command line tool.</p>
+<p>Some tests require additional resources to run. These will either fail or return an 'inconclusive' result if these resources are not provided.</p>
+<ul>
+<li>Some tests require an 'Enterprise' data file. This can be obtained by <a href="https://51degrees.com/pricing?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.ipintelligence&amp;utm_term=tests">purchasing a license</a>.</li>
+<li>Tests using the Cloud service require resource keys with specific properties. A <a href="https://51degrees.com/pricing?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.ipintelligence&amp;utm_term=tests-2">license</a> is required in order to access some properties.</li>
+</ul>
+<h1 class="doxsection" id="project-documentation">Project documentation</h1>
+<p>For complete documentation on the Pipeline API and associated engines, see the <a href="https://51degrees.com/documentation/index.html?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.ipintelligence&amp;utm_term=project-documentation">51Degrees documentation site</a>.</p>
+<h1 class="doxsection" id="find-out-more">Find out more</h1>
+<ul>
+<li><a href="https://51degrees.com/ip-intelligence?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.ipintelligence&amp;utm_term=find-out-more-ip-intelligence">IP Intelligence</a></li>
+<li><a href="https://51degrees.com/documentation/_ip_intelligence__quickstart.html?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.ipintelligence&amp;utm_term=find-out-more-documentation">IP Intelligence documentation</a></li>
+<li><a href="https://51degrees.com/documentation/_ip_intelligence__quickstart.html?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.ipintelligence&amp;utm_term=find-out-more-getting-started">Getting started</a></li>
+<li><a href="https://51degrees.com/pricing?utm_source=nuget&amp;utm_medium=package&amp;utm_campaign=51degrees-dotnet&amp;utm_content=fiftyone.ipintelligence&amp;utm_term=find-out-more-pricing">Pricing</a></li>
+<li><a href="https://github.com/51Degrees/51degrees-dotnet">https://github.com/51Degrees/51degrees-dotnet</a></li>
+<li><a href="https://github.com/51Degrees/51degrees-cxx">https://github.com/51Degrees/51degrees-cxx</a> </li>
+</ul>
+</div></div><!-- PageDoc -->
 </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

@@ -6,8 +6,8 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="Main Page - Device detection and IP intelligence for Nginx - 51Degrees documentation."/>
-<title>Main Page | 51Degrees Nginx</title>
+<meta name="description" content="51Degrees Device Detection and IP Intelligence for NGINX - Device detection and IP intelligence for Nginx - 51Degrees documentation."/>
+<title>51Degrees Device Detection and IP Intelligence for NGINX | 51Degrees Nginx</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -60,10 +60,445 @@
 document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html','',''); });
 </script>
 <div id="doc-content" class="g-docs__content">
-<div class="g-docs__header">
-<h1 class="g-docs__page-title">51Degrees Nginx Documentation</h1></div><!--header-->
+<div><div class="g-docs__header">
+<h1 class="g-docs__page-title">51Degrees Device Detection and IP Intelligence for NGINX </h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
+<div class="textblock"><p><span class="anchor" id="md__2home_2runner_2work_2documentation_2documentation_2apis_2device-detection-nginx_2_r_e_a_d_m_e"></span></p>
+<p><img src="https://raw.githubusercontent.com/51Degrees/51degrees-nginx/main/.github/images/logo.png" alt="51Degrees" title="Data rewards the curious" width="160" class="inline"/></p>
+<p><b>Real-Time Data in C</b> NGINX module</p>
+<p>Our User-Agent parser for NGINX supports Device Detection, browser detection, mobile detection, and crawler detection on-premise on Linux. IP Intelligence adds IP geolocation, including IP to country data.</p>
+<p>It reads User-Agent and User-Agent Client Hints, HTTP request headers that carry browser and device information.</p>
+<h1 class="doxsection" id="install">Install</h1>
+<p>For installation prerequisites and pre-built binaries, see the getting started and build sections below.</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">make install</div>
+</div><!-- fragment --><p>Try the <a href="https://51degrees.com/developers/user-agent-tester?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-nginx&amp;utm_content=readme.md&amp;utm_term=install">User-Agent tester</a> and <a href="https://51degrees.com/developers/ip-tester?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-nginx&amp;utm_content=readme.md&amp;utm_term=install">IP tester</a>.</p>
+<p>This repository was renamed from <code>device-detection-nginx</code> and continues that work.</p>
+<h2 class="doxsection" id="example">Example</h2>
+<p>This directive sets the request header <code>x-device</code> to the device's hardware, browser and platform names:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">51D_match_all x-device HardwareName,BrowserName,PlatformName;</div>
+</div><!-- fragment --><p><a href="https://51degrees.com/documentation/_device_detection__other_integrations__nginx.html?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-nginx&amp;utm_content=readme.md&amp;utm_term=51degrees-real-time-data-nginx-module">Developer documentation</a></p>
+<h1 class="doxsection" id="introduction">Introduction</h1>
+<p>This project integrates the 51Degrees real-time data engines as modules to NGINX, allowing users to configure NGINX to enrich requests with real-time data by setting corresponding 51Degrees directives in the NGINX configuration file. Two engines are available, the Device Detection V4 engine which provides device properties from request headers, and the IP Intelligence engine which provides network and location properties from the client IP address. Each engine is built as its own dynamic module (<code><a class="el" href="group__ngx__http__51_d__module.html#gaf47a09e4928fb9f32a16e2c71386b859" title="Global module declaration.">ngx_http_51D_module</a></code> for Device Detection and <code><a class="el" href="group__ngx__http__51_d__ipi__module.html#gaf5edd862755229617ddac7ff62c454b9" title="Global module declaration.">ngx_http_51D_ipi_module</a></code> for IP Intelligence) and the modules can be loaded together or independently. Currently only Linux platform is supported.</p>
+<h1 class="doxsection" id="getting-started">Getting started</h1>
+<p>Before following the quick start, make sure to have NGINX installed and have a 51Degrees data file ready to use. The NGINX executable can be installed and built as instructed in the <a class="el" href="#build-and-test-linux" title="Build and test (Linux)">Build and Test</a>Build and Test section.</p>
+<h2 class="doxsection" id="data-files">Data files</h2>
+<p>In order to use the module, you will need at least one 51Degrees data file. Each engine has its own data file format, a <code>.hash</code> file for Device Detection and a <code>.ipi</code> file for IP Intelligence.</p>
+<h3 class="doxsection" id="device-detection-data-file">Device detection data file</h3>
+<p>The free, 'lite' file <code>51Degrees-LiteV4.1.hash</code> has a significantly reduced set of properties. To obtain a file with a more complete set of device properties see the <a href="https://51degrees.com/pricing?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-nginx&amp;utm_content=readme.md&amp;utm_term=device-detection-data-file">51Degrees website</a>.</p>
+<p>The free data files are not stored in this repository. The <code>cxx/data</code> sub-module, which is the <a href="https://github.com/51Degrees/data">data</a> repository, holds a link to each one, and its script downloads each file beside its link. Run this from the root of this repository.</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">sh cxx/data/get-data-files.sh 51Degrees-LiteV4.1.hash</div>
+</div><!-- fragment --><p>This saves the file as <code>cxx/data/device-detection/51Degrees-LiteV4.1.hash</code>. A file that is already there is kept. Add <code>-u</code> to replace it when a newer version is available.</p>
+<p><code>make install</code>, <code>make test</code> and <code>make test-examples</code> run the script for the free file they use by default when it is missing, so a fresh clone needs no step of its own. A file named with <code>_51DEGREES_DD_PATH</code> or <code>_51DEGREES_IPI_PATH</code> is never downloaded, and make stops with that name when the file is missing.</p>
+<h3 class="doxsection" id="ip-intelligence-data-file">IP Intelligence data file</h3>
+<p>The free <code>51Degrees-LiteV41.ipi</code> file contains the registration properties (RegisteredCountry, RegisteredName and RegisteredOwner). This file is used by default for the IP Intelligence examples and tests. Download it in the same way.</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">sh cxx/data/get-data-files.sh 51Degrees-LiteV41.ipi</div>
+</div><!-- fragment --><p>This saves the file as <code>cxx/data/ip-intelligence/51Degrees-LiteV41.ipi</code>.</p>
+<p>The same script downloads a second free IP Intelligence data file, <code>51Degrees-IPIV4AsnIpiV41.ipi</code>, which is far smaller and has the Asn properties (Asn and AsnName) instead. The performance test uses it. Note that the version of the downloaded data file must match the version expected by the IP Intelligence sources in the cxx sub-module, as with any 51Degrees data file. To obtain a file with the complete set of properties see the <a href="https://51degrees.com/pricing?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-nginx&amp;utm_content=readme.md&amp;utm_term=ip-intelligence-data-file">51Degrees website</a>.</p>
+<h2 class="doxsection" id="quick-start-device-detection">Quick start (Device Detection)</h2>
+<p>To quickly start using 51Degrees module with NGINX, please follow the below steps:</p><ul>
+<li>Install an NGINX version 1.19.0 or above.</li>
+<li>Obtain a 51Degrees data file. The free Lite file is downloaded by the script in the <a href="https://github.com/51Degrees/data">data</a> repository, for example with <code>git clone --depth 1 <a href="https://github.com/51Degrees/data.git">https://github.com/51Degrees/data.git</a> &amp;&amp; sh data/get-data-files.sh 51Degrees-LiteV4.1.hash</code>, which saves it as <code>data/device-detection/51Degrees-LiteV4.1.hash</code>.</li>
+<li>Download the pre-built binaries at our <a href="https://github.com/51Degrees/51degrees-nginx/releases">GitHub release page</a>.</li>
+<li>Choose the binary for the version of NGINX that you want to use.</li>
+<li>Create a folder which we will use for this quick start.</li>
+<li>In the folder:<ul>
+<li>Create a NGINX configuration file and paste the following content, replacing the path in <code>load_module</code> and <code>51D_file_path</code> with the actual path to the downloaded module and the downloaded data file. <div class="c-code__block c-code__block--outline"><div class="c-code__line"># Specify the module to load. </div>
+<div class="c-code__line">load_module [path to 51Degrees module];</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">events {</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">http {</div>
+<div class="c-code__line">    # Specify the data file to use</div>
+<div class="c-code__line">    51D_file_path [path to 51Degrees data file];</div>
+<div class="c-code__line">    server {</div>
+<div class="c-code__line">        listen 8888;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        location /test {</div>
+<div class="c-code__line">            # Perform a detection using a single User-Agent header.</div>
+<div class="c-code__line">            # Set the request header &#39;x-mobile&#39; to returned value for property &#39;IsMobile&#39;.</div>
+<div class="c-code__line">            51D_match_ua x-mobile IsMobile;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">            # Set the response header &#39;x-mobile&#39; using the request header &#39;x-mobile&#39;.</div>
+<div class="c-code__line">            add_header x-mobile $http_x_mobile;</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --></li>
+<li>Create a folder named <code>html</code> and an empty file <code>test</code> in that folder. This is because we are serving static content in the above config file and the root directory to serve requests is defaulted at <code>html</code>.</li>
+<li>Create a folder named <code>logs</code> for nginx to write its log messages to.</li>
+</ul>
+</li>
+<li>In the quick start folder, start NGINX using the following command: <div class="c-code__block c-code__block--outline"><div class="c-code__line">nginx -p . -c nginx.conf</div>
+</div><!-- fragment --><ul>
+<li>The <code>-p</code> flag tells NGINX to set the prefix path which NGINX will use.</li>
+<li>The <code>-c</code> flag tells NGINX to use the config file that we just created.</li>
+</ul>
+</li>
+<li>Install curl if you haven't.</li>
+<li>Fire a request and see the result being sent back in the response using the following command: <div class="c-code__block c-code__block--outline"><div class="c-code__line">curl -H &#39;User-Agent: Mozilla/5.0 (iPhone; CPU iPhone OS 7_1 like Mac OS X) AppleWebKit/537.51.2 (KHTML, like Gecko) Version/7.0 Mobile/11D167 Safari/9537.53&#39; http://localhost:8888/test -I</div>
+</div><!-- fragment --><ul>
+<li>You should see the <code>x-mobile: True</code> in the response header, indicating that NGINX has successfully used 51Degrees Device Detection engine to detect that client User-Agent is a mobile device using the input 'User-Agent' header.</li>
+</ul>
+</li>
+<li>At this point you can terminate the NGINX server using: <div class="c-code__block c-code__block--outline"><div class="c-code__line">nginx -p . -s quit</div>
+</div><!-- fragment --></li>
+</ul>
+<h2 class="doxsection" id="quick-start-ip-intelligence">Quick start (IP Intelligence)</h2>
+<p>IP Intelligence works in the same way, using its own module, data file and match directive. The following configuration sets a request header from the registered name of the network of the client IP address, or of an IP address supplied as a query argument. The RegisteredName property is in the free <code>51Degrees-LiteV41.ipi</code> file, which is downloaded as described in <a class="el" href="#data-files" title="Data files">Data files</a>Data files, with RegisteredCountry and RegisteredOwner. The free <code>51Degrees-IPIV4AsnIpiV41.ipi</code> file has AsnName and Asn instead, and the Enterprise file has every property, each requested in the same way. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line"># Specify the module to load. Add an additional load_module line for the</div>
+<div class="c-code__line"># device detection module to use both engines together.</div>
+<div class="c-code__line">load_module [path to 51Degrees IP intelligence module];</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">events {</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">http {</div>
+<div class="c-code__line">    # Specify the IP intelligence data file to use</div>
+<div class="c-code__line">    51D_file_path_ipi [path to 51Degrees IP intelligence data file];</div>
+<div class="c-code__line">    server {</div>
+<div class="c-code__line">        listen 8888;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        location /test {</div>
+<div class="c-code__line">            # Perform a match using the client IP address.</div>
+<div class="c-code__line">            # Set the request header &#39;x-registered-name&#39; to the returned</div>
+<div class="c-code__line">            # value for property &#39;RegisteredName&#39;.</div>
+<div class="c-code__line">            51D_match_ipi x-registered-name RegisteredName;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">            # Perform a match using the IP address supplied in the</div>
+<div class="c-code__line">            # &#39;client_ip&#39; query argument.</div>
+<div class="c-code__line">            51D_match_ipi x-registered-name-query RegisteredName $arg_client_ip;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">            # Set the response headers using the request headers.</div>
+<div class="c-code__line">            add_header x-registered-name $http_x_registered_name;</div>
+<div class="c-code__line">            add_header x-registered-name-query $http_x_registered_name_query;</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p> Fire a request and see the result being sent back in the response using the following command: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">curl &quot;http://localhost:8888/test?client_ip=212.58.224.22&quot; -I</div>
+</div><!-- fragment --><p> Values are returned in the form <code>"value":weight</code> where the weight indicates the confidence the engine has in the value.</p>
+<p>Note the use of the <code>client_ip</code> query string argument here and throughout the examples and tests. When running on a local machine the client IP address reported by NGINX is a loopback or private network address, which has no useful IP Intelligence associated with it. Passing a real IP address in the <code>client_ip</code> query string argument, read by the <code>51D_match_ipi</code> directive through the <code>$arg_client_ip</code> variable, overrides the reported client IP address for that match. In production, where requests arrive from real client IP addresses, the variable argument can be omitted so the match uses the client IP address directly, or pointed at another variable such as a forwarded header from an upstream proxy.</p>
+<p>The IP address is read only when all of the value is one IPv4 or IPv6 address, which may have a port, as in <code>212.58.224.22:80</code> or <code>[2001:db8::1]:80</code>, as the <a href="https://github.com/51Degrees/specifications/blob/6570727d2af6967390d3c4fbec77b9cf0540d3f3/ip-intelligence-specification/pipeline-elements/ip-intelligence-on-premise.md#reading-the-client-ip-value">IP Intelligence specification</a> says. Any other value gives <code>NoMatch</code> and is not logged as an error, such as a list like the value of <code>X-Forwarded-For</code>, a prefix length like <code>/24</code>, or text after the address. The first address in a list is not always one you can trust, so choose the address in the configuration, for example with the <a href="https://nginx.org/en/docs/http/ngx_http_realip_module.html">real IP module</a>.</p>
+<p>The above gave you a quick overview of how to use the 51Degrees NGINX module. However, that used a pre-built binaries of 51Degrees module, and in some cases, it might not work on your target machine due to the differences in the build environment that was used. In those cases, you will have options to rebuild the module yourself. This is detailed in the <a class="el" href="#build-and-test-linux" title="Build and test (Linux)">Build and Test</a>Build and Test section.</p>
+<h2 class="doxsection" id="latest-releases">Latest releases</h2>
+<p>The latest releases of 51Degrees NGINX module can be found on <a href="https://github.com/51Degrees/51degrees-nginx/releases">GitHub</a>.</p>
+<p>For the supported platforms and NGINX version, please check the <a href="https://51degrees.com/documentation/_product_summaries__tested_versions.html?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-nginx&amp;utm_content=readme.md&amp;utm_term=latest-releases">tested versions page</a> for latest update. At the time of writing, the followings are tested by the continuous integration pipeline:</p><ul>
+<li>Platform Ubuntu (ubuntu-latest), 64bit.</li>
+<li>NGINX version: 1.27.2, 1.27.4, 1.29.0, 1.29.3, 1.29.8 and 1.31.8</li>
+<li>NGINX Plus release: R33, R34, R35, R36, 37.0.9.1 LTS and 37.3.1.1 CR. Each is built and tested on the open-source NGINX version its release is based on, and R36 is also tested against NGINX Plus itself, the newest release that passes NGINX's own pinned test suite.</li>
+</ul>
+<p>Pre-built modules are published for the NGINX versions listed by the <code>all-versions</code> target in the Makefile. Older versions back to 1.19.0 are expected to work as the module accounts for API changes across this range, but they are no longer routinely tested.</p>
+<h2 class="doxsection" id="api-references">API references</h2>
+<p>Below is the list of directives that can be used with the 51Degrees modules. The <code>51D_*_ipi</code> directives are provided by the IP intelligence module (<code><a class="el" href="group__ngx__http__51_d__ipi__module.html#gaf5edd862755229617ddac7ff62c454b9" title="Global module declaration.">ngx_http_51D_ipi_module</a></code>) and all the others by the device detection module (<code><a class="el" href="group__ngx__http__51_d__module.html#gaf47a09e4928fb9f32a16e2c71386b859" title="Global module declaration.">ngx_http_51D_module</a></code>).</p>
+<table class="c-table">
+<tr class="c-table__row--heading">
+<td class="c-table__cell">Directives  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">Syntax: <code>51D_file_path</code> <em>filename</em>;<br  />
+Default: &mdash;<br  />
+Context: main<br  />
+Specify the data file to used for 51Degrees Device Detection V4 engine  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">Syntax: <code>51D_file_path_ipi</code> <em>filename</em>;<br  />
+Default: &mdash;<br  />
+Context: main<br  />
+Specify the data file to be used for 51Degrees IP Intelligence engine  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">Syntax: <code>51D_value_separator_ipi</code> <em>separator</em>;<br  />
+Default: 51D_value_separator_ipi ',';<br  />
+Context: main<br  />
+Specify the separator to be used in the value string returned from an IP intelligence match.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">Syntax: <code>51D_performance_profile_ipi</code> <em>HIGH_PERFORMANCE | IN_MEMORY</em>;<br  />
+Default: 51D_performance_profile_ipi HIGH_PERFORMANCE;<br  />
+Context: main<br  />
+Specify how much of the IP Intelligence data file is held in shared memory. <code>HIGH_PERFORMANCE</code> holds only what the properties named in <code>51D_match_ipi</code> directives read, and the whole file when none or all of them are named. <code>IN_MEMORY</code> always holds the whole file. See <a class="el" href="#ip-intelligence-performance-profile" title="IP Intelligence performance profile">IP Intelligence performance profile</a>IP Intelligence performance profile.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">Syntax: <code>51D_drift</code> <em>drift</em>;<br  />
+Default: 51D_drift 0;<br  />
+Context: main<br  />
+Specify the drift value that a detection can allow.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">Syntax: <code>51D_difference</code> <em>difference</em>;<br  />
+Default: 51D_difference 0;<br  />
+Context: main<br  />
+Specify the difference value that a detection can allow.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">Syntax: <code>51D_allow_unmatched</code> <em>on | off</em>;<br  />
+Default: 51D_allow_unmatched off;<br  />
+Context: main<br  />
+Specify if unmatched should be allowed.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><b>DEPRECATED</b> Syntax: <code>51D_use_performance_graph</code> <em>on | off</em>;<br  />
+Default: 51D_use_performance_graph off;<br  />
+Context: main<br  />
+Specify if performance graph should be used in detection. <b>DEPRECATED</b>: Has no effect on configuration, the data file has a single (predictive) graph that is always used.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><b>DEPRECATED</b> Syntax: <code>51D_use_predictive_graph</code> <em>on | off</em>;<br  />
+Default: 51D_use_predictive_graph on;<br  />
+Context: main<br  />
+Specify if predictive graph should be used in detection. <b>DEPRECATED</b>: Has no effect on configuration, the data file has a single graph that is always used.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">Syntax: <code>51D_value_separator</code> <em>separator</em>;<br  />
+Default: 51D_value_separator ',';<br  />
+Context: main<br  />
+Specify the separator to be used in the value string returned from a detection. Each value in the returned result string is correspond to a requested property.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">Syntax: <code>51D_match_ua</code> <em>header</em> <em>properties</em> [<em>argument</em>];<br  />
+Default: &mdash;<br  />
+Context: main, server, <code>location</code> (<b>NOTE</b>: This directive can be used in main, server and location blocks. Specified properties are aggregated and eventually queried in the location. <em>header</em> value is set after the query is performed and is only available within <code>location</code> block)<br  />
+Perform a detection using a single request header <code>User-Agent</code>. <em>header</em> specifies which request header the returned <em>properties</em> values should be stored at. <em>properties</em> is a comma separated list string. <em>argument</em> specifies if a <code>User-Agent</code> is supplied as a query argument. This will override the value in the <code>User-Agent</code> header. The <em>argument</em> is optional. Where the variable is empty, or not set for the request, the <code>User-Agent</code> header is used instead. A match is only reused when it was made for the same <code>User-Agent</code> in the same request.<br  />
+If a property has no value, for example because the data file does not have it, the value returned for that property is <code>NoMatch</code>.<br  />
+This directive was previously known as <code>51D_match_single</code> (name deprecated)  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">Syntax: <code>51D_match_ua_client_hints</code> <em>header</em> <em>properties</em> [<em>argument</em>];<br  />
+Default: &mdash;<br  />
+Context: main, server, <code>location</code> (<b>NOTE</b>: This directive can be used in main, server and location blocks. Specified properties are aggregated and eventually queried in the location. <em>header</em> value is set after the query is performed and is only available within <code>location</code> block)<br  />
+Perform a detection using request headers <code>User-Agent</code> and <code>Sec-CH-UA-*</code>. <em>header</em> specifies which request header the returned <em>properties</em> values should be stored at. <em>properties</em> is a comma separated list string. <em>argument</em> specifies if a <code>User-Agent</code> is supplied as a query argument. This will override the value in the <code>User-Agent</code> header. The <em>argument</em> is optional. Where the variable is empty, or not set for the request, the <code>User-Agent</code> header is used instead.<br  />
+If a property has no value, for example because the data file does not have it, the value returned for that property is <code>NoMatch</code>.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">Syntax: <code>51D_match_all</code> <em>header</em> <em>properties</em>;<br  />
+Default: &mdash;<br  />
+Context: main, server, <code>location</code> (<b>NOTE</b>: This directive can be used in main, server and location blocks. Specified properties are aggregated and eventually queried in the location. <em>header</em> value is set after the query is performed and is only available within <code>location</code> block)<br  />
+Perform a detection using all headers, query argument and cookie from a http request. <em>header</em> specifies which request header the returned <em>properties</em> values should be stored at. <em>properties</em> is a comma separated list string.<br  />
+If a property has no value, for example because the data file does not have it, the value returned for that property is <code>NoMatch</code>.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">Syntax: <code>51D_match_ipi</code> <em>header</em> <em>properties</em> [<em>argument</em>];<br  />
+Default: &mdash;<br  />
+Context: main, server, <code>location</code> (<b>NOTE</b>: This directive can be used in main, server and location blocks. Specified properties are aggregated and eventually queried in the location. <em>header</em> value is set after the query is performed and is only available within <code>location</code> block)<br  />
+Perform an IP intelligence match using the client IP address. <em>header</em> specifies which request header the returned <em>properties</em> values should be stored at. <em>properties</em> is a comma separated list string. <em>argument</em> specifies a variable (e.g. a query argument such as <code>$arg_client_ip</code>) holding an IP address to be used in place of the client IP address. The <em>argument</em> is optional. Where the variable is empty, or not set for the request, the client IP address is used instead. A lookup is only performed when the IP address differs from the one already matched for the request, otherwise the existing result is reused.<br  />
+If a property is not available for any reason, the value being returned for that property will be <code>NoMatch</code>. Requires <code>51D_file_path_ipi</code> to be set.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">Syntax: <code>51D_get_javascript_single</code> <em>javascript_property</em> [<em>argument</em>];<br  />
+Default: &mdash;<br  />
+Context: location<br  />
+Perform a detection using a single request header <code>User-Agent</code>. The returned value of <em>javascript_property</em> is set in the response body. This works in a similar way as CDN to serve static content. <em>argument</em> specifies if a <code>User-Agent</code> is supplied as a query argument. This will override the value in the <code>User-Agent</code> header. The <em>argument</em> is optional. Where the variable is empty, or not set for the request, the <code>User-Agent</code> header is used instead.<br  />
+If the Javascript property is not available for any reason, a Javascript block comment will be returned so that it will not cause syntax error when the client executes it.<br  />
+The whole response body is used for the returned content so only one of these directives can be used in a single location block. Also, since the static content does not actually exist as a static file, the nginx http core module will log an error, so it is recommended to use this directive with <a href="http://nginx.org/en/docs/http/ngx_http_core_module.html#log_not_found">log_not_found</a> set to off. Also set <code>default_type application/javascript;</code> in the location so the value is served as JavaScript rather than the error page's type.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">Syntax: <code>51D_get_javascript_all</code> <em>javascript_property</em>;<br  />
+Default: &mdash;<br  />
+Context: location<br  />
+Perform a detection using all headers, cookie and query arguments from a http request. The returned value of the <em>javascript_property</em> is set in the response body. This works in a similar way as CDN to serve static content.<br  />
+If the Javascript property is not available for any reason, a Javascript block comment will be returned so that it will not cause syntax error when the client executes it.<br  />
+The whole response body is used for the returned content so only one of these directives can be used in a single location block. Also, since the static content does not actually exist as a static file, the nginx http core module will log an error, so it is recommended to use this directive with <a href="http://nginx.org/en/docs/http/ngx_http_core_module.html#log_not_found">log_not_found</a> set to off. Also set <code>default_type application/javascript;</code> in the location so the value is served as JavaScript rather than the error page's type.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">Syntax: <code>51D_set_resp_headers</code> <em>on | off</em>;<br  />
+Default: 51D_set_resp_headers off<br  />
+Context: main, server, location<br  />
+Allow Client Hints to be set in response headers where it is applicable to the user agent (e.g. Chrome 89 or above) so that more evidence can be returned in subsequent requests, allowing more accurate detection. Value set in a block overwrites values set in precedent blocks (e.g. value set in <code>location</code> block will overwrite value set in <code>server</code> and <code>main</code> blocks). This will only be available from the 4.3.0 version onwards.<br  />
+Each response this applies to makes a match of all the headers, cookies and query arguments of its request, in the same way as <code>51D_match_all</code>, and its headers are set from the <code>SetHeader</code> properties of that match. A property whose value is <code>Unknown</code> adds nothing, each client hint is listed once, and a header with nothing to list is not set, so a browser which does not support Client Hints is sent no <code>Accept-CH</code> header.  </td></tr>
+</table>
+<h2 class="doxsection" id="required-properties">Required properties</h2>
+<p>The properties named in the Device Detection match and javascript directives form the required properties which the engine is initialized with. Detection only evaluates the components which the required properties belong to, so naming only the properties that are needed makes each match faster and reduces the shared memory size. Match metric properties (Drift, Difference, Method, MatchedNodes, UserAgents and DeviceId) are computed from the match itself and do not affect initialization. Directives which match on multiple headers also initialize the JavascriptGetHighEntropyValues property, so that decoded GetHighEntropyValues evidence can contribute to the match. All of the data file's properties are initialized when no data set properties are named in any directive, or when <code>51D_set_resp_headers</code> is on, as the SetHeader properties it uses are discovered from the data file rather than named in directives. The IP Intelligence module initializes its engine with the properties named in <code>51D_match_ipi</code> directives in the same way.</p>
+<h2 class="doxsection" id="ip-intelligence-performance-profile">IP Intelligence performance profile</h2>
+<p>The IP Intelligence module uses the HighPerformance profile of the engine unless <code>51D_performance_profile_ipi</code> names another. When the <code>51D_match_ipi</code> directives name some of the data file's properties, HighPerformance holds in shared memory only what those properties read, which is the data of their components, their values and the strings of those values. A lookup that reads them reads nothing from the file. Naming only the properties that are needed therefore saves memory. With the Enterprise data file and only Asn and AsnName named, the engine holds 116 MB, where holding everything takes 6,356 MB, as measured in <a href="https://github.com/51Degrees/51degrees-cxx/pull/114">51degrees-cxx#114</a>. When no properties are named, or every one is, HighPerformance holds the whole file.</p>
+<p>The master process reads the data file into shared memory once, before it starts the worker processes, which all read from that memory. The rest of the file stays on disk, so the master keeps the data file open and each worker inherits its handles. The handles are listed in the shared memory and a worker takes one from the list to read, so only one process reads through a handle at a time. A reload closes the master's handles to the file it replaces, so a data file that has been replaced on disk frees its space once the workers that used it have stopped.</p>
+<p><code>IN_MEMORY</code> holds the whole data file in shared memory and keeps no handle to it, as earlier releases of the module did. The module logs the profile it uses and the size of its shared memory, at the <code>notice</code> level, each time it loads the data file. The engine's Balanced and LowMemory profiles are not offered. Balanced reads through caches that change during lookups, and the memory they add and the locks that guard them belong to one process, so the workers cannot share them. LowMemory reads every lookup from the file through the handles the workers share, and a worker waiting for a handle can only be woken by a thread of its own process.</p>
+<h2 class="doxsection" id="header-length-limit">Header length limit</h2>
+<p>A single header such as <code>User-Agent</code>, or a pseudo header (several headers read as one), is ignored if it is over 500 bytes. Detection carries on with the rest of the evidence and nothing is logged, so the answer is the same as for a request without that header. Neither module has a directive to raise the limit.</p>
+<h2 class="doxsection" id="proxy-passing">Proxy passing</h2>
+<p>When using the <code>proxy_pass</code> directive in a location block where a match directive is used, the properties selected are passed as additional HTTP headers with the name specified in the first argument of <code>51D_match_ua</code>/<code>51D_match_ua_client_hints</code>/<code>51D_match_all</code>/<code>51D_match_ipi</code>.</p>
+<h2 class="doxsection" id="fast-cgi">Fast-CGI</h2>
+<p>Using <code>include fastcgi_params;</code> makes these additional headers available via the <code>$_SERVER</code> variable.</p>
+<h2 class="doxsection" id="match-metrics">Match metrics</h2>
+<p>Other than detection properties, users can request further metrics of a match in the same way. The available metrics are Drift, Difference, Method, MatchedNodes, User-Agents and DeviceId. e.g. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">51D_match_all x-metrics Drift,Difference,Method,MatchedNodes,DeviceId,UserAgents</div>
+</div><!-- fragment --><h2 class="doxsection" id="output-format">Output format</h2>
+<p>The value of the header is set to a comma separated list of values (comma delimited is the default behavior, but the delimiter can be set explicitly with <code>51D_value_separator</code>), these are in the same order the properties are listed in the config file. So setting a header with the line: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">51D_match_all x-device HardwareName,BrowserName,PlatformName;</div>
+</div><!-- fragment --><p> will give a header named <code>x-device</code> with a value like <code>Desktop,Firefox,Ubuntu</code>. Alternatively, headers can be set individually like: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">51D_match_all x-hardware HardwareName;</div>
+<div class="c-code__line">51D_match_all x-browser BrowserName;</div>
+<div class="c-code__line">51D_match_all x-platform PlatformName;</div>
+</div><!-- fragment --><p> giving three separate headers.</p>
+<p>Values returned by <code>51D_match_ipi</code> take the form <code>"value":weight</code> where the weight is a number between 0 and 1 indicating the confidence the engine has in the value. A property may return more than one weighted value separated by a pipe. The double quotes are escaped with a backslash when set in a header.</p>
+<h2 class="doxsection" id="examples">Examples</h2>
+<p>All examples are located in the <code>examples</code> folder. Device detection examples are in the <code>hash</code> sub-folder, IP Intelligence examples are in the <code>ipi</code> sub-folder, and examples using both engines together are in the <code>mixed</code> sub-folder: </p><table class="c-table">
+<tr class="c-table__row--heading">
+<td class="c-table__cell">Example  </td><td class="c-table__cell">Description  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">gettingStarted.conf  </td><td class="c-table__cell">Shows a simple instance of how to use 51D_match_ua, 51D_match_ua_client_hints and 51D_match_all in a configuration file.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">ipi/gettingStarted.conf  </td><td class="c-table__cell">Shows a simple instance of how to use 51D_match_ipi in a configuration file, both with the client IP address and with an IP address from a query argument.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">mixed/gettingStarted.conf  </td><td class="c-table__cell">Shows how to load the Device Detection and IP Intelligence modules together and use 51D_match_all and 51D_match_ipi in the same location.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">config.conf  </td><td class="c-table__cell">Shows how to configure 51Degrees detection using directives such as 51D_drift, 51D_difference, etc...  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">matchQuery.conf  </td><td class="c-table__cell">Shows how to perform detection using input from http request query argument  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">matchMetrics.conf  </td><td class="c-table__cell">Shows how to obtain other match metrics of the detection such as drift, difference, method and etc...  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">responseHeaders  </td><td class="c-table__cell">Shows how to enable Client Hints support to request further evidence from User-Agent to provide more accurate detection. This will only be available from the 4.3.0 version onwards.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell">jsExample  </td><td class="c-table__cell">Shows how to use 51D_get_javascript* directive to get the JavaScript to obtain further evidences from the client. To run this example, start NGINX with the included <code>javascript.conf</code> set as the configuration file. Once NGINX fully start, open <code>index.html</code> in a browser to see that the screen width is now set correctly.  </td></tr>
+</table>
+<p><br  />
+</p>
+<p>To run an example, <code>make install</code> writes the getting started example for <code>_51DEGREES_API</code> as <code>build/nginx.conf</code>, and <code>_51DEGREES_EXAMPLE</code> names another in <code>examples/hash</code>, for example <code>make install _51DEGREES_EXAMPLE=config</code>, filling in its data file and creating the file it serves. Each example's comment gives its request.</p>
+<h1 class="doxsection" id="build-and-test-linux">Build and test (Linux)</h1>
+<p>Before build and test the 51Degrees module, make sure to check out the project and all of its sub-modules.</p>
+<p>The module is built and tested on Linux. On Windows, use WSL with the repository checked out with LF line endings. The <code>.gitattributes</code> file enforces LF in the working tree, so a normal clone works regardless of the <code>core.autocrlf</code> setting. A checkout made before the <code>.gitattributes</code> file was added can be renormalized with <code>git rm -rq --cached . &amp;&amp; git reset --hard</code>. All <code>make</code> targets and test scripts then run from the same checkout inside WSL.</p>
+<h2 class="doxsection" id="fetching-sub-modules">Fetching sub-modules</h2>
+<p>This repository has sub-modules that must be fetched. If cloning for the first time, use:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">git clone --recurse-submodules https://github.com/51Degrees/51degrees-nginx.git</div>
+</div><!-- fragment --><p>If you have already cloned the repository and want to fetch the sub modules, use:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">git submodule update --init --recursive</div>
+</div><!-- fragment --><p>If you have downloaded this repository as a zip file then these sub modules need to be downloaded separately as GitHub does not include them in the archive. The data files are downloaded separately in any case, as described in <a class="el" href="#data-files" title="Data files">Data files</a>Data files.</p>
+<p>Earlier versions read the data files from the <code>cxx/device-detection-data</code> and <code>cxx/ip-intelligence-data</code> sub-modules. They are now read from <code>cxx/data/device-detection</code> and <code>cxx/data/ip-intelligence</code>, so move any data file you added to an old folder into the matching new one. The build, tests and examples no longer read the old folders. When a later version of cxx removes them, Git leaves them on disk, so delete them then.</p>
+<h2 class="doxsection" id="build">Build</h2>
+<p>To build the 51Degrees module, the following libraries are required.</p><ul>
+<li>C compiler that support C11 or above.</li>
+<li>make</li>
+<li>zlib1g-dev</li>
+<li>libpcre2-dev, which NGINX reads from 1.21.5. NGINX before 1.21.5 reads only PCRE1 (<code>libpcre3-dev</code>), which Ubuntu 26.04 does not have.</li>
+<li>libatomic</li>
+</ul>
+<p>To build the modules only, run the following command. This will output <code>ngx_http_51D_module.so</code> and <code>ngx_http_51D_ipi_module.so</code> in the <code>build/modules</code> directory. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">make module</div>
+</div><!-- fragment --><p> <br  />
+</p>
+<p>To build the modules and NGINX, run the following command. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">make install</div>
+</div><!-- fragment --><p> By default this builds NGINX 1.29.3, the newest version CI builds and tests. To build another version of NGINX, run the above command with the <code>_51DEGREES_NGINX_VERSION</code> variable, for example. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">make install _51DEGREES_NGINX_VERSION=[Version]</div>
+</div><!-- fragment --><p> <br  />
+</p>
+<p>To build and link a module statically with NGINX, use the <code>_51DEGREES_STATIC_BUILD</code> variable. Only one of the modules can be linked statically into a binary as each carries its own copy of the common 51Degrees sources. The module is selected with the <code>_51DEGREES_API</code> variable which defaults to <code>hash</code> (Device Detection). e.g. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">make install _51DEGREES_STATIC_BUILD=1</div>
+<div class="c-code__line">make install _51DEGREES_STATIC_BUILD=1 _51DEGREES_API=ipi</div>
+</div><!-- fragment --><p> <br  />
+</p>
+<p>The NGINX executable will be output to the project root directory. The prefix path of the NGINX will be set to <code>build</code> directory. A <code>nginx.conf</code> is also included with a simple example of <code>51D_match_ua</code>, <code>51D_match_ua_client_hints</code> and <code>51D_match_all</code> directives, set in a static content location. The build process has created the static file in the <code>build/html</code> folder so you can start NGINX and start sending requests to that static content endpoint.</p>
+<h2 class="doxsection" id="names">Names</h2>
+<p>Every setting this repository reads is named <code>_51DEGREES_&lt;NAME&gt;</code>. Each one can be given on the make command line, and those marked with * also in the environment.</p>
+<table class="c-table">
+<tr class="c-table__row--heading">
+<td class="c-table__cell">Name  </td><td class="c-table__cell">What it holds  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>_51DEGREES_DD_PATH</code> *  </td><td class="c-table__cell">The path of the Device Detection data file for the build, the tests, and the performance tests. When it is not set, the free Lite file in <code>cxx/data/device-detection</code> is used.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>_51DEGREES_IPI_PATH</code> *  </td><td class="c-table__cell">The path of the IP Intelligence data file, in the same way. When it is not set, a free file in <code>cxx/data/ip-intelligence</code> is used.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>_51DEGREES_NGINX_VERSION</code> *  </td><td class="c-table__cell">The version of NGINX to build.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>_51DEGREES_API</code>  </td><td class="c-table__cell">The module <code>make install</code> writes an example for and a static build links, which is <code>hash</code> (the default), <code>ipi</code>, or <code>mixed</code>.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>_51DEGREES_EXAMPLE</code>  </td><td class="c-table__cell">The example in <code>examples/hash</code> that <code>make install</code> writes as <code>build/nginx.conf</code>.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>_51DEGREES_STATIC_BUILD</code> *  </td><td class="c-table__cell">When set, links one module into the NGINX binary in place of building modules to load.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>_51DEGREES_TEST_OUTPUT</code> *  </td><td class="c-table__cell">The file a test run writes a JUnit report to. See <a class="el" href="#test-options" title="Test options">Test options</a>Test options.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>_51DEGREES_DONT_CLEAN_TESTS</code> *  </td><td class="c-table__cell">When set, <code>make clean</code> keeps the NGINX tests downloaded into <code>tests/nginx-tests</code>.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>_51DEGREES_WARNINGS_AS_ERRORS</code> *  </td><td class="c-table__cell">When <code>true</code>, in any case, a warning stops the build, as in 51Degrees' own builds. Otherwise the build shows its warnings and goes on.  </td></tr>
+</table>
+<p>The names earlier releases used still work, and make warns with the name to use instead. Where both are set, the <code>_51DEGREES_</code> name is used. The earlier names will be removed in a future release.</p>
+<table class="c-table">
+<tr class="c-table__row--heading">
+<td class="c-table__cell">Earlier name  </td><td class="c-table__cell">Name to use  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>FIFTYONEDEGREES_NGINX_VERSION</code>  </td><td class="c-table__cell"><code>_51DEGREES_NGINX_VERSION</code>  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>STATIC_BUILD</code>  </td><td class="c-table__cell"><code>_51DEGREES_STATIC_BUILD</code>  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>API</code>  </td><td class="c-table__cell"><code>_51DEGREES_API</code>  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>DONT_CLEAN_TESTS</code>  </td><td class="c-table__cell"><code>_51DEGREES_DONT_CLEAN_TESTS</code>  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>FIFTYONEDEGREES_TEST_OUTPUT</code>  </td><td class="c-table__cell"><code>_51DEGREES_TEST_OUTPUT</code>  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>FIFTYONEDEGREES_FORMATTER</code>  </td><td class="c-table__cell"><code>_51DEGREES_TEST_OUTPUT</code>, which writes a JUnit report  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>51DEGREES_DD_PATH</code>  </td><td class="c-table__cell"><code>_51DEGREES_DD_PATH</code>  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>51DEGREES_IPI_PATH</code>  </td><td class="c-table__cell"><code>_51DEGREES_IPI_PATH</code>  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>FIFTYONEDEGREES_DATAFILE</code>  </td><td class="c-table__cell"><code>_51DEGREES_DD_PATH</code>, with the path to the file  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>FIFTYONEDEGREES_DATAFILE_IPI</code>  </td><td class="c-table__cell"><code>_51DEGREES_IPI_PATH</code>, with the path to the file  </td></tr>
+</table>
+<p>The Docker example in <code>examples/curl</code> takes the build arguments <code>_51DEGREES_REPOSITORY</code>, <code>_51DEGREES_BRANCH</code>, <code>_51DEGREES_COMMIT</code>, and <code>_51DEGREES_NGINX_VERSION</code>, which name what the image builds. Its workflow allows <code>_51DEGREES_START_SECONDS</code> for the image to answer.</p>
+<p>The browser test of the JavaScript example takes the address of the page in <code>_51DEGREES_EXAMPLE_URL</code>, which the shared browser test suite reads.</p>
+<p>CI reads the secrets <code>_51DEGREES_LICENSE_KEY</code>, <code>NGINX_PLUS_KEY</code>, <code>NGINX_PLUS_CERT</code>, and <code>NGINX_PLUS_JWT_TOKEN</code>, which <a href="https://github.com/51Degrees/51degrees-nginx/blob/main/ci/README.md">ci/README.md</a> describes.</p>
+<h2 class="doxsection" id="test">Test</h2>
+<p>All tests are allocated in the <code>tests</code> folder.</p>
+<p>To be able to test the 51Degrees module the following libraries are required.</p><ul>
+<li>Perl 5 and prove Test::Harness</li>
+<li>CMake 3.24 or above</li>
+<li>.NET 10 SDK, Chrome and Firefox, for the browser test of the JavaScript example</li>
+<li>curl</li>
+<li>grep</li>
+</ul>
+<p>Before running any test, make sure to build the project with <code>make install</code> command. The tests are designed to test the dynamic build only so <code>_51DEGREES_STATIC_BUILD</code> will not work.</p>
+<p>To run the 51Degrees tests with the free 51Degrees Lite data file in the <code>cxx/data/device-detection</code> directory, download it as described in <a class="el" href="#data-files" title="Data files">Data files</a>Data files, then run the following command. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">make test</div>
+</div><!-- fragment --><p>To run the 51Degrees together with the NGINX test suite, run the following command: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">make test-full</div>
+</div><!-- fragment --><p>These do not run all the required tests as some tests requires properties that are not supported with the Lite version of the data file. To run all tests, obtain a data file with support properties JavascriptHardwareProfile,ScreenPixelsWidthJavascript and ScreenPixelsWidth. Then, use the <code>_51DEGREES_DD_PATH</code> variable to specify the path of the data file to run the tests with. If tests still fail, obtain data file with any other properties used in the tests. Below is an example of running tests with different data file: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">make [test|test-full] _51DEGREES_DD_PATH=/path/to/51Degrees-EnterpriseV4.1.hash</div>
+</div><!-- fragment --><p>The data file used by the tests is the one <code>_51DEGREES_DD_PATH</code> names, given either in the environment or on the make command line. When it is not set, the free Lite data file <code>51Degrees-LiteV4.1.hash</code> in the <code>cxx/data/device-detection</code> folder is used. When it names a file that does not exist, make stops and says so.</p>
+<p>For example: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">make test _51DEGREES_DD_PATH=/path/to/51Degrees-EnterpriseV4.1.hash</div>
+</div><!-- fragment --><p><code>make test-examples</code> hands the example tests the two paths as <code>_51DEGREES_DD_PATH</code> and <code>_51DEGREES_IPI_PATH</code>. A test run some other way reads the same names. A device detection test stops with the name when <code>_51DEGREES_DD_PATH</code> is not set or names a missing file. An IP Intelligence test is skipped when <code>_51DEGREES_IPI_PATH</code> is not set, and stops with the name when it names a missing file.</p>
+<p>Note that when running NGINX itself the data file is always specified explicitly with the <code>51D_file_path</code> directive in the configuration file.</p>
+<p>The IP Intelligence tests find their data file in the same way. <code>_51DEGREES_IPI_PATH</code>, in the environment or on the make command line, provides an explicit path to the file. When it is not set, the free <code>51Degrees-LiteV41.ipi</code> file in the <code>cxx/data/ip-intelligence</code> folder is used, which is downloaded as described in <a class="el" href="#data-files" title="Data files">Data files</a>Data files. For example: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">make test-examples _51DEGREES_IPI_PATH=/path/to/51Degrees-EnterpriseIpiV41.ipi</div>
+</div><!-- fragment --><h2 class="doxsection" id="performance-test">Performance test</h2>
+<p>The project also include a performance test suite. This required <code>CMake 3.24</code> or above to be installed.</p>
+<p>To run the performance test, please follow the below steps:</p><ul>
+<li>Make sure to build the project with <code>make install</code>.</li>
+<li>Download the Lite data file, and the Asn file for the IP Intelligence test, as described in <a class="el" href="#data-files" title="Data files">Data files</a>Data files</li>
+</ul>
+<p>. CMake downloads the evidence records file into <code>cxx/data/device-detection</code> when it is missing.</p><ul>
+<li>Navigate to the <code>tests/performance</code> directory.</li>
+<li>Create a <code>build</code> folder and navigate to it.</li>
+<li>Run: <div class="c-code__block c-code__block--outline"><div class="c-code__line">cmake ..</div>
+<div class="c-code__line">cmake --build .</div>
+<div class="c-code__line">./runPerf.sh</div>
+</div><!-- fragment --><ul>
+<li>This step will build our internal version of <code>Apache Benchmark</code> and use it for performance testing.</li>
+</ul>
+</li>
+</ul>
+<p>By default the performance test exercises the Device Detection module, sending the headers of one of 20,000 evidence records with each request. To run the same test against the IP Intelligence module, give <code>ipi</code> as the argument: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">./runPerf.sh ipi</div>
+</div><!-- fragment --><p> This uses the <code>evidence.yml</code> file of IP addresses in the <code>cxx/data/ip-intelligence</code> folder, with each request carrying an IP address which the <code>51D_match_ipi</code> directive reads from the User-Agent header via the <code>$http_user_agent</code> variable. The test uses the data file <code>_51DEGREES_DD_PATH</code> names for Device Detection and <code>_51DEGREES_IPI_PATH</code> for IP Intelligence, and the free Lite and Asn files when they are not set. The nightly CI runs both variants and records a <code>DetectionsPerSecond</code> result for each, which feeds the benchmark graphs published from the <code>gh-images</code> branch.</p>
+<p>The names earlier releases of the performance test read still work, and the test warns when one is set. <code>ENGINE</code> gives the engine when there is no argument. <code>DATA_FILE_NAME</code> and <code>DATA_FILE_NAME_IPI</code> name a file in <code>cxx/data/device-detection</code> or <code>cxx/data/ip-intelligence</code> when <code>_51DEGREES_DD_PATH</code> or <code>_51DEGREES_IPI_PATH</code> is not set. <code>CONCURRENCY</code> sets the number of requests sent at once, and <code>PASSES_PER_WORKER</code> the number of requests for each of them. These names will be removed in a future release.</p>
+<h1 class="doxsection" id="for-developers">For developers</h1>
+<h2 class="doxsection" id="build-options">Build options</h2>
+<p>Run the following to build all current supported versions in <code>modules</code> folder: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">make all-versions</div>
+</div><!-- fragment --><h2 class="doxsection" id="test-options">Test options</h2>
+<p>There are number of test options that are recommended for development only. </p><table class="c-table">
+<tr class="c-table__row--heading">
+<td class="c-table__cell">Build Option  </td><td class="c-table__cell">Description  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>_51DEGREES_TEST_OUTPUT</code>  </td><td class="c-table__cell">This is available when running the <code>test</code>, <code>test-full</code>, or <code>test-examples</code> target. It names the file that a JUnit test report is written to, e.g. <code>make test _51DEGREES_TEST_OUTPUT=test.xml</code>. The report requires the module TAP::Formatter::JUnit to be installed. <code>cpan</code> and <code>cpanm</code> are recommended to install this module.  </td></tr>
+</table>
+<h2 class="doxsection" id="memory-check">Memory check</h2>
+<p>The project can be built with address sanitizer enabled. To do so, run: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">make mem-check</div>
+</div><!-- fragment --><p> The build options mentioned in the <a class="el" href="#build" title="Build">Build</a>Build section are also applicable to this <code>mem-check</code> rule. However, it has been observed that, in some version of NGINX such 1.19.0 or 1.20.0, the address sanitizer will report memory leak in NGINX without 51Degrees module loaded. Thus, when develop project, make sure that the error is confirmed to not be generated from the 51Degrees module.</p>
+<h2 class="doxsection" id="stress-test">Stress test</h2>
+<p>The project also include a stress test. This test is inherited from V3 version of 51Degrees project. This test can be run to compared the performance against V3 version and to see how the 51Degrees module perform under heavy load. Note that, in V4 we have constructed a slightly different approach to performance testing so the output from this test is only used as a reference to compare with V3 version. For actually performance test, please follow the instructions in <a class="el" href="#performance-test" title="Performance test">Performance Test</a>Performance Test section.</p>
+<p>To run the stress test, Make sure that the project is built with <code>make install</code> and the Apache Benchmark is built as described in the <a class="el" href="#performance-test" title="Performance test">Performance Test</a>Performance Test section, without running <code>runPerf.sh</code> script. Then, run the <code>test.sh</code> script. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">./test.sh</div>
+</div><!-- fragment --><h2 class="doxsection" id="examples-test">Examples test</h2>
+<p>Before running the tests for the example, make sure to obtain data files that contain all required properties in the examples.</p>
+<p>Run the example tests with the obtained data files: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">make test-examples _51DEGREES_DD_PATH=[Path to obtained data file] _51DEGREES_IPI_PATH=[Path to obtained IP intelligence data file]</div>
+</div><!-- fragment --><h3 class="doxsection" id="javascript-and-overrides-example-test">JavaScript and overrides example test</h3>
+<p>The JavaScript and overrides example is tested in Chrome and Firefox by the <code>ModuleJavaScript</code> tests of the shared browser test suite, <a href="https://github.com/51Degrees/selenium-api-tests">selenium-api-tests</a>, which finds and starts the browsers and their drivers. <code>ci/run-integration-tests.ps1</code> checks the suite out beside this repository and runs it as below. The data file needs the ScreenPixelsWidthJavascript property, which the free Lite data file does not have.</p><ul>
+<li>Start NGINX with <code>javascript.conf</code> as described in the file itself, with <code>index.html</code> copied to <code>build/html/jsExample/index.html</code> so that NGINX serves the page as well.</li>
+<li>Check out the suite beside this repository and run: <div class="c-code__block c-code__block--outline"><div class="c-code__line">git clone https://github.com/51Degrees/selenium-api-tests.git ../selenium-api-tests</div>
+<div class="c-code__line">_51DEGREES_EXAMPLE_URL=http://localhost:8888/jsExample/index.html dotnet test ../selenium-api-tests --filter TestCategory=ModuleJavaScript</div>
+</div><!-- fragment --><ul>
+<li>The tests need the .NET 10 SDK, Chrome and Firefox. A driver the machine provides is used, and Selenium Manager fetches one otherwise.</li>
+<li>Stop NGINX.</li>
+</ul>
+</li>
+</ul>
+<h2 class="doxsection" id="re-certify-51degrees-module">Re-certify 51Degrees module</h2>
+<p>When a new release is made to the 51Degrees module, module maintainer will need to re-certify it the NGINX Plus for target releases.</p>
+<p>To re-certify, follow the "Partner Build, Functional Testing, and Self Certification Process" in the documentation <a href="https://web.archive.org/web/20240214223113/https://www.nginx.com/partners/certified-module-program-documentation/">here</a> then submit your results to NGINX to be reviewed by their engineering team.</p>
+<p>Make sure to use the latest versions of <a href="https://docs.nginx.com/nginx/releases/">NGINX OSS &amp; Plus</a> for re-certification.</p>
+<p>A NGINX Plus dev license might be required for testing.</p>
+<h2 class="doxsection" id="history">History</h2>
+<p>This repository was renamed from <code>device-detection-nginx</code> and continues that work. The old address redirects here, and the repository retains its history, stars, and issues.</p>
+<h2 class="doxsection" id="find-out-more">Find out more</h2>
+<ul>
+<li><a href="https://51degrees.com/device-detection?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-nginx&amp;utm_content=readme.md&amp;utm_term=find-out-more">Device Detection</a></li>
+<li><a href="https://51degrees.com/ip-intelligence?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-nginx&amp;utm_content=readme.md&amp;utm_term=find-out-more">IP Intelligence</a></li>
+<li><a href="https://51degrees.com/documentation/index.html?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-nginx&amp;utm_content=readme.md&amp;utm_term=find-out-more">Documentation</a></li>
+<li><a href="https://github.com/51Degrees/51degrees-cxx">https://github.com/51Degrees/51degrees-cxx</a> </li>
+</ul>
+</div></div><!-- PageDoc -->
 </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->
