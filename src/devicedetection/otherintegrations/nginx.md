@@ -104,5 +104,5 @@ User-Agent Client Hint was introduced by Google in Chrome, preventing traditiona
 # Other resources
 More details can be found at:
 - [README](https://github.com/51Degrees/51degrees-nginx/blob/main/README%2Emd).
-- [Examples](/documentation/4.5/apis/device-detection-nginx/examples.html)
+- [Examples](/documentation/4.6/apis/device-detection-nginx/examples.html)
 - [Migrations](@ref DeviceDetection_UpgradingtoV4)
