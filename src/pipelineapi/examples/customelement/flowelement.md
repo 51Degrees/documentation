@@ -21,6 +21,8 @@ The @flowelement will need a reference to the @pipeline core package
 @showsnippet{java,Java}
 @showsnippet{php,PHP}
 @showsnippet{node,Node.js}
+@showsnippet{go,Go}
+@showsnippet{rust,Rust}
 @defaultsnippet{Select a tab to view language specific dependencies.}
 @startsnippet{dotnet}
 Create a new console project (.NET Core or Framework) and add a reference to
@@ -43,6 +45,19 @@ Add the `fiftyone.pipeline.core` Composer package as a dependency in composer.js
 @startsnippet{node}
 Add the `fiftyone.pipeline.core` npm package as a dependency in package.json, then load it in your source with `require("fiftyone.pipeline.core")`.
 @endsnippet
+@startsnippet{go}
+Add the 51degrees-go pipeline module as a dependency and import its core package:
+```go
+import "github.com/51Degrees/51degrees-go/pipeline/v4/core"
+```
+@endsnippet
+@startsnippet{rust}
+Add the `fiftyone-pipeline-core` crate to the `[dependencies]` section of `Cargo.toml`:
+```toml
+[dependencies]
+fiftyone-pipeline-core = "4.6.2"
+```
+@endsnippet
 @endsnippets
 
 
@@ -56,6 +71,8 @@ have its own 'getter' in its @elementdata.
 @showsnippet{java,Java}
 @showsnippet{php,PHP}
 @showsnippet{node,Node.js}
+@showsnippet{go,Go}
+@showsnippet{rust,Rust}
 @defaultsnippet{Select a tab to view language specific @elementdata implementation.}
 @startsnippet{dotnet}
 .NET supports interfaces, so the @elementdata should have a public interface and an internal
@@ -96,6 +113,48 @@ PHP's implementation of @elementdata does not require concrete getters for IDE a
 @startsnippet{node}
 Node's implementation of @elementdata does not require concrete getters for IDE autocompletion, so `elementDataDictionary` can be used.
 @endsnippet
+@startsnippet{go}
+Go does not need a concrete @elementdata type for a single value. The element stores its result in the base @elementdata under a named key and reads it back with the 'Get' method, in the same way PHP and Node.js use a dictionary.
+@endsnippet
+@startsnippet{rust}
+Rust gives the @elementdata its own type so the result can be read back with a strongly-typed accessor. `StarSignData` wraps a `MapElementData` for the dynamic property bag, and adds a 'getter' and a 'setter' for the one value.
+```rust
+#[derive(Debug, Clone, Default)]
+pub struct StarSignData {
+    inner: MapElementData,
+}
+
+impl StarSignData {
+    /// Set the computed star sign.
+    pub fn set_star_sign(&mut self, sign: impl Into<String>) {
+        self.inner.insert("starsign", sign.into());
+    }
+
+    /// The computed star sign, or `None` if it was never set.
+    pub fn star_sign(&self) -> Option<&str> {
+        self.inner.get_value("starsign").and_then(PropertyValue::as_str)
+    }
+}
+
+impl ElementData for StarSignData {
+    fn get(&self, name: &str) -> Result<PropertyValue, NoValueError> {
+        self.inner.get(name)
+    }
+
+    fn keys(&self) -> Vec<String> {
+        self.inner.keys()
+    }
+
+    fn as_any(&self) -> &dyn Any {
+        self
+    }
+
+    fn as_any_mut(&mut self) -> &mut dyn Any {
+        self
+    }
+}
+```
+@endsnippet
 @endsnippets
 
 # Flow element
@@ -109,6 +168,8 @@ can be used which deals with most of the logic. The @elementproperties,
 @showsnippet{java,Java}
 @showsnippet{php,PHP}
 @showsnippet{node,Node.js}
+@showsnippet{go,Go}
+@showsnippet{rust,Rust}
 @defaultsnippet{Select a tab to view language specific @flowelement implementation.}
 @startsnippet{dotnet}
 First let's define a class which extends `FlowElementBase` (and partially implements `IFlowElement`).
@@ -185,6 +246,97 @@ Now the abstract methods can be implemented to create a functional @flowelement.
 
 @snippet simpleEvidenceFlowElement.js class
 @endsnippet
+@startsnippet{go}
+Define a type that embeds `core.BaseElement`, which provides most of the @flowelement logic. The constructor advertises the one @evidencekey the element reads and the one @elementproperty it populates, and 'Process' reads the date of birth and writes the star sign.
+```go
+// EvidenceDateOfBirth is the Evidence key the element reads.
+const EvidenceDateOfBirth = "query.date-of-birth"
+
+// StarSignElement is a simple Flow Element with hard-coded star sign logic.
+type StarSignElement struct {
+    *core.BaseElement
+}
+
+// NewStarSignElement creates the element.
+func NewStarSignElement() *StarSignElement {
+    e := &StarSignElement{BaseElement: core.NewBaseElement("starsign", core.NewWhitelistFilter(EvidenceDateOfBirth), nil)}
+    e.SetProperties([]core.PropertyMetadata{
+        {Name: "starsign", Element: e, Category: "Astrology", Available: true},
+    })
+    return e
+}
+
+// Process reads the date of birth from Evidence and writes the star sign.
+func (e *StarSignElement) Process(fd core.FlowData) error {
+    data := fd.GetOrAdd(e.DataKey(), func(core.FlowData) core.ElementData { return core.NewBaseElementData() })
+    raw, ok := fd.Evidence().Get(EvidenceDateOfBirth)
+    if !ok {
+        data.Set("starsign", "Unknown")
+        return nil
+    }
+    dob, err := starsign.ParseDate(fmt.Sprintf("%v", raw))
+    if err != nil {
+        return err
+    }
+    data.Set("starsign", starsign.SignForDate(dob.Month(), dob.Day()))
+    return nil
+}
+```
+@endsnippet
+@startsnippet{rust}
+Implement `FlowElement` for a type that carries the evidence filter, the property metadata, and the lookup table. The four methods advertise the @evidencekey, publish the @elementproperties, name the data, and do the processing.
+```rust
+struct SimpleStarSignElement {
+    filter: EvidenceKeyFilterWhitelist,
+    properties: Vec<PropertyMetaData>,
+    boundaries: Vec<StarSignBoundary>,
+}
+
+impl SimpleStarSignElement {
+    /// The typed key giving strongly-typed access to this element's data.
+    const KEY: TypedKey<StarSignData> = TypedKey::new("starsign");
+
+    fn new() -> Self {
+        SimpleStarSignElement {
+            filter: EvidenceKeyFilterWhitelist::new(["date-of-birth"]),
+            properties: vec![PropertyMetaData::new(
+                "starsign",
+                "starsign",
+                PropertyValueType::String,
+            )],
+            boundaries: STAR_SIGNS.to_vec(),
+        }
+    }
+}
+
+impl FlowElement for SimpleStarSignElement {
+    fn process(&self, data: &mut FlowData) -> Result<(), fiftyone_pipeline_core::Error> {
+        let date = data.evidence().get("date-of-birth").map(str::to_owned);
+        let sign = date
+            .as_deref()
+            .and_then(parse_day_month)
+            .and_then(|(month, day)| star_sign_for(&self.boundaries, month, day))
+            .unwrap_or("Unknown")
+            .to_owned();
+        let star_sign_data = data.get_or_add(Self::KEY, StarSignData::new)?;
+        star_sign_data.set_star_sign(sign);
+        Ok(())
+    }
+
+    fn data_key(&self) -> &str {
+        "starsign"
+    }
+
+    fn evidence_key_filter(&self) -> &dyn EvidenceKeyFilter {
+        &self.filter
+    }
+
+    fn properties(&self) -> &[PropertyMetaData] {
+        &self.properties
+    }
+}
+```
+@endsnippet
 @endsnippets
 
 
@@ -197,6 +349,8 @@ Create an @elementbuilder that constructs the @flowelement with a logger and an 
 @showsnippet{java,Java}
 @showsnippet{php,PHP}
 @showsnippet{node,Node.js}
+@showsnippet{go,Go}
+@showsnippet{rust,Rust}
 @defaultsnippet{Select a tab to view language specific @elementbuilder implementation.}
 @startsnippet{dotnet}
 The @elementbuilder has one important method, and that is `Build`. This returns a new @flowelement
@@ -223,6 +377,12 @@ The PHP implementation does not use separate builder classes. Instead the option
 @startsnippet{node}
 The Node implementation does not use separate builder classes. Instead the options are provided by optional constructor parameters.
 @endsnippet
+@startsnippet{go}
+Go does not use a separate builder class for this simple element. The element is created with its constructor, 'NewStarSignElement', and added straight to the @pipelinebuilder. To build it from a configuration file instead, register an element factory under its name (see [Building from configuration](@ref PipelineApi_Concepts_Configuration_Builders_BuildFromConfiguration)).
+@endsnippet
+@startsnippet{rust}
+Rust does not use a separate builder class for this simple element. The element is created with 'SimpleStarSignElement::new', wrapped in an `Arc`, and added straight to the @pipeline builder.
+@endsnippet
 @endsnippets
 
 # Usage
@@ -232,6 +392,8 @@ The Node implementation does not use separate builder classes. Instead the optio
 @showsnippet{java,Java}
 @showsnippet{php,PHP}
 @showsnippet{node,Node.js}
+@showsnippet{go,Go}
+@showsnippet{rust,Rust}
 @defaultsnippet{Select a tab to view language specific usage.}
 @startsnippet{dotnet}
 This new @flowelement can now be added to a @pipeline and used like:
@@ -266,6 +428,46 @@ This new @flowelement can now be added to a @pipeline and used like:
 @snippet "simpleEvidenceFlowElement.js" usage
 
 To print the star sign of the user.
+@endsnippet
+@startsnippet{go}
+This new @flowelement can now be added to a @pipeline and used like:
+```go
+pipeline, err := core.NewPipelineBuilder().AddFlowElement(NewStarSignElement()).Build()
+if err != nil {
+    log.Fatal(err)
+}
+defer pipeline.Close()
+
+fd := pipeline.CreateFlowData()
+fd.AddEvidence(EvidenceDateOfBirth, "1992-12-18")
+if err := fd.Process(); err != nil {
+    log.Fatal(err)
+}
+data, _ := fd.Get("starsign")
+sign, _ := data.Get("starsign")
+fmt.Printf("star sign: %v\n", sign)
+```
+@endsnippet
+@startsnippet{rust}
+This new @flowelement can now be added to a @pipeline and used like:
+```rust
+let pipeline: Arc<Pipeline> = Pipeline::builder()
+    .add_element(Arc::new(SimpleStarSignElement::new()))
+    .build()?;
+
+let mut data = pipeline.create_flow_data_with(
+    Evidence::builder()
+        .add("date-of-birth", "18/12/1992")
+        .build(),
+);
+data.process()?;
+
+let sign = data
+    .get(SimpleStarSignElement::KEY)
+    .and_then(StarSignData::star_sign)
+    .unwrap_or("Unknown");
+println!("With a date of birth of 18/12/1992, your star sign is {sign}.");
+```
 @endsnippet
 @endsnippets
 
