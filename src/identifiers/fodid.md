@@ -283,7 +283,7 @@ Read together with the signature:
 | `context` of `expired`, with `verifiedAt` and `secondsSinceVerified` | Genuine but older than ten seconds | Treat as unverified, and if this recurs in a genuine flow redeem sooner after the page verifies |
 | `context` of `replayed` | Already redeemed | Treat as unverified, because something presented the same result twice |
 | `context` of `unreadable` | Not a result sealed for this 51Did, License Key and challenge, or altered | Treat as unverified. The service does not say which was wrong |
-| `unconfirmed` (HTTP 503) | The instance could not confirm first use | Retry, as it is neither a replay nor a forgery |
+| `unconfirmed` (HTTP 503) | The service could not confirm first use | Retry, as it is neither a replay nor a forgery |
 | HTTP 400 naming the values to send, such as `51D_ProfileIds` | A page verified before sending what its scripts collected | Send the values the client script collected and verify again |
 | HTTP 400 naming a payload status | The 51Did is not a shape the scheme produces | Treat as unverified, and check what produced the value you sent |
 
