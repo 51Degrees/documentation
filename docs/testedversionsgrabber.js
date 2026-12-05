@@ -144,8 +144,10 @@ function getCiLinks(repository, workflow) {
  * @param {object} keys names and get functions for each testing dimension
  * e.g. { title: "Architecture", getValue: (d) => d.Arch }, or an empty array
  * to list the platforms alone
- * @param {string} product optional, for a repository holding several products,
- * the product whose entries to show, matched against each entry's 'Products'
+ * @param {string|function} product optional, for a repository holding several
+ * products, the product whose entries to show, matched against each entry's
+ * 'Products', or a function given each entry which returns true for the
+ * entries to show
  * @param {string} workflow optional, the file name of the workflow whose runs
  * test the entries, nightly-pipeline.yml when not given
  */
@@ -157,7 +159,11 @@ function grabTestedVersions(project, divId, keys, product, workflow) {
         var platforms = {};
 
         for (let i = 0; i < options.length; i++) {
-            if (product && !(options[i].Products || []).includes(product)) {
+            if (typeof product === 'function') {
+                if (!product(options[i])) {
+                    continue;
+                }
+            } else if (product && !(options[i].Products || []).includes(product)) {
                 continue;
             }
             var name = options[i].Image;
