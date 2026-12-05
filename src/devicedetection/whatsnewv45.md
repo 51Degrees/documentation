@@ -2,6 +2,8 @@
 
 # Device detection version 4.5 features
 
+For version 4.6, see @ref PipelineApi_WhatsNewV46 "What's new in version 4.6".
+
 ## Performance
 
 - Optimized processing of @useragentclienthints, reducing lookup time.
