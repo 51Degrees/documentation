@@ -84,6 +84,8 @@ This enables easy iteration over all @elementproperties.
 @startsnippets
 @showsnippet{dotnet,C#}
 @showsnippet{java,Java}
+@showsnippet{go,Go}
+@showsnippet{rust,Rust}
 @defaultsnippet{Select a language to view language specific iterator example.}
 @startsnippet{dotnet}
 Iterate over all @properties in the **Pipeline**.
@@ -114,6 +116,24 @@ for (Map.Entry<String, Map<String, ElementPropertyMetaData>> elementProperties
         String propertyName = item.getKey();
         ElementPropertyMetaData property = item.getValue();
     }
+}
+```
+@endsnippet
+@startsnippet{go}
+Iterate over all @properties in the **Pipeline**. Go returns a flat list, each @property naming the @flowelement that populates it.
+```go
+for _, property := range pipeline.Properties() {
+    propertyName := property.Name
+    element := property.Element
+}
+```
+@endsnippet
+@startsnippet{rust}
+Iterate over all @properties in the **Pipeline**. Rust returns a flat list, each @property carrying its element data key.
+```rust
+for property in pipeline.properties() {
+    let property_name = &property.name;
+    let element_data_key = &property.element_data_key;
 }
 ```
 @endsnippet
@@ -157,6 +177,8 @@ which the **Pipeline** creates will be thread-safe for writing as it is possible
 @startsnippets
 @showsnippet{dotnet,C#}
 @showsnippet{java,Java}
+@showsnippet{go,Go}
+@showsnippet{rust,Rust}
 @defaultsnippet{Select a language to view language specific build example.}
 @startsnippet{dotnet}
 Build a **Pipeline** with two @flowelements in sequence.
@@ -186,6 +208,36 @@ Build a **Pipeline** with two @flowelements in parallel.
 Pipeline pipeline = new PipelineBuilder(loggerFactory)
     .addFlowElementsParallel(new FlowElement[]{ E1, E2 })
     .build();
+```
+@endsnippet
+@startsnippet{go}
+Build a **Pipeline** with two @flowelements in sequence.
+```go
+pipeline, err := core.NewPipelineBuilder().
+    AddFlowElement(e1).
+    AddFlowElement(e2).
+    Build()
+```
+Build a **Pipeline** with two @flowelements in parallel.
+```go
+pipeline, err := core.NewPipelineBuilder().
+    AddParallel(e1, e2).
+    Build()
+```
+@endsnippet
+@startsnippet{rust}
+Build a **Pipeline** with two @flowelements in sequence.
+```rust
+let pipeline = Pipeline::builder()
+    .add_element(e1)
+    .add_element(e2)
+    .build()?;
+```
+Build a **Pipeline** with two @flowelements in parallel.
+```rust
+let pipeline = Pipeline::builder()
+    .add_parallel_elements(vec![e1, e2])
+    .build()?;
 ```
 @endsnippet
 @endsnippets
