@@ -28,7 +28,7 @@ The table below explains the options, from fastest performance and highest memor
 
 The default is `Balanced`, with two exceptions. In Node.js the default is `LowMemory`, as it was in version 4.5. The engine PHP builds when it starts is built from the php.ini file and always uses `MaxPerformance`, and any other profile set in the php.ini file is refused. PHP usually serves requests from worker processes copied from the process that built the engine. With a profile that reads from the data file, those workers would share one open data file and its read position, and corrupt each other's reads.
 
-The precise values associated with each template can be seen in the source code on GitHub, for [Device Detection](https://github.com/51Degrees/51degrees-cxx/blob/cf087785f81f1d99fbdecc79eee0b01806b42125/src/dd/hash/hash.c#L307-L401) and for [IP Intelligence](https://github.com/51Degrees/51degrees-cxx/blob/cf087785f81f1d99fbdecc79eee0b01806b42125/src/ipi/ipi.c#L192-L290).
+The precise values associated with each template can be seen in the source code on GitHub, for [Device Detection](https://github.com/51Degrees/51degrees-cxx/blob/cf087785f81f1d99fbdecc79eee0b01806b42125/src/dd/hash/hash.c#L307-L401) and for [IP Intelligence](https://github.com/51Degrees/51degrees-cxx/blob/cf087785f81f1d99fbdecc79eee0b01806b42125/src/ipi/ipi.c#L192-L302).
 
 We measured throughput, startup time, and memory for Device Detection on seven machines, with the data file held in memory and with `Balanced`. The results are in the [hardware benchmarks](@ref ProductSummaries_Benchmarks_Hardware).
 
