@@ -78,15 +78,20 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 </ul>
 <h2 class="doxsection" id="dependencies-3">Dependencies<a class="headerlink" href="#dependencies-3" aria-label="Permalink to this section">🔗</a></h2>
 <p>The <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> will need a dependency on the <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a> engines package now as it is implementing an <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> rather than a <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a>.</p>
-<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific dependencies.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  The only dependency needed for .NET is the <code>FiftyOne.Pipeline.Engines</code> NuGet package.  </div>   <div class="c-tabgroup__main" data-lang="java" style="display:none;">  The only dependency needed for Java is the <code>pipeline.engines</code> Maven package from <code>com.51degrees</code>. To include this, add the following to the <code>&lt;dependencies&gt;</code> section of the project's <code>pom.xml</code>: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">&lt;<span class="c-code__keywordtype">dependency</span>&gt;</div>
+<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <button class="b-btn b-btn--tab" data-lang="go" onclick="showSnippet(this,'go')">Go</button>   <button class="b-btn b-btn--tab" data-lang="rust" onclick="showSnippet(this,'rust')">Rust</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific dependencies.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  The only dependency needed for .NET is the <code>FiftyOne.Pipeline.Engines</code> NuGet package.  </div>   <div class="c-tabgroup__main" data-lang="java" style="display:none;">  The only dependency needed for Java is the <code>pipeline.engines</code> Maven package from <code>com.51degrees</code>. To include this, add the following to the <code>&lt;dependencies&gt;</code> section of the project's <code>pom.xml</code>: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">&lt;<span class="c-code__keywordtype">dependency</span>&gt;</div>
 <div class="c-code__line">    &lt;<span class="c-code__keywordtype">groupId</span>&gt;<span class="c-code__keyword">com.51degrees</span>&lt;/<span class="c-code__keywordtype">groupId</span>&gt;</div>
 <div class="c-code__line">    &lt;<span class="c-code__keywordtype">artifactId</span>&gt;<span class="c-code__keyword">pipeline.engines</span>&lt;/<span class="c-code__keywordtype">artifactId</span>&gt;</div>
 <div class="c-code__line">    &lt;<span class="c-code__keywordtype">version</span>&gt;4.6.2&lt;/<span class="c-code__keywordtype">version</span>&gt;</div>
 <div class="c-code__line">&lt;/<span class="c-code__keywordtype">dependency</span>&gt;</div>
-</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="node" style="display:none;">  Add the <code>fiftyone.pipeline.engines</code> npm package as a dependency in package.json, then load it with <code>require("fiftyone.pipeline.engines")</code> in your source.  </div>   </div> </p>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="node" style="display:none;">  Add the <code>fiftyone.pipeline.engines</code> npm package as a dependency in package.json, then load it with <code>require("fiftyone.pipeline.engines")</code> in your source.  </div>   <div class="c-tabgroup__main" data-lang="go" style="display:none;">  Go's <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> base classes are in the pipeline engines package, so import it alongside the core package. The data update service, which reloads the <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data file</a> when it changes, is in its own package: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">import (</div>
+<div class="c-code__line">    &quot;github.com/51Degrees/51degrees-go/pipeline/v4/core&quot;</div>
+<div class="c-code__line">    &quot;github.com/51Degrees/51degrees-go/pipeline/v4/engines&quot;</div>
+<div class="c-code__line">    &quot;github.com/51Degrees/51degrees-go/pipeline/v4/engines/dataupdate&quot;</div>
+<div class="c-code__line">)</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="rust" style="display:none;">  Rust's on-premise engine is built on the same <code>fiftyone-pipeline-core</code> crate as the simple element, so no extra dependency is needed beyond the one from the previous example.  </div>   </div> </p>
 <h2 class="doxsection" id="data-3">Data<a class="headerlink" href="#data-3" aria-label="Permalink to this section">🔗</a></h2>
 <p>The <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> implemented in the previous example can now be upgraded to implement an <a class="el" href="_pipeline_api__concepts__data__aspect_data.html" title="Aspect data">aspect data</a>.</p>
-<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific <a class="el" href="_pipeline_api__concepts__data__aspect_data.html" title="Aspect data">aspect data</a> implementation.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  Instead of implementing <code>IElementData</code>, the <code>IStarSignData</code> will now implement <code>IAspectData</code> which extends <code>IElementData</code>.</p>
+<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <button class="b-btn b-btn--tab" data-lang="go" onclick="showSnippet(this,'go')">Go</button>   <button class="b-btn b-btn--tab" data-lang="rust" onclick="showSnippet(this,'rust')">Rust</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific <a class="el" href="_pipeline_api__concepts__data__aspect_data.html" title="Aspect data">aspect data</a> implementation.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  Instead of implementing <code>IElementData</code>, the <code>IStarSignData</code> will now implement <code>IAspectData</code> which extends <code>IElementData</code>.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">interface </span>IStarSignData : IAspectData</div>
 <div class="c-code__line">    {</div>
 <div class="c-code__line">        <span class="c-code__keywordtype">string</span> StarSign { <span class="c-code__keyword">get</span>; }</div>
@@ -136,10 +141,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">        put(<span class="c-code__stringliteral">&quot;starsign&quot;</span>, starSign);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
-</div><!-- fragment --><p>Note that this concrete implementation of <code>StarSignData</code> sits in the same package as the <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a>, not the <code>StarSignData</code> interface, as it only needs to be accessible by the <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a>.  </div>   <div class="c-tabgroup__main" data-lang="node" style="display:none;">  Node's implementation of <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> does not require concrete getters for IDE autocompletion, so <code>aspectDataDictionary</code> can be used.  </div>   </div> </p>
+</div><!-- fragment --><p>Note that this concrete implementation of <code>StarSignData</code> sits in the same package as the <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a>, not the <code>StarSignData</code> interface, as it only needs to be accessible by the <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a>.  </div>   <div class="c-tabgroup__main" data-lang="node" style="display:none;">  Node's implementation of <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> does not require concrete getters for IDE autocompletion, so <code>aspectDataDictionary</code> can be used.  </div>   <div class="c-tabgroup__main" data-lang="go" style="display:none;">  In Go the <a class="el" href="_pipeline_api__concepts__data__aspect_data.html" title="Aspect data">aspect data</a> embeds <code>engines.BaseAspectData</code>, which extends the base <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> with the aspect behaviour, in place of the <code>core.NewBaseElementData</code> the simple element used. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">// StarSignData is the Aspect Data produced by the engine.</div>
+<div class="c-code__line">type StarSignData struct {</div>
+<div class="c-code__line">    *engines.BaseAspectData</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="rust" style="display:none;">  Rust reuses the <code>StarSignData</code> type from the <a class="el" href="_pipeline_api__examples__custom_element__flow_element.html" title="Simple custom flow element">simple flow element example</a> unchanged. A missing value is represented by the <code>Option</code> its <code>star_sign</code> accessor returns, so no separate <a class="el" href="_pipeline_api__concepts__data__aspect_data.html" title="Aspect data">aspect data</a> type is needed.  </div>   </div> </p>
 <h2 class="doxsection" id="aspect-engine-1">Aspect engine<a class="headerlink" href="#aspect-engine-1" aria-label="Permalink to this section">🔗</a></h2>
 <p>Now the actual <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> needs to be implemented. For this, the class from the <a class="el" href="_pipeline_api__examples__custom_element__flow_element.html" title="Simple custom flow element">previous example</a> will now implement the <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html" title="On-premise engine">On-premise Engine</a>'s base class.</p>
-<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> implementation.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  First let's change the class to extend <code>OnPremiseAspectEngineBase</code> (which partially implements <code>IOnPremiseAspectEngine</code>). This has the type arguments of <code>IStarSignData</code> - the interface extending <a class="el" href="_pipeline_api__concepts__data__aspect_data.html" title="Aspect data">aspect data</a> which will be added to the <a class="el" href="_pipeline_api__concepts__data__flow_data.html" title="Flow data">flow data</a>, and <code>IAspectPropertyMetaData</code> - instead of <code>IElementPropertyMetaData</code>.</p>
+<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <button class="b-btn b-btn--tab" data-lang="go" onclick="showSnippet(this,'go')">Go</button>   <button class="b-btn b-btn--tab" data-lang="rust" onclick="showSnippet(this,'rust')">Rust</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> implementation.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  First let's change the class to extend <code>OnPremiseAspectEngineBase</code> (which partially implements <code>IOnPremiseAspectEngine</code>). This has the type arguments of <code>IStarSignData</code> - the interface extending <a class="el" href="_pipeline_api__concepts__data__aspect_data.html" title="Aspect data">aspect data</a> which will be added to the <a class="el" href="_pipeline_api__concepts__data__flow_data.html" title="Flow data">flow data</a>, and <code>IAspectPropertyMetaData</code> - instead of <code>IElementPropertyMetaData</code>.</p>
 <p>Update the constructor to match <code>OnPremiseAspectEngineBase</code>. Add the <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data file</a> path the <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> will read and a path for a temporary <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data file</a> copy, if required.</p>
 <p>The constructor will also read the <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data file</a> containing the star signs into memory. This is done in another method so that it can also be used by the <code>RefreshData</code> method when a new <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data file</a> is downloaded (this is not applicable for this example as star sign data will not change).</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleOnPremiseEngine : OnPremiseAspectEngineBase&lt;IStarSignData, IAspectPropertyMetaData&gt;</div>
@@ -722,10 +731,159 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">    flowData.setElementData(data);</div>
 <div class="c-code__line">  }</div>
 <div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="go" style="display:none;">  In Go the engine embeds <code>engines.BaseOnPremiseAspectEngine</code>. The constructor passes it the <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data file</a> path and the two refresh callbacks the data update service calls, sets a data-source tier, and reads the file once. The ranges are held behind a mutex so a refresh can replace them while requests read them, and 'Process' wraps its result in an <code>AspectPropertyValue</code> so a missing value is representable. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">// fileRange is the on-disk representation of a star sign date range.</div>
+<div class="c-code__line">type fileRange struct {</div>
+<div class="c-code__line">    Name       string `json:&quot;name&quot;`</div>
+<div class="c-code__line">    StartMonth int    `json:&quot;startMonth&quot;`</div>
+<div class="c-code__line">    StartDay   int    `json:&quot;startDay&quot;`</div>
+<div class="c-code__line">    EndMonth   int    `json:&quot;endMonth&quot;`</div>
+<div class="c-code__line">    EndDay     int    `json:&quot;endDay&quot;`</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">// OnPremiseStarSignEngine determines the star sign using ranges loaded from a</div>
+<div class="c-code__line">// data file. Its range data can be refreshed at runtime in a thread-safe way.</div>
+<div class="c-code__line">type OnPremiseStarSignEngine struct {</div>
+<div class="c-code__line">    *engines.BaseOnPremiseAspectEngine</div>
+<div class="c-code__line">    mu     sync.RWMutex</div>
+<div class="c-code__line">    ranges []starsign.Range</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">// NewOnPremiseStarSignEngine builds the engine and loads its initial data file.</div>
+<div class="c-code__line">func NewOnPremiseStarSignEngine(dataFilePath string) (*OnPremiseStarSignEngine, error) {</div>
+<div class="c-code__line">    e := &amp;OnPremiseStarSignEngine{}</div>
+<div class="c-code__line">    e.BaseOnPremiseAspectEngine = engines.NewBaseOnPremiseAspectEngine(</div>
+<div class="c-code__line">        &quot;starsign&quot;,</div>
+<div class="c-code__line">        core.NewWhitelistFilter(evidenceDateOfBirth),</div>
+<div class="c-code__line">        nil,</div>
+<div class="c-code__line">        dataFilePath,</div>
+<div class="c-code__line">        e.RefreshFromFile,  // reload from the data file</div>
+<div class="c-code__line">        e.RefreshFromBytes, // reload from an in-memory buffer</div>
+<div class="c-code__line">    )</div>
+<div class="c-code__line">    e.SetDataSourceTier(&quot;file&quot;)</div>
+<div class="c-code__line">    e.SetProperties([]core.PropertyMetadata{</div>
+<div class="c-code__line">        {Name: &quot;starsign&quot;, Element: e, Category: &quot;Astrology&quot;, Available: true},</div>
+<div class="c-code__line">    })</div>
+<div class="c-code__line">    if err := e.RefreshFromFile(dataFilePath); err != nil {</div>
+<div class="c-code__line">        return nil, err</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    return e, nil</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">// RefreshFromBytes reloads the date ranges from an in-memory buffer. The data</div>
+<div class="c-code__line">// update service calls this (and RefreshFromFile, which reads the file first)</div>
+<div class="c-code__line">// when the data file changes.</div>
+<div class="c-code__line">func (e *OnPremiseStarSignEngine) RefreshFromBytes(data []byte) error {</div>
+<div class="c-code__line">    var fileRanges []fileRange</div>
+<div class="c-code__line">    if err := json.Unmarshal(data, &amp;fileRanges); err != nil {</div>
+<div class="c-code__line">        return err</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    ranges := make([]starsign.Range, len(fileRanges))</div>
+<div class="c-code__line">    for i, fr := range fileRanges {</div>
+<div class="c-code__line">        ranges[i] = starsign.Range{</div>
+<div class="c-code__line">            Name:       fr.Name,</div>
+<div class="c-code__line">            StartMonth: time.Month(fr.StartMonth),</div>
+<div class="c-code__line">            StartDay:   fr.StartDay,</div>
+<div class="c-code__line">            EndMonth:   time.Month(fr.EndMonth),</div>
+<div class="c-code__line">            EndDay:     fr.EndDay,</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    e.mu.Lock()</div>
+<div class="c-code__line">    e.ranges = ranges</div>
+<div class="c-code__line">    e.mu.Unlock()</div>
+<div class="c-code__line">    return nil</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">// Process determines the star sign for the supplied date of birth.</div>
+<div class="c-code__line">func (e *OnPremiseStarSignEngine) Process(fd core.FlowData) error {</div>
+<div class="c-code__line">    return e.Execute(fd, func() (engines.AspectData, error) {</div>
+<div class="c-code__line">        data := &amp;StarSignData{BaseAspectData: engines.NewBaseAspectData()}</div>
+<div class="c-code__line">        raw, ok := fd.Evidence().Get(evidenceDateOfBirth)</div>
+<div class="c-code__line">        if !ok {</div>
+<div class="c-code__line">            data.Set(&quot;starsign&quot;, engines.NoValue[string](&quot;No date of birth was supplied.&quot;))</div>
+<div class="c-code__line">            return data, nil</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        dob, err := starsign.ParseDate(fmt.Sprintf(&quot;%v&quot;, raw))</div>
+<div class="c-code__line">        if err != nil {</div>
+<div class="c-code__line">            return nil, err</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        e.mu.RLock()</div>
+<div class="c-code__line">        ranges := e.ranges</div>
+<div class="c-code__line">        e.mu.RUnlock()</div>
+<div class="c-code__line">        data.Set(&quot;starsign&quot;, engines.NewAspectPropertyValue(starsign.SignForRanges(ranges, dob.Month(), dob.Day())))</div>
+<div class="c-code__line">        return data, nil</div>
+<div class="c-code__line">    })</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="rust" style="display:none;">  Rust implements <code>FlowElement</code> directly, as in the simple example; the on-premise character is the boundary table read from a <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data file</a> at construction and held behind an <code>RwLock</code>, and a <code>refresh</code> method that re-reads the file and swaps the table in without the <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a> being rebuilt. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">struct OnPremiseStarSignEngine {</div>
+<div class="c-code__line">    filter: EvidenceKeyFilterWhitelist,</div>
+<div class="c-code__line">    properties: Vec&lt;PropertyMetaData&gt;,</div>
+<div class="c-code__line">    data_file: PathBuf,</div>
+<div class="c-code__line">    // The current boundary table, behind an RwLock so a reload can replace it</div>
+<div class="c-code__line">    // while requests read it.</div>
+<div class="c-code__line">    boundaries: RwLock&lt;Vec&lt;StarSignBoundary&gt;&gt;,</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">impl OnPremiseStarSignEngine {</div>
+<div class="c-code__line">    const KEY: TypedKey&lt;StarSignData&gt; = TypedKey::new(&quot;starsign&quot;);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    // Build the engine from a data file, reading its boundaries immediately.</div>
+<div class="c-code__line">    fn new(data_file: PathBuf) -&gt; Result&lt;Self&gt; {</div>
+<div class="c-code__line">        let boundaries = read_boundaries(&amp;data_file)?;</div>
+<div class="c-code__line">        Ok(OnPremiseStarSignEngine {</div>
+<div class="c-code__line">            filter: EvidenceKeyFilterWhitelist::new([&quot;date-of-birth&quot;]),</div>
+<div class="c-code__line">            properties: vec![PropertyMetaData::new(</div>
+<div class="c-code__line">                &quot;starsign&quot;,</div>
+<div class="c-code__line">                &quot;starsign&quot;,</div>
+<div class="c-code__line">                PropertyValueType::String,</div>
+<div class="c-code__line">            )</div>
+<div class="c-code__line">            .with_category(&quot;StarSign&quot;)],</div>
+<div class="c-code__line">            data_file,</div>
+<div class="c-code__line">            boundaries: RwLock::new(boundaries),</div>
+<div class="c-code__line">        })</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    // Re-read the data file, replacing the in-memory boundary table. A real</div>
+<div class="c-code__line">    // engine calls this from its file-system watcher or auto-update timer.</div>
+<div class="c-code__line">    fn refresh(&amp;self) -&gt; Result&lt;()&gt; {</div>
+<div class="c-code__line">        let boundaries = read_boundaries(&amp;self.data_file)?;</div>
+<div class="c-code__line">        *self.boundaries.write().expect(&quot;the boundary lock is not poisoned&quot;) = boundaries;</div>
+<div class="c-code__line">        Ok(())</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">impl FlowElement for OnPremiseStarSignEngine {</div>
+<div class="c-code__line">    fn process(&amp;self, data: &amp;mut FlowData) -&gt; Result&lt;(), fiftyone_pipeline_core::Error&gt; {</div>
+<div class="c-code__line">        let date = data.evidence().get(&quot;date-of-birth&quot;).map(str::to_owned);</div>
+<div class="c-code__line">        // Compute the sign against the current (reloadable) table; the read lock</div>
+<div class="c-code__line">        // is released before the element data is borrowed mutably.</div>
+<div class="c-code__line">        let sign = {</div>
+<div class="c-code__line">            let boundaries = self.boundaries.read().expect(&quot;the boundary lock is not poisoned&quot;);</div>
+<div class="c-code__line">            date.as_deref()</div>
+<div class="c-code__line">                .and_then(parse_day_month)</div>
+<div class="c-code__line">                .and_then(|(month, day)| star_sign_for(&amp;boundaries, month, day))</div>
+<div class="c-code__line">                .unwrap_or(&quot;Unknown&quot;)</div>
+<div class="c-code__line">                .to_owned()</div>
+<div class="c-code__line">        };</div>
+<div class="c-code__line">        let star_sign_data = data.get_or_add(Self::KEY, StarSignData::new)?;</div>
+<div class="c-code__line">        star_sign_data.set_star_sign(sign);</div>
+<div class="c-code__line">        Ok(())</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    fn data_key(&amp;self) -&gt; &amp;str {</div>
+<div class="c-code__line">        &quot;starsign&quot;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    fn evidence_key_filter(&amp;self) -&gt; &amp;dyn EvidenceKeyFilter {</div>
+<div class="c-code__line">        &amp;self.filter</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    fn properties(&amp;self) -&gt; &amp;[PropertyMetaData] {</div>
+<div class="c-code__line">        &amp;self.properties</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
 </div><!-- fragment --><p>  </div>   </div> </p>
 <h2 class="doxsection" id="builder-3">Builder<a class="headerlink" href="#builder-3" aria-label="Permalink to this section">🔗</a></h2>
 <p>Now the <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> needs one final thing, an <a class="el" href="_pipeline_api__concepts__configuration__builders__element_builder.html" title="Element builder">element builder</a> to construct it. This needs to provide the <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> with a logger and an <a class="el" href="_pipeline_api__concepts__data__aspect_data.html" title="Aspect data">aspect data</a> factory as in the previous example. However, it also now needs a data file.</p>
-<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific <a class="el" href="_pipeline_api__concepts__configuration__builders__element_builder.html" title="Element builder">element builder</a> implementation.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  As this <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> is using a <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data file</a>, the builder can make use of the logic in the <code>SingleFileAspectEngineBuilderBase</code>.</p>
+<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <button class="b-btn b-btn--tab" data-lang="go" onclick="showSnippet(this,'go')">Go</button>   <button class="b-btn b-btn--tab" data-lang="rust" onclick="showSnippet(this,'rust')">Rust</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific <a class="el" href="_pipeline_api__concepts__configuration__builders__element_builder.html" title="Element builder">element builder</a> implementation.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  As this <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> is using a <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data file</a>, the builder can make use of the logic in the <code>SingleFileAspectEngineBuilderBase</code>.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleOnPremiseEngineBuilder : SingleFileAspectEngineBuilderBase&lt;SimpleOnPremiseEngineBuilder, SimpleOnPremiseEngine&gt;</div>
 <div class="c-code__line">    {</div>
 <div class="c-code__line">        <span class="c-code__keyword">public</span> SimpleOnPremiseEngineBuilder(</div>
@@ -827,9 +985,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">this</span>;</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
-</div><!-- fragment --><p> </div>   <div class="c-tabgroup__main" data-lang="node" style="display:none;">  The Node implementation does not use separate builder classes. Instead the options are provided by optional constructor parameters.  </div>   </div> </p>
+</div><!-- fragment --><p> </div>   <div class="c-tabgroup__main" data-lang="node" style="display:none;">  The Node implementation does not use separate builder classes. Instead the options are provided by optional constructor parameters.  </div>   <div class="c-tabgroup__main" data-lang="go" style="display:none;">  Go does not use a separate builder class. The engine is created with its constructor, <code>NewOnPremiseStarSignEngine</code>, which takes the <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data file</a> path and reads it. To reload the file when it changes, register the engine with the data update service, which watches the file: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">updates := dataupdate.New(nil, nil)</div>
+<div class="c-code__line">defer updates.Close()</div>
+<div class="c-code__line">cfg := dataupdate.DefaultConfig()</div>
+<div class="c-code__line">cfg.Identifier = &quot;starsign&quot;</div>
+<div class="c-code__line">cfg.DataFilePath = dataFile</div>
+<div class="c-code__line">if err := updates.Register(engine, &quot;StarSignEngine&quot;, cfg); err != nil {</div>
+<div class="c-code__line">    log.Fatal(err)</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="rust" style="display:none;">  Rust does not use a separate builder class. The engine is created with <code>OnPremiseStarSignEngine::new(data_file)</code>, which reads the <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html#PipelineApi_Concepts_Configuration_DataFiles" title="Data files">data file</a>, and its <code>refresh</code> method re-reads the file to pick up an update.  </div>   </div> </p>
 <h2 class="doxsection" id="usage-9">Usage<a class="headerlink" href="#usage-9" aria-label="Permalink to this section">🔗</a></h2>
-<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific usage.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  This new <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> can now be added to a <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a> and used like:</p>
+<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <button class="b-btn b-btn--tab" data-lang="go" onclick="showSnippet(this,'go')">Go</button>   <button class="b-btn b-btn--tab" data-lang="rust" onclick="showSnippet(this,'rust')">Rust</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific usage.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  This new <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> can now be added to a <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a> and used like:</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">            <span class="c-code__comment">// Construct the engine using the data file. Let&#39;s disable auto</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// updates as we have not implemented it in this example engine.</span></div>
 <div class="c-code__line">            var starSignEngine = <span class="c-code__keyword">new</span> SimpleOnPremiseEngineBuilder(_loggerFactory, <span class="c-code__keyword">null</span>)</div>
@@ -947,7 +1113,46 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">// Only the machine the example runs on, at 127.0.0.1 rather than</div>
 <div class="c-code__line">// localhost, which can resolve to the IPv6 loopback alone.</div>
 <div class="c-code__line">server.listen(portNum, &#39;127.0.0.1&#39;);</div>
-</div><!-- fragment --><p>To print the star sign of the user.  </div>   </div> </p>
+</div><!-- fragment --><p>To print the star sign of the user.  </div>   <div class="c-tabgroup__main" data-lang="go" style="display:none;">  This new <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> can now be added to a <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a> and used like: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">engine, err := NewOnPremiseStarSignEngine(dataFile)</div>
+<div class="c-code__line">if err != nil {</div>
+<div class="c-code__line">    log.Fatal(err)</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line">pipeline, err := core.NewPipelineBuilder().AddFlowElement(engine).Build()</div>
+<div class="c-code__line">if err != nil {</div>
+<div class="c-code__line">    log.Fatal(err)</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line">defer pipeline.Close()</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">fd := pipeline.CreateFlowData()</div>
+<div class="c-code__line">fd.AddEvidence(evidenceDateOfBirth, &quot;1992-12-18&quot;)</div>
+<div class="c-code__line">if err := fd.Process(); err != nil {</div>
+<div class="c-code__line">    log.Fatal(err)</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line">data, _ := core.Get[*StarSignData](fd)</div>
+<div class="c-code__line">apv, _ := data.Get(&quot;starsign&quot;)</div>
+<div class="c-code__line">sign, _ := apv.(engines.AspectPropertyValue[string]).Value()</div>
+<div class="c-code__line">fmt.Printf(&quot;star sign: %s\n&quot;, sign)</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="rust" style="display:none;">  This new <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> can now be added to a <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a> and used like: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">let engine = Arc::new(OnPremiseStarSignEngine::new(data_file)?);</div>
+<div class="c-code__line">let pipeline: Arc&lt;Pipeline&gt; = Pipeline::builder()</div>
+<div class="c-code__line">    .add_element(engine.clone() as Arc&lt;dyn FlowElement&gt;)</div>
+<div class="c-code__line">    .build()?;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">let mut data = pipeline.create_flow_data_with(</div>
+<div class="c-code__line">    Evidence::builder()</div>
+<div class="c-code__line">        .add(&quot;date-of-birth&quot;, &quot;18/12/1992&quot;)</div>
+<div class="c-code__line">        .build(),</div>
+<div class="c-code__line">);</div>
+<div class="c-code__line">data.process()?;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">let sign = data</div>
+<div class="c-code__line">    .get(OnPremiseStarSignEngine::KEY)</div>
+<div class="c-code__line">    .and_then(StarSignData::star_sign)</div>
+<div class="c-code__line">    .unwrap_or(&quot;Unknown&quot;);</div>
+<div class="c-code__line">println!(&quot;With a date of birth of 18/12/1992, your star sign is {sign}.&quot;);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">// Reload the data file without rebuilding the pipeline.</div>
+<div class="c-code__line">engine.refresh()?;</div>
+</div><!-- fragment --><p>  </div>   </div> </p>
 <h2 class="doxsection" id="next-steps-3">Next steps<a class="headerlink" href="#next-steps-3" aria-label="Permalink to this section">🔗</a></h2>
 <p>The <a class="el" href="_pipeline_api__examples__custom_element__client_side_evidence.html" title="Custom engine using client-side evidence">Custom Client-Side Evidence</a> example shows how you can build a custom engine that can take evidence supplied by the client. </p>
 </div></div><!-- primary -->

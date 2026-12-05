@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <p>Not every compulsory option is a build argument. For example, 51Degrees' <a class="el" href="_pipeline_api__concepts__flow_elements__cloud_engine.html" title="Cloud engine">Cloud Engines</a> need a 'Resource Key', which is set on the cloud request engine's builder with <code>SetResourceKey</code> in .NET or <code>setResourceKey</code> in Java. Building fails with an exception if no key has been set.</p>
 <p>Combinations of compulsory arguments can also be arranged. For example, 51Degrees' <a class="el" href="_pipeline_api__concepts__flow_elements__on_premise_engine.html" title="On-premise engine">On-premise Engines</a> require either a filename or a data structure containing the file data in memory. Therefore they have two build methods, one taking a filename and the other taking the memory-based data structure.</p>
 <h2 class="doxsection" id="usage-3">Usage<a class="headerlink" href="#usage-3" aria-label="Permalink to this section">🔗</a></h2>
-<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a language.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">IFlowElement element = <span class="c-code__keyword">new</span> ElementBuilder(loggerFactory)</div>
+<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="go" onclick="showSnippet(this,'go')">Go</button>   <button class="b-btn b-btn--tab" data-lang="rust" onclick="showSnippet(this,'rust')">Rust</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a language.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">IFlowElement element = <span class="c-code__keyword">new</span> ElementBuilder(loggerFactory)</div>
 <div class="c-code__line">    .SetOption(value)</div>
 <div class="c-code__line">    .SetAnotherOption(anotherValue)</div>
 <div class="c-code__line">    .Build(compulsoryOption);</div>
@@ -101,6 +101,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">    .setOption(value)</div>
 <div class="c-code__line">    .setAnotherOption(anotherValue)</div>
 <div class="c-code__line">    .build(compulsoryOption);</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="go" style="display:none;">  Go has a fluent builder per engine, with its options then <code>Build</code>. The Cloud Request Engine builder, for example: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">requestEngine, err := requestengine.NewBuilder().</div>
+<div class="c-code__line">    SetResourceKey(&quot;your-resource-key&quot;).</div>
+<div class="c-code__line">    SetEndpoint(endpoint).</div>
+<div class="c-code__line">    SetHTTPClient(httpClient).</div>
+<div class="c-code__line">    Build()</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="rust" style="display:none;">  Rust has a fluent builder per engine, with its compulsory option then <code>build</code>. The Device Detection cloud engine, for example: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">let device_engine = DeviceDetectionCloudEngine::builder()</div>
+<div class="c-code__line">    .cloud_request_engine(request_engine)</div>
+<div class="c-code__line">    .build();</div>
 </div><!-- fragment --><p>  </div>   </div>  </p>
 </div></div><!-- primary -->
 </div><!-- inner -->

@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <li>header.sec-ch-ua* - The various <a class="el" href="_device_detection__features__u_a_c_h__overview.html" title="UA-CH overview">UA-CH</a> headers are becoming ever more important for device detection. In order for us to be able to provide a good detection service, we require data from the real world to train our machine learning algorithm.</li>
 </ul>
 <p>When using our <a class="el" href="_pipeline_api__features__web_integration.html" title="Web integration feature">web integration</a> solutions, these values (with the exception of usage-from) will be added as evidence automatically. If you are not using web integration, then you will need to ensure these values are added to evidence manually. The snippet below illustrates this:</p>
-<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <button class="b-btn b-btn--tab" data-lang="python" onclick="showSnippet(this,'python')">Python</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a language to see how to add this evidence.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment">// userAgent, clientIp, host and secChUaMobile hold values taken from the request.</span></div>
+<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <button class="b-btn b-btn--tab" data-lang="python" onclick="showSnippet(this,'python')">Python</button>   <button class="b-btn b-btn--tab" data-lang="go" onclick="showSnippet(this,'go')">Go</button>   <button class="b-btn b-btn--tab" data-lang="rust" onclick="showSnippet(this,'rust')">Rust</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a language to see how to add this evidence.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment">// userAgent, clientIp, host and secChUaMobile hold values taken from the request.</span></div>
 <div class="c-code__line">data.AddEvidence(<span class="c-code__stringliteral">&quot;header.user-agent&quot;</span>, userAgent)</div>
 <div class="c-code__line">  .AddEvidence(<span class="c-code__stringliteral">&quot;server.client-ip&quot;</span>, clientIp)</div>
 <div class="c-code__line">  <span class="c-code__comment">// The website root e.g. 51degrees.com</span></div>
@@ -185,6 +185,33 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line"><span class="c-code__comment"># Repeat for each user-agent client hints header (sec-ch-ua, sec-ch-ua-full-version-list, sec-ch-ua-platform, etc)</span></div>
 <div class="c-code__line">data.evidence.add(<span class="c-code__stringliteral">&quot;header.sec-ch-ua-mobile&quot;</span>, sec_ch_ua_mobile)</div>
 <div class="c-code__line">data.process()</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="go" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">// userAgent, clientIp, host and secChUaMobile hold values taken from the request.</div>
+<div class="c-code__line">fd := pipeline.CreateFlowData()</div>
+<div class="c-code__line">fd.AddEvidence(&quot;header.user-agent&quot;, userAgent).</div>
+<div class="c-code__line">  AddEvidence(&quot;server.client-ip&quot;, clientIp).</div>
+<div class="c-code__line">  // The website root e.g. 51degrees.com</div>
+<div class="c-code__line">  AddEvidence(&quot;header.host&quot;, host).</div>
+<div class="c-code__line">  // Provide simple name to allow 51Degrees to identify source of usage data</div>
+<div class="c-code__line">  AddEvidence(&quot;header.usage-from&quot;, &quot;Your business name&quot;).</div>
+<div class="c-code__line">  // Repeat for each user-agent client hints header (sec-ch-ua, sec-ch-ua-full-version-list, sec-ch-ua-platform, etc)</div>
+<div class="c-code__line">  AddEvidence(&quot;header.sec-ch-ua-mobile&quot;, secChUaMobile)</div>
+<div class="c-code__line">if err := fd.Process(); err != nil {</div>
+<div class="c-code__line">  log.Fatal(err)</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="rust" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">// user_agent, client_ip, host and sec_ch_ua_mobile hold values taken from the request.</div>
+<div class="c-code__line">let mut data = pipeline.create_flow_data_with(</div>
+<div class="c-code__line">    Evidence::builder()</div>
+<div class="c-code__line">        .add(&quot;header.user-agent&quot;, user_agent)</div>
+<div class="c-code__line">        .add(&quot;server.client-ip&quot;, client_ip)</div>
+<div class="c-code__line">        // The website root e.g. 51degrees.com</div>
+<div class="c-code__line">        .add(&quot;header.host&quot;, host)</div>
+<div class="c-code__line">        // Provide simple name to allow 51Degrees to identify source of usage data</div>
+<div class="c-code__line">        .add(&quot;header.usage-from&quot;, &quot;Your business name&quot;)</div>
+<div class="c-code__line">        // Repeat for each user-agent client hints header (sec-ch-ua, sec-ch-ua-full-version-list, sec-ch-ua-platform, etc)</div>
+<div class="c-code__line">        .add(&quot;header.sec-ch-ua-mobile&quot;, sec_ch_ua_mobile)</div>
+<div class="c-code__line">        .build(),</div>
+<div class="c-code__line">);</div>
+<div class="c-code__line">data.process()?;</div>
 </div><!-- fragment --><p>  </div>   </div> </p>
 <h2 class="doxsection" id="share-percentage">Share percentage<a class="headerlink" href="#share-percentage" aria-label="Permalink to this section">🔗</a></h2>
 <p><b>Usage sharing</b> can be configured to only share a certain percentage of requests that pass through the <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a>. This can be useful in very high-traffic scenarios where <b>usage sharing</b> is desired, but sharing every request could put too much strain on the web server.</p>

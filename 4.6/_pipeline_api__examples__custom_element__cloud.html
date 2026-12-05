@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 </ul>
 <h2 class="doxsection" id="dependencies-1">Dependencies<a class="headerlink" href="#dependencies-1" aria-label="Permalink to this section">🔗</a></h2>
 <p>The <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> will need a dependency on the <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a> engines package, and cloud request engine package</p>
-<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific dependencies.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  The dependencies needed for .NET are the <code>FiftyOne.Pipeline.Engines</code> and <code>FiftyOne.Pipeline.CloudRequestEngine</code> NuGet packages.  </div>   <div class="c-tabgroup__main" data-lang="java" style="display:none;">  The dependencies needed for Java are the <code>pipeline.engines</code> and <code>pipeline.cloudrequestengine</code> Maven packages from <code>com.51degrees</code>. To include them, add the following to the <code>&lt;dependencies&gt;</code> section of the project's <code>pom.xml</code>: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">&lt;<span class="c-code__keywordtype">dependency</span>&gt;</div>
+<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="go" onclick="showSnippet(this,'go')">Go</button>   <button class="b-btn b-btn--tab" data-lang="rust" onclick="showSnippet(this,'rust')">Rust</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific dependencies.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  The dependencies needed for .NET are the <code>FiftyOne.Pipeline.Engines</code> and <code>FiftyOne.Pipeline.CloudRequestEngine</code> NuGet packages.  </div>   <div class="c-tabgroup__main" data-lang="java" style="display:none;">  The dependencies needed for Java are the <code>pipeline.engines</code> and <code>pipeline.cloudrequestengine</code> Maven packages from <code>com.51degrees</code>. To include them, add the following to the <code>&lt;dependencies&gt;</code> section of the project's <code>pom.xml</code>: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">&lt;<span class="c-code__keywordtype">dependency</span>&gt;</div>
 <div class="c-code__line">    &lt;<span class="c-code__keywordtype">groupId</span>&gt;<span class="c-code__keyword">com.51degrees</span>&lt;/<span class="c-code__keywordtype">groupId</span>&gt;</div>
 <div class="c-code__line">    &lt;<span class="c-code__keywordtype">artifactId</span>&gt;<span class="c-code__keyword">pipeline.cloudrequestengine</span>&lt;/<span class="c-code__keywordtype">artifactId</span>&gt;</div>
 <div class="c-code__line">    &lt;<span class="c-code__keywordtype">version</span>&gt;4.6.2&lt;/<span class="c-code__keywordtype">version</span>&gt;</div>
@@ -87,10 +87,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">    &lt;<span class="c-code__keywordtype">artifactId</span>&gt;<span class="c-code__keyword">pipeline.engines</span>&lt;/<span class="c-code__keywordtype">artifactId</span>&gt;</div>
 <div class="c-code__line">    &lt;<span class="c-code__keywordtype">version</span>&gt;4.6.2&lt;/<span class="c-code__keywordtype">version</span>&gt;</div>
 <div class="c-code__line">&lt;/<span class="c-code__keywordtype">dependency</span>&gt;</div>
-</div><!-- fragment --><p>  </div>   </div> </p>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="go" style="display:none;">  Go's cloud engine uses the engines package and the two cloud packages: the cloud request engine that calls the service, and the cloud aspect engine base that reads the response: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">import (</div>
+<div class="c-code__line">    &quot;github.com/51Degrees/51degrees-go/pipeline/v4/core&quot;</div>
+<div class="c-code__line">    &quot;github.com/51Degrees/51degrees-go/pipeline/v4/engines&quot;</div>
+<div class="c-code__line">    &quot;github.com/51Degrees/51degrees-go/pipeline/v4/cloud/requestengine&quot;</div>
+<div class="c-code__line">    &quot;github.com/51Degrees/51degrees-go/pipeline/v4/cloud/aspectengine&quot;</div>
+<div class="c-code__line">)</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="rust" style="display:none;">  The star-sign aspect engine needs the <code>fiftyone-pipeline-core</code> crate. The cloud request engine that calls the service is the <code>fiftyone-pipeline-cloud-request-engine</code> crate; the example stubs that engine so it runs offline with no resource key.  </div>   </div> </p>
 <h2 class="doxsection" id="data-1">Data<a class="headerlink" href="#data-1" aria-label="Permalink to this section">🔗</a></h2>
 <p>The <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> implemented in the previous example can now be upgraded to implement an <a class="el" href="_pipeline_api__concepts__data__aspect_data.html" title="Aspect data">aspect data</a>.</p>
-<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific <a class="el" href="_pipeline_api__concepts__data__aspect_data.html" title="Aspect data">aspect data</a> implementation.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  Instead of implementing <code>IElementData</code>, the <code>IStarSignData</code> will now implement <code>IAspectData</code> which extends <code>IElementData</code>.</p>
+<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="go" onclick="showSnippet(this,'go')">Go</button>   <button class="b-btn b-btn--tab" data-lang="rust" onclick="showSnippet(this,'rust')">Rust</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific <a class="el" href="_pipeline_api__concepts__data__aspect_data.html" title="Aspect data">aspect data</a> implementation.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  Instead of implementing <code>IElementData</code>, the <code>IStarSignData</code> will now implement <code>IAspectData</code> which extends <code>IElementData</code>.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">interface </span>IStarSignData : IAspectData</div>
 <div class="c-code__line">    {</div>
 <div class="c-code__line">        <span class="c-code__keywordtype">string</span> StarSign { <span class="c-code__keyword">get</span>; }</div>
@@ -140,10 +146,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">        put(<span class="c-code__stringliteral">&quot;starsign&quot;</span>, starSign);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
-</div><!-- fragment --><p>Note that this concrete implementation of <code>StarSignData</code> sits in the same package as the <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a>, not the <code>StarSignData</code> interface, as it only needs to be accessible by the <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a>.  </div>   </div> </p>
+</div><!-- fragment --><p>Note that this concrete implementation of <code>StarSignData</code> sits in the same package as the <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a>, not the <code>StarSignData</code> interface, as it only needs to be accessible by the <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a>.  </div>   <div class="c-tabgroup__main" data-lang="go" style="display:none;">  In Go the <a class="el" href="_pipeline_api__concepts__data__aspect_data.html" title="Aspect data">aspect data</a> embeds <code>engines.BaseAspectData</code>, as in the <a class="el" href="_pipeline_api__examples__custom_element__on_premise.html" title="Custom on-premise engine">on-premise engine example</a>: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">// StarSignData is the typed Element Data produced from the cloud response.</div>
+<div class="c-code__line">type StarSignData struct {</div>
+<div class="c-code__line">    *engines.BaseAspectData</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="rust" style="display:none;">  Rust reuses the <code>StarSignData</code> type from the <a class="el" href="_pipeline_api__examples__custom_element__flow_element.html" title="Simple custom flow element">simple flow element example</a> for the aspect engine's result.  </div>   </div> </p>
 <h2 class="doxsection" id="aspect-engine">Aspect engine<a class="headerlink" href="#aspect-engine" aria-label="Permalink to this section">🔗</a></h2>
 <p>Now the actual <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> needs to be implemented. For this, the class from the <a class="el" href="_pipeline_api__examples__custom_element__flow_element.html" title="Simple custom flow element">previous example</a> will now implement the <a class="el" href="_pipeline_api__concepts__flow_elements__cloud_engine.html" title="Cloud engine">cloud aspect engine's</a> base class.</p>
-<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> implementation.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  First let's change the class to extend <code>CloudAspectEngineBase</code>. This has the type arguments of <code>IStarSignData</code> - the interface extending <a class="el" href="_pipeline_api__concepts__data__aspect_data.html" title="Aspect data">aspect data</a> which will be added to the <a class="el" href="_pipeline_api__concepts__data__flow_data.html" title="Flow data">flow data</a>, and <code>IAspectPropertyMetaData</code> - instead of <code>IElementPropertyMetaData</code>.</p>
+<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="go" onclick="showSnippet(this,'go')">Go</button>   <button class="b-btn b-btn--tab" data-lang="rust" onclick="showSnippet(this,'rust')">Rust</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> implementation.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  First let's change the class to extend <code>CloudAspectEngineBase</code>. This has the type arguments of <code>IStarSignData</code> - the interface extending <a class="el" href="_pipeline_api__concepts__data__aspect_data.html" title="Aspect data">aspect data</a> which will be added to the <a class="el" href="_pipeline_api__concepts__data__flow_data.html" title="Flow data">flow data</a>, and <code>IAspectPropertyMetaData</code> - instead of <code>IElementPropertyMetaData</code>.</p>
 <p>The existing constructor needs to change to match the <code>CloudAspectEngineBase</code> class.</p>
 <p>The constructor will also take a <code>CloudRequestEngine</code> instance to get the available properties from.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleCloudEngine : CloudAspectEngineBase&lt;IStarSignData&gt;</div>
@@ -328,10 +338,89 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">        <span class="c-code__comment">// Nothing to clean up here.</span></div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
-</div><!-- fragment --><p> </div>   </div> </p>
+</div><!-- fragment --><p> </div>   <div class="c-tabgroup__main" data-lang="go" style="display:none;">  In Go the engine embeds <code>aspectengine.BaseCloudAspectEngine</code>. 'Process' reads the aspect from the JSON the cloud request engine fetched and surfaces the <code>starsign</code> <a class="el" href="_pipeline_api__concepts__meta_data__element_properties.html" title="Element properties">property</a>; it does no detection itself. A failed cloud request is already the request engine's error, so it is not recorded twice. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">const aspectKey = &quot;starsign&quot;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">// CloudStarSignEngine deserializes the star sign Aspect from the cloud response.</div>
+<div class="c-code__line">type CloudStarSignEngine struct {</div>
+<div class="c-code__line">    *aspectengine.BaseCloudAspectEngine</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">// NewCloudStarSignEngine creates the engine.</div>
+<div class="c-code__line">func NewCloudStarSignEngine() *CloudStarSignEngine {</div>
+<div class="c-code__line">    e := &amp;CloudStarSignEngine{BaseCloudAspectEngine: aspectengine.NewBaseCloudAspectEngine(aspectKey, nil)}</div>
+<div class="c-code__line">    e.SetProperties([]core.PropertyMetadata{</div>
+<div class="c-code__line">        {Name: &quot;starsign&quot;, Element: e, Category: &quot;Astrology&quot;, Available: true},</div>
+<div class="c-code__line">    })</div>
+<div class="c-code__line">    return e</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">// Process parses the star sign Aspect from the cloud JSON.</div>
+<div class="c-code__line">func (e *CloudStarSignEngine) Process(fd core.FlowData) error {</div>
+<div class="c-code__line">    aspect, err := aspectengine.ParseAspect(fd, aspectKey)</div>
+<div class="c-code__line">    if err != nil {</div>
+<div class="c-code__line">        if e.CloudRequestFailed(fd) {</div>
+<div class="c-code__line">            return nil</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        return err</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    data := &amp;StarSignData{BaseAspectData: engines.NewBaseAspectData()}</div>
+<div class="c-code__line">    data.Set(&quot;starsign&quot;, aspectengine.PropertyValue[string](aspect, &quot;starsign&quot;))</div>
+<div class="c-code__line">    fd.GetOrAdd(aspectKey, func(core.FlowData) core.ElementData { return data })</div>
+<div class="c-code__line">    return nil</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="rust" style="display:none;">  In Rust the aspect engine implements <code>FlowElement</code>. Its 'process' reads the JSON the request engine stored in the <a class="el" href="_pipeline_api__concepts__data__flow_data.html" title="Flow data">flow data</a> and extracts the <code>starsign</code> <a class="el" href="_pipeline_api__concepts__meta_data__element_properties.html" title="Element properties">property</a>; it depends on the request engine's response, so its own evidence filter is empty. In the example the JSON is parsed minimally and a stubbed request engine stands in for the real <code>CloudRequestEngine</code>, so it runs offline. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">struct StarSignCloudEngine {</div>
+<div class="c-code__line">    filter: EvidenceKeyFilterWhitelist,</div>
+<div class="c-code__line">    properties: Vec&lt;PropertyMetaData&gt;,</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">impl StarSignCloudEngine {</div>
+<div class="c-code__line">    const KEY: TypedKey&lt;StarSignData&gt; = TypedKey::new(&quot;starsign&quot;);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    fn new() -&gt; Self {</div>
+<div class="c-code__line">        StarSignCloudEngine {</div>
+<div class="c-code__line">            // The cloud engine reads no request evidence directly; it depends on</div>
+<div class="c-code__line">            // the request engine&#39;s response, so its filter is empty.</div>
+<div class="c-code__line">            filter: EvidenceKeyFilterWhitelist::new(Vec::&lt;String&gt;::new()),</div>
+<div class="c-code__line">            properties: vec![PropertyMetaData::new(</div>
+<div class="c-code__line">                &quot;starsign&quot;,</div>
+<div class="c-code__line">                &quot;starsign&quot;,</div>
+<div class="c-code__line">                PropertyValueType::String,</div>
+<div class="c-code__line">            )],</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">impl FlowElement for StarSignCloudEngine {</div>
+<div class="c-code__line">    fn process(&amp;self, data: &amp;mut FlowData) -&gt; Result&lt;(), fiftyone_pipeline_core::Error&gt; {</div>
+<div class="c-code__line">        // Pull the request engine&#39;s response out of the flow data and extract the</div>
+<div class="c-code__line">        // sign from it. The request engine ran earlier in the pipeline.</div>
+<div class="c-code__line">        let sign = data</div>
+<div class="c-code__line">            .get(CloudResponseData::KEY)</div>
+<div class="c-code__line">            .and_then(CloudResponseData::json)</div>
+<div class="c-code__line">            .and_then(extract_star_sign_from_json)</div>
+<div class="c-code__line">            .unwrap_or_else(|| &quot;Unknown&quot;.to_owned());</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        let star_sign_data = data.get_or_add(Self::KEY, StarSignData::new)?;</div>
+<div class="c-code__line">        star_sign_data.set_star_sign(sign);</div>
+<div class="c-code__line">        Ok(())</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    fn data_key(&amp;self) -&gt; &amp;str {</div>
+<div class="c-code__line">        &quot;starsign&quot;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    fn evidence_key_filter(&amp;self) -&gt; &amp;dyn EvidenceKeyFilter {</div>
+<div class="c-code__line">        &amp;self.filter</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    fn properties(&amp;self) -&gt; &amp;[PropertyMetaData] {</div>
+<div class="c-code__line">        &amp;self.properties</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div>   </div> </p>
 <h2 class="doxsection" id="builder-1">Builder<a class="headerlink" href="#builder-1" aria-label="Permalink to this section">🔗</a></h2>
 <p>Now the <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> needs one final thing, an <a class="el" href="_pipeline_api__concepts__configuration__builders__element_builder.html" title="Element builder">element builder</a> to construct it. This needs to provide the <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> with a logger and an <a class="el" href="_pipeline_api__concepts__data__aspect_data.html" title="Aspect data">aspect data</a> factory as in the previous example. However, it also now needs a cloud request <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a>.</p>
-<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific <a class="el" href="_pipeline_api__concepts__configuration__builders__element_builder.html" title="Element builder">element builder</a> implementation.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  As this <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> gets its results from a cloud service, the builder can make use of the logic in the <code>CloudAspectEngineBuilderBase</code>.</p>
+<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="go" onclick="showSnippet(this,'go')">Go</button>   <button class="b-btn b-btn--tab" data-lang="rust" onclick="showSnippet(this,'rust')">Rust</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific <a class="el" href="_pipeline_api__concepts__configuration__builders__element_builder.html" title="Element builder">element builder</a> implementation.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  As this <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> gets its results from a cloud service, the builder can make use of the logic in the <code>CloudAspectEngineBuilderBase</code>.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleCloudEngineBuilder : CloudAspectEngineBuilderBase&lt;SimpleCloudEngineBuilder, SimpleCloudEngine&gt;</div>
 <div class="c-code__line">    {</div>
 <div class="c-code__line">        <span class="c-code__keyword">private</span> ILoggerFactory _loggerFactory;</div>
@@ -410,9 +499,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> buildEngine();</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
-</div><!-- fragment --><p> </div>   </div> </p>
+</div><!-- fragment --><p> </div>   <div class="c-tabgroup__main" data-lang="go" style="display:none;">  Go does not use a separate builder class. The engine is created with <code>NewCloudStarSignEngine</code> and added to the <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a> after the cloud request engine.  </div>   <div class="c-tabgroup__main" data-lang="rust" style="display:none;">  Rust does not use a separate builder class. The engine is created with <code>StarSignCloudEngine::new</code>, wrapped in an <code>Arc</code>, and added to the <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a> after the cloud request engine.  </div>   </div> </p>
 <h2 class="doxsection" id="usage-7">Usage<a class="headerlink" href="#usage-7" aria-label="Permalink to this section">🔗</a></h2>
-<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific usage.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  This new <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> can now be added to a <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a> along with a <code>CloudRequestEngine</code>, and used like:</p>
+<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="go" onclick="showSnippet(this,'go')">Go</button>   <button class="b-btn b-btn--tab" data-lang="rust" onclick="showSnippet(this,'rust')">Rust</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific usage.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  This new <a class="el" href="_pipeline_api__concepts__flow_elements__aspect_engine.html" title="Aspect engine">Aspect Engine</a> can now be added to a <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a> along with a <code>CloudRequestEngine</code>, and used like:</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">            <span class="c-code__comment">// Construct a cloud request engine for the example engine to</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// use. The cloud service to call is read from</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// _51DEGREES_CLOUD_ENDPOINT and defaults to</span></div>
@@ -528,6 +617,52 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">                }</div>
 <div class="c-code__line">            }</div>
 </div><!-- fragment --><p>to give an output of: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">With a date of birth of 18/12/1992, your star sign is Sagittarius.</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="go" style="display:none;">  Add a <code>CloudRequestEngine</code>, built with a resource key and endpoint, then the cloud engine. In the example a local mock stands in for the 51Degrees cloud; in production the endpoint is <code><a href="https://cloud.51degrees.com/">https://cloud.51degrees.com/</a></code>. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">requestEngine, err := requestengine.NewBuilder().</div>
+<div class="c-code__line">    SetResourceKey(&quot;your-resource-key&quot;).</div>
+<div class="c-code__line">    SetEndpoint(&quot;https://cloud.51degrees.com/&quot;).</div>
+<div class="c-code__line">    Build()</div>
+<div class="c-code__line">if err != nil {</div>
+<div class="c-code__line">    log.Fatal(err)</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">pipeline, err := core.NewPipelineBuilder().</div>
+<div class="c-code__line">    AddFlowElement(requestEngine).</div>
+<div class="c-code__line">    AddFlowElement(NewCloudStarSignEngine()).</div>
+<div class="c-code__line">    Build()</div>
+<div class="c-code__line">if err != nil {</div>
+<div class="c-code__line">    log.Fatal(err)</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line">defer pipeline.Close()</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">fd := pipeline.CreateFlowData()</div>
+<div class="c-code__line">fd.AddEvidence(&quot;query.date-of-birth&quot;, &quot;1992-12-18&quot;)</div>
+<div class="c-code__line">if err := fd.Process(); err != nil {</div>
+<div class="c-code__line">    log.Fatal(err)</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line">data, _ := core.Get[*StarSignData](fd)</div>
+<div class="c-code__line">apv, _ := data.Get(&quot;starsign&quot;)</div>
+<div class="c-code__line">sign, _ := apv.(engines.AspectPropertyValue[string]).Value()</div>
+<div class="c-code__line">fmt.Printf(&quot;star sign: %s (via cloud)\n&quot;, sign)</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="rust" style="display:none;">  Add the cloud request engine, then the aspect engine. In production the request engine is the shared <code>CloudRequestEngine</code>, configured with a resource key and the cloud endpoint; the example uses a stub in its place so it runs offline. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">let pipeline: Arc&lt;Pipeline&gt; = Pipeline::builder()</div>
+<div class="c-code__line">    .add_element(Arc::new(StubCloudRequestEngine::new(</div>
+<div class="c-code__line">        &quot;your-resource-key&quot;,</div>
+<div class="c-code__line">        &quot;https://cloud.51degrees.com/api/v4/&quot;,</div>
+<div class="c-code__line">    )))</div>
+<div class="c-code__line">    .add_element(Arc::new(StarSignCloudEngine::new()))</div>
+<div class="c-code__line">    .build()?;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">let mut data = pipeline.create_flow_data_with(</div>
+<div class="c-code__line">    Evidence::builder()</div>
+<div class="c-code__line">        .add(&quot;date-of-birth&quot;, &quot;18/12/1992&quot;)</div>
+<div class="c-code__line">        .build(),</div>
+<div class="c-code__line">);</div>
+<div class="c-code__line">data.process()?;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">let sign = data</div>
+<div class="c-code__line">    .get(StarSignCloudEngine::KEY)</div>
+<div class="c-code__line">    .and_then(StarSignData::star_sign)</div>
+<div class="c-code__line">    .unwrap_or(&quot;Unknown&quot;);</div>
+<div class="c-code__line">println!(&quot;With a date of birth of 18/12/1992, your star sign is {sign} (via the cloud).&quot;);</div>
 </div><!-- fragment --><p>  </div>   </div> </p>
 <h2 class="doxsection" id="next-steps-1">Next steps<a class="headerlink" href="#next-steps-1" aria-label="Permalink to this section">🔗</a></h2>
 <p>The <a class="el" href="_pipeline_api__examples__custom_element__on_premise.html" title="Custom on-premise engine">Custom On-premise Engine</a> example shows you how to build an On-premise Engine to perform the functionality that was executed by the <b>Cloud Engine</b> here. </p>

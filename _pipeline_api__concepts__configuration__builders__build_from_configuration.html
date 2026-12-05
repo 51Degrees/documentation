@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">    .buildFromConfiguration(options);</div>
 </div><!-- fragment --><p>  </div>   </div> </p>
 <h2 class="doxsection" id="parsing-json">Parsing JSON<a class="headerlink" href="#parsing-json" aria-label="Permalink to this section">🔗</a></h2>
-<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="php" onclick="showSnippet(this,'php')">PHP</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a language for an example of parsing JSON.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">var config = <span class="c-code__keyword">new</span> ConfigurationBuilder()</div>
+<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="php" onclick="showSnippet(this,'php')">PHP</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <button class="b-btn b-btn--tab" data-lang="go" onclick="showSnippet(this,'go')">Go</button>   <button class="b-btn b-btn--tab" data-lang="rust" onclick="showSnippet(this,'rust')">Rust</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a language for an example of parsing JSON.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">var config = <span class="c-code__keyword">new</span> ConfigurationBuilder()</div>
 <div class="c-code__line">    .AddJsonFile(<span class="c-code__stringliteral">&quot;configuration.json&quot;</span>)</div>
 <div class="c-code__line">    .Build();</div>
 <div class="c-code__line">PipelineOptions options = <span class="c-code__keyword">new</span> PipelineOptions();</div>
@@ -109,6 +109,36 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">$pipeline = $builder-&gt;buildFromConfig($configFile);</div>
 </div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="node" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">const pipeline = new FiftyOneDegreesGeoLocation.GeoLocationPipelineBuilder({resourceKey:localResourceKey});</div>
 <div class="c-code__line">pipeline.buildFromConfigurationFile(configFilePath);</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="go" style="display:none;">  In Go there is no reflection, so each element builder is registered by name on a <code>BuilderRegistry</code>, and the registry builds the <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a> from the parsed options. The 'PipelineOptions' are read from the 'PipelineOptions' member of the JSON file. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">// Read the JSON configuration into PipelineOptions.</div>
+<div class="c-code__line">data, err := os.ReadFile(&quot;configuration.json&quot;)</div>
+<div class="c-code__line">if err != nil {</div>
+<div class="c-code__line">    log.Fatal(err)</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line">var options core.PipelineOptions</div>
+<div class="c-code__line">if err := json.Unmarshal(data, &amp;options); err != nil {</div>
+<div class="c-code__line">    log.Fatal(err)</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">// Register each element builder under the name the configuration uses,</div>
+<div class="c-code__line">// then build the pipeline from the options.</div>
+<div class="c-code__line">registry := core.NewBuilderRegistry()</div>
+<div class="c-code__line">registry.Register(&quot;ShareUsage&quot;, usagesharing.Factory)</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">pipeline, err := registry.BuildFromConfiguration(options, nil)</div>
+<div class="c-code__line">if err != nil {</div>
+<div class="c-code__line">    log.Fatal(err)</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="rust" style="display:none;">  In Rust the builders are held in a registry too. The configuration crate provides a registry of its builders, named as .NET names them, so a JSON file in the shape of a .NET 'appsettings.json' 'PipelineOptions' section builds the <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a>. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">use fiftyone_device_detection::configuration::{self, PipelineOptions};</div>
+<div class="c-code__line">use fiftyone_device_detection::PipelineBuilder;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">// Read the JSON configuration into PipelineOptions.</div>
+<div class="c-code__line">let text = std::fs::read_to_string(&quot;configuration.json&quot;)?;</div>
+<div class="c-code__line">let options = PipelineOptions::from_json(&amp;text)?;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">// Build the pipeline from the options, using the registry the Device</div>
+<div class="c-code__line">// Detection crate provides.</div>
+<div class="c-code__line">let pipeline = PipelineBuilder::new()</div>
+<div class="c-code__line">    .build_from_configuration(&amp;configuration::registry(), &amp;options)?;</div>
 </div><!-- fragment --><p>  </div>   </div> </p>
 <h2 class="doxsection" id="example-configuration">Example configuration<a class="headerlink" href="#example-configuration" aria-label="Permalink to this section">🔗</a></h2>
 <p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="XML" onclick="showSnippet(this,'XML')">XML</button>   <button class="b-btn b-btn--tab" data-lang="JSON" onclick="showSnippet(this,'JSON')">JSON</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a file format to view an example configuration.  </div>   <div class="c-tabgroup__main" data-lang="XML" style="display:none;">  There is a sample file demonstrating all configuration options for Java on <a href="https://github.com/51Degrees/51degrees-java/blob/main/examples/device-detection/web/getting-started.onprem/src/main/webapp/WEB-INF/51Degrees-OnPrem.xml">GitHub</a>.</p>

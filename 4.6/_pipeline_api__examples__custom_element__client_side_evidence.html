@@ -78,15 +78,20 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 </ul>
 <h2 class="doxsection" id="dependencies">Dependencies<a class="headerlink" href="#dependencies" aria-label="Permalink to this section">🔗</a></h2>
 <p>The <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a> will need a dependency on the <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a> core package</p>
-<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific dependencies.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  The only dependency needed for .NET is the <code>FiftyOne.Pipeline.Core</code> NuGet package.  </div>   <div class="c-tabgroup__main" data-lang="java" style="display:none;">  The only dependency needed for Java is the <code>pipeline.core</code> Maven package from <code>com.51degrees</code>. To include this, add the following to the <code>&lt;dependencies&gt;</code> section of the project's <code>pom.xml</code>: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">&lt;<span class="c-code__keywordtype">dependency</span>&gt;</div>
+<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <button class="b-btn b-btn--tab" data-lang="go" onclick="showSnippet(this,'go')">Go</button>   <button class="b-btn b-btn--tab" data-lang="rust" onclick="showSnippet(this,'rust')">Rust</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific dependencies.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  The only dependency needed for .NET is the <code>FiftyOne.Pipeline.Core</code> NuGet package.  </div>   <div class="c-tabgroup__main" data-lang="java" style="display:none;">  The only dependency needed for Java is the <code>pipeline.core</code> Maven package from <code>com.51degrees</code>. To include this, add the following to the <code>&lt;dependencies&gt;</code> section of the project's <code>pom.xml</code>: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">&lt;<span class="c-code__keywordtype">dependency</span>&gt;</div>
 <div class="c-code__line">    &lt;<span class="c-code__keywordtype">groupId</span>&gt;<span class="c-code__keyword">com.51degrees</span>&lt;/<span class="c-code__keywordtype">groupId</span>&gt;</div>
 <div class="c-code__line">    &lt;<span class="c-code__keywordtype">artifactId</span>&gt;<span class="c-code__keyword">pipeline.core</span>&lt;/<span class="c-code__keywordtype">artifactId</span>&gt;</div>
 <div class="c-code__line">    &lt;<span class="c-code__keywordtype">version</span>&gt;4.6.2&lt;/<span class="c-code__keywordtype">version</span>&gt;</div>
 <div class="c-code__line">&lt;/<span class="c-code__keywordtype">dependency</span>&gt;</div>
-</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="node" style="display:none;">  Add the <code>fiftyone.pipeline.core</code> npm package as a dependency in package.json, then load it with <code>require("fiftyone.pipeline.core")</code> in your source.  </div>   </div> </p>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="node" style="display:none;">  Add the <code>fiftyone.pipeline.core</code> npm package as a dependency in package.json, then load it with <code>require("fiftyone.pipeline.core")</code> in your source.  </div>   <div class="c-tabgroup__main" data-lang="go" style="display:none;">  Import the core package for the <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a>, the engines package for the no-value helper, and the web package for the <a class="el" href="_pipeline_api__features__web_integration.html" title="Web integration feature">web integration</a> that serves the client-side JavaScript: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">import (</div>
+<div class="c-code__line">    &quot;github.com/51Degrees/51degrees-go/pipeline/v4/core&quot;</div>
+<div class="c-code__line">    &quot;github.com/51Degrees/51degrees-go/pipeline/v4/engines&quot;</div>
+<div class="c-code__line">    &quot;github.com/51Degrees/51degrees-go/pipeline/v4/web&quot;</div>
+<div class="c-code__line">)</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="rust" style="display:none;">  The <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a> needs the <code>fiftyone-pipeline-core</code> crate. Serving the client-side JavaScript also uses the web integration crates (<code>fiftyone-pipeline-web</code> and a server adapter such as <code>fiftyone-pipeline-web-axum</code>).  </div>   </div> </p>
 <h2 class="doxsection" id="data">Data<a class="headerlink" href="#data" aria-label="Permalink to this section">🔗</a></h2>
 <p>The <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> being added to the <a class="el" href="_pipeline_api__concepts__data__flow_data.html" title="Flow data">flow data</a> by this <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a> is a star sign. So this should have its own 'getter' in its <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a>. The additional <a class="el" href="_pipeline_api__concepts__meta_data__element_properties.html" title="Element properties">property</a> containing the JavaScript to get the date of birth is also added using the appropriate type.</p>
-<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> implementation.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  .NET supports interfaces, so the <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> should have a public interface and an internal concrete implementation with easy 'setters'.</p>
+<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <button class="b-btn b-btn--tab" data-lang="go" onclick="showSnippet(this,'go')">Go</button>   <button class="b-btn b-btn--tab" data-lang="rust" onclick="showSnippet(this,'rust')">Rust</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> implementation.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  .NET supports interfaces, so the <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> should have a public interface and an internal concrete implementation with easy 'setters'.</p>
 <p>In this example, values for star sign and JavaScript are populated. So an interface <code>IStarSign</code> will extend <code>IElementData</code> to add a 'getter' for it.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">interface </span>IStarSignData : IElementData</div>
 <div class="c-code__line">    {</div>
@@ -148,7 +153,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">        put(<span class="c-code__stringliteral">&quot;dobjavascript&quot;</span>, dobJavaScript);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
-</div><!-- fragment --><p>Note that this concrete implementation of <code>StarSignData</code> sits in the same package as the <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a>, not the <code>StarSignData</code> interface, as it only needs to be accessible by the <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a>.  </div>   <div class="c-tabgroup__main" data-lang="node" style="display:none;">  Node's implementation of <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> does not require concrete getters for IDE autocompletion, so <code>elementDataDictionary</code> can be used.  </div>   </div> </p>
+</div><!-- fragment --><p>Note that this concrete implementation of <code>StarSignData</code> sits in the same package as the <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a>, not the <code>StarSignData</code> interface, as it only needs to be accessible by the <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a>.  </div>   <div class="c-tabgroup__main" data-lang="node" style="display:none;">  Node's implementation of <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> does not require concrete getters for IDE autocompletion, so <code>elementDataDictionary</code> can be used.  </div>   <div class="c-tabgroup__main" data-lang="go" style="display:none;">  Go stores the result in the base <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a>, as in the <a class="el" href="_pipeline_api__examples__custom_element__flow_element.html" title="Simple custom flow element">simple flow element example</a>. The extra JavaScript value is stored with the <code>core.JavaScript</code> type, which is what tells the JavaScript builder to bundle it for the client.  </div>   <div class="c-tabgroup__main" data-lang="rust" style="display:none;">  Rust reuses the <code>StarSignData</code> type from the <a class="el" href="_pipeline_api__examples__custom_element__flow_element.html" title="Simple custom flow element">simple flow element example</a>. It already carries a 'setter' for the JavaScript value, which stores the snippet as a <code>PropertyValue::JavaScript</code> so the JavaScript builder bundles it: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">/// Set the client-side JavaScript that gathers the birth date.</div>
+<div class="c-code__line">pub fn set_dob_javascript(&amp;mut self, javascript: impl Into&lt;String&gt;) {</div>
+<div class="c-code__line">    self.inner.insert(</div>
+<div class="c-code__line">        &quot;dobjavascript&quot;,</div>
+<div class="c-code__line">        PropertyValue::JavaScript(javascript.into()),</div>
+<div class="c-code__line">    );</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div>   </div> </p>
 <h2 class="doxsection" id="javascript">JavaScript<a class="headerlink" href="#javascript" aria-label="Permalink to this section">🔗</a></h2>
 <p>The client-side JavaScript for this example will be fairly simple. It will create a popup asking the user to enter their date of birth. It will then store the date of birth in a cookie named 'date-of-birth' and reload the page with the new cookie present.</p>
 <p>The JavaScript to do this looks like: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">// Ask the user for their data of birth.</div>
@@ -161,7 +173,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">}</div>
 </div><!-- fragment --><h2 class="doxsection" id="flow-element">Flow element<a class="headerlink" href="#flow-element" aria-label="Permalink to this section">🔗</a></h2>
 <p>Now the actual <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a> needs to be implemented. For this, the <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a>'s base class can be used which deals with most of the logic. The <a class="el" href="_pipeline_api__concepts__meta_data__element_properties.html" title="Element properties">element properties</a>, <a class="el" href="_pipeline_api__concepts__data__evidence_key_filter.html" title="Evidence key filter">evidence keys</a> and the processing are all that need implementing.</p>
-<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a> implementation.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  First let's define a class which extends <code>FlowElementBase</code> (and partially implements <code>IFlowElement</code>). This has the type arguments of <code>IStarSignData</code> - the interface extending <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> which will be added to the <a class="el" href="_pipeline_api__concepts__data__flow_data.html" title="Flow data">flow data</a>, and <code>IElementPropertyMetaData</code> - as we only need the standard metadata for <a class="el" href="_pipeline_api__concepts__meta_data__element_properties.html" title="Element properties">element properties</a>.</p>
+<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <button class="b-btn b-btn--tab" data-lang="go" onclick="showSnippet(this,'go')">Go</button>   <button class="b-btn b-btn--tab" data-lang="rust" onclick="showSnippet(this,'rust')">Rust</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a> implementation.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  First let's define a class which extends <code>FlowElementBase</code> (and partially implements <code>IFlowElement</code>). This has the type arguments of <code>IStarSignData</code> - the interface extending <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> which will be added to the <a class="el" href="_pipeline_api__concepts__data__flow_data.html" title="Flow data">flow data</a>, and <code>IElementPropertyMetaData</code> - as we only need the standard metadata for <a class="el" href="_pipeline_api__concepts__meta_data__element_properties.html" title="Element properties">element properties</a>.</p>
 <p>This needs a constructor matching the <code>FlowElementBase</code> class. So it takes a logger, and an <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> factory which will be used to construct an <code>IStarSignData</code>:</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleClientSideElement : FlowElementBase&lt;IStarSignData, IElementPropertyMetaData&gt;</div>
 <div class="c-code__line">    {</div>
@@ -664,10 +676,107 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">  }</div>
 <div class="c-code__line">}</div>
 <div class="c-code__line"> </div>
-</div><!-- fragment --><p> </div>   </div> </p>
+</div><!-- fragment --><p> </div>   <div class="c-tabgroup__main" data-lang="go" style="display:none;">  The element declares the <code>dobjavascript</code> <a class="el" href="_pipeline_api__concepts__meta_data__element_properties.html" title="Element properties">property</a> alongside <code>starsign</code>, and links the two with <code>EvidenceProperties</code> so the star sign is known to depend on the client-gathered value. When the date of birth is not yet available, 'Process' sets the JavaScript snippet and leaves the star sign as a no-value; once the client has supplied it, the sign is computed. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">const dobJavaScript = `var d = (document.cookie.match(/(?:^|; )51D_date-of-birth=([^;]*)/)||[])[1];` +</div>
+<div class="c-code__line">    `if (d) { document.cookie = &quot;51D_date-of-birth=&quot; + d; }`</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">// ClientSideStarSignElement determines a star sign, or asks the client for the</div>
+<div class="c-code__line">// date of birth via a JavaScript Property when it is not yet available.</div>
+<div class="c-code__line">type ClientSideStarSignElement struct {</div>
+<div class="c-code__line">    *core.BaseElement</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">// NewClientSideStarSignElement creates the element.</div>
+<div class="c-code__line">func NewClientSideStarSignElement() *ClientSideStarSignElement {</div>
+<div class="c-code__line">    e := &amp;ClientSideStarSignElement{BaseElement: core.NewBaseElement(</div>
+<div class="c-code__line">        &quot;starsign&quot;, core.NewWhitelistFilter(evidenceDateOfBirth), nil)}</div>
+<div class="c-code__line">    e.SetProperties([]core.PropertyMetadata{</div>
+<div class="c-code__line">        {Name: &quot;starsign&quot;, Element: e, Category: &quot;Astrology&quot;, Available: true,</div>
+<div class="c-code__line">            EvidenceProperties: []string{&quot;starsign.dobjavascript&quot;}},</div>
+<div class="c-code__line">        {Name: &quot;dobjavascript&quot;, Element: e, Category: &quot;Astrology&quot;, Available: true},</div>
+<div class="c-code__line">    })</div>
+<div class="c-code__line">    return e</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">// Process either returns the star sign or a JavaScript snippet to gather the</div>
+<div class="c-code__line">// date of birth from the client.</div>
+<div class="c-code__line">func (e *ClientSideStarSignElement) Process(fd core.FlowData) error {</div>
+<div class="c-code__line">    data := fd.GetOrAdd(e.DataKey(), func(core.FlowData) core.ElementData { return core.NewBaseElementData() })</div>
+<div class="c-code__line">    raw, ok := fd.Evidence().Get(evidenceDateOfBirth)</div>
+<div class="c-code__line">    if !ok {</div>
+<div class="c-code__line">        // Ask the client to gather the value; the star sign has no value yet.</div>
+<div class="c-code__line">        data.Set(&quot;dobjavascript&quot;, core.JavaScript(dobJavaScript))</div>
+<div class="c-code__line">        data.Set(&quot;starsign&quot;, engines.NoValue[string](&quot;Awaiting date of birth from client-side JavaScript.&quot;))</div>
+<div class="c-code__line">        return nil</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    dob, err := starsign.ParseDate(fmt.Sprintf(&quot;%v&quot;, raw))</div>
+<div class="c-code__line">    if err != nil {</div>
+<div class="c-code__line">        return err</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    data.Set(&quot;starsign&quot;, starsign.SignForDate(dob.Month(), dob.Day()))</div>
+<div class="c-code__line">    return nil</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="rust" style="display:none;">  The element publishes two properties: <code>starsign</code>, and <code>dobjavascript</code> typed as <code>PropertyValueType::JavaScript</code>, which is what makes the JavaScript builder bundle it into the client script. When the date-of-birth cookie is absent, 'process' emits the prompt snippet and leaves the sign Unknown; when it is present, the sign is computed and the JavaScript cleared. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">struct SimpleClientSideElement {</div>
+<div class="c-code__line">    filter: EvidenceKeyFilterWhitelist,</div>
+<div class="c-code__line">    properties: Vec&lt;PropertyMetaData&gt;,</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">impl SimpleClientSideElement {</div>
+<div class="c-code__line">    const KEY: TypedKey&lt;StarSignData&gt; = TypedKey::new(&quot;starsign&quot;);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    fn new() -&gt; Self {</div>
+<div class="c-code__line">        SimpleClientSideElement {</div>
+<div class="c-code__line">            filter: EvidenceKeyFilterWhitelist::new([&quot;cookie.date-of-birth&quot;]),</div>
+<div class="c-code__line">            properties: vec![</div>
+<div class="c-code__line">                PropertyMetaData::new(&quot;starsign&quot;, &quot;starsign&quot;, PropertyValueType::String),</div>
+<div class="c-code__line">                // Declaring the property as JavaScript-typed is what makes the</div>
+<div class="c-code__line">                // JavaScript builder bundle it into 51Degrees.core.js.</div>
+<div class="c-code__line">                PropertyMetaData::new(&quot;dobjavascript&quot;, &quot;starsign&quot;, PropertyValueType::JavaScript),</div>
+<div class="c-code__line">            ],</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">impl FlowElement for SimpleClientSideElement {</div>
+<div class="c-code__line">    fn process(&amp;self, data: &amp;mut FlowData) -&gt; Result&lt;(), fiftyone_pipeline_core::Error&gt; {</div>
+<div class="c-code__line">        let parsed = data</div>
+<div class="c-code__line">            .evidence()</div>
+<div class="c-code__line">            .get(&quot;cookie.date-of-birth&quot;)</div>
+<div class="c-code__line">            .and_then(parse_day_month);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        let star_sign_data = data.get_or_add(Self::KEY, StarSignData::new)?;</div>
+<div class="c-code__line">        match parsed.and_then(|(month, day)| star_sign_for(&amp;STAR_SIGNS, month, day)) {</div>
+<div class="c-code__line">            Some(sign) =&gt; {</div>
+<div class="c-code__line">                star_sign_data.set_star_sign(sign);</div>
+<div class="c-code__line">                star_sign_data.set_dob_javascript(&quot;&quot;);</div>
+<div class="c-code__line">            }</div>
+<div class="c-code__line">            None =&gt; {</div>
+<div class="c-code__line">                star_sign_data.set_star_sign(&quot;Unknown&quot;);</div>
+<div class="c-code__line">                star_sign_data.set_dob_javascript(</div>
+<div class="c-code__line">                    &quot;var dob = window.prompt(&#39;Enter your date of birth.&#39;, &#39;dd/mm/yyyy&#39;);\</div>
+<div class="c-code__line">                     if (dob != null) { document.cookie = &#39;date-of-birth=&#39; + dob; \</div>
+<div class="c-code__line">                     location.reload(); }&quot;,</div>
+<div class="c-code__line">                );</div>
+<div class="c-code__line">            }</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        Ok(())</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    fn data_key(&amp;self) -&gt; &amp;str {</div>
+<div class="c-code__line">        &quot;starsign&quot;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    fn evidence_key_filter(&amp;self) -&gt; &amp;dyn EvidenceKeyFilter {</div>
+<div class="c-code__line">        &amp;self.filter</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    fn properties(&amp;self) -&gt; &amp;[PropertyMetaData] {</div>
+<div class="c-code__line">        &amp;self.properties</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div>   </div> </p>
 <h2 class="doxsection" id="builder">Builder<a class="headerlink" href="#builder" aria-label="Permalink to this section">🔗</a></h2>
 <p>Now the <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a> needs one final thing, an <a class="el" href="_pipeline_api__concepts__configuration__builders__element_builder.html" title="Element builder">element builder</a> to construct it. This only needs to provide the <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a> with a logger and an <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> factory - as this example has no extra configuration options.</p>
-<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific <a class="el" href="_pipeline_api__concepts__configuration__builders__element_builder.html" title="Element builder">element builder</a> implementation.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  The <a class="el" href="_pipeline_api__concepts__configuration__builders__element_builder.html" title="Element builder">element builder</a> has one important method, and that is <code>Build</code>. This returns a new <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a> which the <a class="el" href="_pipeline_api__concepts__configuration__builders__element_builder.html" title="Element builder">element builder</a> provides with a logger and an <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> factory.</p>
+<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <button class="b-btn b-btn--tab" data-lang="go" onclick="showSnippet(this,'go')">Go</button>   <button class="b-btn b-btn--tab" data-lang="rust" onclick="showSnippet(this,'rust')">Rust</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific <a class="el" href="_pipeline_api__concepts__configuration__builders__element_builder.html" title="Element builder">element builder</a> implementation.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  The <a class="el" href="_pipeline_api__concepts__configuration__builders__element_builder.html" title="Element builder">element builder</a> has one important method, and that is <code>Build</code>. This returns a new <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a> which the <a class="el" href="_pipeline_api__concepts__configuration__builders__element_builder.html" title="Element builder">element builder</a> provides with a logger and an <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> factory.</p>
 <p>The <a class="el" href="_pipeline_api__concepts__data__element_data.html" title="Element data">element data</a> factory is implemented in the <a class="el" href="_pipeline_api__concepts__configuration__builders__element_builder.html" title="Element builder">element builder</a> class to make use of the same logger factory.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">    [AlternateName(<span class="c-code__stringliteral">&quot;SimpleClientSideElement&quot;</span>)]</div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>SimpleClientSideElementBuilder</div>
@@ -722,10 +831,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">            });</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
-</div><!-- fragment --><p> </div>   <div class="c-tabgroup__main" data-lang="node" style="display:none;">  The Node implementation does not use separate builder classes. Instead the options are provided by optional constructor parameters.  </div>   </div> </p>
+</div><!-- fragment --><p> </div>   <div class="c-tabgroup__main" data-lang="node" style="display:none;">  The Node implementation does not use separate builder classes. Instead the options are provided by optional constructor parameters.  </div>   <div class="c-tabgroup__main" data-lang="go" style="display:none;">  Go does not use a separate builder class. The element is created with its constructor, <code>NewClientSideStarSignElement</code>, and added straight to the <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a>.  </div>   <div class="c-tabgroup__main" data-lang="rust" style="display:none;">  Rust does not use a separate builder class. The element is created with <code>SimpleClientSideElement::new</code>, wrapped in an <code>Arc</code>, and added straight to the <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a>.  </div>   </div> </p>
 <h2 class="doxsection" id="usage-6">Usage<a class="headerlink" href="#usage-6" aria-label="Permalink to this section">🔗</a></h2>
 <p>As this example gathers its <a class="el" href="_pipeline_api__concepts__data__evidence.html" title="Evidence">evidence</a> using client-side JavaScript, it will need to be run in a web environment. Using a <a class="el" href="_pipeline_api__features__web_integration.html" title="Web integration feature">web integration</a> will mean that the <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a> can be added, and the client-side JavaScript automatically run.</p>
-<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific usage.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  Using an ASP.NET Core project (full example included in the source), a <a class="el" href="_pipeline_api__concepts__configuration__builders__build_from_configuration.html" title="Building from configuration">pipeline configuration</a> file can be added to the 'appsettings.json' to load the new <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a> and a 'JavaScriptBuilderElement' to include the client-side JavaScript: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">{</div>
+<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <button class="b-btn b-btn--tab" data-lang="go" onclick="showSnippet(this,'go')">Go</button>   <button class="b-btn b-btn--tab" data-lang="rust" onclick="showSnippet(this,'rust')">Rust</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Select a tab to view language specific usage.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  Using an ASP.NET Core project (full example included in the source), a <a class="el" href="_pipeline_api__concepts__configuration__builders__build_from_configuration.html" title="Building from configuration">pipeline configuration</a> file can be added to the 'appsettings.json' to load the new <a class="el" href="_pipeline_api__concepts__flow_elements__flow_element.html" title="Flow element">flow element</a> and a 'JavaScriptBuilderElement' to include the client-side JavaScript: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">{</div>
 <div class="c-code__line">  ...</div>
 <div class="c-code__line">  &quot;PipelineOptions&quot;: {</div>
 <div class="c-code__line">    &quot;Elements&quot;: [</div>
@@ -985,6 +1094,31 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <div class="c-code__line">// Only the machine the example runs on, at 127.0.0.1 rather than</div>
 <div class="c-code__line">// localhost, which can resolve to the IPv6 loopback alone.</div>
 <div class="c-code__line">server.listen(portNum, &#39;127.0.0.1&#39;);</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="go" style="display:none;">  Assemble the <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a> with the <a class="el" href="_pipeline_api__features__web_integration.html" title="Web integration feature">web integration</a> and mount its middleware on an HTTP server. The middleware serves '/51Degrees.core.js' (the bundled client JavaScript) and the JSON endpoint the client posts the gathered date of birth back to. The application handler reads the result from the <a class="el" href="_pipeline_api__concepts__data__flow_data.html" title="Flow data">flow data</a> with <code>web.FromContext</code>: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">pipeline, err := web.AssemblePipeline(web.PipelineConfig{}, NewClientSideStarSignElement())</div>
+<div class="c-code__line">if err != nil {</div>
+<div class="c-code__line">    log.Fatal(err)</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line">defer pipeline.Close()</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">mw := web.NewMiddleware(pipeline)</div>
+<div class="c-code__line">app := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {</div>
+<div class="c-code__line">    if fd, ok := web.FromContext(r.Context()); ok {</div>
+<div class="c-code__line">        if d, err := fd.Get(&quot;starsign&quot;); err == nil {</div>
+<div class="c-code__line">            sign, _ := d.Get(&quot;starsign&quot;)</div>
+<div class="c-code__line">            fmt.Fprintf(w, &quot;Your star sign is %v.&quot;, sign)</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">})</div>
+<div class="c-code__line">log.Fatal(http.ListenAndServe(&quot;:3000&quot;, mw.Handler(app)))</div>
+</div><!-- fragment --><p> The served page includes the client script so the prompt runs in the browser: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">&lt;script type=&quot;application/javascript&quot; src=&quot;/51Degrees.core.js&quot;&gt;&lt;/script&gt;</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="rust" style="display:none;">  Build the web <a class="el" href="_pipeline_api__concepts__pipeline.html" title="Pipeline">Pipeline</a> and register its endpoints and middleware onto the server. The default web options enable the client-side endpoints, so '/51Degrees.core.js' and the JSON callback are mounted. The home handler reads the processed star sign from the request's <a class="el" href="_pipeline_api__concepts__data__flow_data.html" title="Flow data">flow data</a>: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">let web = WebPipeline::build(</div>
+<div class="c-code__line">    vec![Arc::new(SimpleClientSideElement::new())],</div>
+<div class="c-code__line">    WebIntegrationOptions::default(),</div>
+<div class="c-code__line">)?;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">let state = FiftyOneState::from_web_pipeline(&amp;web);</div>
+<div class="c-code__line">let app = register(Router::new().route(&quot;/&quot;, get(home)), state);</div>
+</div><!-- fragment --><p> The home page includes the client script so the prompt runs in the browser: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">&lt;script type=&quot;application/javascript&quot; src=&quot;/51Degrees.core.js&quot;&gt;&lt;/script&gt;</div>
 </div><!-- fragment --><p>  </div>   </div>  </p>
 </div></div><!-- primary -->
 </div><!-- inner -->
