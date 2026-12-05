@@ -58,9 +58,8 @@ flowData.AddEvidence("query.51D_GetHighEntropyValues", b64Uach);
 flowData.AddEvidence("cookie.51D_GetHighEntropyValues", b64Uach);
 ```
 
-<div class="c-code__block c-code__block--outline">
-<pre>
-&lt;script type="text/javascript"&gt;
+```html
+<script type="text/javascript">
 if (navigator.userAgentData) {
     navigator.userAgentData.getHighEntropyValues(
         ["model",
@@ -75,9 +74,8 @@ if (navigator.userAgentData) {
         var b64Uach = btoa(JSON.stringify(ua));
     });
 }
-&lt;/script&gt;
-</pre>
-</div>
+</script>
+```
 
 No additional configuration is required for either Cloud or On-premise solutions. The device
 detection engine natively processes this evidence format, converting it to the equivalent

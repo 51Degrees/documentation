@@ -81,7 +81,7 @@ const pipeline = new FiftyOneDegreesGeoLocation.GeoLocationPipelineBuilder({
 ```
 @endsnippet
 @startsnippet{php}
-\verbatim
+```php
 require(__DIR__ . "/vendor/autoload.php");
 use fiftyone\pipeline\geolocation\GeoLocationPipelineBuilder;
 $resourceKey = "AAAAAAAABBBBBBCC";
@@ -91,7 +91,7 @@ $settings = array(
 );
 $builder = new GeoLocationPipelineBuilder($settings);
 $pipeline = $builder->build();
-\endverbatim
+```
 @endsnippet
 @startsnippet{python}
 ```python

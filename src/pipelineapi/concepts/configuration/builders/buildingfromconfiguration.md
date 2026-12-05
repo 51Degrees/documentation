@@ -70,11 +70,11 @@ IPipeline pipeline = new PipelineBuilder(loggerFactory)
 ```
 @endsnippet
 @startsnippet{php}
-\verbatim
+```php
 use fiftyone\pipeline\core\PipelineBuilder;
 $builder = new PipelineBuilder();
 $pipeline = $builder->buildFromConfig($configFile);
-\endverbatim
+```
 @endsnippet
 @startsnippet{node}
 ```js
@@ -246,9 +246,9 @@ construction that is populated with instances of the services that @elementbuild
 @startsnippet{php}
 PHP will load elements named in `BuilderName` as if they were specified in a `use` statement, so for example:
 
-\verbatim
+```json
 "BuilderName": "fiftyone\\pipeline\\cloudrequestengine\\CloudRequestEngine"
-\endverbatim
+```
 
 @endsnippet
 @startsnippet{node}
