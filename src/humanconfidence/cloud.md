@@ -2,7 +2,7 @@
 
 This guide puts a gate in front of the pages you choose. Before your server sends one of them, it gets Human Confidence for the visitor from the 51Degrees cloud and decides what to send. The worked example gates a retailer's product pages and price API, and the same gate suits a publisher's articles, a listing site's search results, a sign-up form, or any API that serves one person at a time.
 
-You need a holding page, one server file in Node.js, PHP or Python, a @ref Services_Cloud_ResourceKeys "Resource Key", and a License Key with Human Confidence. The server uses the 51Degrees package for its language, whose Cloud Request Engine redeems the sealed result for you. The same classes are in the .NET, Java, and Rust packages, as @ref HumanConfidence_Cloud_Classes "the classes in each language" lists.
+You need a holding page, one server file in Node.js, PHP, or Python, a @ref Services_Cloud_ResourceKeys "Resource Key", and a License Key with Human Confidence. The server uses the 51Degrees package for its language, whose Cloud Request Engine redeems the sealed result for you. The same classes are in the .NET, Java, and Rust packages, as @ref HumanConfidence_Cloud_Classes "the classes in each language" lists.
 
 If you'd rather see how much of your traffic is people before you change what anyone gets, start with @ref HumanConfidence_Analytics.
 

@@ -23,7 +23,7 @@ What your tool calls a custom dimension varies. Matomo calls it a custom dimensi
 
 # Get the values into your analytics
 
-The page can send the crawler properties itself. Human Confidence is different, because the page holds it only as a sealed result that the browser can't read. The page hands the sealed result to your server, whatever `HumanConfidenceSource` says, and your server's 51Degrees Pipeline redeems it. Your server then sends `HumanConfidence` and `HumanConfidenceSource` to your analytics tool through its server-side API, such as the GA4 Measurement Protocol or Matomo's Tracking HTTP API.
+The page can send the crawler properties itself. Human Confidence is different, because the page holds it only as a sealed result that the browser can't read. The page hands the sealed result to your server, whatever `HumanConfidenceSource` says, and the Cloud Request Engine in your server's 51Degrees Pipeline redeems it. Your server then sends `HumanConfidence` and `HumanConfidenceSource` to your analytics tool through its server-side API, such as the GA4 Measurement Protocol or Matomo's Tracking HTTP API.
 
 1. [Create a Resource Key from this link](https://configure.51degrees.com/AQRVdgJ-Hdo_5wU130g). It opens with the properties in the table, and the ones Human Confidence needs, already ticked. Check that HumanConfidenceSource is ticked too, and tick it if it isn't. Add the License Key from your plan.
 2. The key sits in your page where anyone can read it, so limit it to your own domains. Otherwise someone else could use it and spend your requests. Your server's Cloud Request Engine calls the cloud with the same key, so give it one of those domains as its request origin, for example `cloudRequestOrigin` in Node.js.

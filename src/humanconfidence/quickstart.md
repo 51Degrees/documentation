@@ -27,7 +27,7 @@ Human Confidence comes from the 51Degrees cloud service. It isn't in the on-prem
 **Best for:** Deciding what each visit gets, for example a product page, an article, a listing, a form, or an API
 
 **Benefits:**
-- **Server-side decision** - Your server redeems the value from the cloud, so a browser can't change it
+- **Server-side decision** - Your server redeems the sealed result with the cloud, so a browser can't change the value
 - **51Degrees packages** - The Cloud Request Engine in each language's package redeems the sealed result in its normal call to the cloud, so your code only reads two properties
 
 **Things to consider:**
@@ -49,7 +49,7 @@ This uses Node.js 18 or later. Each language's package works the same way, and @
    ```bash
    npm install fiftyone.pipeline.core fiftyone.pipeline.cloudrequestengine
    ```
-4. Save this as `quickstart.js` in the same folder. It serves one page, which runs the 51Degrees script and posts the sealed result and its page id back. The server's Pipeline redeems the sealed result and prints the two properties.
+4. Save this as `quickstart.js` in the same folder. It serves one page, which runs the 51Degrees script and posts the sealed result and its page id back. On the server, the Cloud Request Engine redeems the sealed result, and the code prints the two properties.
    ```js
    const { createServer } = require('node:http');
    const { PipelineBuilder } = require('fiftyone.pipeline.core');
@@ -103,9 +103,13 @@ This uses Node.js 18 or later. Each language's package works the same way, and @
      for await (const chunk of req) body += chunk;
      res.writeHead(204).end();
      const form = new URLSearchParams(body);
+     const sealed = form.get('humanconfidence') || '';
+     if (sealed.trim() === '') {
+       console.log('No sealed result was posted.');
+       return;
+     }
      const flowData = pipeline.createFlowData();
-     flowData.evidence.add('query.humanconfidence',
-       form.get('humanconfidence') || '');
+     flowData.evidence.add('query.humanconfidence', sealed);
      flowData.evidence.add('query.humanconfidencepage',
        form.get('humanconfidencepage') || '');
      await flowData.process();

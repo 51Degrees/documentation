@@ -23,7 +23,7 @@ Pick the ones you want. Each is sent as an event parameter named after the eleme
 | `device_platformname` | PlatformName | The name of the operating system | Essentials |
 | `device_isartificialintelligence` | IsArtificialIntelligence | True when the crawler works for an AI purpose, going by its CrawlerUsage | Essentials |
 | `device_priceband` | PriceBand | The device's recommended retail price when it was released, as a range in US dollars | Pro |
-| `derived_humanconfidence` | HumanConfidence | How confident 51Degrees is that a person is viewing the page, High, Medium or Low. Your server sends it | Pro |
+| `derived_humanconfidence` | HumanConfidence | How confident 51Degrees is that a person is viewing the page, High, Medium, or Low. Your server sends it | Pro |
 | `derived_humanconfidencesource` | HumanConfidenceSource | Passive when the value was reached without the 51Degrees browser tests, Active when the browser ran them. Your server sends it | Pro |
 | `ip_countrycode` | CountryCode | The 2-character ISO 3166-1 code of the country the IP address is in | Pro |
 | `ip_state` | State | The top-level subdivision, such as a US state or a UK country | Pro |
@@ -43,7 +43,7 @@ The key sits in your page where anyone can read it, so limit it to your own doma
 
 The page holds Human Confidence only as a sealed result, which the browser can't read, so GA4 can only get the value from your server. The event goes one of two ways.
 
-- When `humanconfidence` has a value, the page hands it, its page id, and the other values to your server, whatever `HumanConfidenceSource` says. Your server's 51Degrees Pipeline redeems the sealed result, and your server sends the event with the [GA4 Measurement Protocol](https://developers.google.com/analytics/devguides/collection/protocol/ga4/sending-events).
+- When `humanconfidence` has a value, the page hands it, its page id, and the other values to your server, whatever `HumanConfidenceSource` says. The Cloud Request Engine in your server's 51Degrees Pipeline redeems the sealed result, and your server sends the event with the [GA4 Measurement Protocol](https://developers.google.com/analytics/devguides/collection/protocol/ga4/sending-events).
 - When `humanconfidence` has no value, for example because your key doesn't have Human Confidence, the page sends the event with `gtag`, without either Human Confidence parameter.
 
 For Human Confidence, your server sets up a Cloud Request Engine with your Resource Key and the License Key, as @ref Services_Cloud_HumanConfidence shows. For each page it serves, it asks the engine for a new Human Confidence page, and writes the script's address in place of `SCRIPT_ADDRESS` and the page id in place of `PAGE_ID`. The address carries the page's transaction. If you don't send Human Confidence, load the script from `https://cloud.51degrees.com/api/v4/RESOURCE_KEY.js` instead.
