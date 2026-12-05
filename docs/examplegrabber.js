@@ -33,25 +33,83 @@ function addLink(url, divId) {
     div.html(link + div.html());
 }
 
-function selectAllWithName(name, index) {
-    var btns = document.getElementsByClassName("b-btn--tab");
-    for (var i = 0; i < btns.length; i++) {
-        if (btns[i].innerText === name) {
-            btns[i].click();
+// The language the visitor last chose in any snippet group. It is kept for
+// the visit in sessionStorage, never in a cookie, so every group on this page
+// and on the next page opened shows it.
+var SNIPPET_LANGUAGE_KEY = 'snippetLanguage';
+
+function readSnippetLanguage() {
+    try {
+        return window.sessionStorage.getItem(SNIPPET_LANGUAGE_KEY);
+    } catch (e) {
+        return null;
+    }
+}
+
+function writeSnippetLanguage(language) {
+    try {
+        window.sessionStorage.setItem(SNIPPET_LANGUAGE_KEY, language);
+    } catch (e) {
+        // Storage can be blocked. The choice then lasts only for this page.
+    }
+}
+
+/**
+ * Get the language a snippet tab shows, from its data-lang attribute, or
+ * from the showSnippet call in its onclick on a page built before that
+ * attribute was added.
+ * @param btn the tab button
+ * @return the language e.g. 'php', or null if the button is not a snippet tab
+ */
+function getTabLanguage(btn) {
+    var language = btn.getAttribute('data-lang');
+    if (language) {
+        return language;
+    }
+    var match = /showSnippet\(\s*this\s*,\s*'([^']+)'/.exec(btn.getAttribute('onclick') || '');
+    return match ? match[1] : null;
+}
+
+/**
+ * Show one language in every snippet group on the page. A group without
+ * that language shows its first tab. The tab highlighted is always the one
+ * whose text is shown, and the "Select a language" text is never shown.
+ * @param language the language to show, or null for the first tab of each
+ */
+function showLanguage(language) {
+    var groups = document.querySelectorAll('.c-tabgroup');
+    for (var i = 0; i < groups.length; i++) {
+        var group = groups[i];
+        // Only the tabs and texts of this group, not those of a group
+        // inside one of its texts.
+        var tabs = Array.prototype.filter.call(
+            group.querySelectorAll('.b-btn--tab'),
+            function(t) { return t.closest('.c-tabgroup') === group && getTabLanguage(t) !== null; });
+        var texts = Array.prototype.filter.call(
+            group.querySelectorAll('.c-tabgroup__main'),
+            function(t) { return t.parentElement.closest('.c-tabgroup') === group; });
+        if (tabs.length === 0) {
+            continue;
+        }
+        var shown = tabs[0];
+        for (var j = 0; j < tabs.length; j++) {
+            if (getTabLanguage(tabs[j]) === language) {
+                shown = tabs[j];
+                break;
+            }
+        }
+        var shownLanguage = getTabLanguage(shown);
+        for (var j = 0; j < tabs.length; j++) {
+            tabs[j].classList.toggle('b-btn--tab--is-active', tabs[j] === shown);
+        }
+        for (var j = 0; j < texts.length; j++) {
+            texts[j].style.display =
+                texts[j].getAttribute('data-lang') === shownLanguage ? 'block' : 'none';
         }
     }
 }
 
-function selectFromMemory() {
-    var selectedTabs = [];
-    var selectedTabsString = readCookie('selectedTabs');
-    if (selectedTabsString !== null) {
-        selectedTabs = selectedTabsString.split(",");
-    }
-    selectedTabs.forEach(selectAllWithName);
-}
-
-$(document).ready(function() { selectFromMemory(); });
+$(document).ready(function() { showLanguage(readSnippetLanguage()); });
 
 /**
  * Grab the example from the target language project, parse, and place in
@@ -96,62 +154,27 @@ function grabSnippet(caller, project, file, tag, btnClass, divId) {
         });
 }
 
+/**
+ * Highlight the button chosen among the buttons supplied, as the buttons
+ * that grab an example do.
+ * @param caller the button chosen
+ * @param btns the buttons to choose among
+ */
 function selectBtn(caller, btns) {
-    var selectedTabs = [];
-    var selectedTabsString = readCookie('selectedTabs');
-    if (selectedTabsString !== null) {
-        selectedTabs = selectedTabsString.split(",");
-    }
-    for (i = 0; i < btns.length; i++) {
-        if (btns[i] === caller) {
-            // This is the selected button, so highlight it.
-            if (!btns[i].classList.contains('b-btn--tab--is-active')) {
-                btns[i].classList.add('b-btn--tab--is-active');
-            }
-            if (selectedTabs.indexOf(btns[i].innerText) < 0) {
-                selectedTabs.push(btns[i].innerText);
-            }
-        }
-        else {
-            if (btns[i].classList.contains('b-btn--tab--is-active')) {
-                // This is not the selected button, and it is highlighted,
-                // so un highlight it.
-                btns[i].classList.remove('b-btn--tab--is-active');
-            }
-            if (selectedTabs.indexOf(btns[i].innerText) >= 0) {
-                selectedTabs.splice(selectedTabs.indexOf(btns[i].innerText), 1);
-            }
-			if(btns[i].classList.contains("c-tabgroup__main") && btns[i].getAttribute("data-lang") !== null){
-				btns[i].style.display = "none"
-			}
+    for (var i = 0; i < btns.length; i++) {
+        if (btns[i].classList.contains('b-btn--tab')) {
+            btns[i].classList.toggle('b-btn--tab--is-active', btns[i] === caller);
         }
     }
-    document.cookie = "selectedTabs=" + selectedTabs.toString();
 }
 
+/**
+ * Choose the language of a snippet tab, for every group on this page and
+ * for the rest of the visit.
+ * @param caller the tab button
+ * @param language the language e.g. 'php'
+ */
 function showSnippet(caller, language) {
-    selectBtn(caller, caller.parentElement.children);
-    var div = caller.parentElement;
-    for (i = 0; i < div.children.length; i++) {
-        var item = div.children.item(i);
-        if (item.classList.contains("c-tabgroup__main")) {
-            if (item.getAttribute("data-lang") === language) {
-                item.style.display = "block";
-            }
-            else {
-                item.style.display = "none";
-            }
-        }
-    }
-}
-
-function readCookie(name) {
-    var nameEQ = name + "=";
-    var ca = document.cookie.split(';');
-    for (var i = 0; i < ca.length; i++) {
-        var c = ca[i];
-        while (c.charAt(0) == ' ') c = c.substring(1, c.length);
-        if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length);
-    }
-    return "";
+    writeSnippetLanguage(language);
+    showLanguage(language);
 }
