@@ -84,18 +84,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 <h1>Installation</h1>
 <p>You can either reference the projects in this repository or you can reference the <a href="https://www.nuget.org/packages/FiftyOne.GeoLocation/">NuGet</a> packages in your project:</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">Install-Package FiftyOne.GeoLocation</div>
-</div><!-- fragment --><h1><a class="elRef" href="../../pipeline-dotnet/4.4/namespace_examples.html">Examples</a></h1>
-<p><a class="elRef" href="../../pipeline-dotnet/4.4/namespace_examples.html">Examples</a> can be found in the <code>GeoLocation/Examples/</code> folder. See below for a list of examples.</p>
+</div><!-- fragment --><h1><a class="elRef" href="../pipeline-dotnet/namespace_examples.html">Examples</a></h1>
+<p><a class="elRef" href="../pipeline-dotnet/namespace_examples.html">Examples</a> can be found in the <code>GeoLocation/Examples/</code> folder. See below for a list of examples.</p>
 <table class="c-table">
 <tr class="c-table__row--heading">
 <td class="c-table__cell">Example  </td><td class="c-table__cell">Description  </td></tr>
 <tr class="c-table__row">
-<td class="c-table__cell"><a class="elRef" href="../../pipeline-dotnet/4.4/namespace_getting_started.html">GettingStarted</a>  </td><td class="c-table__cell">This example uses the 51Degrees cloud to determine the country from a longitude and latitude.  </td></tr>
+<td class="c-table__cell"><a class="elRef" href="../pipeline-dotnet/namespace_getting_started.html">GettingStarted</a>  </td><td class="c-table__cell">This example uses the 51Degrees cloud to determine the country from a longitude and latitude.  </td></tr>
 <tr class="c-table__row">
 <td class="c-table__cell"><a class="el" href="namespace_combining_services.html">CombiningServices</a>  </td><td class="c-table__cell">This example uses geo-location alongside device detection to determine the country and device.  </td></tr>
 </table>
 <h1>Flow Data and threads</h1>
-<p>A Flow Data cannot be used by two threads at once. The web examples handle each request one step at a time, and read the Flow Data there. An application that hands work from a request to another thread or task reads the values that work needs from the Flow Data on the request's thread, into its own variables, and passes those values, not the Flow Data. The Flow Data is disposed of when the request ends, so work that outlives the request must not keep it either. The <a href="../pipeline/README.md#flow-data-and-threads">pipeline README</a> shows such a hand-off.</p>
+<p>A Flow Data cannot be used by two threads at once. The web examples handle each request one step at a time, and read the Flow Data there. An application that hands work from a request to another thread or task reads the values that work needs from the Flow Data on the request's thread, into its own variables, and passes those values, not the Flow Data. The Flow Data is disposed of when the request ends, so work that outlives the request must not keep it either. The <a href="https://github.com/51Degrees/51degrees-dotnet/blob/main/pipeline/README.md#flow-data-and-threads">pipeline README</a> shows such a hand-off.</p>
 <h1>Tests</h1>
 <p>Tests can be found in the <code>Tests/</code> folder. These can all be run from within Visual Studio or with the <code>dotnet test</code> command.</p>
 <h1>Project documentation</h1>

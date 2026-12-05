@@ -167,7 +167,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 <h1>Project documentation</h1>
 <p>For complete documentation on the Pipeline API and associated engines, see the <a href="https://51degrees.com/documentation/index.html?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-java&amp;utm_content=readme.md&amp;utm_term=project-documentation">51Degrees documentation site</a>.</p>
 <h1>Flow Data and threads</h1>
-<p>A Flow Data cannot be used by two threads at once. The web examples handle each request on one thread, and read the Flow Data there. An application that hands work from a request to another thread or task reads the values that work needs from the Flow Data on the request's thread, into its own variables, and passes those values, not the Flow Data. The Flow Data is closed when the request ends, so work that outlives the request must not keep it either. The <a href="../pipeline/README.md#flow-data-and-threads">pipeline README</a> shows such a hand-off. </p>
+<p>A Flow Data cannot be used by two threads at once. The web examples handle each request on one thread, and read the Flow Data there. An application that hands work from a request to another thread or task reads the values that work needs from the Flow Data on the request's thread, into its own variables, and passes those values, not the Flow Data. The Flow Data is closed when the request ends, so work that outlives the request must not keep it either. The <a href="https://github.com/51Degrees/51degrees-java/blob/main/pipeline/README.md#flow-data-and-threads">pipeline README</a> shows such a hand-off. </p>
 </div></div><!-- PageDoc -->
 </div><!-- primary -->
 </div><!-- inner -->

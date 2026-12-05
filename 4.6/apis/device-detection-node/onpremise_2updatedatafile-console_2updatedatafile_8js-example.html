@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2upd
 </li>
 <li>the pipeline must be configured to use a temp file <div class="c-code__block c-code__block--outline"><div class="c-code__line">createTempDataCopy: <span class="c-code__keyword">true</span></div>
 </div><!-- fragment --></li>
-<li>a <a class="elRef" href="../../pipeline-node/4.5/class_data_file_update_service.html">DataFileUpdateService</a> must be supplied <div class="c-code__block c-code__block--outline"><div class="c-code__line">    dataUpdateService.on(<span class="c-code__stringliteral">&#39;updateComplete&#39;</span>, <span class="c-code__keyword">function</span>(status, dataFile) {</div>
+<li>a <a class="elRef" href="../pipeline-node/class_data_file_update_service.html">DataFileUpdateService</a> must be supplied <div class="c-code__block c-code__block--outline"><div class="c-code__line">    dataUpdateService.on(<span class="c-code__stringliteral">&#39;updateComplete&#39;</span>, <span class="c-code__keyword">function</span>(status, dataFile) {</div>
 <div class="c-code__line">        <span class="c-code__comment">// do something with the result.</span></div>
 <div class="c-code__line">    });</div>
 <div class="c-code__line">...</div>
@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2upd
 <ul>
 <li>the pipeline must be configured to use a temp file <div class="c-code__block c-code__block--outline"><div class="c-code__line">createTempDataCopy: <span class="c-code__keyword">true</span></div>
 </div><!-- fragment --></li>
-<li>a <a class="elRef" href="../../pipeline-node/4.5/class_data_file_update_service.html">DataFileUpdateService</a> must be supplied <div class="c-code__block c-code__block--outline"><div class="c-code__line">    dataUpdateService.on(<span class="c-code__stringliteral">&#39;updateComplete&#39;</span>, <span class="c-code__keyword">function</span>(status, dataFile) {</div>
+<li>a <a class="elRef" href="../pipeline-node/class_data_file_update_service.html">DataFileUpdateService</a> must be supplied <div class="c-code__block c-code__block--outline"><div class="c-code__line">    dataUpdateService.on(<span class="c-code__stringliteral">&#39;updateComplete&#39;</span>, <span class="c-code__keyword">function</span>(status, dataFile) {</div>
 <div class="c-code__line">        <span class="c-code__comment">// do something with the result.</span></div>
 <div class="c-code__line">    });</div>
 <div class="c-code__line">...</div>
@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2upd
 <ul>
 <li>the pipeline must be configured to use a temp file <div class="c-code__block c-code__block--outline"><div class="c-code__line">createTempDataCopy: <span class="c-code__keyword">true</span></div>
 </div><!-- fragment --></li>
-<li>a <a class="elRef" href="../../pipeline-node/4.5/class_data_file_update_service.html">DataFileUpdateService</a> must be supplied <div class="c-code__block c-code__block--outline"><div class="c-code__line">    dataUpdateService.on(<span class="c-code__stringliteral">&#39;updateComplete&#39;</span>, <span class="c-code__keyword">function</span>(status, dataFile) {</div>
+<li>a <a class="elRef" href="../pipeline-node/class_data_file_update_service.html">DataFileUpdateService</a> must be supplied <div class="c-code__block c-code__block--outline"><div class="c-code__line">    dataUpdateService.on(<span class="c-code__stringliteral">&#39;updateComplete&#39;</span>, <span class="c-code__keyword">function</span>(status, dataFile) {</div>
 <div class="c-code__line">        <span class="c-code__comment">// do something with the result.</span></div>
 <div class="c-code__line">    });</div>
 <div class="c-code__line">...</div>
@@ -182,7 +182,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2upd
 <div class="c-code__line">};</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> os = require(<span class="c-code__stringliteral">&#39;os&#39;</span>);</div>
-<div class="c-code__line"><span class="c-code__keyword">const</span> <a id="_a0" name="_a0"></a><a class="code hl_classRef" href="../../pipeline-node/4.5/class_data_file_update_service.html">DataFileUpdateService</a> = require(<span class="c-code__stringliteral">&#39;fiftyone.pipeline.engines&#39;</span>).DataFileUpdateService;</div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> <a id="_a0" name="_a0"></a><a class="code hl_classRef" href="../pipeline-node/class_data_file_update_service.html">DataFileUpdateService</a> = require(<span class="c-code__stringliteral">&#39;fiftyone.pipeline.engines&#39;</span>).DataFileUpdateService;</div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> AutoUpdateStatus = require(<span class="c-code__stringliteral">&#39;fiftyone.pipeline.engines&#39;</span>).AutoUpdateStatus;</div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> <a id="_a1" name="_a1"></a><a class="code hl_class" href="class_device_detection_on_premise_pipeline_builder.html">DeviceDetectionOnPremisePipelineBuilder</a> =</div>
 <div class="c-code__line">  require51(<span class="c-code__stringliteral">&#39;fiftyone.devicedetection.onpremise&#39;</span>).DeviceDetectionOnPremisePipelineBuilder;</div>
@@ -354,7 +354,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2upd
 <div class="c-code__line">  output.write(<span class="c-code__stringliteral">&#39;Creating pipeline and initiating update on start-up - please wait for that &#39;</span> +</div>
 <div class="c-code__line">    <span class="c-code__stringliteral">&#39;to complete\n&#39;</span>);</div>
 <div class="c-code__line">  <span class="c-code__comment">// create update service and add listener</span></div>
-<div class="c-code__line">  <span class="c-code__keyword">const</span> dataUpdateService = <span class="c-code__keyword">new</span> <a class="code hl_classRef" href="../../pipeline-node/4.5/class_data_file_update_service.html">DataFileUpdateService</a>();</div>
+<div class="c-code__line">  <span class="c-code__keyword">const</span> dataUpdateService = <span class="c-code__keyword">new</span> <a class="code hl_classRef" href="../pipeline-node/class_data_file_update_service.html">DataFileUpdateService</a>();</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">  <span class="c-code__comment">// Settles when the example has finished, which is after the pipeline</span></div>
 <div class="c-code__line">  <span class="c-code__comment">// below has been built and both updates have completed.</span></div>
@@ -485,7 +485,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2upd
 <div class="c-code__line">};</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">module.exports = { run, getLicenseKey, productSettings };</div>
-<div class="ttc" id="aclass_data_file_update_service_html"><div class="ttname"><a href="../../pipeline-node/4.5/class_data_file_update_service.html">DataFileUpdateService</a></div></div>
+<div class="ttc" id="aclass_data_file_update_service_html"><div class="ttname"><a href="../pipeline-node/class_data_file_update_service.html">DataFileUpdateService</a></div></div>
 <div class="ttc" id="aclass_device_detection_on_premise_pipeline_builder_html"><div class="ttname"><a href="class_device_detection_on_premise_pipeline_builder.html">DeviceDetectionOnPremisePipelineBuilder</a></div><div class="ttdef"><b>Definition</b> deviceDetectionOnPremisePipelineBuilder.js:35</div></div>
 <div class="ttc" id="aclass_example_utils_html"><div class="ttname"><a href="class_example_utils.html">ExampleUtils</a></div><div class="ttdef"><b>Definition</b> fiftyone.devicedetection.onpremise/examples/onpremise/exampleUtils.js:128</div></div>
 </div><!-- fragment --> </div><!-- primary -->

@@ -165,7 +165,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_manu
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__comment">// The data file changes only when this code says so, because</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// automatic updates and the file system watcher are off.</span></div>
-<div class="c-code__line">        Pipeline <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a> = <span class="c-code__keyword">new</span> DeviceDetectionPipelineBuilder()</div>
+<div class="c-code__line">        Pipeline <a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a> = <span class="c-code__keyword">new</span> DeviceDetectionPipelineBuilder()</div>
 <div class="c-code__line">                <span class="c-code__comment">// The engine works from a copy of the data file, so a newer</span></div>
 <div class="c-code__line">                <span class="c-code__comment">// file can be copied over the original while it runs.</span></div>
 <div class="c-code__line">                .useOnPremise(dataFileLocation, <span class="c-code__keyword">true</span>)</div>
@@ -179,12 +179,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_manu
 <div class="c-code__line">                .build();</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line">            DeviceDetectionHashEngine engine =</div>
-<div class="c-code__line">                    <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.getElement(DeviceDetectionHashEngine.class);</div>
+<div class="c-code__line">                    <a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.getElement(DeviceDetectionHashEngine.class);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__keywordtype">boolean</span> needsEnterprise = <span class="c-code__keyword">false</span>;</div>
-<div class="c-code__line">            needsEnterprise |= checkIfMobile(<a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>, engine,</div>
+<div class="c-code__line">            needsEnterprise |= checkIfMobile(<a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>, engine,</div>
 <div class="c-code__line">                    DESKTOP_USER_AGENT, writer);</div>
-<div class="c-code__line">            needsEnterprise |= checkIfMobile(<a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>, engine,</div>
+<div class="c-code__line">            needsEnterprise |= checkIfMobile(<a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>, engine,</div>
 <div class="c-code__line">                    IPHONE_USER_AGENT, writer);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            writer.println(<span class="c-code__stringliteral">&quot;Reloading the data file published on &quot;</span> +</div>
@@ -196,9 +196,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_manu
 <div class="c-code__line">                    published(engine) + <span class="c-code__stringliteral">&quot;.&quot;</span>);</div>
 <div class="c-code__line">            writer.println();</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">            needsEnterprise |= checkIfMobile(<a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>, engine,</div>
+<div class="c-code__line">            needsEnterprise |= checkIfMobile(<a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>, engine,</div>
 <div class="c-code__line">                    DESKTOP_USER_AGENT, writer);</div>
-<div class="c-code__line">            needsEnterprise |= checkIfMobile(<a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>, engine,</div>
+<div class="c-code__line">            needsEnterprise |= checkIfMobile(<a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>, engine,</div>
 <div class="c-code__line">                    IPHONE_USER_AGENT, writer);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> (needsEnterprise) {</div>
@@ -208,12 +208,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_manu
 <div class="c-code__line">                DataFileHelper.writeEnterpriseNote(writer, CONTACT_US);</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line">        } <span class="c-code__keywordflow">finally</span> {</div>
-<div class="c-code__line">            <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.close();</div>
+<div class="c-code__line">            <a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.close();</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">        writer.flush();</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"></div>
-<div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">boolean</span> checkIfMobile(Pipeline <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>,</div>
+<div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">boolean</span> checkIfMobile(Pipeline <a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>,</div>
 <div class="c-code__line">                                         DeviceDetectionHashEngine engine,</div>
 <div class="c-code__line">                                         String userAgent,</div>
 <div class="c-code__line">                                         PrintWriter writer)</div>
@@ -221,7 +221,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_manu
 <div class="c-code__line">        <span class="c-code__comment">// The flow data is closed straight away, which releases the results</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// of the detection. Results that are not released keep the data</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// they were read from in memory, even after the data is refreshed.</span></div>
-<div class="c-code__line">        FlowData data = <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.createFlowData();</div>
+<div class="c-code__line">        FlowData data = <a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.createFlowData();</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line">            data.addEvidence(<span class="c-code__stringliteral">&quot;header.user-agent&quot;</span>, userAgent);</div>
 <div class="c-code__line">            data.process();</div>
@@ -249,7 +249,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_manu
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
 <div class="ttc" id="aclassfiftyone_1_1devicedetection_1_1examples_1_1console_1_1_manual_data_update_html_a8121ff6cc425e287c255c5943648f84d"><div class="ttname"><a href="classfiftyone_1_1devicedetection_1_1examples_1_1console_1_1_manual_data_update.html#a8121ff6cc425e287c255c5943648f84d">fiftyone.devicedetection.examples.console.ManualDataUpdate.run</a></div><div class="ttdeci">static void run(String dataFile, OutputStream outputStream)</div><div class="ttdoc">Run the example.</div><div class="ttdef"><b>Definition</b> ManualDataUpdate.java:95</div></div>
-<div class="ttc" id="aclasspipeline_1_1developerexamples_1_1usagesharing_1_1_main_html"><div class="ttname"><a href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a></div></div>
+<div class="ttc" id="aclasspipeline_1_1developerexamples_1_1usagesharing_1_1_main_html"><div class="ttname"><a href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a></div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

@@ -149,8 +149,8 @@ Programmatic update </li>
 </li>
 </ul>
 <p>Your own code can ask for an update at a time it chooses, for example from a scheduled job with automatic updates turned off. The data update service checks for a newer data file, downloads it and refreshes the engine. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">DataUpdateService.AutoUpdateStatus status = dataUpdateService.checkForUpdate(</div>
-<div class="c-code__line">        <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.getElement(DeviceDetectionHashEngine.class));</div>
-<div class="ttc" id="aclasspipeline_1_1developerexamples_1_1usagesharing_1_1_main_html"><div class="ttname"><a href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a></div></div>
+<div class="c-code__line">        <a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.getElement(DeviceDetectionHashEngine.class));</div>
+<div class="ttc" id="aclasspipeline_1_1developerexamples_1_1usagesharing_1_1_main_html"><div class="ttname"><a href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a></div></div>
 </div><!-- fragment --><p> To load a data file that your own process has put in place, call the engine's <code>refreshData(null)</code> instead. </p><h1>Location</h1>
 <p>This example is available in full on <a href="https://github.com/51Degrees/51degrees-java/blob/main/examples/device-detection/console/src/main/java/fiftyone/devicedetection/examples/console/UpdateDataFile.java">GitHub</a>.</p>
 <p> 
@@ -327,7 +327,7 @@ Programmatic update </li>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__comment">// Build the device detection pipeline  and pass in the desired settings to configure</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// automatic updates.</span></div>
-<div class="c-code__line">            Pipeline <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a> = <span class="c-code__keyword">new</span> DeviceDetectionPipelineBuilder()</div>
+<div class="c-code__line">            Pipeline <a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a> = <span class="c-code__keyword">new</span> DeviceDetectionPipelineBuilder()</div>
 <div class="c-code__line">                    <span class="c-code__comment">// specify the filename for the data file. When using update on start-up</span></div>
 <div class="c-code__line">                    <span class="c-code__comment">// the file need not exist, but the directory it is in must exist.</span></div>
 <div class="c-code__line">                    <span class="c-code__comment">// Any file that is present is overwritten. Because the file will be</span></div>
@@ -409,13 +409,13 @@ Programmatic update </li>
 <div class="c-code__line">                <span class="c-code__comment">// just loaded is the newest, so the status is normally</span></div>
 <div class="c-code__line">                <span class="c-code__comment">// AUTO_UPDATE_NOT_NEEDED.</span></div>
 <div class="c-code__line">                DeviceDetectionHashEngine engine =</div>
-<div class="c-code__line">                        <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.getElement(DeviceDetectionHashEngine.class);</div>
+<div class="c-code__line">                        <a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.getElement(DeviceDetectionHashEngine.class);</div>
 <div class="c-code__line">                logger.info(<span class="c-code__stringliteral">&quot;Programmatic update complete, status: {}&quot;</span>,</div>
 <div class="c-code__line">                        updateNow(dataUpdateService, engine));</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">                logger.info(<span class="c-code__stringliteral">&quot;Finished Example&quot;</span>);</div>
 <div class="c-code__line">            } <span class="c-code__keywordflow">finally</span> {</div>
-<div class="c-code__line">                <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.close();</div>
+<div class="c-code__line">                <a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.close();</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>

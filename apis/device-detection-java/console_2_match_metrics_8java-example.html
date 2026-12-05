@@ -151,7 +151,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_matc
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__comment">// Build a new Pipeline to use an on-premise Hash engine with the</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// low memory performance profile.</span></div>
-<div class="c-code__line">        Pipeline <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a> = <span class="c-code__keyword">new</span> DeviceDetectionPipelineBuilder()</div>
+<div class="c-code__line">        Pipeline <a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a> = <span class="c-code__keyword">new</span> DeviceDetectionPipelineBuilder()</div>
 <div class="c-code__line">                .useOnPremise(dataFile, <span class="c-code__keyword">true</span>)</div>
 <div class="c-code__line">                .setAutoUpdate(<span class="c-code__keyword">false</span>)</div>
 <div class="c-code__line">                <span class="c-code__comment">// Prefer low memory profile where all data streamed from disk</span></div>
@@ -186,12 +186,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_matc
 <div class="c-code__line">                .build();</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">            DataFileHelper.logDataFileInfo(<a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.getElement(DeviceDetectionHashEngine.class));</div>
+<div class="c-code__line">            DataFileHelper.logDataFileInfo(<a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.getElement(DeviceDetectionHashEngine.class));</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__comment">// The FlowData instance MUST be closed in a finally block.</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// This ensures that native resources created by the device</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// detection engine are freed.</span></div>
-<div class="c-code__line">            FlowData data = <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.createFlowData();</div>
+<div class="c-code__line">            FlowData data = <a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.createFlowData();</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">                <span class="c-code__comment">// Process a single evidence to retrieve the values</span></div>
@@ -228,7 +228,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_matc
 <div class="c-code__line">                <span class="c-code__comment">// which has the key &quot;device&quot;. For the sake of illustration we will</span></div>
 <div class="c-code__line">                <span class="c-code__comment">// retrieve it indirectly.</span></div>
 <div class="c-code__line">                String hashEngineElementKey =</div>
-<div class="c-code__line">                        <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.getElement(DeviceDetectionHashEngine.class).getElementDataKey();</div>
+<div class="c-code__line">                        <a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.getElement(DeviceDetectionHashEngine.class).getElementDataKey();</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">                <span class="c-code__comment">// retrieve the available properties from the hash engine. The properties</span></div>
 <div class="c-code__line">                <span class="c-code__comment">// available depends on</span></div>
@@ -238,7 +238,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_matc
 <div class="c-code__line">                <span class="c-code__comment">// b) the tier of data file being used. The Lite data file contains fewer</span></div>
 <div class="c-code__line">                <span class="c-code__comment">// than 20 of the &gt;200 available properties</span></div>
 <div class="c-code__line">                Map&lt;String, ElementPropertyMetaData&gt; availableProperties =</div>
-<div class="c-code__line">                        <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.getElementAvailableProperties().get(hashEngineElementKey);</div>
+<div class="c-code__line">                        <a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.getElementAvailableProperties().get(hashEngineElementKey);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">                <span class="c-code__comment">// create a Map keyed on the component name of the properties available</span></div>
 <div class="c-code__line">                <span class="c-code__comment">// components being hardware, browser, OS and Crawler.</span></div>
@@ -287,17 +287,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_matc
 <div class="c-code__line">                data.close();</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> (DataFileHelper.isLiteDataFile(</div>
-<div class="c-code__line">                    <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.getElement(DeviceDetectionHashEngine.class))) {</div>
+<div class="c-code__line">                    <a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.getElement(DeviceDetectionHashEngine.class))) {</div>
 <div class="c-code__line">                DataFileHelper.writeEnterpriseOffer(writer, CONTACT_US);</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line">        } <span class="c-code__keywordflow">finally</span> {</div>
-<div class="c-code__line">            <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.close();</div>
+<div class="c-code__line">            <a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.close();</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">        logger.info(<span class="c-code__stringliteral">&quot;Finished Match Metrics Example&quot;</span>);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
 <div class="c-code__line"> </div>
-<div class="ttc" id="aclasspipeline_1_1developerexamples_1_1usagesharing_1_1_main_html"><div class="ttname"><a href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a></div></div>
+<div class="ttc" id="aclasspipeline_1_1developerexamples_1_1usagesharing_1_1_main_html"><div class="ttname"><a href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a></div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

@@ -106,7 +106,7 @@ Directories</h2></td></tr>
 </ol>
 <h1>Running examples with changes to Pipeline packages</h1>
 <p>A common use case is to make a change to the Device Detection or Pipeline packages in this repository and then use these examples to observe the results of the change.</p>
-<p>By default, the examples use the packages published to NuGet. To build them against the projects in this repository instead, set <code>_51DEGREES_REFERENCES</code> to <code>Project</code>, as the <a href="../../README.md#package-and-project-references">root README</a> describes, for example from the root of the repository:</p>
+<p>By default, the examples use the packages published to NuGet. To build them against the projects in this repository instead, set <code>_51DEGREES_REFERENCES</code> to <code>Project</code>, as the <a href="https://github.com/51Degrees/51degrees-dotnet/blob/main/README.md#package-and-project-references">root README</a> describes, for example from the root of the repository:</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">dotnet build FiftyOne.slnx -p:_51DEGREES_REFERENCES=Project</div>
 </div><!-- fragment --><p>The tables below describe the examples available in this repository.</p>
 <h2>Cloud</h2>
@@ -166,7 +166,7 @@ Directories</h2></td></tr>
 <td class="c-table__cell">Framework-Web  </td><td class="c-table__cell">How to use the 51Degrees on-premise service to determine details about a device as part of a simple ASP Framework website using System.Web.  </td></tr>
 </table>
 <h1>Flow Data and threads</h1>
-<p>A Flow Data cannot be used by two threads at once. The web examples handle each request one step at a time, and read the Flow Data there. An application that hands work from a request to another thread or task reads the values that work needs from the Flow Data on the request's thread, into its own variables, and passes those values, not the Flow Data. The Flow Data is disposed of when the request ends, so work that outlives the request must not keep it either. The <a href="../../pipeline/README.md#flow-data-and-threads">pipeline README</a> shows such a hand-off. </p>
+<p>A Flow Data cannot be used by two threads at once. The web examples handle each request one step at a time, and read the Flow Data there. An application that hands work from a request to another thread or task reads the values that work needs from the Flow Data on the request's thread, into its own variables, and passes those values, not the Flow Data. The Flow Data is disposed of when the request ends, so work that outlives the request must not keep it either. The <a href="https://github.com/51Degrees/51degrees-dotnet/blob/main/pipeline/README.md#flow-data-and-threads">pipeline README</a> shows such a hand-off. </p>
 </div></div><!-- primary -->
 </div><!-- inner -->
 <div id="page-nav" class="page-nav-panel">

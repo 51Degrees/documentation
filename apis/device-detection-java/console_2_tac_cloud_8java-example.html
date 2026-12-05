@@ -188,21 +188,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_tac_
 <div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__comment">// Create the pipeline using the service provider and the configured options.</span></div>
-<div class="c-code__line">            Pipeline <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a> = <span class="c-code__keyword">new</span> FiftyOnePipelineBuilder()</div>
+<div class="c-code__line">            Pipeline <a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a> = <span class="c-code__keyword">new</span> FiftyOnePipelineBuilder()</div>
 <div class="c-code__line">                    .buildFromConfiguration(pipelineOptions);</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line">                <span class="c-code__comment">// The pipeline asked the cloud for the key&#39;s accessible</span></div>
 <div class="c-code__line">                <span class="c-code__comment">// properties as it was built, so unless that request failed,</span></div>
 <div class="c-code__line">                <span class="c-code__comment">// a key without the lookup is found here, before any lookup.</span></div>
-<div class="c-code__line">                <span class="c-code__keywordflow">if</span> (lacksHardwareLookup(<a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>)) {</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">if</span> (lacksHardwareLookup(<a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>)) {</div>
 <div class="c-code__line">                    writeNoHardwareLookup(writer);</div>
-<div class="c-code__line">                } <span class="c-code__keywordflow">else</span> <span class="c-code__keywordflow">if</span> (analyseTac(TAC_1, <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>, writer)) {</div>
+<div class="c-code__line">                } <span class="c-code__keywordflow">else</span> <span class="c-code__keywordflow">if</span> (analyseTac(TAC_1, <a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>, writer)) {</div>
 <div class="c-code__line">                    <span class="c-code__comment">// Pass the second TAC into the pipeline and list the</span></div>
 <div class="c-code__line">                    <span class="c-code__comment">// matching devices.</span></div>
-<div class="c-code__line">                    analyseTac(TAC_2, <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>, writer);</div>
+<div class="c-code__line">                    analyseTac(TAC_2, <a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>, writer);</div>
 <div class="c-code__line">                }</div>
 <div class="c-code__line">            } <span class="c-code__keywordflow">finally</span> {</div>
-<div class="c-code__line">                <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.close();</div>
+<div class="c-code__line">                <a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.close();</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line">            <span class="c-code__comment">// The writer closes the stream it was given, so the section is</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// written before it.</span></div>
@@ -211,9 +211,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_tac_
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"></div>
-<div class="c-code__line">    <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">boolean</span> analyseTac(String tac, Pipeline <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>, PrintWriter output) <span class="c-code__keywordflow">throws</span> Exception {</div>
+<div class="c-code__line">    <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">boolean</span> analyseTac(String tac, Pipeline <a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>, PrintWriter output) <span class="c-code__keywordflow">throws</span> Exception {</div>
 <div class="c-code__line">        <span class="c-code__comment">// Create the FlowData instance.</span></div>
-<div class="c-code__line">        FlowData data = <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.createFlowData();</div>
+<div class="c-code__line">        FlowData data = <a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.createFlowData();</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line">            <span class="c-code__comment">// Add the TAC as evidence.</span></div>
 <div class="c-code__line">            data.addEvidence(Constants.EVIDENCE_QUERY_TAC_KEY, tac);</div>
@@ -224,7 +224,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_tac_
 <div class="c-code__line">            data.process();</div>
 <div class="c-code__line">            <span class="c-code__comment">// So they are known now, and are checked before the result is</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// used.</span></div>
-<div class="c-code__line">            <span class="c-code__keywordflow">if</span> (lacksHardwareLookup(<a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>)) {</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">if</span> (lacksHardwareLookup(<a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>)) {</div>
 <div class="c-code__line">                writeNoHardwareLookup(output);</div>
 <div class="c-code__line">                <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">false</span>;</div>
 <div class="c-code__line">            }</div>
@@ -263,12 +263,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_tac_
 <div class="c-code__line">                        NO_HARDWARE_LOOKUP) + <span class="c-code__stringliteral">&quot;.&quot;</span>);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"></div>
-<div class="c-code__line">    <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">boolean</span> lacksHardwareLookup(Pipeline <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>) {</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">if</span> (<a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.getElement(CloudRequestEngine.class)</div>
+<div class="c-code__line">    <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">boolean</span> lacksHardwareLookup(Pipeline <a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>) {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> (<a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a>.getElement(CloudRequestEngine.class)</div>
 <div class="c-code__line">                .getPublicProperties() == <span class="c-code__keyword">null</span>) {</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">false</span>;</div>
 <div class="c-code__line">        }</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">for</span> (AspectPropertyMetaData property : <a class="code hl_namespaceRef" href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a></div>
+<div class="c-code__line">        <span class="c-code__keywordflow">for</span> (AspectPropertyMetaData property : <a class="code hl_namespaceRef" href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a></div>
 <div class="c-code__line">                .getElement(HardwareProfileCloudEngine.class)</div>
 <div class="c-code__line">                .getProperties()) {</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> (property.getName().equalsIgnoreCase(PROFILES)) {</div>
@@ -278,7 +278,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_tac_
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">true</span>;</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
-<div class="ttc" id="aclasspipeline_1_1developerexamples_1_1usagesharing_1_1_main_html"><div class="ttname"><a href="../../pipeline-java/4.4/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a></div></div>
+<div class="ttc" id="aclasspipeline_1_1developerexamples_1_1usagesharing_1_1_main_html"><div class="ttname"><a href="../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main.html">pipeline</a></div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->
