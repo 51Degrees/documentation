@@ -200,18 +200,17 @@ function grabExample(caller, project, name) {
         chooseTab(caller);
         return;
     }
+    // An example already shown is shown again rather than grabbed again.
     var div = document.getElementById('grabbed-example');
-    if (div && div.getAttribute('data-example') === project + '/' + name) {
+    var file = name + '-example.html';
+    if (div && div.getAttribute('data-example') === 'apis/' + project + '/' + file) {
         div.style.display = 'block';
         return;
-    }
-    if (div) {
-        div.setAttribute('data-example', project + '/' + name);
     }
     grabSnippet(
         caller,
         project,
-        name + '-example.html',
+        file,
         'primary',
         'examplebtn',
         'grabbed-example');
@@ -223,20 +222,26 @@ function grabSnippet(caller, project, file, tag, btnClass, divId) {
     // Load the example into the 'grabbed-example' div, then update the links.
     let element = document.getElementById(divId);
     element.style.display = 'block';
-
-    $('#' + divId)
-        .html('')
-        .load(url + ' #' + tag, function(response, status) {
-            if (status === 'error' && getVersion() === '4.5') {
-                url = 'apis/' + project + '/' + file;
-                $('#' + divId)
-                    .html('')
-                    .load(url + ' #' + tag, function() {
-                        updateLinks(project, divId);
-                        addLink(url, divId);
-                    });
-            } else {
-                updateLinks(project, divId);
+    // Only the answer to the latest request is shown, so a slow answer to an
+    // earlier click can't replace the example chosen since. data-example
+    // names the example only once it has loaded, so a failed one is tried
+    // again on the next click.
+    let request = (element.grabRequest || 0) + 1;
+    element.grabRequest = request;
+    element.removeAttribute('data-example');
+    $('#' + divId).html('');
+    $.get(url)
+        .done(function(html) {
+            if (element.grabRequest !== request) {
+                return;
+            }
+            $('#' + divId).html($('<div>').append($.parseHTML(html)).find('#' + tag));
+            updateLinks(project, divId);
+            addLink(url, divId);
+            element.setAttribute('data-example', url);
+        })
+        .fail(function() {
+            if (element.grabRequest === request) {
                 addLink(url, divId);
             }
         });
