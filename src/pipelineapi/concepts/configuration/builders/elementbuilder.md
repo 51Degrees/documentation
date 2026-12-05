@@ -70,6 +70,8 @@ data structure.
 @startsnippets
 @showsnippet{dotnet,C#}
 @showsnippet{java,Java}
+@showsnippet{go,Go}
+@showsnippet{rust,Rust}
 @defaultsnippet{Select a language.}
 @startsnippet{dotnet}
 ```{cs}
@@ -85,6 +87,24 @@ FlowElement element = new ElementBuilder(loggerFactory)
     .setOption(value)
     .setAnotherOption(anotherValue)
     .build(compulsoryOption);
+```
+@endsnippet
+@startsnippet{go}
+Go has a fluent builder per engine, with its options then `Build`. The Cloud Request Engine builder, for example:
+```go
+requestEngine, err := requestengine.NewBuilder().
+    SetResourceKey("your-resource-key").
+    SetEndpoint(endpoint).
+    SetHTTPClient(httpClient).
+    Build()
+```
+@endsnippet
+@startsnippet{rust}
+Rust has a fluent builder per engine, with its compulsory option then `build`. The Device Detection cloud engine, for example:
+```rust
+let device_engine = DeviceDetectionCloudEngine::builder()
+    .cloud_request_engine(request_engine)
+    .build();
 ```
 @endsnippet
 @endsnippets
