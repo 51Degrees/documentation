@@ -47,7 +47,7 @@ It will include anything that meets the following criteria:
 4. Any query string or form parameter whose name starts with '51D_' or that the Pipeline uses as evidence.
 5. Any evidence that is not a header, cookie, session value or query string parameter.
 
-Some evidence is never shared, whatever the configuration. That includes `id.email`, `id.salt`, `request-query` and `request-path` under any prefix, and every cookie whose name does not start with '51D_'. The @ref PipelineApi_Features_UsageSharing page lists it all.
+Some evidence is never shared, whatever the configuration. That includes `id.email`, `id.salt`, `request-query` and `request-path` under any prefix, every cookie whose name does not start with '51D_', and every query string or form parameter whose name does not start with '51D_' and that the Pipeline does not use as evidence. The @ref PipelineApi_Features_UsageSharing page lists it all.
 
 Every language works this way.
 
