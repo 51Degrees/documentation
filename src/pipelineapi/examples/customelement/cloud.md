@@ -123,12 +123,6 @@ from.
 
 @snippet pipeline.developer-examples.cloud-engine/src/main/java/pipeline/developerexamples/cloudengine/flowelements/SimpleCloudEngine.java constructor
 
-The `loadAspectProperties` method in this example will get the @aspectproperties from the `CloudRequestEngine`
-and store them. In this case we know the only property will be 'star sign', but more complex @cloudengines can have many
-properties.
-
-@snippet pipeline.developer-examples.cloud-engine/src/main/java/pipeline/developerexamples/cloudengine/flowelements/SimpleCloudEngine.java loadaspectproperties
-
 Now the abstract methods can be implemented to create a functional @aspectengine.
 
 @snippet pipeline.developer-examples.cloud-engine/src/main/java/pipeline/developerexamples/cloudengine/flowelements/SimpleCloudEngine.java class
