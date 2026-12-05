@@ -6,8 +6,8 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="Main Page - 51Degrees Geo-Location for Node.js - 51Degrees documentation."/>
-<title>Main Page | 51Degrees Geo-Location Node.js</title>
+<meta name="description" content="51Degrees Geo-Location Engines - 51Degrees Geo-Location for Node.js - 51Degrees documentation."/>
+<title>51Degrees Geo-Location Engines | 51Degrees Geo-Location Node.js</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -108,10 +108,56 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 </div>
 </div>
 
-<div class="g-docs__header">
-<h1 class="g-docs__page-title">51Degrees Geo-Location Node.js Documentation</h1></div><!--header-->
+<div><div class="g-docs__header">
+<h1 class="g-docs__page-title">51Degrees Geo-Location Engines </h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
+<div class="textblock"><p><span class="anchor" id="md__2home_2runner_2work_2documentation_2documentation_2apis_251degrees-node_2location_2_r_e_a_d_m_e"></span></p>
+<p><img src="https://raw.githubusercontent.com/51Degrees/51degrees-node/main/.github/images/logo-160.png" alt="51Degrees" title="Data rewards the curious" class="inline"/> <b>Pipeline API</b></p>
+<p><a href="https://51degrees.com/documentation/_reverse_geocoding__quickstart.html?utm_source=npm&amp;utm_medium=package&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.geolocation&amp;utm_term=51degrees-geo-location-engines" title="developer documentation">Developer Documentation</a></p>
+<h1>Introduction</h1>
+<p>This repository contains the geo-location engines for the Node.js implementation of the Pipeline API.</p>
+<h1>Pre-requesites</h1>
+<p>The Pipeline engines are written in Node.js and target 6 and above.</p>
+<h1>Packages</h1>
+<ul>
+<li><a href="https://github.com/51Degrees/51degrees-node/blob/main/location/geoLocationCloud.js"><b>geoLocationCloud</b></a> - A Node.js engine which retrieves geo-location results by consuming data from the 51Degrees cloud service.</li>
+<li><a href="https://github.com/51Degrees/51degrees-node/blob/main/location/geoLocationPipelineBuilder.js"><b>geoLocationPipelineBuilder</b></a> - Contains the geo-location engine builders.</li>
+</ul>
+<h1>Installation</h1>
+<p>You can either reference the projects in this repository or you can reference the <a href="https://www.npmjs.com/package/fiftyone.geolocation">NPM</a> packages in your project:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">npm install fiftyone.geolocation</div>
+</div><!-- fragment --><p>Make sure to select the latest version from <a href="https://www.npmjs.com/package/fiftyone.geolocation">NPM.</a></p>
+<h1>Examples</h1>
+<p>Examples can be found in the <code>examples/</code> folder. See below for a list of examples.</p>
+<table class="c-table">
+<tr class="c-table__row--heading">
+<td class="c-table__cell">Example  </td><td class="c-table__cell">Description  </td><td class="c-table__cell">Implemtation  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/blob/main/location/examples/gettingStarted.js">gettingStarted.js</a>  </td><td class="c-table__cell">This example uses geo-location to determine the country from a longitude and latitude.  </td><td class="c-table__cell">Cloud  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/blob/main/location/examples/combiningServices.js">combiningServices.js</a>  </td><td class="c-table__cell">This example uses geo-location alongside device detection to determine the country and device.  </td><td class="c-table__cell">Cloud  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/blob/main/location/examples/configureFromFile.js">configureFromFile.js</a>  </td><td class="c-table__cell">This example shows how to configure pipeline with geo-location from a configuration file.  </td><td class="c-table__cell">Cloud  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/blob/main/location/examples/webIntegration.js">webIntegration.js</a>  </td><td class="c-table__cell">This example demonstrates how to get location information from the device that a user is using to access a website.  </td><td class="c-table__cell">Cloud  </td></tr>
+</table>
+<h1>Tests</h1>
+<p>In this repository, there are tests for the examples. You will need to install jest to run them:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">npm install jest --global</div>
+</div><!-- fragment --><p>To run the tests, then call:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">jest</div>
+</div><!-- fragment --><h1>Project documentation</h1>
+<p>For complete documentation on the Pipeline API and associated engines, see the <a href="https://51degrees.com/documentation/index.html?utm_source=npm&amp;utm_medium=package&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.geolocation&amp;utm_term=project-documentation">51Degrees documentation site</a>.</p>
+<h1>Find out more</h1>
+<ul>
+<li><a href="https://51degrees.com/geolocation?utm_source=npm&amp;utm_medium=package&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.geolocation&amp;utm_term=find-out-more-geolocation">Geolocation</a></li>
+<li><a href="https://51degrees.com/documentation/_reverse_geocoding__quickstart.html?utm_source=npm&amp;utm_medium=package&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.geolocation&amp;utm_term=find-out-more-documentation">Reverse geocoding documentation</a></li>
+<li><a href="https://51degrees.com/documentation/_reverse_geocoding__quickstart.html?utm_source=npm&amp;utm_medium=package&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.geolocation&amp;utm_term=find-out-more-getting-started">Getting started</a></li>
+<li><a href="https://51degrees.com/pricing?utm_source=npm&amp;utm_medium=package&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.geolocation&amp;utm_term=find-out-more-pricing">Pricing</a></li>
+<li><a href="https://github.com/51Degrees/51degrees-node">https://github.com/51Degrees/51degrees-node</a> </li>
+</ul>
+</div></div><!-- PageDoc -->
 </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

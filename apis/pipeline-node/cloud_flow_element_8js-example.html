@@ -73,7 +73,182 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_flow_ele
 <li>A Cloud Request <a class="el" href="class_engine.html" title="An Engine is an extension of a FlowElement which adds options such as restricting to a subset of prop...">Engine</a>, which asks the service which evidence it accepts and which properties it gives, then sends that evidence and keeps the JSON it gets back.</li>
 <li>A Cloud <a class="el" href="class_engine.html" title="An Engine is an extension of a FlowElement which adds options such as restricting to a subset of prop...">Engine</a> for the 'astrology' product, which reads its part of that JSON and gives it as properties, here starsign.</li>
 </ol>
-<div class="c-code__block c-code__block--outline"></div><!-- fragment --> </div><!-- primary -->
+<div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment">/* *********************************************************************</span></div>
+<div class="c-code__line"><span class="c-code__comment"> * This Original Work is copyright of 51 Degrees Mobile Experts Limited.</span></div>
+<div class="c-code__line"><span class="c-code__comment"> * Copyright 2026 51 Degrees Mobile Experts Limited, Davidson House,</span></div>
+<div class="c-code__line"><span class="c-code__comment"> * Forbury Square, Reading, Berkshire, United Kingdom RG1 3EU.</span></div>
+<div class="c-code__line"><span class="c-code__comment"> *</span></div>
+<div class="c-code__line"><span class="c-code__comment"> * This Original Work is licensed under the European Union Public Licence</span></div>
+<div class="c-code__line"><span class="c-code__comment"> * (EUPL) v.1.2 and is subject to its terms as set out below.</span></div>
+<div class="c-code__line"><span class="c-code__comment"> *</span></div>
+<div class="c-code__line"><span class="c-code__comment"> * If a copy of the EUPL was not distributed with this file, You can obtain</span></div>
+<div class="c-code__line"><span class="c-code__comment"> * one at https://opensource.org/licenses/EUPL-1.2.</span></div>
+<div class="c-code__line"><span class="c-code__comment"> *</span></div>
+<div class="c-code__line"><span class="c-code__comment"> * The &#39;Compatible Licences&#39; set out in the Appendix to the EUPL (as may be</span></div>
+<div class="c-code__line"><span class="c-code__comment"> * amended by the European Commission) shall be deemed incompatible for</span></div>
+<div class="c-code__line"><span class="c-code__comment"> * the purposes of the Work and the provisions of the compatibility</span></div>
+<div class="c-code__line"><span class="c-code__comment"> * clause in Article 5 of the EUPL shall not apply.</span></div>
+<div class="c-code__line"><span class="c-code__comment"> *</span></div>
+<div class="c-code__line"><span class="c-code__comment"> * If using the Work as, or as part of, a network application, by</span></div>
+<div class="c-code__line"><span class="c-code__comment"> * including the attribution notice(s) required under Article 5 of the EUPL</span></div>
+<div class="c-code__line"><span class="c-code__comment"> * in the end user terms of the application under an appropriate heading,</span></div>
+<div class="c-code__line"><span class="c-code__comment"> * such notice(s) shall fulfill the requirements of that article.</span></div>
+<div class="c-code__line"><span class="c-code__comment"> * ********************************************************************* */</span></div>
+<div class="c-code__line"></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> http = require(<span class="c-code__stringliteral">&#39;http&#39;</span>);</div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> path = require(<span class="c-code__stringliteral">&#39;path&#39;</span>);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Note that this example is designed to be run from within the source</span></div>
+<div class="c-code__line"><span class="c-code__comment">// repository. If this code has been copied to run standalone then you&#39;ll</span></div>
+<div class="c-code__line"><span class="c-code__comment">// need to replace the requires below with the commented out versions below</span></div>
+<div class="c-code__line"><span class="c-code__comment">// them.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> FiftyOnePipelineCore = require(</div>
+<div class="c-code__line">  path.resolve(__dirname, <span class="c-code__stringliteral">&#39;../../fiftyone.pipeline.core&#39;</span>));</div>
+<div class="c-code__line"><span class="c-code__comment">// const FiftyOnePipelineCore = require(&#39;fiftyone.pipeline.core&#39;);</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> FiftyOnePipelineCloud = require(path.resolve(__dirname, <span class="c-code__stringliteral">&#39;..&#39;</span>));</div>
+<div class="c-code__line"><span class="c-code__comment">// const FiftyOnePipelineCloud = require(&#39;fiftyone.pipeline.cloudrequestengine&#39;);</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Where to go next, printed at the end of the example.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> FIND_OUT_MORE = [</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__charliteral">&#39;=&#39;</span>.repeat(79),</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;Find out more:&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tThe Pipeline API: https://github.com/51Degrees/51degrees-node/tree/main/pipeline&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tFlow elements of your own: https://51degrees.com/documentation/_pipeline_api__examples__custom_element__index.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.pipeline.cloudrequestengine-examples-cloudflowelement.js&amp;utm_term=find-out-more-custom-elements&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tThe cloud service: https://51degrees.com/documentation/_services__cloud__index.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.pipeline.cloudrequestengine-examples-cloudflowelement.js&amp;utm_term=find-out-more-cloud&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tBuild your own: https://51degrees.com/build-your-own?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.pipeline.cloudrequestengine-examples-cloudflowelement.js&amp;utm_term=find-out-more-build-your-own&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;\tContact us: https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.pipeline.cloudrequestengine-examples-cloudflowelement.js&amp;utm_term=find-out-more-contact&#39;</span></div>
+<div class="c-code__line">].join(<span class="c-code__charliteral">&#39;\n&#39;</span>);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// The resource key a real Pipeline gives the Cloud Request Engine. The</span></div>
+<div class="c-code__line"><span class="c-code__comment">// cloud service names its route after it, and the stand-in service does</span></div>
+<div class="c-code__line"><span class="c-code__comment">// the same, though it checks nothing.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> RESOURCE_KEY = <span class="c-code__stringliteral">&#39;StarSignExample&#39;</span>;</div>
+<div class="c-code__line"></div>
+<div class="c-code__line"><span class="c-code__comment">// Gets the star sign for a month and day, which is the work the remote</span></div>
+<div class="c-code__line"><span class="c-code__comment">// service does.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> getStarSign = (month, day) =&gt; {</div>
+<div class="c-code__line">  <span class="c-code__keyword">const</span> signs = [</div>
+<div class="c-code__line">    [1, 20, <span class="c-code__stringliteral">&#39;capricorn&#39;</span>], [2, 18, <span class="c-code__stringliteral">&#39;aquarius&#39;</span>], [3, 20, <span class="c-code__stringliteral">&#39;pisces&#39;</span>],</div>
+<div class="c-code__line">    [4, 20, <span class="c-code__stringliteral">&#39;aries&#39;</span>], [5, 20, <span class="c-code__stringliteral">&#39;taurus&#39;</span>], [6, 20, <span class="c-code__stringliteral">&#39;gemini&#39;</span>],</div>
+<div class="c-code__line">    [7, 22, <span class="c-code__stringliteral">&#39;cancer&#39;</span>], [8, 23, <span class="c-code__stringliteral">&#39;leo&#39;</span>], [9, 23, <span class="c-code__stringliteral">&#39;virgo&#39;</span>],</div>
+<div class="c-code__line">    [10, 23, <span class="c-code__stringliteral">&#39;libra&#39;</span>], [11, 22, <span class="c-code__stringliteral">&#39;scorpio&#39;</span>], [12, 21, <span class="c-code__stringliteral">&#39;sagittarius&#39;</span>]</div>
+<div class="c-code__line">  ];</div>
+<div class="c-code__line">  <span class="c-code__keyword">const</span> [, lastDay, sign] = signs[month - 1];</div>
+<div class="c-code__line">  <span class="c-code__keywordflow">return</span> day &lt;= lastDay ? sign : signs[month % 12][2];</div>
+<div class="c-code__line">};</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Sends a value as the JSON body of a response.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> sendJson = (res, value) =&gt; {</div>
+<div class="c-code__line">  res.setHeader(<span class="c-code__stringliteral">&#39;Content-Type&#39;</span>, <span class="c-code__stringliteral">&#39;application/json&#39;</span>);</div>
+<div class="c-code__line">  res.end(JSON.stringify(value));</div>
+<div class="c-code__line">};</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// A stand-in for the remote star sign service. Like the 51Degrees cloud</span></div>
+<div class="c-code__line"><span class="c-code__comment">// service it answers the three routes the Cloud Request Engine calls, which</span></div>
+<div class="c-code__line"><span class="c-code__comment">// give the evidence keys it accepts, the properties it gives for each</span></div>
+<div class="c-code__line"><span class="c-code__comment">// product, and the results for the evidence posted as a form.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> starSignService = http.createServer((req, res) =&gt; {</div>
+<div class="c-code__line">  <span class="c-code__keyword">const</span> route = <span class="c-code__keyword">new</span> URL(req.url, <span class="c-code__stringliteral">&#39;http://localhost&#39;</span>).pathname;</div>
+<div class="c-code__line">  <span class="c-code__keywordflow">if</span> (route === <span class="c-code__stringliteral">&#39;/evidencekeys&#39;</span>) {</div>
+<div class="c-code__line">    sendJson(res, [<span class="c-code__stringliteral">&#39;query.dateOfBirth&#39;</span>]);</div>
+<div class="c-code__line">  } <span class="c-code__keywordflow">else</span> <span class="c-code__keywordflow">if</span> (route === <span class="c-code__stringliteral">&#39;/accessibleproperties&#39;</span>) {</div>
+<div class="c-code__line">    sendJson(res, {</div>
+<div class="c-code__line">      Products: {</div>
+<div class="c-code__line">        astrology: {</div>
+<div class="c-code__line">          DataTier: <span class="c-code__stringliteral">&#39;Example&#39;</span>,</div>
+<div class="c-code__line">          Properties: [{</div>
+<div class="c-code__line">            Name: <span class="c-code__stringliteral">&#39;StarSign&#39;</span>,</div>
+<div class="c-code__line">            Type: <span class="c-code__stringliteral">&#39;String&#39;</span>,</div>
+<div class="c-code__line">            Category: <span class="c-code__stringliteral">&#39;Astrology&#39;</span>,</div>
+<div class="c-code__line">            Description: <span class="c-code__stringliteral">&quot;The user&#39;s starsign.&quot;</span></div>
+<div class="c-code__line">          }]</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">      }</div>
+<div class="c-code__line">    });</div>
+<div class="c-code__line">  } <span class="c-code__keywordflow">else</span> <span class="c-code__keywordflow">if</span> (route === <span class="c-code__charliteral">&#39;/&#39;</span> + RESOURCE_KEY + <span class="c-code__stringliteral">&#39;.json&#39;</span> &amp;&amp; req.method === <span class="c-code__stringliteral">&#39;POST&#39;</span>) {</div>
+<div class="c-code__line">    let body = <span class="c-code__stringliteral">&#39;&#39;</span>;</div>
+<div class="c-code__line">    req.setEncoding(<span class="c-code__stringliteral">&#39;utf8&#39;</span>);</div>
+<div class="c-code__line">    req.on(<span class="c-code__stringliteral">&#39;data&#39;</span>, (chunk) =&gt; { body += chunk; });</div>
+<div class="c-code__line">    req.on(<span class="c-code__stringliteral">&#39;end&#39;</span>, () =&gt; {</div>
+<div class="c-code__line">      <span class="c-code__comment">// Each evidence value is sent under its name without the prefix.</span></div>
+<div class="c-code__line">      <span class="c-code__keyword">const</span> dateOfBirth = <span class="c-code__keyword">new</span> URLSearchParams(body).get(<span class="c-code__stringliteral">&#39;dateOfBirth&#39;</span>);</div>
+<div class="c-code__line">      <span class="c-code__keyword">const</span> parts = /^\d{4}-(\d{2})-(\d{2})$/.exec(dateOfBirth || <span class="c-code__stringliteral">&#39;&#39;</span>);</div>
+<div class="c-code__line">      sendJson(res, {</div>
+<div class="c-code__line">        astrology: parts</div>
+<div class="c-code__line">          ? { starsign: getStarSign(Number(parts[1]), Number(parts[2])) }</div>
+<div class="c-code__line">          : {</div>
+<div class="c-code__line">              starsign: <span class="c-code__keyword">null</span>,</div>
+<div class="c-code__line">              starsignnullreason: <span class="c-code__stringliteral">&#39;No date of birth was given.&#39;</span></div>
+<div class="c-code__line">            }</div>
+<div class="c-code__line">      });</div>
+<div class="c-code__line">    });</div>
+<div class="c-code__line">  } <span class="c-code__keywordflow">else</span> {</div>
+<div class="c-code__line">    res.statusCode = 404;</div>
+<div class="c-code__line">    res.end();</div>
+<div class="c-code__line">  }</div>
+<div class="c-code__line">});</div>
+<div class="c-code__line"></div>
+<div class="c-code__line"><span class="c-code__comment">// The Cloud Engine for the astrology product. The CloudEngine it extends</span></div>
+<div class="c-code__line"><span class="c-code__comment">// does the work, reading the product named by its dataKey from the JSON the</span></div>
+<div class="c-code__line"><span class="c-code__comment">// Cloud Request Engine got, and taking its properties and evidence keys</span></div>
+<div class="c-code__line"><span class="c-code__comment">// from what the service said it accepts and gives.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">class </span>StarSignCloudEngine <span class="c-code__keyword">extends</span> FiftyOnePipelineCloud.<a id="_a0" name="_a0"></a><a class="code hl_class" href="class_cloud_engine.html">CloudEngine</a> {</div>
+<div class="c-code__line">  <a id="a1" name="a1"></a><a class="code hl_function" href="class_cloud_engine.html#af7b216c4d079bd2863bb44c5e8ea8264">constructor</a> () {</div>
+<div class="c-code__line">    super(...arguments);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__comment">// The product this engine reads from the service&#39;s JSON, and the key</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// its results are found under in the flowData.</span></div>
+<div class="c-code__line">    this.dataKey = <span class="c-code__stringliteral">&#39;astrology&#39;</span>;</div>
+<div class="c-code__line">  }</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">starSignService.listen(0, <span class="c-code__stringliteral">&#39;127.0.0.1&#39;</span>, async () =&gt; {</div>
+<div class="c-code__line">  <span class="c-code__keyword">const</span> { port } = starSignService.address();</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">  <span class="c-code__comment">// The Cloud Request Engine calls the service at baseURL. A real Pipeline</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// leaves baseURL out and gives a resource key of its own, so the</span></div>
+<div class="c-code__line">  <span class="c-code__comment">// 51Degrees cloud service is used.</span></div>
+<div class="c-code__line">  <span class="c-code__keyword">const</span> cloudRequestEngine = <span class="c-code__keyword">new</span> FiftyOnePipelineCloud.CloudRequestEngine({</div>
+<div class="c-code__line">    resourceKey: RESOURCE_KEY,</div>
+<div class="c-code__line">    baseURL: `http:<span class="c-code__comment">//127.0.0.1:${port}/`</span></div>
+<div class="c-code__line">  });</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">  <span class="c-code__keyword">const</span> pipeline = <span class="c-code__keyword">new</span> FiftyOnePipelineCore.PipelineBuilder()</div>
+<div class="c-code__line">    .add(cloudRequestEngine)</div>
+<div class="c-code__line">    .add(<span class="c-code__keyword">new</span> StarSignCloudEngine())</div>
+<div class="c-code__line">    .build();</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">  <span class="c-code__comment">// Errors are written to the console.</span></div>
+<div class="c-code__line">  pipeline.on(<span class="c-code__stringliteral">&#39;error&#39;</span>, console.error);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">  <span class="c-code__keywordflow">try</span> {</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">for</span> (<span class="c-code__keyword">const</span> dateOfBirth of [<span class="c-code__stringliteral">&#39;1990-12-25&#39;</span>, <span class="c-code__stringliteral">&#39;2019-09-26&#39;</span>, undefined]) {</div>
+<div class="c-code__line">      <span class="c-code__keyword">const</span> flowData = pipeline.createFlowData();</div>
+<div class="c-code__line">      <span class="c-code__keywordflow">if</span> (dateOfBirth !== undefined) {</div>
+<div class="c-code__line">        flowData.evidence.add(<span class="c-code__stringliteral">&#39;query.dateOfBirth&#39;</span>, dateOfBirth);</div>
+<div class="c-code__line">      }</div>
+<div class="c-code__line">      await flowData.process();</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">      <span class="c-code__keyword">const</span> starSign = flowData.astrology.starsign;</div>
+<div class="c-code__line">      console.log(</div>
+<div class="c-code__line">        (dateOfBirth === undefined</div>
+<div class="c-code__line">          ? <span class="c-code__stringliteral">&#39;No date of birth&#39;</span></div>
+<div class="c-code__line">          : <span class="c-code__stringliteral">&#39;Date of birth &#39;</span> + dateOfBirth) +</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&#39;, star sign &#39;</span> +</div>
+<div class="c-code__line">        (starSign.hasValue</div>
+<div class="c-code__line">          ? starSign.value</div>
+<div class="c-code__line">          : <span class="c-code__stringliteral">&#39;unknown (&#39;</span> + starSign.noValueMessage + <span class="c-code__charliteral">&#39;)&#39;</span>));</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    console.log(FIND_OUT_MORE);</div>
+<div class="c-code__line">  } <span class="c-code__keywordflow">finally</span> {</div>
+<div class="c-code__line">    starSignService.close();</div>
+<div class="c-code__line">  }</div>
+<div class="c-code__line">});</div>
+<div class="ttc" id="aclass_cloud_engine_html"><div class="ttname"><a href="class_cloud_engine.html">CloudEngine</a></div><div class="ttdoc">This is a template for all 51Degrees cloud engines.</div><div class="ttdef"><b>Definition</b> cloudEngine.js:52</div></div>
+<div class="ttc" id="aclass_cloud_engine_html_af7b216c4d079bd2863bb44c5e8ea8264"><div class="ttname"><a href="class_cloud_engine.html#af7b216c4d079bd2863bb44c5e8ea8264">CloudEngine::constructor</a></div><div class="ttdeci">constructor()</div><div class="ttdef"><b>Definition</b> cloudEngine.js:53</div></div>
+</div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->
 <section id="nav-path" class="g-footer g-footer--docs"><!-- id is needed for treeview function! -->

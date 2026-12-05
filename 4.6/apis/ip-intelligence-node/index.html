@@ -6,8 +6,8 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="Main Page - 51Degrees IP Intelligence for Node.js - 51Degrees documentation."/>
-<title>Main Page | 51Degrees IP Intelligence Node.js</title>
+<meta name="description" content="51Degrees IP Intelligence Node.js - 51Degrees IP Intelligence for Node.js - 51Degrees documentation."/>
+<title>51Degrees IP Intelligence Node.js | 51Degrees IP Intelligence Node.js</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -60,10 +60,216 @@
 document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html','',''); });
 </script>
 <div id="doc-content" class="g-docs__content">
-<div class="g-docs__header">
-<h1 class="g-docs__page-title">51Degrees IP Intelligence Node.js Documentation</h1></div><!--header-->
+<div><div class="g-docs__header">
+<h1 class="g-docs__page-title">51Degrees IP Intelligence Node.js </h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
+<div class="textblock"><p><span class="anchor" id="md__2home_2runner_2work_2documentation_2documentation_2apis_251degrees-node_2ip-intelligence_2readme"></span> <img src="https://raw.githubusercontent.com/51Degrees/51degrees-node/main/.github/images/logo-160.png" alt="51Degrees" title="Data rewards the curious" class="inline"/> <b><a class="elRef" href="../pipeline-node/class_node.html">Node</a> IP Intelligence</b></p>
+<p><a href="https://51degrees.com/documentation/_ip_intelligence__quickstart.html?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-node&amp;utm_content=readme.md&amp;utm_term=top" title="developer documentation">Developer Documentation</a></p>
+<h2>Introduction</h2>
+<p>This project contains 51Degrees IP Intelligence engines that can be used with the <a href="https://github.com/51Degrees/51degrees-node/tree/main/pipeline">Pipeline API</a>.</p>
+<p>The <a class="elRef" href="../pipeline-node/class_pipeline.html">Pipeline</a> is a generic web request intelligence and data processing solution with the ability to add a range of 51Degrees and/or custom plug ins (Engines)</p>
+<h2>IP intelligence</h2>
+<p>IP intelligence can be performed 'on-premise' using a local data file or via the 51Degrees cloud service. On-premise provides better performance, while cloud is easier to deploy.</p>
+<p>Both options use the same evidence values and expose (almost all) the same properties, so can be swapped out if needed at a later date.</p>
+<h3>Packages</h3>
+<ul>
+<li><a href="https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence/fiftyone.ipintelligence.cloud"><b>fiftyone.ipintelligence.cloud</b></a> - A Node.js engine which retrieves engine results by consuming data from the 51Degrees cloud service. A cloud builder is also included to build a pipeline for the IP intelligence cloud engine.</li>
+<li><a href="https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence/fiftyone.ipintelligence.onpremise"><b>fiftyone.ipintelligence.onpremise</b></a> - A Node.js engine which retrieves engine results by consuming data from the 51Degrees data file. An on-premise builder is also included to build a pipeline for the IP intelligence on-premise engine.</li>
+<li><a href="https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence/fiftyone.ipintelligence.shared"><b>fiftyone.ipintelligence.shared</b></a> - Helpers the examples and tests in this repository share. It is not published to npm.</li>
+<li><a href="https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence/fiftyone.ipintelligence"><b>fiftyone.ipintelligence</b></a> - A Node.js pipeline builder which builds a pipeline for either the cloud or on-premise engine based on the input.</li>
+</ul>
+<h3>Dependencies</h3>
+<p>The <a href="https://51degrees.com/documentation/_product_summaries__tested_versions.html?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-node&amp;utm_content=readme.md&amp;utm_term=dependencies">tested versions</a> page shows the <a class="elRef" href="../pipeline-node/class_node.html">Node</a> versions that we currently test against. The software may run fine against other versions, but additional caution should be applied.</p>
+<h3>Data</h3>
+<p>The API can either use our cloud service to get its data or it can use a local (on-premise) copy of the data.</p>
+<h4>Cloud</h4>
+<p>You will require a <a href="https://51degrees.com/documentation/_services__cloud__resource_keys.html?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-node&amp;utm_content=readme.md&amp;utm_term=cloud">resource key</a> to use the Cloud API. You can create resource keys using our <a href="https://51degrees.com/configure/hYzn3TV3?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-node&amp;utm_content=readme.md&amp;utm_term=cloud">configuration page</a>, see our <a href="https://51degrees.com/documentation/_services__configurator.html?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-node&amp;utm_content=readme.md&amp;utm_term=cloud">documentation</a> on how to use this.</p>
+<p>The cloud property tiers changed in May 2026. The examples and this documentation now reflect what is free and what needs a paid subscription. The free tier includes the following IP intelligence properties: Country, LocationConfidence, Ip and IpV6. A resource key that selects these free properties can be created at <a href="https://51degrees.com/configure/Wkqxf3Bs?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-node&amp;utm_content=readme.md&amp;utm_term=cloud">this link</a>.</p>
+<p>The paid IP intelligence properties used by the examples are: CountryCode, CountryCode3, Region, State, Town, TimeZoneOffset, RegisteredName, RegisteredOwner, RegisteredCountry, IpRangeStart, IpRangeEnd, Latitude, Longitude and AccuracyRadiusMin. A resource key that selects the free properties plus these paid properties, covering everything the examples display, can be created at <a href="https://51degrees.com/configure/hYzn3TV3?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-node&amp;utm_content=readme.md&amp;utm_term=cloud">this link</a>. See <a href="https://51degrees.com/pricing?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-node&amp;utm_content=readme.md&amp;utm_term=cloud">https://51degrees.com/pricing?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-node&amp;utm_content=readme.md&amp;utm_term=cloud</a> to get a paid subscription with more properties.</p>
+<p>When running the cloud examples, the resource key can be supplied in the <code>_51DEGREES_RESOURCE_KEY</code> environment variable.</p>
+<h4>On-Premise</h4>
+<p>In order to perform IP intelligence on-premise, you will need to use a 51Degrees data file. A free, 'lite' file is linked from the <a href="https://github.com/51Degrees/data">data</a> repository, which is the 'cxx/data' submodule of this repository, and its scripts download it. It has a significantly reduced set of properties. To obtain a file with a more complete set of properties see the <a href="https://51degrees.com/pricing?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-node&amp;utm_content=readme.md&amp;utm_term=on-premise">51Degrees website</a>.</p>
+<p>The on-premise examples locate the IP intelligence data file in the following order:</p>
+<ol type="1">
+<li>The <code>_51DEGREES_IPI_PATH</code> environment variable, which can be set to an explicit path to the data file. The mixed examples also need a device detection data file, for which the <code>_51DEGREES_DD_PATH</code> environment variable can be set in the same way.</li>
+<li>For a file the 'cxx/data' submodule links to, such as the free 'Lite' data file, the 'cxx/data/ip-intelligence' or 'cxx/data/device-detection' folder of this repository. When the file is missing there, the example downloads it with the submodule's <code>get-data-files.sh</code> script, or <code>get-data-files.ps1</code> on Windows. Make sure submodules have been fetched by running <code>git submodule update --init --recursive</code>.</li>
+<li>For any other file, a search of the folder hierarchy, walking up from the working directory, for the expected data file name.</li>
+</ol>
+<h3>Installation</h3>
+<p>Using NPM call:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">npm install fiftyone.ipintelligence</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">npm install fiftyone.ipintelligence.cloud</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">npm install fiftyone.ipintelligence.onpremise</div>
+</div><!-- fragment --><h3>Build from Source On-Premise</h3>
+<p>IP intelligence on-premise uses a native binary. (i.e. compiled from C code to target a specific platform/architecture) The NPM package contains several binaries for common platforms. However, in some cases, you'll need to build the native binaries yourself for your target platform. This section explains how to do this.</p>
+<h4>Pre-requisites</h4>
+<ul>
+<li>Install Node.js.</li>
+<li>Install node-gyp by running.<ul>
+<li><code>npm install node-gyp --global</code></li>
+</ul>
+</li>
+<li>Install C build tools:<ul>
+<li>Windows:<ul>
+<li>You will need either Visual Studio 2019 (or later) or the <a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/">C++ Build Tools</a> installed.<ul>
+<li>Minimum platform toolset version is <code>v142</code></li>
+<li>Minimum Windows SDK version is <code>10.0.18362.0</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Linux/MacOS:<ul>
+<li><code>sudo apt-get install g++ make libatomic1</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Pull git submodules:<ul>
+<li><code>git submodule update --init --recursive</code></li>
+</ul>
+</li>
+</ul>
+<h4>Build Steps</h4>
+<p>When working inside this repository, the whole build can be performed with a single command from the repository root. The script copies <code>binding.51d</code> to <code>binding.gyp</code>, runs <code>node-gyp</code> and stages the resulting module in <code>build</code> using the naming convention described below. It works on Windows, Linux (including WSL) and MacOS.</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">node ensure-native-module.js</div>
+</div><!-- fragment --><p>The manual steps are as follows.</p>
+<ul>
+<li>Navigate to fiftyone.ipintelligence.onpremise</li>
+<li>Rename the <code>binding.51d</code> to <code>binding.gyp</code></li>
+<li>Run <code>npm install</code><ul>
+<li>Alternatively this step can be replaced by the following:<ul>
+<li>Create a folder named <code>build</code>.</li>
+<li>Run <code>node-gyp configure</code></li>
+<li>Run <code>node-gyp build</code></li>
+</ul>
+</li>
+<li>Compiler warnings are shown and do not stop the build. To make them errors, as the 51Degrees CI builds do, set the environment variable <code>_51DEGREES_WARNINGS_AS_ERRORS</code> to <code>true</code> before configuring.</li>
+<li>Platform specific:<ul>
+<li>Windows<ul>
+<li>By default this will look for Visual Studio 2019 and a minimum Windows SDK version <code>10.0.18362.0</code>.</li>
+<li>This can be overwritten by include <code>--msvs_version=[VS version]</code> and <code>--msvs_target_platform_version=[Windows SDK Version]</code> as part of the <code>npm install</code> command.<ul>
+<li><b>NOTE</b>: This is not recommended. Also, some time the latest SDK version is selected instead, as observed in environment with multiple SDK versions installed. Thus, only install the correct Visual Studio version and the minimum required Windows SDK version as recommended.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>This will build the <code>FiftyOneIpIntelligenceIpiV41.node</code> under <code>build/Release</code> folder.</li>
+<li>Copy the <code>FiftyOneIpIntelligenceIpiV41.node</code> to <code>build</code> directory (which is one level up) and rename it using the following convention.<ul>
+<li>Windows:<ul>
+<li>FiftyOneIpIntelligenceIpiV41-win32-[ arch ]-[ <a class="elRef" href="../pipeline-node/class_node.html">Node</a> major version ].node</li>
+</ul>
+</li>
+<li>Linux:<ul>
+<li>FiftyOneIpIntelligenceIpiV41-linux-[ arch ]-[ <a class="elRef" href="../pipeline-node/class_node.html">Node</a> major version ].node</li>
+</ul>
+</li>
+<li>MacOS:<ul>
+<li>FiftyOneIpIntelligenceIpiV41-darwin-[ arch ]-[ <a class="elRef" href="../pipeline-node/class_node.html">Node</a> version ].node<ul>
+<li>e.g. FiftyOneIpIntelligenceIpiV41-darwin-arm64-20.node for <a class="elRef" href="../pipeline-node/class_node.html">Node</a> 20 on Apple silicon.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Please see the <a href="https://51degrees.com/documentation/_product_summaries__tested_versions.html?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-node&amp;utm_content=readme.md&amp;utm_term=build-steps">tested versions page</a> for <a class="elRef" href="../pipeline-node/class_node.html">Node</a> versions that we currently test against. The software may run fine against other versions, but extra caution should be applied.</li>
+<li>You can optionally clear up by removing all the build files and folders except for the *.node file that's been created.</li>
+<li><code>WARNING</code>: <code>npm install</code> removes this copied file, so you will need to do the above steps again after running <code>npm install</code></li>
+</ul>
+</li>
+</ul>
+<h3>Examples</h3>
+<p>For details of how to run the examples, please refer to <a href="https://github.com/51Degrees/51degrees-node/blob/main/ip-intelligence/run_examples.md">run examples</a>. The tables below describe the examples that are available.</p>
+<h4>Cloud</h4>
+<table class="c-table">
+<tr class="c-table__row--heading">
+<td class="c-table__cell">Example  </td><td class="c-table__cell">Description  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence/fiftyone.ipintelligence.cloud/examples/cloud/gettingstarted-console">gettingstarted-console</a>  </td><td class="c-table__cell">How to use the 51Degrees Cloud service to determine details about the network, and location associated with an IP address.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence/fiftyone.ipintelligence.cloud/examples/cloud/gettingstarted-web">gettingstarted-web</a>  </td><td class="c-table__cell">How to use the 51Degrees Cloud service to determine details about the source of a web request as part of a simple web server.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence/fiftyone.ipintelligence.cloud/examples/cloud/getallproperties-console">getallproperties-console</a>  </td><td class="c-table__cell">How to retrieve and enumerate all the IP intelligence properties available from the 51Degrees Cloud service.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence/fiftyone.ipintelligence.cloud/examples/cloud/metadata-console">metadata-console</a>  </td><td class="c-table__cell">How to access the meta-data that relates to the IP intelligence algorithm.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence/fiftyone.ipintelligence.cloud/examples/cloud/mixed/gettingstarted-console">mixed/gettingstarted-console</a>  </td><td class="c-table__cell">How to use both device detection and IP intelligence from the 51Degrees Cloud service in a single pipeline.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence/fiftyone.ipintelligence.cloud/examples/cloud/mixed/gettingstarted-web">mixed/gettingstarted-web</a>  </td><td class="c-table__cell">How to use both device detection and IP intelligence from the 51Degrees Cloud service as part of a simple web server.  </td></tr>
+</table>
+<h4>On-Premise</h4>
+<table class="c-table">
+<tr class="c-table__row--heading">
+<td class="c-table__cell">Example  </td><td class="c-table__cell">Description  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/blob/main/ip-intelligence/fiftyone.ipintelligence.onpremise/examples/onpremise/automaticupdates/dataFileSystemWatcher.js">automaticupdates/dataFileSystemWatcher.js</a>  </td><td class="c-table__cell">How to configure automatic updates using the file system watcher to monitor for changes to the data file.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/blob/main/ip-intelligence/fiftyone.ipintelligence.onpremise/examples/onpremise/automaticupdates/updateOnStartUp.js">automaticupdates/updateOnStartUp.js</a>  </td><td class="c-table__cell">How to configure the <a class="elRef" href="../pipeline-node/class_pipeline.html">Pipeline</a> to automatically update the IP intelligence data file on startup.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/blob/main/ip-intelligence/fiftyone.ipintelligence.onpremise/examples/onpremise/automaticupdates/updatePollingInterval.js">automaticupdates/updatePollingInterval.js</a>  </td><td class="c-table__cell">How to configure and verify the various automatic data file update settings.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence/fiftyone.ipintelligence.onpremise/examples/onpremise/compare-console">compare-console</a>  </td><td class="c-table__cell">How to compare the results of the IP intelligence service against a CSV file of known and true IP-Location records.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence/fiftyone.ipintelligence.onpremise/examples/onpremise/gettingstarted-console">gettingstarted-console</a>  </td><td class="c-table__cell">How to use the 51Degrees on-premise IP intelligence API to determine details about the network, and location associated with an IP address.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence/fiftyone.ipintelligence.onpremise/examples/onpremise/gettingstarted-web">gettingstarted-web</a>  </td><td class="c-table__cell">How to use the 51Degrees on-premise IP intelligence API to determine details about the source of a web request as part of a simple web server.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence/fiftyone.ipintelligence.onpremise/examples/onpremise/metadata-console">metadata-console</a>  </td><td class="c-table__cell">How to access the meta-data that relates to the IP intelligence algorithm.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence/fiftyone.ipintelligence.onpremise/examples/onpremise/metrics-console">metrics-console</a>  </td><td class="c-table__cell">How to compile metrics describing the geographic areas returned for public IP addresses. Used to verify the published metrics for the IP intelligence service.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence/fiftyone.ipintelligence.onpremise/examples/onpremise/mixed/gettingstarted-console">mixed/gettingstarted-console</a>  </td><td class="c-table__cell">How to use both device detection and IP intelligence engines in a single pipeline.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence/fiftyone.ipintelligence.onpremise/examples/onpremise/mixed/gettingstarted-web">mixed/gettingstarted-web</a>  </td><td class="c-table__cell">How to use both device detection and IP intelligence engines as part of a simple web server.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence/fiftyone.ipintelligence.onpremise/examples/onpremise/mixed/gettingstarted-api">mixed/gettingstarted-api</a>  </td><td class="c-table__cell">How to run a local version of the 51Degrees cloud API using the device detection and IP intelligence on-premise engines.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence/fiftyone.ipintelligence.onpremise/examples/onpremise/offlineprocessing-console">offlineprocessing-console</a>  </td><td class="c-table__cell">How to process data for later viewing using an IP intelligence data file.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence/fiftyone.ipintelligence.onpremise/examples/onpremise/performance-console">performance-console</a>  </td><td class="c-table__cell">How to run a simple performance test against an IP intelligence data file.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence/fiftyone.ipintelligence.onpremise/examples/onpremise/suspicious-console">suspicious-console</a>  </td><td class="c-table__cell">How to combine IP intelligence properties to determine whether an IP is likely to be the source of suspicious requests.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/tree/main/ip-intelligence/fiftyone.ipintelligence.onpremise/examples/onpremise/updatedatafile-console">updatedatafile-console</a>  </td><td class="c-table__cell">This example illustrates various parameters that can be adjusted when using the on-premise IP intelligence engine, and controls when a new data file is sought and when it is loaded by the IP intelligence software.  </td></tr>
+</table>
+<h4>IP Intelligence</h4>
+<table class="c-table">
+<tr class="c-table__row--heading">
+<td class="c-table__cell">Example  </td><td class="c-table__cell">Description  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/blob/main/ip-intelligence/fiftyone.ipintelligence/examples/gettingStarted.js">gettingStarted.js</a>  </td><td class="c-table__cell">Getting started example of using the 51Degrees IP intelligence algorithm to determine the country of a given IP address.  </td></tr>
+</table>
+<h2>Tests</h2>
+<p>In this repository, there are tests for the examples. Install the dependencies, which include jest, by running the following command in the root directory:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">npm install</div>
+</div><!-- fragment --><p>Add a 51Degrees cloud resource key for cloud tests. You can obtain a resource key covering everything the examples display from the <a href="https://51degrees.com/configure/hYzn3TV3?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-node&amp;utm_content=readme.md&amp;utm_term=tests">51Degrees configuration page</a> and assign it to the environment variable <code>_51DEGREES_RESOURCE_KEY_BESPOKE</code> in your test environment.</p>
+<p>The on-premise tests use the native module, which is built for the current Node.js LTS versions targeted for testing, see the <a href="https://51degrees.com/documentation/_product_summaries__tested_versions.html?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-node&amp;utm_content=readme.md&amp;utm_term=tested-versions">tested versions page</a>. Make sure one of these versions is active (<code>nvm list</code> shows the active version) before running the tests.</p>
+<p>The tests also run on Linux and on WSL. When the repository is on a Windows drive mounted in WSL (for example under <code>/mnt/d</code>), reading the large data file is considerably slower than on a native Linux filesystem, so engine initialisation can take tens of seconds per test. The test timeouts allow for this. Copy the repository to the Linux filesystem where faster runs are needed.</p>
+<p>To run the tests, execute the following command in the root directory or a sub-module directory:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">npm test</div>
+</div><!-- fragment --><p>This runs the unit tests and the example tests together. They can also be run separately with <code>npm run unit-test</code> and <code>npm run integration-test</code>.</p>
+<h2>Native code updates</h2>
+<p>Process for rebuilding SWIG interfaces following an update to the IP intelligence cxx code (This is only intended to be run by 51Degrees developers internally):</p>
+<ol type="1">
+<li>Ensure Swig is installed.<ol type="a">
+<li>Use SWIG 4.5.0 from <a href="https://www.swig.org">https://www.swig.org</a>.</li>
+<li>SWIG 4.5.0 supports the V8 versions of <a class="elRef" href="../pipeline-node/class_node.html">Node</a> 22, 24 and 26. The generated code must compile against the Node.js LTS versions targeted for testing, see the <a href="https://51degrees.com/documentation/_product_summaries__tested_versions.html?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-node&amp;utm_content=readme.md&amp;utm_term=tested-versions">tested versions page</a>.</li>
+<li>All native modules loaded into one <a class="elRef" href="../pipeline-node/class_node.html">Node</a> process must be generated by the same Swig version. Mixing modules generated by different Swig versions (for example this package and fiftyone.devicedetection.onpremise) can crash the process, so regenerate and release them together.</li>
+</ol>
+</li>
+<li>Update the <code>cxx</code> submodule at the root of the repository to reference the relevant commit.</li>
+<li>From terminal, navigate to fiftyone.ipintelligence.onpremise and run: a) swig -Werror -c++ -javascript -node -I../../swig ipi_node.i</li>
+<li>Commit changes to repository.</li>
+<li>Run the nightly publish CI pipeline to produce binaries for all supported platforms.</li>
+</ol>
+<h2>TypeScript</h2>
+<p>Types are generated and exported automatically from JSDoc comments using <a href="https://github.com/51Degrees/51degrees-node/blob/main/ci/generate-types.ps1">this script</a>. Upon generation types are committed into the repository into the package's <code>types</code> directory. Calling the generation step is manual for now, but later will be added as part of CI/CD pipeline. </p>
+</div></div><!-- PageDoc -->
 </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

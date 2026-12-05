@@ -8,8 +8,8 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="Main Page - IP Intelligence services for 51Degrees Pipeline - 51Degrees documentation."/>
-<title>Main Page | 51Degrees IP Intelligence Go</title>
+<meta name="description" content="51Degrees IP Intelligence API - IP Intelligence services for 51Degrees Pipeline - 51Degrees documentation."/>
+<title>51Degrees IP Intelligence API | 51Degrees IP Intelligence Go</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -62,10 +62,63 @@
 document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html','',''); });
 </script>
 <div id="doc-content" class="g-docs__content">
-<div class="g-docs__header">
-<h1 class="g-docs__page-title">51Degrees IP Intelligence Go Documentation</h1></div><!--header-->
+<div><div class="g-docs__header">
+<h1 class="g-docs__page-title">51Degrees IP Intelligence API </h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
+<div class="textblock"><p><span class="anchor" id="md__2home_2runner_2work_2documentation_2documentation_2apis_251degrees-go_2ip-intelligence_2_r_e_a_d_m_e"></span></p>
+<p><img src="https://raw.githubusercontent.com/51Degrees/51degrees-go/main/.github/images/logo-160.png" alt="51Degrees" title="Data rewards the curious" class="inline"/> <b>IP Intelligence in GO</b></p>
+<h1>Introduction</h1>
+<p>IP Intelligence and IP geolocation for Go. It finds an IP address's likely location (country, region, town, and coordinates), connection type, and network, by reading a data file on your server or using the 51Degrees cloud service. An alternative to MaxMind and IPinfo.</p>
+<p>This repository contains a Go implementation of the IP Intelligence engine. This module allows you to call functions for determining to set up with an IP Intelligence engine and begin using it to process IP addresses.</p>
+<h1>Module Structure</h1>
+<p><b>Module</b>: <code>ip-intelligence-go</code> at path <code>github.com/51Degrees/51degrees-go/ip-intelligence/v4</code></p>
+<p>This Go version contains the following packages:</p><ul>
+<li><code>ipi_interop</code> - a lower level API wrapping the C IP Intelligence library</li>
+<li><code>ipi_onpremise</code> - a higher level Engine API providing IP Intelligence library and file update functions</li>
+</ul>
+<h2>Minimum Go Version</h2>
+<ul>
+<li>Go 1.22</li>
+</ul>
+<h1>Setup Instructions</h1>
+<h2>Data File Setup</h2>
+<p>To process IP addresses, you will need to use the 51Degrees data file. A free Lite data file is available through the <a href="https://github.com/51Degrees/data">data</a> repository, which is the <code>cxx/data</code> submodule of this repository, or <a href="https://51degrees.com/contact-us?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-go&amp;utm_content=readme.md&amp;utm_term=data-file-setup">contact us</a> to get an Enterprise data file. To download the Lite file into <code>cxx/data/ip-intelligence</code>, run one of these from the repository root.</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">sh cxx/data/get-data-files.sh 51Degrees-LiteV41.ipi</div>
+</div><!-- fragment --><div class="c-code__block c-code__block--outline"><div class="c-code__line">./cxx/data/get-data-files.ps1 51Degrees-LiteV41.ipi</div>
+</div><!-- fragment --><h2>Windows Configuration</h2>
+<p>If you are on Windows, make sure that:</p><ul>
+<li>The path to the <code>MinGW-x64</code> <code>bin</code> folder is included in the <code>PATH</code>. By default, the path should be <code>C:\msys64\ucrt64\bin</code></li>
+<li>Go environment variable <code>CGO_ENABLED</code> is set to <code>1</code></li>
+</ul>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">bash go env -w CGO_ENABLED=1</div>
+</div><!-- fragment --><h1>Build and Usage</h1>
+<h2>Installation</h2>
+<p>Import the package as usual and it will get build automatically:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">go import &quot;github.com/51Degrees/51degrees-go/ip-intelligence/v4/ipi_onpremise&quot;</div>
+</div><!-- fragment --><h2>In a Pipeline</h2>
+<p><code>ipi_onpremise.NewPipelineEngine</code> takes the same options as <code>ipi_onpremise.New</code> and gives the engine as a Pipeline element, which adds <code>ipi_onpremise.Data</code> to each Flow Data under the Data Key <code>ip</code>, in the form the IP Intelligence Cloud Engine gives its data in. The Data reads each Property from the data file's results only when it is requested, and holds those results in memory the Go garbage collector cannot see until it is released. Closing the Flow Data releases them at once, and the web middleware releases them when each request ends, with <code>core.CloseResources</code>, so call <code>Close</code> on a Flow Data you make yourself when you have finished with it:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">flowData := pipeline.CreateFlowData()</div>
+<div class="c-code__line">defer flowData.Close()</div>
+</div><!-- fragment --><p><code>Close</code> on the Data releases them at once as well. If neither is closed, a finalizer releases the results once nothing holds the Data, but only when the garbage collector next runs, which can be too late under load. A Data is not safe to use from several goroutines at once, because reading a value writes into its results, and it takes no lock, so the caller is responsible for any locking. The engine refuses a results cache, and its <code>SetCache</code> returns an error, because a cached Data would be read after its results were released. Used on its own, <code>Engine.ProcessData</code> gives the same Data, and the caller calls <code>Close</code> on it when it has finished with it. To build a Pipeline from a configuration file, register <code>ipi_onpremise.Factory</code> under <code>ipi_onpremise.BuilderName</code> with <code>core.BuilderRegistry</code>. The build parameters are the options' names, such as <code>DataFile</code>, <code>AutoUpdate</code>, <code>PerformanceProfile</code> and <code>Properties</code>.</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">{&quot;PipelineOptions&quot;: {&quot;Elements&quot;: [{&quot;BuilderName&quot;: &quot;IpiOnPremiseEngine&quot;,</div>
+<div class="c-code__line">  &quot;BuildParameters&quot;: {&quot;DataFile&quot;: &quot;51Degrees-LiteV41.ipi&quot;, &quot;AutoUpdate&quot;: false}}]}}</div>
+</div><!-- fragment --><h2>Vendored C Library</h2>
+<p>Implementation wraps an amalgamated C library from <a href="https://github.com/51Degrees/51degrees-cxx">ip-intelligence-cxx</a> repo</p>
+<h1>Thread safety</h1>
+<p>A results instance, being the <code>ipi_interop.ResultsIpi</code> that <code>Engine.NewResultsIpi</code> and <code>ipi_interop.NewResultsIpi</code> return and that <code>Engine.ProcessWithResults</code> reuses, is not safe to use from several goroutines at once, because reading a value writes into the native results, and it takes no lock. So a results instance belongs to one goroutine at a time, and the caller is responsible for thread-safe access to one it shares, for example with a <code>sync.Mutex</code> of its own. A web server makes one for each request. The <code>Data</code> that <code>Engine.ProcessData</code> returns reads its values from a results instance of its own, so it is not safe to use from several goroutines at once either, and the caller is responsible for thread-safe access to one it shares in the same way. See the <a href="https://github.com/51Degrees/specifications/blob/d79bbe3b2aef86273570742f6b660f29bfe72816/pipeline-specification/features/thread-safety.md?plain=1#L196-L221">results instances rules</a>.</p>
+<h1>Development</h1>
+<h2>Testing</h2>
+<p>Unit tests can be run with <code>go test ./...</code> from the root dir.</p>
+<h2>API Documentation</h2>
+<p>To view APIs and their descriptions, users can use <code>go doc</code> in the package directory.</p><ul>
+<li>First navigate to <code>ipi_interop</code> or <code>ipi_onpremise</code> dir.</li>
+<li>Then run the below to display all APIs, structures and their descriptions.</li>
+</ul>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">go doc -all</div>
+</div><!-- fragment --><h2>Examples</h2>
+<p>Examples can be found in the <a href="https://github.com/51Degrees/51degrees-go/tree/main/examples/ip-intelligence">examples/ip-intelligence</a> folder. Users can follow its <a class="el" href="dir_801962d5f365d548ee2d3f1573178e29.html" title="/home/runner/work/documentation/documentation/apis/51degrees-go/examples/ip-intelligence/README.md">README.md</a> for details and comments in each examples for how to run them. </p>
+</div></div><!-- PageDoc -->
 </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

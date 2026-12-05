@@ -25,6 +25,7 @@
 var NAVTREE =
 [
   [ "51Degrees IP Intelligence Go", "index.html", [
+    [ "51Degrees IP Intelligence API", "index.html", null ],
     [ "Examples", "examples.html", "examples" ]
   ] ]
 ];

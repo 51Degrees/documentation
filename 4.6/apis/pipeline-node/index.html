@@ -6,8 +6,8 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="Main Page - 51Degrees Pipeline for Node.js - 51Degrees documentation."/>
-<title>Main Page | 51Degrees Pipeline Node.js</title>
+<meta name="description" content="51Degrees Pipeline Node.js - 51Degrees Pipeline for Node.js - 51Degrees documentation."/>
+<title>51Degrees Pipeline Node.js | 51Degrees Pipeline Node.js</title>
 <!-- Stylesheets ahead of scripts and inline CLS reservations; see HEADER-NOTES.md. -->
 <link href="tabs.min.css" rel="stylesheet" type="text/css"/>
 <link href="docs-main.min.css" rel="stylesheet" type="text/css" />
@@ -60,10 +60,60 @@
 document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html','',''); });
 </script>
 <div id="doc-content" class="g-docs__content">
-<div class="g-docs__header">
-<h1 class="g-docs__page-title">51Degrees Pipeline Node.js Documentation</h1></div><!--header-->
+<div><div class="g-docs__header">
+<h1 class="g-docs__page-title">51Degrees <a class="el" href="class_pipeline.html" title="Pipeline holding a list of flowElements for processing, can create flowData that will be passed throu...">Pipeline</a> Node.js </h1></div><!--header-->
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
+<div class="textblock"><p><span class="anchor" id="md__2home_2runner_2work_2documentation_2documentation_2apis_251degrees-node_2pipeline_2readme"></span> <img src="https://raw.githubusercontent.com/51Degrees/51degrees-node/main/.github/images/logo-160.png" alt="51Degrees" title="Data rewards the curious" class="inline"/> <b><a class="el" href="class_node.html">Node</a> <a class="el" href="class_pipeline.html" title="Pipeline holding a list of flowElements for processing, can create flowData that will be passed throu...">Pipeline</a></b></p>
+<p><a href="https://51degrees.com/documentation/_pipeline_api__concepts__pipeline_basics.html?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-node&amp;utm_content=readme.md&amp;utm_term=top" title="developer documentation">Developer Documentation</a></p>
+<h2>Introduction</h2>
+<p>This repository contains the components of the Node.JS implementation of the 51Degrees <a class="el" href="class_pipeline.html" title="Pipeline holding a list of flowElements for processing, can create flowData that will be passed throu...">Pipeline</a> API.</p>
+<p>The <a class="el" href="class_pipeline.html" title="Pipeline holding a list of flowElements for processing, can create flowData that will be passed throu...">Pipeline</a> is a generic web request intelligence and data processing solution with the ability to add a range of 51Degrees and/or custom plug ins (Engines)</p>
+<h2>Dependencies</h2>
+<p>The <a href="https://51degrees.com/documentation/_product_summaries__tested_versions.html?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-node&amp;utm_content=readme.md&amp;utm_term=dependencies">tested versions</a> page shows the <a class="el" href="class_node.html">Node</a> versions that we currently test against. The software may run fine against other versions, but additional caution should be applied.</p>
+<h2>Contents</h2>
+<p>This folder holds these modules, among others:</p>
+<ul>
+<li><a href="https://github.com/51Degrees/51degrees-node/tree/main/pipeline/fiftyone.pipeline.core"><b>fiftyone.pipeline.core</b></a> - Defines the essential components of the <a class="el" href="class_pipeline.html" title="Pipeline holding a list of flowElements for processing, can create flowData that will be passed throu...">Pipeline</a> API such as 'flow elements', 'flow data' and 'evidence'</li>
+<li><a href="https://github.com/51Degrees/51degrees-node/tree/main/pipeline/fiftyone.pipeline.engines"><b>fiftyone.pipeline.engines</b></a> - Functionality for a specialized type of flow element called an engine.</li>
+<li><a href="https://github.com/51Degrees/51degrees-node/tree/main/pipeline/fiftyone.pipeline.engines.fiftyone"><b>fiftyone.pipeline.engines.fiftyone</b></a> - Functionality specific to 51Degrees engines.</li>
+<li><a href="https://github.com/51Degrees/51degrees-node/tree/main/pipeline/fiftyone.pipeline.cloudrequestengine"><b>fiftyone.pipeline.cloudrequestengine</b></a> - An engine used to make requests to the 51Degrees cloud service.</li>
+<li><a href="https://github.com/51Degrees/51degrees-node/tree/main/pipeline/fiftyone.pipeline.derivedproperty"><b>fiftyone.pipeline.derivedproperty</b></a> - Computes properties such as HumanConfidence and IsGdpr from properties other elements have produced. Not yet published to npm.</li>
+</ul>
+<h2>Installation</h2>
+<p>The modules in this repository are available on the node package manager:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">npm install fiftyone.pipeline.core</div>
+<div class="c-code__line">npm install fiftyone.pipeline.engines</div>
+<div class="c-code__line">npm install fiftyone.pipeline.engines.fiftyone</div>
+<div class="c-code__line">npm install fiftyone.pipeline.cloudrequestengine</div>
+</div><!-- fragment --><p>They can also be installed from this repository by running:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">npm install &lt;path to module&gt;</div>
+</div><!-- fragment --><h2>Examples</h2>
+<p>There are several examples available that demonstrate how to make use of the <a class="el" href="class_pipeline.html" title="Pipeline holding a list of flowElements for processing, can create flowData that will be passed throu...">Pipeline</a> API in isolation. These are described in the table below. If you want examples that demonstrate how to use 51Degrees products such as device detection, then these are available in the corresponding <a href="https://github.com/51Degrees/51degrees-node/tree/main/device-detection">repository</a> and on our <a href="https://51degrees.com/documentation/_device_detection__examples__index.html?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=51degrees-node&amp;utm_content=readme.md&amp;utm_term=examples">website</a>.</p>
+<h4>Core</h4>
+<table class="c-table">
+<tr class="c-table__row--heading">
+<td class="c-table__cell">Example  </td><td class="c-table__cell">Description  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/blob/main/pipeline/fiftyone.pipeline.core/examples/customFlowElements/simpleEvidenceFlowElement.js">simpleEvidenceFlowElement.js</a>  </td><td class="c-table__cell">Demonstrates how to create a custom flow element that takes some evidence (birthdate) and returns something related to that evidence (star sign).  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/blob/main/pipeline/fiftyone.pipeline.core/examples/customFlowElements/clientSideEvidenceFlowElement.js">clientSideEvidenceFlowElement.js</a>  </td><td class="c-table__cell">Demonstrates how to modify the flow element from the 'simple evidence' example to gather evidence from code running on the client device (i.e. JavaScript).  </td></tr>
+</table>
+<h4>Engines</h4>
+<table class="c-table">
+<tr class="c-table__row--heading">
+<td class="c-table__cell">Example  </td><td class="c-table__cell">Description  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/blob/main/pipeline/fiftyone.pipeline.engines/examples/onPremiseFlowElement.js">onPremiseFlowElement.js</a>  </td><td class="c-table__cell">Demonstrates the creation of an engine that uses an auto-updating datafile to populate properties.  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><a href="https://github.com/51Degrees/51degrees-node/blob/main/pipeline/fiftyone.pipeline.engines/examples/caching.js">caching.js</a>  </td><td class="c-table__cell">Demonstrates a custom cache that makes use of the result caching feature that engines provide.  </td></tr>
+</table>
+<h2>Tests</h2>
+<p>Most modules include some automated tests. To run these, make sure jest is installed:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">npm install jest --global</div>
+</div><!-- fragment --><p>Then, navigate to the module directory and execute:</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">npm test</div>
+</div><!-- fragment --> </div></div><!-- PageDoc -->
 </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

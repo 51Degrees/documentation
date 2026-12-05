@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['geolocationcloud_0',['GeoLocationCloud',['../class_geo_location_cloud.html',1,'']]],
-  ['geolocationpipelinebuilder_1',['GeoLocationPipelineBuilder',['../class_geo_location_pipeline_builder.html',1,'']]]
+  ['constructor_0',['constructor',['../class_geo_location_cloud.html#acf36e801f41f630c376c11146e863c54',1,'GeoLocationCloud::constructor()'],['../class_geo_location_pipeline_builder.html#aca886cd3d7ded198c16f1585c215f600',1,'GeoLocationPipelineBuilder::constructor()']]]
 ];

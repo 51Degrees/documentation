@@ -32,7 +32,7 @@ var _integrations__index =
     [ "OpenRTB mappings", "_integrations__open_r_t_b_mappings.html", [
       [ "Introduction", "_integrations__open_r_t_b_mappings.html#introduction-33", null ],
       [ "OpenRTB API device mappings", "_integrations__open_r_t_b_mappings.html#openrtb-api-device-mappings", null ],
-      [ "OpenRTB device type mappings <a href=\"#Integrations_OpenRTBMappings_DeviceType\">#</a>", "_integrations__open_r_t_b_mappings.html#openrtb-device-type-mappings-a-hrefintegrations_openrtbmappings_devicetypea-anchor-integrations_openrtbmappings_devicetype", null ],
+      [ "OpenRTB device type mappings", "_integrations__open_r_t_b_mappings.html#Integrations_OpenRTBMappings_DeviceType", null ],
       [ "OpenRTB API Geo mappings", "_integrations__open_r_t_b_mappings.html#openrtb-api-geo-mappings", null ],
       [ "Unsupported OpenRTB fields", "_integrations__open_r_t_b_mappings.html#unsupported-openrtb-fields", null ],
       [ "OpenRTB property values", "_integrations__open_r_t_b_mappings.html#openrtb-property-values", null ]
