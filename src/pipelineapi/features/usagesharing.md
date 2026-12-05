@@ -136,6 +136,8 @@ ensure these values are added to evidence manually. The snippet below illustrate
 @showsnippet{java,Java}
 @showsnippet{node,Node.js}
 @showsnippet{python,Python}
+@showsnippet{go,Go}
+@showsnippet{rust,Rust}
 @defaultsnippet{Select a language to see how to add this evidence.}
 @startsnippet{dotnet}
 ```{cs}
@@ -191,6 +193,41 @@ data.evidence.add("header.usage-from", "Your business name")
 # Repeat for each user-agent client hints header (sec-ch-ua, sec-ch-ua-full-version-list, sec-ch-ua-platform, etc)
 data.evidence.add("header.sec-ch-ua-mobile", sec_ch_ua_mobile)
 data.process()
+```
+@endsnippet
+@startsnippet{go}
+```go
+// userAgent, clientIp, host and secChUaMobile hold values taken from the request.
+fd := pipeline.CreateFlowData()
+fd.AddEvidence("header.user-agent", userAgent).
+  AddEvidence("server.client-ip", clientIp).
+  // The website root e.g. 51degrees.com
+  AddEvidence("header.host", host).
+  // Provide simple name to allow 51Degrees to identify source of usage data
+  AddEvidence("header.usage-from", "Your business name").
+  // Repeat for each user-agent client hints header (sec-ch-ua, sec-ch-ua-full-version-list, sec-ch-ua-platform, etc)
+  AddEvidence("header.sec-ch-ua-mobile", secChUaMobile)
+if err := fd.Process(); err != nil {
+  log.Fatal(err)
+}
+```
+@endsnippet
+@startsnippet{rust}
+```rust
+// user_agent, client_ip, host and sec_ch_ua_mobile hold values taken from the request.
+let mut data = pipeline.create_flow_data_with(
+    Evidence::builder()
+        .add("header.user-agent", user_agent)
+        .add("server.client-ip", client_ip)
+        // The website root e.g. 51degrees.com
+        .add("header.host", host)
+        // Provide simple name to allow 51Degrees to identify source of usage data
+        .add("header.usage-from", "Your business name")
+        // Repeat for each user-agent client hints header (sec-ch-ua, sec-ch-ua-full-version-list, sec-ch-ua-platform, etc)
+        .add("header.sec-ch-ua-mobile", sec_ch_ua_mobile)
+        .build(),
+);
+data.process()?;
 ```
 @endsnippet
 @endsnippets
