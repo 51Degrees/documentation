@@ -102,6 +102,8 @@ the same key, or a new @elementdata from the factory which it has added to its i
 @startsnippets
 @showsnippet{dotnet,C#}
 @showsnippet{java,Java}
+@showsnippet{go,Go}
+@showsnippet{rust,Rust}
 @defaultsnippet{Select a language to view an example of the 'get or add' method.}
 @startsnippet{dotnet}
 In .NET, the 'factory' is an anonymous function given to the **element** at construction,
@@ -115,6 +117,20 @@ In Java, the 'factory' is an instance of a factory class given to the **element*
 taking a @flowdata and returning an @elementdata.
 ```{java}
 final TData aspectData = flowData.getOrAdd(getTypedDataKey(), getDataFactory());
+```
+@endsnippet
+@startsnippet{go}
+In Go, the 'factory' is a function given to the **element**, taking a @flowdata and returning an @elementdata.
+```go
+elementData := flowData.GetOrAdd(e.DataKey(), func(core.FlowData) core.ElementData {
+    return core.NewBaseElementData()
+})
+```
+@endsnippet
+@startsnippet{rust}
+In Rust, the 'factory' is a function given to the **element**, taking a @flowdata and returning an @elementdata.
+```rust
+let element_data = flow_data.get_or_add(Self::KEY, StarSignData::new)?;
 ```
 @endsnippet
 @endsnippets

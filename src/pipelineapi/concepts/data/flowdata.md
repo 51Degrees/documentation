@@ -70,6 +70,8 @@ In C# use a `using` block and in Java a try-with-resources block, as shown below
 @startsnippets
 @showsnippet{dotnet,C#}
 @showsnippet{java,Java}
+@showsnippet{go,Go}
+@showsnippet{rust,Rust}
 @defaultsnippet{Select a language.}
 @startsnippet{dotnet}
 In .NET, use a using block to dispose of flow data:
@@ -91,6 +93,20 @@ In Java, use a try-with-resources block:
 try (FlowData data = pipeline.createFlowData()) {
     ...
 }
+```
+@endsnippet
+@startsnippet{go}
+In Go, call `Close` on the flow data when you are done with it to free native resources. `defer` runs it when the function returns.
+```go
+data := pipeline.CreateFlowData()
+defer data.Close()
+```
+@endsnippet
+@startsnippet{rust}
+In Rust, flow data frees its native resources when it is dropped, so there is no explicit disposal step. Keep it in the smallest scope you can.
+```rust
+let data = pipeline.create_flow_data();
+// data is dropped at the end of this scope, freeing native resources
 ```
 @endsnippet
 @endsnippets
