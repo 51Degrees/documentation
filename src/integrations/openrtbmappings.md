@@ -26,7 +26,7 @@ The following table lists the OpenRTB (3.2.18 Object: Device) field names, suppo
 |ip|IPv4 address closest to device.|[Ip](https://51degrees.com/developers/property-dictionary?item=Network%7CNetwork)|The IPv4 address of the request, returned by IP Intelligence.|
 |ipv6|IP address closest to device as IPv6.|[IpV6](https://51degrees.com/developers/property-dictionary?item=Network%7CNetwork)|The IPv6 address of the request, returned by IP Intelligence.|
 
-# OpenRTB device type mappings <a href="#Integrations_OpenRTBMappings_DeviceType">#</a> @anchor Integrations_OpenRTBMappings_DeviceType
+# OpenRTB device type mappings {#Integrations_OpenRTBMappings_DeviceType}
 
 This table shows the mappings between OpenRTB Device Types (5.21) and 51Degrees [DeviceType](https://51degrees.com/developers/property-dictionary?item=Device%7CDevice) Values.
 
