@@ -16,7 +16,7 @@ If you'd rather see how much of your traffic is people before you change what an
 
 # Step 1. Create a Resource Key
 
-[Create a Resource Key from this link](https://configure.51degrees.com/AQRVdgJ-fPDE5gU130g). It opens with the properties Human Confidence needs already ticked. Add the License Key from your plan. A free License Key won't work, because Human Confidence starts at Pro.
+[Create a Resource Key from this link](https://51degrees.com/configure/AQRVdgJ-fPDE5gU130g). It opens with the properties Human Confidence needs already ticked. Add the License Key from your plan. A free License Key won't work, because Human Confidence starts at Pro.
 
 Don't add other properties to this key. Some properties carry a script of their own that the holding page has to run, and each of those slows it down.
 
@@ -498,9 +498,9 @@ Search engine crawlers get the holding page too, like any session the gate has n
 
 Start one of the servers with your key and try the following. The addresses are the same whichever server you run.
 
-1. Run `curl -i http://localhost:3000/products/1`. You get the holding page. curl runs no JavaScript, so it never gets further.
-2. Run `curl -i http://localhost:3000/api/prices/1`. The response is `403 Forbidden`. Nothing has checked the session yet.
-3. Open http://localhost:3000/products/1 in your browser. After a moment the browser shows the challenge page. When you test on your own computer, expect Medium. On a public server, the same browser normally gets High and the product page.
+1. Run `curl -i %http://localhost:3000/products/1`. You get the holding page. curl runs no JavaScript, so it never gets further.
+2. Run `curl -i %http://localhost:3000/api/prices/1`. The response is `403 Forbidden`. Nothing has checked the session yet.
+3. Open %http://localhost:3000/products/1 in your browser. After a moment the browser shows the challenge page. When you test on your own computer, expect Medium. On a public server, the same browser normally gets High and the product page.
 4. Open the same address in a headless browser, for example with Playwright. The browser reaches `/automated-access`, and the server logs a line that starts `Low:`.
 
 # Find out more
@@ -508,7 +508,7 @@ Start one of the servers with your key and try the following. The addresses are 
 - [Bots and humans](https://51degrees.com/bots-and-humans)
 - [How likely is your traffic to be from real humans?](https://51degrees.com/blog/how-to-detect-bot-traffic-and-charge-ai), our post on what each answer means
 - [Robots.txt generator](https://51degrees.com/robots-txt)
-- [Human Confidence in the property dictionary](https://51degrees.com/developers/property-dictionary?item=Derived%7CHuman%20Detection)
+- [Human Confidence in the property dictionary](https://51degrees.com/developers/property-dictionary?item=Humans%20and%20bots%7CHuman%20Detection)
 - @ref Services_Cloud_ResourceKeys
 - @ref HumanConfidence_Analytics
 
