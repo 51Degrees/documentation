@@ -23,6 +23,8 @@ it is implementing an @aspectengine rather than a @flowelement.
 @showsnippet{dotnet,C#}
 @showsnippet{java,Java}
 @showsnippet{node,Node.js}
+@showsnippet{go,Go}
+@showsnippet{rust,Rust}
 @defaultsnippet{Select a tab to view language specific dependencies.}
 @startsnippet{dotnet}
 The only dependency needed for .NET is the `FiftyOne.Pipeline.Engines` NuGet package.
@@ -41,6 +43,19 @@ To include this, add the following to the `<dependencies>` section of the projec
 @startsnippet{node}
 Add the `fiftyone.pipeline.engines` npm package as a dependency in package.json, then load it with `require("fiftyone.pipeline.engines")` in your source.
 @endsnippet
+@startsnippet{go}
+Go's @aspectengine base classes are in the pipeline engines package, so import it alongside the core package. The data update service, which reloads the @datafile when it changes, is in its own package:
+```go
+import (
+    "github.com/51Degrees/51degrees-go/pipeline/v4/core"
+    "github.com/51Degrees/51degrees-go/pipeline/v4/engines"
+    "github.com/51Degrees/51degrees-go/pipeline/v4/engines/dataupdate"
+)
+```
+@endsnippet
+@startsnippet{rust}
+Rust's on-premise engine is built on the same `fiftyone-pipeline-core` crate as the simple element, so no extra dependency is needed beyond the one from the previous example.
+@endsnippet
 @endsnippets
 
 # Data
@@ -52,6 +67,8 @@ The @elementdata implemented in the previous example can now be upgraded to impl
 @showsnippet{dotnet,C#}
 @showsnippet{java,Java}
 @showsnippet{node,Node.js}
+@showsnippet{go,Go}
+@showsnippet{rust,Rust}
 @defaultsnippet{Select a tab to view language specific @aspectdata implementation.}
 @startsnippet{dotnet}
 Instead of implementing `IElementData`, the `IStarSignData` will now implement `IAspectData`
@@ -82,6 +99,18 @@ not the `StarSignData` interface, as it only needs to be accessible by the @aspe
 @startsnippet{node}
 Node's implementation of @elementdata does not require concrete getters for IDE autocompletion, so `aspectDataDictionary` can be used.
 @endsnippet
+@startsnippet{go}
+In Go the @aspectdata embeds `engines.BaseAspectData`, which extends the base @elementdata with the aspect behaviour, in place of the `core.NewBaseElementData` the simple element used.
+```go
+// StarSignData is the Aspect Data produced by the engine.
+type StarSignData struct {
+    *engines.BaseAspectData
+}
+```
+@endsnippet
+@startsnippet{rust}
+Rust reuses the `StarSignData` type from the [simple flow element example](@ref PipelineApi_Examples_CustomElement_FlowElement) unchanged. A missing value is represented by the `Option` its `star_sign` accessor returns, so no separate @aspectdata type is needed.
+@endsnippet
 @endsnippets
 
 
@@ -95,6 +124,8 @@ Now the actual @aspectengine needs to be implemented. For this, the class from t
 @showsnippet{dotnet,C#}
 @showsnippet{java,Java}
 @showsnippet{node,Node.js}
+@showsnippet{go,Go}
+@showsnippet{rust,Rust}
 @defaultsnippet{Select a tab to view language specific @aspectengine implementation.}
 @startsnippet{dotnet}
 First let's change the class to extend `OnPremiseAspectEngineBase` (which partially implements
@@ -218,6 +249,165 @@ Now the abstract methods can be implemented to create a functional @aspectengine
 
 @snippet onPremiseFlowElement.js class
 @endsnippet
+@startsnippet{go}
+In Go the engine embeds `engines.BaseOnPremiseAspectEngine`. The constructor passes it the @datafile path and the two refresh callbacks the data update service calls, sets a data-source tier, and reads the file once. The ranges are held behind a mutex so a refresh can replace them while requests read them, and 'Process' wraps its result in an `AspectPropertyValue` so a missing value is representable.
+```go
+// fileRange is the on-disk representation of a star sign date range.
+type fileRange struct {
+    Name       string `json:"name"`
+    StartMonth int    `json:"startMonth"`
+    StartDay   int    `json:"startDay"`
+    EndMonth   int    `json:"endMonth"`
+    EndDay     int    `json:"endDay"`
+}
+
+// OnPremiseStarSignEngine determines the star sign using ranges loaded from a
+// data file. Its range data can be refreshed at runtime in a thread-safe way.
+type OnPremiseStarSignEngine struct {
+    *engines.BaseOnPremiseAspectEngine
+    mu     sync.RWMutex
+    ranges []starsign.Range
+}
+
+// NewOnPremiseStarSignEngine builds the engine and loads its initial data file.
+func NewOnPremiseStarSignEngine(dataFilePath string) (*OnPremiseStarSignEngine, error) {
+    e := &OnPremiseStarSignEngine{}
+    e.BaseOnPremiseAspectEngine = engines.NewBaseOnPremiseAspectEngine(
+        "starsign",
+        core.NewWhitelistFilter(evidenceDateOfBirth),
+        nil,
+        dataFilePath,
+        e.RefreshFromFile,  // reload from the data file
+        e.RefreshFromBytes, // reload from an in-memory buffer
+    )
+    e.SetDataSourceTier("file")
+    e.SetProperties([]core.PropertyMetadata{
+        {Name: "starsign", Element: e, Category: "Astrology", Available: true},
+    })
+    if err := e.RefreshFromFile(dataFilePath); err != nil {
+        return nil, err
+    }
+    return e, nil
+}
+
+// RefreshFromBytes reloads the date ranges from an in-memory buffer. The data
+// update service calls this (and RefreshFromFile, which reads the file first)
+// when the data file changes.
+func (e *OnPremiseStarSignEngine) RefreshFromBytes(data []byte) error {
+    var fileRanges []fileRange
+    if err := json.Unmarshal(data, &fileRanges); err != nil {
+        return err
+    }
+    ranges := make([]starsign.Range, len(fileRanges))
+    for i, fr := range fileRanges {
+        ranges[i] = starsign.Range{
+            Name:       fr.Name,
+            StartMonth: time.Month(fr.StartMonth),
+            StartDay:   fr.StartDay,
+            EndMonth:   time.Month(fr.EndMonth),
+            EndDay:     fr.EndDay,
+        }
+    }
+    e.mu.Lock()
+    e.ranges = ranges
+    e.mu.Unlock()
+    return nil
+}
+
+// Process determines the star sign for the supplied date of birth.
+func (e *OnPremiseStarSignEngine) Process(fd core.FlowData) error {
+    return e.Execute(fd, func() (engines.AspectData, error) {
+        data := &StarSignData{BaseAspectData: engines.NewBaseAspectData()}
+        raw, ok := fd.Evidence().Get(evidenceDateOfBirth)
+        if !ok {
+            data.Set("starsign", engines.NoValue[string]("No date of birth was supplied."))
+            return data, nil
+        }
+        dob, err := starsign.ParseDate(fmt.Sprintf("%v", raw))
+        if err != nil {
+            return nil, err
+        }
+        e.mu.RLock()
+        ranges := e.ranges
+        e.mu.RUnlock()
+        data.Set("starsign", engines.NewAspectPropertyValue(starsign.SignForRanges(ranges, dob.Month(), dob.Day())))
+        return data, nil
+    })
+}
+```
+@endsnippet
+@startsnippet{rust}
+Rust implements `FlowElement` directly, as in the simple example; the on-premise character is the boundary table read from a @datafile at construction and held behind an `RwLock`, and a `refresh` method that re-reads the file and swaps the table in without the @pipeline being rebuilt.
+```rust
+struct OnPremiseStarSignEngine {
+    filter: EvidenceKeyFilterWhitelist,
+    properties: Vec<PropertyMetaData>,
+    data_file: PathBuf,
+    // The current boundary table, behind an RwLock so a reload can replace it
+    // while requests read it.
+    boundaries: RwLock<Vec<StarSignBoundary>>,
+}
+
+impl OnPremiseStarSignEngine {
+    const KEY: TypedKey<StarSignData> = TypedKey::new("starsign");
+
+    // Build the engine from a data file, reading its boundaries immediately.
+    fn new(data_file: PathBuf) -> Result<Self> {
+        let boundaries = read_boundaries(&data_file)?;
+        Ok(OnPremiseStarSignEngine {
+            filter: EvidenceKeyFilterWhitelist::new(["date-of-birth"]),
+            properties: vec![PropertyMetaData::new(
+                "starsign",
+                "starsign",
+                PropertyValueType::String,
+            )
+            .with_category("StarSign")],
+            data_file,
+            boundaries: RwLock::new(boundaries),
+        })
+    }
+
+    // Re-read the data file, replacing the in-memory boundary table. A real
+    // engine calls this from its file-system watcher or auto-update timer.
+    fn refresh(&self) -> Result<()> {
+        let boundaries = read_boundaries(&self.data_file)?;
+        *self.boundaries.write().expect("the boundary lock is not poisoned") = boundaries;
+        Ok(())
+    }
+}
+
+impl FlowElement for OnPremiseStarSignEngine {
+    fn process(&self, data: &mut FlowData) -> Result<(), fiftyone_pipeline_core::Error> {
+        let date = data.evidence().get("date-of-birth").map(str::to_owned);
+        // Compute the sign against the current (reloadable) table; the read lock
+        // is released before the element data is borrowed mutably.
+        let sign = {
+            let boundaries = self.boundaries.read().expect("the boundary lock is not poisoned");
+            date.as_deref()
+                .and_then(parse_day_month)
+                .and_then(|(month, day)| star_sign_for(&boundaries, month, day))
+                .unwrap_or("Unknown")
+                .to_owned()
+        };
+        let star_sign_data = data.get_or_add(Self::KEY, StarSignData::new)?;
+        star_sign_data.set_star_sign(sign);
+        Ok(())
+    }
+
+    fn data_key(&self) -> &str {
+        "starsign"
+    }
+
+    fn evidence_key_filter(&self) -> &dyn EvidenceKeyFilter {
+        &self.filter
+    }
+
+    fn properties(&self) -> &[PropertyMetaData] {
+        &self.properties
+    }
+}
+```
+@endsnippet
 @endsnippets
 
 
@@ -231,6 +421,8 @@ the previous example. However, it also now needs a data file.
 @showsnippet{dotnet,C#}
 @showsnippet{java,Java}
 @showsnippet{node,Node.js}
+@showsnippet{go,Go}
+@showsnippet{rust,Rust}
 @defaultsnippet{Select a tab to view language specific @elementbuilder implementation.}
 @startsnippet{dotnet}
 As this @aspectengine is using a @datafile, the builder can make use of the logic in the
@@ -249,6 +441,22 @@ As this @aspectengine is using a @datafile, the builder can make use of the logi
 @startsnippet{node}
 The Node implementation does not use separate builder classes. Instead the options are provided by optional constructor parameters.
 @endsnippet
+@startsnippet{go}
+Go does not use a separate builder class. The engine is created with its constructor, `NewOnPremiseStarSignEngine`, which takes the @datafile path and reads it. To reload the file when it changes, register the engine with the data update service, which watches the file:
+```go
+updates := dataupdate.New(nil, nil)
+defer updates.Close()
+cfg := dataupdate.DefaultConfig()
+cfg.Identifier = "starsign"
+cfg.DataFilePath = dataFile
+if err := updates.Register(engine, "StarSignEngine", cfg); err != nil {
+    log.Fatal(err)
+}
+```
+@endsnippet
+@startsnippet{rust}
+Rust does not use a separate builder class. The engine is created with `OnPremiseStarSignEngine::new(data_file)`, which reads the @datafile, and its `refresh` method re-reads the file to pick up an update.
+@endsnippet
 @endsnippets
 
 
@@ -258,6 +466,8 @@ The Node implementation does not use separate builder classes. Instead the optio
 @showsnippet{dotnet,C#}
 @showsnippet{java,Java}
 @showsnippet{node,Node.js}
+@showsnippet{go,Go}
+@showsnippet{rust,Rust}
 @defaultsnippet{Select a tab to view language specific usage.}
 @startsnippet{dotnet}
 This new @aspectengine can now be added to a @pipeline and used like:
@@ -286,6 +496,55 @@ This new @aspectengine can now be added to a @pipeline and used like:
 @snippet onPremiseFlowElement.js usage
 
 To print the star sign of the user.
+@endsnippet
+@startsnippet{go}
+This new @aspectengine can now be added to a @pipeline and used like:
+```go
+engine, err := NewOnPremiseStarSignEngine(dataFile)
+if err != nil {
+    log.Fatal(err)
+}
+pipeline, err := core.NewPipelineBuilder().AddFlowElement(engine).Build()
+if err != nil {
+    log.Fatal(err)
+}
+defer pipeline.Close()
+
+fd := pipeline.CreateFlowData()
+fd.AddEvidence(evidenceDateOfBirth, "1992-12-18")
+if err := fd.Process(); err != nil {
+    log.Fatal(err)
+}
+data, _ := core.Get[*StarSignData](fd)
+apv, _ := data.Get("starsign")
+sign, _ := apv.(engines.AspectPropertyValue[string]).Value()
+fmt.Printf("star sign: %s\n", sign)
+```
+@endsnippet
+@startsnippet{rust}
+This new @aspectengine can now be added to a @pipeline and used like:
+```rust
+let engine = Arc::new(OnPremiseStarSignEngine::new(data_file)?);
+let pipeline: Arc<Pipeline> = Pipeline::builder()
+    .add_element(engine.clone() as Arc<dyn FlowElement>)
+    .build()?;
+
+let mut data = pipeline.create_flow_data_with(
+    Evidence::builder()
+        .add("date-of-birth", "18/12/1992")
+        .build(),
+);
+data.process()?;
+
+let sign = data
+    .get(OnPremiseStarSignEngine::KEY)
+    .and_then(StarSignData::star_sign)
+    .unwrap_or("Unknown");
+println!("With a date of birth of 18/12/1992, your star sign is {sign}.");
+
+// Reload the data file without rebuilding the pipeline.
+engine.refresh()?;
+```
 @endsnippet
 @endsnippets
 
