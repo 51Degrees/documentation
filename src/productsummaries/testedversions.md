@@ -67,18 +67,24 @@ you have a configuration that is not covered, [contact us](https://51degrees.com
       grabTestedVersions("51degrees-node", "node-versions", [
           { title: "Node Version", getValue: d => d.LanguageVersion }
       ]);
-      grabTestedVersions("51degrees-node", "ipi-node-versions", [
-          { title: "Node Version", getValue: d => d.LanguageVersion }
-      ]);
       grabTestedVersions("51degrees-go", "go-versions", [
           { title: "GoLang Version", getValue: d => d.LanguageVersion }
       ]);
+      // 51degrees-php tests every package on the one matrix in ci/options.json.
+      // Its ci/packages.ps1 skips a package that builds a PHP extension on
+      // Windows, and a package on a PHP older than its composer.json requires:
+      // 7.4 for device-detection/cloud and 8.0 for device-detection/onpremise.
+      const phpAtLeast = (d, min) => {
+          const [major, minor] = d.LanguageVersion.split(".").map(Number);
+          const [minMajor, minMinor] = min.split(".").map(Number);
+          return major > minMajor || (major === minMajor && minor >= minMinor);
+      };
       grabTestedVersions("51degrees-php", "php-versions", [
           { title: "PHP Version", getValue: d => d.LanguageVersion }
-      ]);
+      ], d => phpAtLeast(d, "7.4"));
       grabTestedVersions("51degrees-php", "php-onpremise-versions", [
           { title: "PHP Version", getValue: d => d.LanguageVersion }
-      ]);
+      ], d => !d.Image.startsWith("windows") && phpAtLeast(d, "8.0"));
       grabTestedVersions("pipeline-wordpress", "wordpress-versions", [
           { title: "PHP Version", getValue: d => d.LanguageVersion }
       ]);
@@ -128,12 +134,9 @@ If you have a configuration that is not covered, please [contact us](https://51d
 @endsnippet
 @startsnippet{node}
 These are automatically tested on [GitHub](https://github.com/51Degrees?q=node&type=all&language=&sort=).
-Testing targets current Node.js LTS versions. The tables below use each repository's CI configuration to list the versions tested.
+Testing targets current Node.js LTS versions. Device Detection and IP Intelligence are built and tested together on each configuration below.
 
-Device Detection:
 <div id="node-versions"></div>
-IP Intelligence:
-<div id="ipi-node-versions"></div>
 If you have a configuration that is not covered, please [contact us](https://51degrees.com/contact-us).
 @endsnippet
 @startsnippet{python}
