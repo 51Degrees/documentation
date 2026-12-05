@@ -54,29 +54,85 @@ function writeSnippetLanguage(language) {
     }
 }
 
+// Snippet ids that name the same language as another id some pages use.
+var SAME_LANGUAGE = {
+    'cpp': 'cxx',
+    'aspnet': 'aspdotnet',
+    'aspnetcore': 'aspdotnetcore'
+};
+
+// The language of an example tab, by its label. A label such as
+// "Node.js - Polling Interval" is another example in the language before
+// " - ", except for the ASP.NET ones, which snippet tabs give ids of their own.
+var LABEL_LANGUAGE = {
+    'C': 'c',
+    'C++': 'cxx',
+    'C/C++': 'cxx',
+    'C#': 'dotnet',
+    '.NET': 'dotnet',
+    'C# - ASP.NET Core': 'aspdotnetcore',
+    'C# - ASP.NET Framework': 'aspdotnet',
+    'Java Servlet': 'javaservlet',
+    'Node.js': 'node',
+    'Node': 'node'
+};
+
 /**
- * Get the language a snippet tab shows, from its data-lang attribute, or
- * from the showSnippet call in its onclick on a page built before that
- * attribute was added.
+ * Get the example a tab grabs from its grabExample call.
  * @param btn the tab button
- * @return the language e.g. 'php', or null if the button is not a snippet tab
+ * @return the project and the name of the example, or null
  */
-function getTabLanguage(btn) {
-    var language = btn.getAttribute('data-lang');
-    if (language) {
-        return language;
-    }
-    var match = /showSnippet\(\s*this\s*,\s*'([^']+)'/.exec(btn.getAttribute('onclick') || '');
-    return match ? match[1] : null;
+function getTabExample(btn) {
+    var match = /grabExample\(\s*this\s*,\s*'([^']+)'\s*,\s*'([^']+)'/.exec(btn.getAttribute('onclick') || '');
+    return match ? { project: match[1], name: match[2] } : null;
 }
 
 /**
- * Show one language in every snippet group on the page. A group without
- * that language shows its first tab. The tab highlighted is always the one
- * whose text is shown, and the "Select a language" text is never shown.
- * @param language the language to show, or null for the first tab of each
+ * Get the language a tab shows. A snippet tab has it in its data-lang
+ * attribute, or in the showSnippet call in its onclick on a page built
+ * before that attribute was added. An example tab has it in its label.
+ * @param btn the tab button
+ * @return the language e.g. 'php', or null if the button is not a tab of
+ * either kind
  */
-function showLanguage(language) {
+function getTabLanguage(btn) {
+    var language = btn.getAttribute('data-lang');
+    if (!language) {
+        var match = /showSnippet\(\s*this\s*,\s*'([^']+)'/.exec(btn.getAttribute('onclick') || '');
+        language = match ? match[1] : null;
+    }
+    if (language) {
+        return SAME_LANGUAGE[language] || language;
+    }
+    if (getTabExample(btn) === null) {
+        return null;
+    }
+    var label = btn.textContent.trim();
+    var name = label.split(' - ')[0];
+    return LABEL_LANGUAGE[label] || LABEL_LANGUAGE[name] || name.toLowerCase();
+}
+
+/**
+ * Show one language in every tab group on the page. A group without that
+ * language shows its first tab. The tab highlighted is always the one whose
+ * text or example is shown, and the "Select a language" text is never shown.
+ * @param language the language to show, or null for the first tab of each
+ * @param chosen optional, the tab the visitor chose, which its own group
+ * shows even where an earlier tab has the same language
+ */
+function showLanguage(language, chosen) {
+    showingLanguage = true;
+    try {
+        showGroups(language, chosen);
+    } finally {
+        showingLanguage = false;
+    }
+}
+
+// True while showLanguage grabs the examples of the tabs it shows.
+var showingLanguage = false;
+
+function showGroups(language, chosen) {
     var groups = document.querySelectorAll('.c-tabgroup');
     for (var i = 0; i < groups.length; i++) {
         var group = groups[i];
@@ -91,22 +147,40 @@ function showLanguage(language) {
         if (tabs.length === 0) {
             continue;
         }
-        var shown = tabs[0];
-        for (var j = 0; j < tabs.length; j++) {
+        var shown = tabs.indexOf(chosen) >= 0 ? chosen : null;
+        for (var j = 0; j < tabs.length && shown === null; j++) {
             if (getTabLanguage(tabs[j]) === language) {
                 shown = tabs[j];
-                break;
             }
         }
-        var shownLanguage = getTabLanguage(shown);
+        shown = shown || tabs[0];
         for (var j = 0; j < tabs.length; j++) {
             tabs[j].classList.toggle('b-btn--tab--is-active', tabs[j] === shown);
         }
+        // An example tab shows the grabbed example, which has no data-lang,
+        // and a snippet tab shows the text with its language.
+        var example = getTabExample(shown);
+        var shownLanguage = example === null ? shown.getAttribute('data-lang') ||
+            /showSnippet\(\s*this\s*,\s*'([^']+)'/.exec(shown.getAttribute('onclick'))[1] : null;
         for (var j = 0; j < texts.length; j++) {
             texts[j].style.display =
                 texts[j].getAttribute('data-lang') === shownLanguage ? 'block' : 'none';
         }
+        if (example !== null) {
+            grabExample(shown, example.project, example.name);
+        }
     }
+}
+
+/**
+ * Choose the language of a tab, for every group on this page and for the
+ * rest of the visit.
+ * @param caller the tab button
+ */
+function chooseTab(caller) {
+    var language = getTabLanguage(caller);
+    writeSnippetLanguage(language);
+    showLanguage(language, caller);
 }
 
 $(document).ready(function() { showLanguage(readSnippetLanguage()); });
@@ -120,6 +194,20 @@ $(document).ready(function() { showLanguage(readSnippetLanguage()); });
  * @param name the name of the example to get e.g. '_hash_2_getting_started_8cpp'.
  */
 function grabExample(caller, project, name) {
+    // A visitor's click chooses the language first, and showLanguage then
+    // grabs the example of the tab shown in each group, this one included.
+    if (!showingLanguage) {
+        chooseTab(caller);
+        return;
+    }
+    var div = document.getElementById('grabbed-example');
+    if (div && div.getAttribute('data-example') === project + '/' + name) {
+        div.style.display = 'block';
+        return;
+    }
+    if (div) {
+        div.setAttribute('data-example', project + '/' + name);
+    }
     grabSnippet(
         caller,
         project,
@@ -175,6 +263,5 @@ function selectBtn(caller, btns) {
  * @param language the language e.g. 'php'
  */
 function showSnippet(caller, language) {
-    writeSnippetLanguage(language);
-    showLanguage(language);
+    chooseTab(caller);
 }
