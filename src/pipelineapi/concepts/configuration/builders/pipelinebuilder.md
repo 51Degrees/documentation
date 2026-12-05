@@ -64,6 +64,8 @@ preferable to make the @pipeline configurable without the need to recompile. For
 @showsnippet{php,PHP}
 @showsnippet{node,Node.js}
 @showsnippet{python,Python}
+@showsnippet{go,Go}
+@showsnippet{rust,Rust}
 @startsnippet{none,block}
 Select a language to view language specific usage example.
 @endsnippet
@@ -105,5 +107,24 @@ pipeline.build();
 ```python
 from fiftyone_pipeline_core.pipelinebuilder import PipelineBuilder
 pipeline = PipelineBuilder({"suppress_process_exceptions": True}).add(element).build()
+```
+@endsnippet
+@startsnippet{go}
+```go
+pipeline, err := core.NewPipelineBuilder().
+    SetAutoCloseElements(true).
+    SetSuppressProcessExceptions(true).
+    AddFlowElement(element).
+    Build()
+```
+@endsnippet
+@startsnippet{rust}
+```rust
+// A pipeline releases its elements when it is dropped, so there is no
+// auto-dispose setting to configure.
+let pipeline = Pipeline::builder()
+    .suppress_process_exceptions(true)
+    .add_element(Arc::new(element))
+    .build()?;
 ```
 @endsnippet

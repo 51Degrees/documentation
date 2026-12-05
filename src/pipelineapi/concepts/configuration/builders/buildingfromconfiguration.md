@@ -53,6 +53,8 @@ Pipeline pipeline = new PipelineBuilder(loggerFactory)
 @showsnippet{dotnet,C#}
 @showsnippet{php,PHP}
 @showsnippet{node,Node.js}
+@showsnippet{go,Go}
+@showsnippet{rust,Rust}
 @defaultsnippet{Select a language for an example of parsing JSON.}
 @startsnippet{dotnet}
 ```{cs}
@@ -80,6 +82,50 @@ $pipeline = $builder->buildFromConfig($configFile);
 ```js
 const pipeline = new FiftyOneDegreesGeoLocation.GeoLocationPipelineBuilder({resourceKey:localResourceKey});
 pipeline.buildFromConfigurationFile(configFilePath);
+```
+@endsnippet
+@startsnippet{go}
+In Go there is no reflection, so each element builder is registered by name on a
+`BuilderRegistry`, and the registry builds the @pipeline from the parsed options.
+The 'PipelineOptions' are read from the 'PipelineOptions' member of the JSON file.
+```go
+// Read the JSON configuration into PipelineOptions.
+data, err := os.ReadFile("configuration.json")
+if err != nil {
+    log.Fatal(err)
+}
+var options core.PipelineOptions
+if err := json.Unmarshal(data, &options); err != nil {
+    log.Fatal(err)
+}
+
+// Register each element builder under the name the configuration uses,
+// then build the pipeline from the options.
+registry := core.NewBuilderRegistry()
+registry.Register("ShareUsage", usagesharing.Factory)
+
+pipeline, err := registry.BuildFromConfiguration(options, nil)
+if err != nil {
+    log.Fatal(err)
+}
+```
+@endsnippet
+@startsnippet{rust}
+In Rust the builders are held in a registry too. The configuration crate provides
+a registry of its builders, named as .NET names them, so a JSON file in the shape
+of a .NET 'appsettings.json' 'PipelineOptions' section builds the @pipeline.
+```rust
+use fiftyone_device_detection::configuration::{self, PipelineOptions};
+use fiftyone_device_detection::PipelineBuilder;
+
+// Read the JSON configuration into PipelineOptions.
+let text = std::fs::read_to_string("configuration.json")?;
+let options = PipelineOptions::from_json(&text)?;
+
+// Build the pipeline from the options, using the registry the Device
+// Detection crate provides.
+let pipeline = PipelineBuilder::new()
+    .build_from_configuration(&configuration::registry(), &options)?;
 ```
 @endsnippet
 @endsnippets
