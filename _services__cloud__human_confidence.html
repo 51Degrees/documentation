@@ -84,9 +84,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_services__clo
 <p>Don't add other properties to this key. Some properties carry a script of their own that the holding page has to run, and each of those slows it down.</p>
 <p>Leave the domain list empty. The server calls the cloud with the same key, and a server request has no <code>Origin</code> header, so a key limited to domains fails with <code>401</code> and <code>This resource key is not authorised for the domain ''</code>. If you want the limit anyway, send an <code>Origin</code> header naming one of your domains on the server's request, for example <code>Origin: <a href="https://www.example.com">https://www.example.com</a></code>.</p>
 <p>Only the Resource Key goes in the holding page, never the License Key.</p>
-<p>To check the key, open <code><a href="https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.json">https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.json</a></code> in a browser. You should see this. Unknown is right at this point, because there is insufficient evidence to give a rating.</p>
+<p>To check the key, open <code><a href="https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.json">https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.json</a></code> in a browser. You should see this.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">&quot;derived&quot;: {</div>
-<div class="c-code__line">  &quot;humanconfidence&quot;: &quot;Unknown&quot;</div>
+<div class="c-code__line">  &quot;humanconfidence&quot;: &quot;Medium&quot;</div>
 <div class="c-code__line">}</div>
 </div><!-- fragment --><h2 class="doxsection" id="step-2-add-the-holding-page">Step 2. Add the holding page<a class="headerlink" href="#step-2-add-the-holding-page" aria-label="Permalink to this section">🔗</a></h2>
 <p>Save this as <code>holding.html</code> next to your server code. The server code in step 3 puts your Resource Key in place of <code>RESOURCE_KEY</code>.</p>
@@ -141,7 +141,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_services__clo
 <li>The server sets <code>client-ip</code> last. A visitor's own <code>Client-IP</code> header can't then replace the address. If your site sits behind a load balancer or a CDN, make sure the address is the visitor's and not the load balancer's. Each example has a comment where this matters.</li>
 <li>Node.js writes IPv4 addresses in the form <code>::ffff:203.0.113.7</code>. The Node.js code removes the <code>::ffff:</code> part before sending the address.</li>
 </ul>
-<p>If the cloud can't be reached, takes longer than 2 seconds to answer a request, or returns an error status, the server lets the visitor through for that page and tries again on the next request. A check that also reads the evidence key list makes two requests, each with its own 2 second limit. If the cloud does respond but with Unknown, the visitor gets your challenge (step 4). The example price API only answers sessions that are High, so it refuses calls until a check has worked.</p>
+<p>If the cloud can't be reached, takes longer than 2 seconds to answer a request, or returns an error status, the server lets the visitor through for that page and tries again on the next request. A check that also reads the evidence key list makes two requests, each with its own 2 second limit. If the cloud does respond but with no value, the visitor gets your challenge (step 4). The example price API only answers sessions that are High, so it refuses calls until a check has worked.</p>
 <p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" onclick="showSnippet(this,'node')">Node.js</button>   <button class="b-btn b-btn--tab" onclick="showSnippet(this,'php')">PHP</button>   <button class="b-btn b-btn--tab" onclick="showSnippet(this,'python')">Python</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Choose a language to see the server code.  </div>   <div class="c-tabgroup__main" data-lang="node" style="display:none;">  This uses Express and needs Node.js 18 or later. Save it as <code>server.mjs</code> next to <code>holding.html</code>, then run these two commands.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">npm install express express-session</div>
 <div class="c-code__line">RESOURCE_KEY=YOUR_RESOURCE_KEY SESSION_SECRET=any-long-random-text node server.mjs</div>
@@ -196,7 +196,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_services__clo
 <div class="c-code__line">    });</div>
 <div class="c-code__line">    const json = await response.json();</div>
 <div class="c-code__line">    if (!response.ok) throw new Error(JSON.stringify(json.errors));</div>
-<div class="c-code__line">    answer = json.derived?.humanconfidence ?? &#39;Unknown&#39;;</div>
+<div class="c-code__line">    answer = json.derived?.humanconfidence ?? &#39;Medium&#39;;</div>
 <div class="c-code__line">  } catch (error) {</div>
 <div class="c-code__line">    // The cloud could not answer. Let the visitor through once, and check</div>
 <div class="c-code__line">    // again on the next request.</div>
@@ -222,7 +222,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_services__clo
 <div class="c-code__line">  }</div>
 <div class="c-code__line">  if (human.answer === &#39;High&#39;) return next();</div>
 <div class="c-code__line">  if (human.answer === &#39;Low&#39;) return res.redirect(&#39;/automated-access&#39;);</div>
-<div class="c-code__line">  res.redirect(&#39;/challenge&#39;); // Medium or Unknown</div>
+<div class="c-code__line">  res.redirect(&#39;/challenge&#39;); // Medium, or no value</div>
 <div class="c-code__line">}</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">// APIs answer only sessions the gate has let in.</div>
@@ -307,7 +307,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_services__clo
 <div class="c-code__line">        $_SESSION[<span class="c-code__stringliteral">&#39;human&#39;</span>] = [<span class="c-code__stringliteral">&#39;once&#39;</span> =&gt; <span class="c-code__keyword">true</span>];</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span>;</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line">    $answer = $json[<span class="c-code__stringliteral">&#39;derived&#39;</span>][<span class="c-code__stringliteral">&#39;humanconfidence&#39;</span>] ?? <span class="c-code__stringliteral">&#39;Unknown&#39;</span>;</div>
+<div class="c-code__line">    $answer = $json[<span class="c-code__stringliteral">&#39;derived&#39;</span>][<span class="c-code__stringliteral">&#39;humanconfidence&#39;</span>] ?? <span class="c-code__stringliteral">&#39;Medium&#39;</span>;</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($answer === <span class="c-code__stringliteral">&#39;Low&#39;</span>) {</div>
 <div class="c-code__line">        error_log(<span class="c-code__stringliteral">&quot;Low: $ip &quot;</span> . ($_SERVER[<span class="c-code__stringliteral">&#39;HTTP_USER_AGENT&#39;</span>] ?? <span class="c-code__stringliteral">&#39;&#39;</span>));</div>
 <div class="c-code__line">    }</div>
@@ -333,7 +333,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_services__clo
 <div class="c-code__line">        exit;</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($human[<span class="c-code__stringliteral">&#39;answer&#39;</span>] !== <span class="c-code__stringliteral">&#39;High&#39;</span>) {</div>
-<div class="c-code__line">        header(<span class="c-code__stringliteral">&#39;Location: /challenge&#39;</span>); <span class="c-code__comment">// Medium or Unknown</span></div>
+<div class="c-code__line">        header(<span class="c-code__stringliteral">&#39;Location: /challenge&#39;</span>); <span class="c-code__comment">// Medium, or no value</span></div>
 <div class="c-code__line">        exit;</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
@@ -424,7 +424,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_services__clo
 <div class="c-code__line">        <span class="c-code__keyword">with</span> urllib.request.urlopen(CLOUD + KEY + <span class="c-code__stringliteral">&#39;.json&#39;</span>, body,</div>
 <div class="c-code__line">                                    timeout=TIMEOUT_SECONDS) <span class="c-code__keyword">as</span> response:</div>
 <div class="c-code__line">            derived = json.load(response).get(<span class="c-code__stringliteral">&#39;derived&#39;</span>, {})</div>
-<div class="c-code__line">        answer = derived.get(<span class="c-code__stringliteral">&#39;humanconfidence&#39;</span>, <span class="c-code__stringliteral">&#39;Unknown&#39;</span>)</div>
+<div class="c-code__line">        answer = derived.get(<span class="c-code__stringliteral">&#39;humanconfidence&#39;</span>, <span class="c-code__stringliteral">&#39;Medium&#39;</span>)</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">except</span> (OSError, ValueError) <span class="c-code__keyword">as</span> error:</div>
 <div class="c-code__line">        <span class="c-code__comment"># The cloud could not answer. Let the visitor through once, and check</span></div>
 <div class="c-code__line">        <span class="c-code__comment"># again on the next request.</span></div>
@@ -451,7 +451,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_services__clo
 <div class="c-code__line">            <span class="c-code__keywordflow">return</span> view(*args, **kwargs)</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">if</span> human[<span class="c-code__stringliteral">&#39;answer&#39;</span>] == <span class="c-code__stringliteral">&#39;Low&#39;</span>:</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">return</span> redirect(<span class="c-code__stringliteral">&#39;/automated-access&#39;</span>)</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">return</span> redirect(<span class="c-code__stringliteral">&#39;/challenge&#39;</span>)  <span class="c-code__comment"># Medium or Unknown</span></div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> redirect(<span class="c-code__stringliteral">&#39;/challenge&#39;</span>)  <span class="c-code__comment"># Medium, or no value</span></div>
 <div class="c-code__line">    <span class="c-code__keywordflow">return</span> gated</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
@@ -504,7 +504,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_services__clo
 <tr class="c-table__row">
 <td class="c-table__cell">Low  </td><td class="c-table__cell">Almost certainly no person is reading it.  </td><td class="c-table__cell">Send the visitor to a page that says how to license your content or data, <a href="https://51degrees.com/ai-notice">like ours</a>, and log the visit.  </td><td class="c-table__cell">Refuse with <code>403</code> and log the call.  </td></tr>
 <tr class="c-table__row">
-<td class="c-table__cell">Unknown  </td><td class="c-table__cell">There is insufficient evidence to give a rating.  </td><td class="c-table__cell">Treat it as Medium.  </td><td class="c-table__cell">Refuse with <code>403</code>.  </td></tr>
+<td class="c-table__cell">No value  </td><td class="c-table__cell">It couldn't be worked out. The response says why.  </td><td class="c-table__cell">Treat it as Medium.  </td><td class="c-table__cell">Refuse with <code>403</code>.  </td></tr>
 </table>
 <p>A Low visit is almost always software, so you can serve it something made for software rather than a page made for people. The examples refuse it, and these are the other treatments websites use, alone or together:</p>
 <ul>
@@ -515,7 +515,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_services__clo
 <li><b>A block.</b> Refuse with <code>403</code>, as the example API does, and log the visit.</li>
 </ul>
 <p>Whatever Low gets, send Medium somewhere a person can prove themselves, and let the search engines you want through by name.</p>
-<p>The examples send Medium and Unknown to <code>/challenge</code> and Low to <code>/automated-access</code>, and the example price API refuses every session that is not High. Replace those two pages with your own. When a visitor passes your challenge, set the cached value to High so they can carry on.</p>
+<p>The examples send Medium, and no value, to <code>/challenge</code> and Low to <code>/automated-access</code>, and the example price API refuses every session that is not High. Replace those two pages with your own. When a visitor passes your challenge, set the cached value to High so they can carry on.</p>
 <p>Search engine crawlers get the holding page too, like any session the gate has not checked. If your product pages must appear in search results, let genuine search engine crawlers skip the gate. <a href="https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests">Google</a> and <a href="https://www.bing.com/webmasters/help/how-to-verify-bingbot-3905dc26">Bing</a> explain how to check that a crawler really is theirs.</p>
 <h2 class="doxsection" id="test-it">Test it<a class="headerlink" href="#test-it" aria-label="Permalink to this section">🔗</a></h2>
 <p>Start one of the servers with your key and try the following. The addresses are the same whichever server you run.</p>
