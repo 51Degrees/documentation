@@ -86,12 +86,12 @@ Pipeline pipeline = new PipelineBuilder(loggerFactory)
 ```
 @endsnippet
 @startsnippet{php}
-\verbatim
+```php
 use fiftyone\pipeline\core\PipelineBuilder;
 $builder = new PipelineBuilder(['suppressProcessExceptions' => true]);
 $builder->flowElements = [$element];
 $pipeline = $builder->build();
-\endverbatim
+```
 @endsnippet
 @startsnippet{node}
 ```js
