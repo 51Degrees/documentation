@@ -22,7 +22,7 @@ The packages carry the scripts in the [derived-properties](https://github.com/51
 
 | Property | Values | Engines to add | Script |
 |----------|--------|----------------|--------|
-| `HumanConfidence` | High, Medium, Low or Unknown | @DeviceDetection and @IpIntelligence | [HumanConfidence.yaml](https://github.com/51Degrees/derived-properties/blob/main/scripts/HumanConfidence.yaml) |
+| `HumanConfidence` | High, Medium, or Low | @DeviceDetection and @IpIntelligence | [HumanConfidence.yaml](https://github.com/51Degrees/derived-properties/blob/main/scripts/HumanConfidence.yaml) |
 | `IsGdpr` | True or False | @IpIntelligence | [IsGdpr.yaml](https://github.com/51Degrees/derived-properties/blob/main/scripts/IsGdpr.yaml) |
 
 `HumanConfidence` is described on @ref HumanConfidence_Overview. `IsGdpr` is defined by its script as "Whether the General Data Protection Regulation, or the United Kingdom's version of it, is likely to apply to the person making the request, judged from the country of the supplied location", and its script says that it is a default for a caller that knows nothing about its own position, and not a determination.
@@ -253,7 +253,7 @@ The [feature matrix](@ref ProductSummaries_FeatureMatrix) shows which languages 
 
 # The cloud
 
-The 51Degrees cloud gives a derived property by running this same element in its own @Pipeline, so a cloud answer and an answer from your own servers come from the same script. Choose the property for your Resource Key like any other. Where a property a script reads was not available, the cloud gives the property as `null` with the reason alongside it, for example `humanconfidencenullreason`.
+The 51Degrees cloud gives a derived property by running this same element in its own @Pipeline, so a cloud answer and an answer from your own servers come from the same script. Choose the property for your Resource Key like any other. Where a property a script reads was not available, the cloud gives the property as `null` with the reason alongside it, for example `humanconfidencenullreason`. `HumanConfidence` and `HumanConfidenceSource` from the cloud are described on @ref HumanConfidence_Overview.
 
 # Example
 
