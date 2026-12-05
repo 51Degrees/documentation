@@ -281,13 +281,11 @@ Read together with the signature:
 | Response | Meaning | What to do |
 | --- | --- | --- |
 | `context` of `expired`, with `verifiedAt` and `secondsSinceVerified` | Genuine but older than ten seconds | Treat as unverified, and if this recurs in a genuine flow redeem sooner after the page verifies |
-| `context` of `replayed` | Already redeemed on this service instance | Treat as unverified, because something presented the same result twice |
+| `context` of `replayed` | Already redeemed | Treat as unverified, because something presented the same result twice |
 | `context` of `unreadable` | Not a result sealed for this 51Did, License Key and challenge, or altered | Treat as unverified. The service does not say which was wrong |
-| `unconfirmed` (HTTP 503) | The instance could not confirm first use | Retry, as it is neither a replay nor a forgery |
+| `unconfirmed` (HTTP 503) | The service could not confirm first use | Retry, as it is neither a replay nor a forgery |
 | HTTP 400 naming the values to send, such as `51D_ProfileIds` | A page verified before sending what its scripts collected | Send the values the client script collected and verify again |
 | HTTP 400 naming a payload status | The 51Did is not a shape the scheme produces | Treat as unverified, and check what produced the value you sent |
-
-The record of redemptions is held in memory per service instance rather than across regions, as TLS 1.3 notes of its own record in distributed deployments, so two redemptions of one result routed to two instances can both succeed within the window. If your flow must be single use everywhere, route redemptions for one transaction to one place or keep your own short-lived record of results already redeemed.
 
 **Identifiers issued with a creator context before release 4.4.37.** That release changed the layout of the creator context in place rather than adding a version, so a 51Did the cloud issued with a creator context before it is read as malformed and fails the signature check on every verify endpoint, `verify` included. Treat such an identifier as unverified and use a newly created 51Did in its place.
 
