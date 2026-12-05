@@ -72,9 +72,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_device_detect
 <div class="textblock"><h2 class="doxsection" id="introduction-17">Introduction<a class="headerlink" href="#introduction-17" aria-label="Permalink to this section">🔗</a></h2>
 <p>A native key is a short string that identifies a mobile device model and is stored internally by such devices. This string is generally only available to code running with sufficient privileges on the user's device and is available for both <a href="https://developer.android.com/reference/android/os/Build#MODEL">Android</a> and <a href="https://gist.github.com/soapyigu/c99e1f45553070726f14c1bb0a54053b#file-machinename-swift">iOS</a> devices.</p>
 <p>See the <a href="https://github.com/51Degrees/specifications/blob/main/device-detection-specification/pipeline-elements/hardware-profile-lookup-cloud.md#">Specification</a> for more technical details.</p>
-<p>Native key lookup is currently available in two forms:</p><ol type="1">
+<p>Native key lookup is currently available in three forms:</p><ol type="1">
 <li>Requests to the 51Degrees Cloud Service, fully integrated into the Pipeline API.</li>
 <li>Using the 'TAC CSV' data file to create a local lookup solution based on SQL or some other data query mechanism.</li>
+<li>The on-premise Hash engine with a Hash data file that includes the NativeModel property.</li>
 </ol>
 <h2 class="doxsection" id="cloud-service">Cloud Service<a class="headerlink" href="#cloud-service" aria-label="Permalink to this section">🔗</a></h2>
 <p>Requests to the Cloud Service can include a 'NativeModel' query parameter. As long as the <a class="el" href="_pipeline_api__concepts__terminology.html#PipelineApi_Concepts_Terminology_ResourceKey" title="Resource Key">Resource Key</a> includes one or more 'hardware device' properties and the 'profiles' property, the Cloud Service will return a result set with the details of any devices that match the supplied native model key.</p>
@@ -82,7 +83,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_device_detect
 <p>For setup in your programming language, see these <a class="el" href="_device_detection__examples__native_key_lookup__cloud.html" title="Cloud native key lookup">examples</a>.</p>
 <h2 class="doxsection" id="local-lookup">Local lookup<a class="headerlink" href="#local-lookup" aria-label="Permalink to this section">🔗</a></h2>
 <p>Currently, the recommended solution for a local lookup is to use the TAC CSV file. This is a data file that is available from the 51Degrees <a class="el" href="_pipeline_api__concepts__terminology.html#PipelineApi_Concepts_Terminology_Distributor" title="Distributor">Distributor</a> service (assuming you have a valid License Key that includes access to this product).</p>
-<p>This data file includes all values for all properties and can be used to populate a database or similar. The database can then be used to perform indexed lookups on given property values, such as native model. </p>
+<p>This data file includes all values for all properties and can be used to populate a database or similar. The database can then be used to perform indexed lookups on given property values, such as native model.</p>
+<h2 class="doxsection" id="on-premise-lookup">On-premise lookup<a class="headerlink" href="#on-premise-lookup" aria-label="Permalink to this section">🔗</a></h2>
+<p>The on-premise Hash engine can also give the profiles holding a native model name, using a Hash data file that includes the NativeModel property, such as the TAC Hash data file. Name the property with the engine's indexed properties option, for example <code>SetIndexedProperties</code> on the .NET Hash engine builder, and the lookup uses the engine's index rather than reading every profile.</p>
+<p>A native model name matches only when it is spelled exactly as the data file holds it, including its case. Where the data file holds two spellings of a name that differ only in case, each spelling gives only its own profiles. </p>
 </div></div><!-- primary -->
 </div><!-- inner -->
 </div><!-- PageDoc -->

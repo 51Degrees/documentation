@@ -1,5 +1,13 @@
 var NAVTREEINDEX3 =
 {
+"_pipeline_api__features__client_side_evidence.html#data-file-updates":[8,3,3,5,3,4],
+"_pipeline_api__features__client_side_evidence.html#dynamic-generation":[8,3,3,5,1,0],
+"_pipeline_api__features__client_side_evidence.html#dynamic-scenario-default":[8,3,3,5,0,0],
+"_pipeline_api__features__client_side_evidence.html#fallback-handling":[8,3,3,5,3,7],
+"_pipeline_api__features__client_side_evidence.html#how-it-works-5":[8,3,3,3],
+"_pipeline_api__features__client_side_evidence.html#implementation-considerations":[8,3,3,5,3,0],
+"_pipeline_api__features__client_side_evidence.html#implementation-options-1":[8,3,3,5,2,0],
+"_pipeline_api__features__client_side_evidence.html#introduction-71":[8,3,3,0],
 "_pipeline_api__features__client_side_evidence.html#javascript-properties":[8,3,3,2],
 "_pipeline_api__features__client_side_evidence.html#option-1-dynamic-merge-per-request":[8,3,3,5,2,1],
 "_pipeline_api__features__client_side_evidence.html#option-2-cached-variants-semi-static":[8,3,3,5,2,2],

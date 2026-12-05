@@ -88,10 +88,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_ip_intelligen
 <ul>
 <li><b>In-process</b> - Data access and computation run in the same process to reduce latency.</li>
 <li><b>In-memory</b> - all data is loaded into memory for maximum performance. Ideal for offline processing or highly parallelized environments.</li>
-<li><b>On-disk</b> - data is retained on disk for fastest start up performance. Ideal for serverless and web environments. With the default Balanced profile, naming the required properties holds what they read in memory and leaves what they do not read on disk, which makes lookups faster without using more memory.</li>
+<li><b>On-disk</b> - data is retained on disk for fastest start up performance. Ideal for serverless and web environments. With the <code>HighPerformance</code> profile, naming the required properties loads only what they read and leaves the rest on disk, which gives lookups at in-memory speed with much less memory. See <a class="el" href="_device_detection__features__performance_options.html#ip-intelligence-profiles" title="IP Intelligence profiles">IP Intelligence profiles</a> for when to use each profile.</li>
 <li><b>Simple</b> - high-level language APIs make deployment simple for developers of all experience levels.</li>
 <li><b>Automatic Update</b> - data can be updated automatically without requiring a process restart.</li>
 </ul>
+<p><code>Balanced</code> is the default profile, except for the engine PHP builds when it starts. That engine is built from the php.ini file and always holds all the data in memory with <code>MaxPerformance</code>, because PHP usually serves requests from worker processes copied from the process that built the engine, and with a profile that reads from the data file those workers would corrupt each other's reads. An engine that PHP code builds later, from a settings array, may use any profile and defaults to <code>Balanced</code>.</p>
 <p>See the <a href="https://github.com/51Degrees/51degrees-cxx/tree/main/src/ipi/graph">C code</a> to find out more about the implementation. </p>
 </div></div><!-- primary -->
 </div><!-- inner -->

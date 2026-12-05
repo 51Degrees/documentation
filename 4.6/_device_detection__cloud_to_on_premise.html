@@ -187,10 +187,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_device_detect
 <p><b>Choose Performance Profile</b></p>
 <ul>
 <li><b>MaxPerformance</b> - Fastest detection, uses more memory (recommended)</li>
-<li><b>HighPerformance</b> - Uses about as much memory as MaxPerformance, so it is generally not recommended</li>
+<li><b>HighPerformance</b> - Loads the data into memory, and when you name only some properties it leaves out the values they don't read</li>
 <li><b>LowMemory</b> - Slowest but minimal memory usage</li>
 <li><b>Balanced</b> - Default middle ground</li>
 </ul>
+<p>See <a class="el" href="_device_detection__features__performance_options.html#choosing-a-profile" title="Choosing a profile">choosing a profile</a> for which one suits your service.</p>
+<p>In PHP, the engine built when PHP starts always uses <code>MaxPerformance</code>, so there is no profile to choose. In Node.js, the default is <code>LowMemory</code> rather than <code>Balanced</code>, as it was in version 4.5. See <a class="el" href="_device_detection__features__performance_options.html" title="Performance options">Performance options</a> for why PHP has no choice.</p>
 <p><b>Deployment Options</b></p>
 <ul>
 <li><b>In-Process</b> - Fastest option, detection in your application</li>

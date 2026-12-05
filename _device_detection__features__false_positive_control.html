@@ -90,9 +90,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_device_detect
 <p>If the maximum <code>Difference</code> or <code>Drift</code> setting prevents any result from being returned then <code>HasValue</code> will be false for the requested properties.</p>
 <p>By default, <code>Difference</code> and <code>Drift</code> are set to 0 (i.e., no deviation from the expected substrings is permitted). Setting them to -1 will mean that there is no limit. However, note that this often results in highly inaccurate results and does not guarantee a match will always be found.</p>
 <h2 class="doxsection" id="match-metadata">Match metadata<a class="headerlink" href="#match-metadata" aria-label="Permalink to this section">🔗</a></h2>
-<p>Regardless of the settings used, the result will return additional metadata that can be queried to find out details about the match.</p>
+<p>Whatever the <code>Difference</code> and <code>Drift</code> settings, the result will return additional metadata that can be queried to find out details about the match.</p>
 <p><code>Difference</code> - Contains the difference value between the supplied evidence and the returned match. <br  />
- <code>UserAgents</code> - Contains a list of the matching substrings from the User-Agent. <br  />
+ <code>UserAgents</code> - Contains a list of the matching substrings from the User-Agent. The list is filled in only when the Update Matched User Agent setting is on. It is on by default, except in Node.js, where it is off by default as it was in version 4.5. <br  />
  <code>Drift</code> - Contains the drift value between the supplied evidence and the returned match. <br  />
  <code>MatchedNodes</code> - The number of 'nodes' in the <a class="el" href="_device_detection__hash.html" title="Hash algorithm">hash</a> tree where a match was found. If this is zero then no match was found. <br  />
  <code>Method</code> - The method used to find a match. 'EXACT' indicates an exact match. 'NONE' indicates no match. Any other value is the name of the technique used to find the result that best matches the supplied evidence.</p>

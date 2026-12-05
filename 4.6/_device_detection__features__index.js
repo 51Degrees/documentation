@@ -15,6 +15,10 @@ var _device_detection__features__index =
     ] ],
     [ "Concurrent processing", "_device_detection__features__concurrent_processing.html", [
       [ "Introduction", "_device_detection__features__concurrent_processing.html#introduction-15", null ],
+      [ "What Concurrency controls", "_device_detection__features__concurrent_processing.html#what-concurrency-controls", null ],
+      [ "Limits", "_device_detection__features__concurrent_processing.html#limits", null ],
+      [ "Default value", "_device_detection__features__concurrent_processing.html#default-value", null ],
+      [ "Choose a value", "_device_detection__features__concurrent_processing.html#choose-a-value", null ],
       [ "Configure concurrency", "_device_detection__features__concurrent_processing.html#configure-concurrency", null ]
     ] ],
     [ "Crawlers", "_device_detection__features__crawlers.html", [
@@ -41,11 +45,14 @@ var _device_detection__features__index =
     [ "Native key lookup", "_device_detection__features__native_key_lookup.html", [
       [ "Introduction", "_device_detection__features__native_key_lookup.html#introduction-17", null ],
       [ "Cloud Service", "_device_detection__features__native_key_lookup.html#cloud-service", null ],
-      [ "Local lookup", "_device_detection__features__native_key_lookup.html#local-lookup", null ]
+      [ "Local lookup", "_device_detection__features__native_key_lookup.html#local-lookup", null ],
+      [ "On-premise lookup", "_device_detection__features__native_key_lookup.html#on-premise-lookup", null ]
     ] ],
     [ "Performance options", "_device_detection__features__performance_options.html", [
       [ "Introduction", "_device_detection__features__performance_options.html#introduction-18", null ],
       [ "Performance profile templates", "_device_detection__features__performance_options.html#performance-profile-templates", null ],
+      [ "Choosing a profile", "_device_detection__features__performance_options.html#choosing-a-profile", null ],
+      [ "IP Intelligence profiles", "_device_detection__features__performance_options.html#ip-intelligence-profiles", null ],
       [ "Evaluation graphs", "_device_detection__features__performance_options.html#evaluation-graphs", null ],
       [ "Property indexing", "_device_detection__features__performance_options.html#property-indexing", null ],
       [ "Restrict properties", "_device_detection__features__performance_options.html#restrict-properties", null ]
@@ -69,7 +76,8 @@ var _device_detection__features__index =
     [ "TAC lookup", "_device_detection__features__tac_lookup.html", [
       [ "Introduction", "_device_detection__features__tac_lookup.html#introduction-20", null ],
       [ "Cloud Service", "_device_detection__features__tac_lookup.html#cloud-service-1", null ],
-      [ "Local lookup", "_device_detection__features__tac_lookup.html#local-lookup-1", null ]
+      [ "Local lookup", "_device_detection__features__tac_lookup.html#local-lookup-1", null ],
+      [ "On-premise lookup", "_device_detection__features__tac_lookup.html#on-premise-lookup-1", null ]
     ] ],
     [ "Third-party cookie detection", "_device_detection__features__third_party_cookies.html", [
       [ "Introduction", "_device_detection__features__third_party_cookies.html#introduction-21", null ],

@@ -1,5 +1,13 @@
 var NAVTREEINDEX2 =
 {
+"_ip_intelligence__overview.html#introduction-43":[2,0,0],
+"_ip_intelligence__overview.html#weighted-results":[2,0,0,1,2],
+"_ip_intelligence__overview.html#️-fraud-detection-and-security":[2,0,0,4,3],
+"_ip_intelligence__overview.html#️-reverse-geocoding":[2,0,0,4,5],
+"_ip_intelligence__quickstart.html":[2,1],
+"_ip_intelligence__quickstart.html#choose-your-integration-2":[2,1,0,0],
+"_ip_intelligence__quickstart.html#cloud-api":[2,1,0,0,0],
+"_ip_intelligence__quickstart.html#combine-device-detection-and-ip-intelligence":[2,1,0,0,2],
 "_ip_intelligence__quickstart.html#console-applications":[2,1,0,1,0],
 "_ip_intelligence__quickstart.html#console-applications-1":[2,1,0,1,2],
 "_ip_intelligence__quickstart.html#console-applications-2":[2,1,0,1,4],
@@ -241,13 +249,5 @@ var NAVTREEINDEX2 =
 "_pipeline_api__features__client_side_evidence.html#client-side-execution":[8,3,3,5,1,3],
 "_pipeline_api__features__client_side_evidence.html#comparison-summary":[8,3,3,5,3,1],
 "_pipeline_api__features__client_side_evidence.html#conceptual-static-approach":[8,3,3,5,3],
-"_pipeline_api__features__client_side_evidence.html#cookies-on-next-request":[8,3,3,3,1],
-"_pipeline_api__features__client_side_evidence.html#data-file-updates":[8,3,3,5,3,4],
-"_pipeline_api__features__client_side_evidence.html#dynamic-generation":[8,3,3,5,1,0],
-"_pipeline_api__features__client_side_evidence.html#dynamic-scenario-default":[8,3,3,5,0,0],
-"_pipeline_api__features__client_side_evidence.html#fallback-handling":[8,3,3,5,3,7],
-"_pipeline_api__features__client_side_evidence.html#how-it-works-5":[8,3,3,3],
-"_pipeline_api__features__client_side_evidence.html#implementation-considerations":[8,3,3,5,3,0],
-"_pipeline_api__features__client_side_evidence.html#implementation-options-1":[8,3,3,5,2,0],
-"_pipeline_api__features__client_side_evidence.html#introduction-71":[8,3,3,0]
+"_pipeline_api__features__client_side_evidence.html#cookies-on-next-request":[8,3,3,3,1]
 };

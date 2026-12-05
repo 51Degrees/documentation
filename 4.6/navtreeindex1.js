@@ -1,5 +1,13 @@
 var NAVTREEINDEX1 =
 {
+"_device_detection__other_integrations__wordpress.html#manual-installation-from-github":[1,8,3,0,11],
+"_device_detection__other_integrations__wordpress.html#manual-installation-from-the-wordpress-plugin-directory":[1,8,3,0,10],
+"_device_detection__other_integrations__wordpress.html#optimize-by-device-and-location":[1,8,3,0],
+"_device_detection__other_integrations__wordpress.html#preference-management-platform-pmp":[1,8,3,0,4],
+"_device_detection__other_integrations__wordpress.html#robotstxt-and-crawler-control":[1,8,3,0,2],
+"_device_detection__other_integrations__wordpress.html#suspicious-activity-detection":[1,8,3,0,3],
+"_device_detection__overview.html":[1,0],
+"_device_detection__overview.html#advanced-capabilities":[1,0,0,1],
 "_device_detection__overview.html#all-examples":[1,0,0,5,3],
 "_device_detection__overview.html#apple-device-detection":[1,0,0,1,0],
 "_device_detection__overview.html#autotoc_md-advertising-and-monetization":[1,0,0,6,3],
@@ -241,13 +249,5 @@ var NAVTREEINDEX1 =
 "_ip_intelligence__overview.html#device-detection-integration":[2,0,0,1,3],
 "_ip_intelligence__overview.html#examples-and-getting-started-1":[2,0,0,3],
 "_ip_intelligence__overview.html#how-it-works-4":[2,0,0,0],
-"_ip_intelligence__overview.html#integration-options-1":[2,0,0,2],
-"_ip_intelligence__overview.html#introduction-43":[2,0,0],
-"_ip_intelligence__overview.html#weighted-results":[2,0,0,1,2],
-"_ip_intelligence__overview.html#️-fraud-detection-and-security":[2,0,0,4,3],
-"_ip_intelligence__overview.html#️-reverse-geocoding":[2,0,0,4,5],
-"_ip_intelligence__quickstart.html":[2,1],
-"_ip_intelligence__quickstart.html#choose-your-integration-2":[2,1,0,0],
-"_ip_intelligence__quickstart.html#cloud-api":[2,1,0,0,0],
-"_ip_intelligence__quickstart.html#combine-device-detection-and-ip-intelligence":[2,1,0,0,2]
+"_ip_intelligence__overview.html#integration-options-1":[2,0,0,2]
 };

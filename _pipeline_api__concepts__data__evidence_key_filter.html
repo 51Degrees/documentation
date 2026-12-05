@@ -88,15 +88,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pipeline_api_
 <li>Any HTTP header other than <code>Cookie</code>.</li>
 <li>Any cookie with a name that starts with '51D_'.</li>
 <li>Any session value with a name that starts with '51D_'.</li>
-<li>Any query string or form parameter.</li>
+<li>Any query string or form parameter whose name starts with '51D_' or that the Pipeline uses as evidence.</li>
 <li>Any evidence that is not a header, cookie, session value or query string parameter.</li>
 </ol>
-<p>Some evidence is never shared, whatever the configuration. That includes <code>id.email</code>, <code>id.salt</code>, <code>request-query</code> and <code>request-path</code> under any prefix, and every cookie whose name does not start with '51D_'. The <a class="el" href="_pipeline_api__features__usage_sharing.html" title="Usage sharing feature">Usage sharing feature</a> page lists it all.</p>
-<p>Go and Rust work this way. In .NET, Java, Node.js and Python, a query string or form parameter is shared only when its name starts with '51D_' or it is on the allow list, unless sharing all query string parameters is turned on, and sharing all evidence also shares every cookie other than the <code>Cookie</code> header.</p>
+<p>Some evidence is never shared, whatever the configuration. That includes <code>id.email</code>, <code>id.salt</code>, <code>request-query</code> and <code>request-path</code> under any prefix, every cookie whose name does not start with '51D_', and every query string or form parameter whose name does not start with '51D_' and that the Pipeline does not use as evidence. The <a class="el" href="_pipeline_api__features__usage_sharing.html" title="Usage sharing feature">Usage sharing feature</a> page lists it all.</p>
+<p>Every language works this way.</p>
 <p>Configuration options allow this to be tuned to meet your requirements:</p>
 <ol type="1">
 <li>A block list of HTTP header names to exclude from sharing can be supplied.</li>
-<li>Sharing every query string and form parameter can be turned off. Only those whose names start with '51D_' are then shared, along with any on an allow list that can be supplied.</li>
 <li>Session tracking can be turned on, so that a repeat of the same evidence from a new user session is shared again. It compares the session cookie, which is not sent to 51Degrees unless its name starts with '51D_'. By default .NET uses the ASP.NET session cookie and Java uses <code>JSESSIONID</code>. Node.js, Python, Go and Rust have no default, so give the cookie's name when turning session tracking on.</li>
 <li>All evidence can be shared, apart from the evidence that is never shared. </li>
 </ol>
