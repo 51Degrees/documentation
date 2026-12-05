@@ -24,11 +24,11 @@ Leave the domain list empty. The server calls the cloud with the same key, and a
 
 Only the Resource Key goes in the holding page, never the License Key.
 
-To check the key, open `https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.json` in a browser. You should see this. Unknown is right at this point, because there is insufficient evidence to give a rating.
+To check the key, open `https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.json` in a browser. You should see this.
 
 ```json
 "derived": {
-  "humanconfidence": "Unknown"
+  "humanconfidence": "Medium"
 }
 ```
 
@@ -89,7 +89,7 @@ Things to check when you adapt the code:
 - The server sets `client-ip` last. A visitor's own `Client-IP` header can't then replace the address. If your site sits behind a load balancer or a CDN, make sure the address is the visitor's and not the load balancer's. Each example has a comment where this matters.
 - Node.js writes IPv4 addresses in the form `::ffff:203.0.113.7`. The Node.js code removes the `::ffff:` part before sending the address.
 
-If the cloud can't be reached, takes longer than 2 seconds to answer a request, or returns an error status, the server lets the visitor through for that page and tries again on the next request. A check that also reads the evidence key list makes two requests, each with its own 2 second limit. If the cloud does respond but with Unknown, the visitor gets your challenge (step 4). The example price API only answers sessions that are High, so it refuses calls until a check has worked.
+If the cloud can't be reached, takes longer than 2 seconds to answer a request, or returns an error status, the server lets the visitor through for that page and tries again on the next request. A check that also reads the evidence key list makes two requests, each with its own 2 second limit. If the cloud does respond but with no value, the visitor gets your challenge (step 4). The example price API only answers sessions that are High, so it refuses calls until a check has worked.
 
 @startsnippets
 @showsnippet{node,Node.js}
@@ -156,7 +156,7 @@ app.post('/human-check', async (req, res) => {
     });
     const json = await response.json();
     if (!response.ok) throw new Error(JSON.stringify(json.errors));
-    answer = json.derived?.humanconfidence ?? 'Unknown';
+    answer = json.derived?.humanconfidence ?? 'Medium';
   } catch (error) {
     // The cloud could not answer. Let the visitor through once, and check
     // again on the next request.
@@ -182,7 +182,7 @@ function humansOnly(req, res, next) {
   }
   if (human.answer === 'High') return next();
   if (human.answer === 'Low') return res.redirect('/automated-access');
-  res.redirect('/challenge'); // Medium or Unknown
+  res.redirect('/challenge'); // Medium, or no value
 }
 
 // APIs answer only sessions the gate has let in.
@@ -275,7 +275,7 @@ function human_check(): void
         $_SESSION['human'] = ['once' => true];
         return;
     }
-    $answer = $json['derived']['humanconfidence'] ?? 'Unknown';
+    $answer = $json['derived']['humanconfidence'] ?? 'Medium';
     if ($answer === 'Low') {
         error_log("Low: $ip " . ($_SERVER['HTTP_USER_AGENT'] ?? ''));
     }
@@ -301,7 +301,7 @@ function humans_only(): void
         exit;
     }
     if ($human['answer'] !== 'High') {
-        header('Location: /challenge'); // Medium or Unknown
+        header('Location: /challenge'); // Medium, or no value
         exit;
     }
 }
@@ -400,7 +400,7 @@ def human_check():
         with urllib.request.urlopen(CLOUD + KEY + '.json', body,
                                     timeout=TIMEOUT_SECONDS) as response:
             derived = json.load(response).get('derived', {})
-        answer = derived.get('humanconfidence', 'Unknown')
+        answer = derived.get('humanconfidence', 'Medium')
     except (OSError, ValueError) as error:
         # The cloud could not answer. Let the visitor through once, and check
         # again on the next request.
@@ -427,7 +427,7 @@ def humans_only(view):
             return view(*args, **kwargs)
         if human['answer'] == 'Low':
             return redirect('/automated-access')
-        return redirect('/challenge')  # Medium or Unknown
+        return redirect('/challenge')  # Medium, or no value
     return gated
 
 
@@ -478,7 +478,7 @@ if __name__ == '__main__':
 | High | High confidence that a person is reading the page. | Show the page. | Answer the call. |
 | Medium | It could be a person or a script. | Challenge with a CAPTCHA, a sign-in, or a notice, [like ours](https://51degrees.com/suspicious). | Refuse with `403` until the visitor passes the challenge. |
 | Low | Almost certainly no person is reading it. | Send the visitor to a page that says how to license your content or data, [like ours](https://51degrees.com/ai-notice), and log the visit. | Refuse with `403` and log the call. |
-| Unknown | There is insufficient evidence to give a rating. | Treat it as Medium. | Refuse with `403`. |
+| No value | It couldn't be worked out. The response says why. | Treat it as Medium. | Refuse with `403`. |
 
 A Low visit is almost always software, so you can serve it something made for software rather than a page made for people. The examples refuse it, and these are the other treatments websites use, alone or together:
 
@@ -490,7 +490,7 @@ A Low visit is almost always software, so you can serve it something made for so
 
 Whatever Low gets, send Medium somewhere a person can prove themselves, and let the search engines you want through by name.
 
-The examples send Medium and Unknown to `/challenge` and Low to `/automated-access`, and the example price API refuses every session that is not High. Replace those two pages with your own. When a visitor passes your challenge, set the cached value to High so they can carry on.
+The examples send Medium, and no value, to `/challenge` and Low to `/automated-access`, and the example price API refuses every session that is not High. Replace those two pages with your own. When a visitor passes your challenge, set the cached value to High so they can carry on.
 
 Search engine crawlers get the holding page too, like any session the gate has not checked. If your product pages must appear in search results, let genuine search engine crawlers skip the gate. [Google](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests) and [Bing](https://www.bing.com/webmasters/help/how-to-verify-bingbot-3905dc26) explain how to check that a crawler really is theirs.
 

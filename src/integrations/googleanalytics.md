@@ -23,7 +23,7 @@ Pick the ones you want. Each is sent as an event parameter named after the eleme
 | `device_platformname` | PlatformName | The name of the operating system | Essentials |
 | `device_isartificialintelligence` | IsArtificialIntelligence | True when the crawler works for an AI purpose, going by its CrawlerUsage | Essentials |
 | `device_priceband` | PriceBand | The device's recommended retail price when it was released, as a range in US dollars | Pro |
-| `derived_humanconfidence` | HumanConfidence | How confident 51Degrees is that a person is viewing the page, High, Medium, Low or Unknown | Pro |
+| `derived_humanconfidence` | HumanConfidence | How confident 51Degrees is that a person is viewing the page, High, Medium or Low, or no value | Pro |
 | `ip_countrycode` | CountryCode | The 2-character ISO 3166-1 code of the country the IP address is in | Pro |
 | `ip_state` | State | The top-level subdivision, such as a US state or a UK country | Pro |
 | `ip_region` | Region | The subdivision one level below State | Pro |
