@@ -75,19 +75,19 @@ These are never shared, whatever the configuration, even when all @evidence is s
 - `header.cookie`, the `Cookie` header, which carries every cookie. The cookies whose names start `51D_` are shared as their own `cookie.` values instead.
 - The `server.http-request` value itself. Only the values read from it are shared.
 - A cookie whose name does not start `51D_`. A cookie a site sets for itself, such as its session cookie, is never shared.
+- 'query.&lt;name&gt;', a query string or form parameter, unless &lt;name&gt; starts with '51D_' or the @Pipeline uses it as @evidence.
 
 Unless all @evidence is shared, these rules decide the rest:
 
 - 'header.&lt;name&gt;' is shared unless &lt;name&gt; is on the configured block list.
 - 'session.&lt;name&gt;' is shared only when &lt;name&gt; starts with '51D_'.
-- 'query.&lt;name&gt;' is shared, for every query string and form parameter. When sharing all query string parameters is turned off, it is shared only when &lt;name&gt; starts with '51D_' or is on the configured allow list.
 - Any other @evidence is shared.
 
 The Resource Key and License Key, held as `fiftyone.resource-key` and `fiftyone.license-key`, are always shared, because usage is counted against them.
 
-The block list and the allow list can be configured using the **share usage** @elementbuilder, along with options to share all query string parameters, which is on by default, or all @evidence. Sharing all @evidence still leaves out what is never shared, so it shares no cookie other than the '51D_' ones.
+The block list can be configured using the **share usage** @elementbuilder, along with an option to share all @evidence. Sharing all @evidence still leaves out what is never shared, so it shares no cookie other than the '51D_' ones.
 
-Go and Rust follow these rules. In .NET, Java, Node.js and Python, sharing all query string parameters is still off by default, so only the query string and form parameters whose names start '51D_' and those on the allow list are shared, and sharing all @evidence also shares every cookie, though never the `Cookie` header itself.
+Every language follows these rules.
 
 ## What else each record carries
 
