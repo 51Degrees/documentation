@@ -12,8 +12,8 @@ for more technical details.
 
 For each collection that is read from the data file, Concurrency sets two things.
 
-1. **How many operations can read from the data file at the same time.** The engine keeps a pool of file handles, one for each concurrent operation. Set Concurrency to at least the number of threads that use the engine at once.
-2. **How each cache is split into parts.** Each part of a cache has its own lock, so threads that need different parts do not block each other.
+1. **How many operations can read from the data file at the same time.** The engine keeps a pool of file handles, one for each concurrent operation, up to 64. An operation that has to read the data file while every handle is in use waits until another operation releases one. Set Concurrency to the number of threads that use the engine at once.
+2. **How each cache is split into parts.** Each part of a cache has its own lock, so threads that need different parts do not block each other. Each cache is split into as many parts as the value of Concurrency, or fewer where needed so that every part holds at least that many entries. A cache that holds fewer entries than Concurrency is made large enough to hold that many.
 
 How these apply depends on the performance profile.
 
@@ -21,15 +21,14 @@ How these apply depends on the performance profile.
 |---|---|
 | `LowMemory` | Every collection is read from the data file without a cache, so only the number of file handles applies. |
 | `Balanced` and `BalancedTemp` | Some collections are held in memory and the rest are read from the data file through caches, so both the file handles and the cache parts apply. |
-| `HighPerformance` and `MaxPerformance` | Every collection is held in memory while the engine runs, so Concurrency has no effect. |
+| `HighPerformance` | Every collection is held in memory, so Concurrency has no effect, unless you name only some of the properties. Then the values and text those properties do not read stay in the data file, so the number of file handles applies. |
+| `MaxPerformance` | The whole data file is held in memory, so Concurrency has no effect. |
 
-Choosing a performance profile replaces Concurrency with the profile's own value, so set the profile first and Concurrency after it.
+Choosing a performance profile does not change Concurrency, so the two can be set in either order.
 
-# Limits in the current release
+# Limits
 
-In the current release, each cache is split into as many parts as the value of Concurrency, and each part must hold at least that many entries. So a Concurrency above the square root of the capacity of a profile's smallest cache, rounded down, stops the engine from building. The error says the data file is not in the correct format (`CORRUPT_DATA`), although the file is fine.
-
-The smallest cache in `Balanced` and `BalancedTemp` holds 500 values, so in the current release those profiles build only with a Concurrency of 22 or less. `LowMemory` has no caches, so it builds with any Concurrency.
+No value of Concurrency stops the engine building. However high it is set, the file handle pool holds at most 64 handles.
 
 # Default value
 
@@ -37,23 +36,21 @@ The table gives the default in the current release of each language.
 
 | Language | Default Concurrency |
 |---|---|
-| C | 10, from `FIFTYONE_DEGREES_CACHE_CONCURRENCY`, in every profile except `MaxPerformance` (1 when compiled with `FIFTYONE_DEGREES_NO_THREADING`). |
-| C++ | 10, because `ConfigHash` starts from the C profiles. |
-| .NET | 10, because the native default is kept unless `SetConcurrency` is called. |
-| Java | 10 with `DeviceDetectionPipelineBuilder`. `DeviceDetectionHashEngineBuilder` starts at the number of processors, and `setPerformanceProfile` puts Concurrency back to 10. |
+| C | The number of processors. `FIFTYONE_DEGREES_CACHE_CONCURRENCY` is 0, which means one for each processor (1 when compiled with `FIFTYONE_DEGREES_NO_THREADING`). |
+| C++ | The number of processors, set by the `ConfigHash` constructor. |
+| .NET | The number of processors, unless `SetConcurrency` is called. |
+| Java | The number of processors, from `Runtime.availableProcessors()`. `setConcurrency` on `DeviceDetectionPipelineBuilder` passes on only a value above 1. |
 | Node.js | The number of processors, from `os.cpus().length`. |
 | Python | The number of processors, from `multiprocessing.cpu_count()`. |
 | PHP | Not used, because the PHP extension always holds the data in memory. |
-| Rust | 10. |
-
-Where the default is the number of processors, a machine with more than 22 processors cannot build the `Balanced` profile in the current release unless Concurrency is set to 22 or less.
+| Rust | The number of processors. |
 
 # Choose a value
 
 1. Count the threads that will use the engine at the same time. For a web server, that number is the most requests the server processes at once.
 2. With `LowMemory`, set Concurrency to that number.
-3. With `Balanced`, set Concurrency to that number, up to the 22 that the current release accepts. For more threads than that, use `MaxPerformance`, which holds the data in memory and needs no file handles, or `LowMemory` where memory use matters more than speed.
-4. With `HighPerformance` or `MaxPerformance`, leave Concurrency unset.
+3. With `Balanced`, set Concurrency to that number. With more than 64 threads some operations wait for a file handle, so where that matters use `MaxPerformance`, which holds the data in memory and needs no file handles.
+4. With `MaxPerformance`, or `HighPerformance` without naming properties, leave Concurrency unset. With `HighPerformance` and only some properties named, set it as for `LowMemory`.
 
 # Configure concurrency
 
@@ -79,10 +76,22 @@ var pipeline =  new DeviceDetectionPipelineBuilder(loggerFactory)
     .SetConcurrency(threadCount)
     .Build();
 ```
-In the current release, a configuration file applies `PerformanceProfile`
-after `Concurrency`, and the profile puts Concurrency back to its own value
-of 10. So set Concurrency in code whenever the configuration also names a
-performance profile.
+Or in config file:
+```{json}
+"PipelineOptions": {
+    "Elements": [
+        {
+            "BuilderName": "DeviceDetectionHashEngineBuilder",
+            "BuildParameters": {
+                "DataFile": "51Degrees-LiteV4.1.hash",
+                "PerformanceProfile": "LowMemory",
+                "Concurrency": 30
+            }
+        }
+    ...
+    ]
+}
+```
 @endsnippet
 @startsnippet{java}
 In code:
@@ -95,10 +104,22 @@ Pipeline pipeline = new DeviceDetectionPipelineBuilder()
     .setConcurrency(threadCount)
     .build();
 ```
-In the current release, a configuration file applies `PerformanceProfile`
-after `Concurrency`, and the profile puts Concurrency back to its own value
-of 10. So set Concurrency in code whenever the configuration also names a
-performance profile.
+Or in config file:
+```{xml}
+<PipelineOptions>
+    <Elements>
+        <Element>
+            <BuildParameters>
+                <DataFile>51Degrees-LiteV4.1.hash</DataFile>
+                <PerformanceProfile>LowMemory</PerformanceProfile>
+                <Concurrency>30</Concurrency>
+            </BuildParameters>
+            <BuilderName>DeviceDetectionHashEngine</BuilderName>
+        </Element>
+        ...
+    </Elements>
+</PipelineOptions>
+```
 @endsnippet
 @startsnippet{node}
 In code:
