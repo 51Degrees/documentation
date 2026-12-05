@@ -44,8 +44,8 @@
 | [Parallel execution](@ref PipelineApi_Features_ParallelExecution) | <center>@tick</center> | <center>@tick</center> | <center>@tick</center> |  |  | <center>@tick</center> | <center>@tick</center> |
 | [Result caching](@ref PipelineApi_Features_ResultCaching) | <center>@tick§</center> | <center>@tick§</center> | <center>@tick§</center> | <center>@tick¶</center> | <center>@tick§</center> | <center>@tick§</center> | <center>@tick§</center> |
 | [Derived properties](@ref PipelineApi_Features_DerivedProperties) | <center>@tick</center> | <center>@tick</center> | <center>@tick‖</center> | <center>@tick‖</center> | <center>@tick‖</center> | <center>@tick</center> | <center>@tick</center> |
-| [Agent signature](@ref PipelineApi_Features_AgentSignature) | <center>@tick</center> |  |  |  |  |  | <center>@tick</center> |
+| [Agent signature](@ref PipelineApi_Features_AgentSignature) | <center>@tick</center> |  |  |  |  |  | <center>@tick‖</center> |
 
 ¶Session cache only.<BR>
 §For cloud engines and your own engines. The on-premise Device Detection and IP Intelligence engines take no results cache, because each result reads its values from memory the native code owns. See @ref PipelineApi_Features_ResultCaching.<BR>
-‖Not on npm, Packagist, or PyPI yet. Install it from a clone of the language's repository: [51degrees-node](https://github.com/51Degrees/51degrees-node), [51degrees-php](https://github.com/51Degrees/51degrees-php), or [51degrees-python](https://github.com/51Degrees/51degrees-python).<BR>
+‖Not on npm, Packagist, PyPI, or crates.io yet. Install it from a clone of the language's repository: [51degrees-node](https://github.com/51Degrees/51degrees-node), [51degrees-php](https://github.com/51Degrees/51degrees-php), [51degrees-python](https://github.com/51Degrees/51degrees-python), or [51degrees-rust](https://github.com/51Degrees/51degrees-rust).<BR>
