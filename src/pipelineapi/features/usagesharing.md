@@ -85,7 +85,7 @@ Unless all @evidence is shared, these rules decide the rest:
 
 The Resource Key and License Key, held as `fiftyone.resource-key` and `fiftyone.license-key`, are always shared, because usage is counted against them.
 
-The block list can be configured using the **share usage** @elementbuilder, along with an option to share all @evidence. Sharing all @evidence still leaves out what is never shared, so it shares no cookie other than the '51D_' ones.
+The block list can be configured using the **share usage** @elementbuilder, along with an option to share all @evidence. Sharing all @evidence still leaves out what is never shared, so it shares no cookie other than the '51D_' ones, and no query string or form parameter other than the '51D_' ones and those the @Pipeline uses.
 
 Every language follows these rules.
 
