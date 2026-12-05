@@ -13,7 +13,7 @@ Our services include:
 
 - **Device Detection** - Detect 250+ device properties from HTTP headers and other signals to tailor every user experience.
 - **IP Intelligence** - Retrieve geolocation, ISP, and network data from IP addresses.
-- **Human Confidence** - Rate every visit High, Medium, or Low by how likely it is that a person is viewing the page, and Unknown where there is insufficient evidence to give a rating.
+- **Human Confidence** - Rate every visit High, Medium, or Low by how likely it is that a person is viewing the page.
 - **Reverse Geocoding** - Transform latitude and longitude into real-world addresses, cities, and regions.
 - **Identifiers** - Generate 51Dids, identifiers that name the terms they were created under, and capture user marketing preferences (PMP) to feed downstream systems.
 - **In-process deployment** - Run detection in your application process.
@@ -70,7 +70,7 @@ Generate signed, probabilistic device-bound identifiers (51Did). Use the Prefere
 
 Run device detection directly in the browser without server-side code.
 
-- [configure.51degrees.com](https://configure.51degrees.com/) - Create a Resource Key and get the JavaScript snippet for it
+- [51degrees.com/configure](https://51degrees.com/configure/) - Create a Resource Key and get the JavaScript snippet for it
 - [Resource Key guide](@ref Services_Configurator) - Creating a Resource Key step by step
 - [Cloud API Reference](https://cloud.51degrees.com/api-docs/index.html) - Complete HTTP API documentation
 

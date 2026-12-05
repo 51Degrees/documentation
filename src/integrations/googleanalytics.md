@@ -23,7 +23,7 @@ Pick the ones you want. Each is sent as an event parameter named after the eleme
 | `device_platformname` | PlatformName | The name of the operating system | Essentials |
 | `device_isartificialintelligence` | IsArtificialIntelligence | True when the crawler works for an AI purpose, going by its CrawlerUsage | Essentials |
 | `device_priceband` | PriceBand | The device's recommended retail price when it was released, as a range in US dollars | Pro |
-| `derived_humanconfidence` | HumanConfidence | How confident 51Degrees is that a person is viewing the page, High, Medium, Low or Unknown | Pro |
+| `derived_humanconfidence` | HumanConfidence | How confident 51Degrees is that a person is viewing the page, High, Medium or Low, or no value | Pro |
 | `ip_countrycode` | CountryCode | The 2-character ISO 3166-1 code of the country the IP address is in | Pro |
 | `ip_state` | State | The top-level subdivision, such as a US state or a UK country | Pro |
 | `ip_region` | Region | The subdivision one level below State | Pro |
@@ -32,7 +32,7 @@ The last three come from @ref IpIntelligence_Overview, which looks up the visito
 
 # Step 1. Create a Resource Key
 
-[Create a Resource Key from this link](https://configure.51degrees.com/AQRVdgJ-Hdo_5wU130g). It opens with Human Confidence, the properties Human Confidence needs, and the crawler properties already ticked. Tick the other properties you want from the table, untick Human Confidence if your plan doesn't include it, and add the License Key from your plan.
+[Create a Resource Key from this link](https://51degrees.com/configure/AQRVdgJ-Hdo_5wU130g). It opens with Human Confidence, the properties Human Confidence needs, and the crawler properties already ticked. Tick the other properties you want from the table, untick Human Confidence if your plan doesn't include it, and add the License Key from your plan.
 
 Select only the properties you will send. HardwareName, PriceBand, and ReleaseAge depend on the detected model. For some devices, including iPhones, the client script gathers additional evidence before sending the event.
 
