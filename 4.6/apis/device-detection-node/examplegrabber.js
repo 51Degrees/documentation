@@ -33,25 +33,157 @@ function addLink(url, divId) {
     div.html(link + div.html());
 }
 
-function selectAllWithName(name, index) {
-    var btns = document.getElementsByClassName("b-btn--tab");
-    for (var i = 0; i < btns.length; i++) {
-        if (btns[i].innerText === name) {
-            btns[i].click();
+// The language the visitor last chose in any snippet group. It is kept for
+// the visit in sessionStorage, never in a cookie, so every group on this page
+// and on the next page opened shows it.
+var SNIPPET_LANGUAGE_KEY = 'snippetLanguage';
+
+function readSnippetLanguage() {
+    try {
+        return window.sessionStorage.getItem(SNIPPET_LANGUAGE_KEY);
+    } catch (e) {
+        return null;
+    }
+}
+
+function writeSnippetLanguage(language) {
+    try {
+        window.sessionStorage.setItem(SNIPPET_LANGUAGE_KEY, language);
+    } catch (e) {
+        // Storage can be blocked. The choice then lasts only for this page.
+    }
+}
+
+// Snippet ids that name the same language as another id some pages use.
+var SAME_LANGUAGE = {
+    'cpp': 'cxx',
+    'aspnet': 'aspdotnet',
+    'aspnetcore': 'aspdotnetcore'
+};
+
+// The language of an example tab, by its label. A label such as
+// "Node.js - Polling Interval" is another example in the language before
+// " - ", except for the ASP.NET ones, which snippet tabs give ids of their own.
+var LABEL_LANGUAGE = {
+    'C': 'c',
+    'C++': 'cxx',
+    'C/C++': 'cxx',
+    'C#': 'dotnet',
+    '.NET': 'dotnet',
+    'C# - ASP.NET Core': 'aspdotnetcore',
+    'C# - ASP.NET Framework': 'aspdotnet',
+    'Java Servlet': 'javaservlet',
+    'Node.js': 'node',
+    'Node': 'node'
+};
+
+/**
+ * Get the example a tab grabs from its grabExample call.
+ * @param btn the tab button
+ * @return the project and the name of the example, or null
+ */
+function getTabExample(btn) {
+    var match = /grabExample\(\s*this\s*,\s*'([^']+)'\s*,\s*'([^']+)'/.exec(btn.getAttribute('onclick') || '');
+    return match ? { project: match[1], name: match[2] } : null;
+}
+
+/**
+ * Get the language a tab shows. A snippet tab has it in its data-lang
+ * attribute, or in the showSnippet call in its onclick on a page built
+ * before that attribute was added. An example tab has it in its label.
+ * @param btn the tab button
+ * @return the language e.g. 'php', or null if the button is not a tab of
+ * either kind
+ */
+function getTabLanguage(btn) {
+    var language = btn.getAttribute('data-lang');
+    if (!language) {
+        var match = /showSnippet\(\s*this\s*,\s*'([^']+)'/.exec(btn.getAttribute('onclick') || '');
+        language = match ? match[1] : null;
+    }
+    if (language) {
+        return SAME_LANGUAGE[language] || language;
+    }
+    if (getTabExample(btn) === null) {
+        return null;
+    }
+    var label = btn.textContent.trim();
+    var name = label.split(' - ')[0];
+    return LABEL_LANGUAGE[label] || LABEL_LANGUAGE[name] || name.toLowerCase();
+}
+
+/**
+ * Show one language in every tab group on the page. A group without that
+ * language shows its first tab. The tab highlighted is always the one whose
+ * text or example is shown, and the "Select a language" text is never shown.
+ * @param language the language to show, or null for the first tab of each
+ * @param chosen optional, the tab the visitor chose, which its own group
+ * shows even where an earlier tab has the same language
+ */
+function showLanguage(language, chosen) {
+    showingLanguage = true;
+    try {
+        showGroups(language, chosen);
+    } finally {
+        showingLanguage = false;
+    }
+}
+
+// True while showLanguage grabs the examples of the tabs it shows.
+var showingLanguage = false;
+
+function showGroups(language, chosen) {
+    var groups = document.querySelectorAll('.c-tabgroup');
+    for (var i = 0; i < groups.length; i++) {
+        var group = groups[i];
+        // Only the tabs and texts of this group, not those of a group
+        // inside one of its texts.
+        var tabs = Array.prototype.filter.call(
+            group.querySelectorAll('.b-btn--tab'),
+            function(t) { return t.closest('.c-tabgroup') === group && getTabLanguage(t) !== null; });
+        var texts = Array.prototype.filter.call(
+            group.querySelectorAll('.c-tabgroup__main'),
+            function(t) { return t.parentElement.closest('.c-tabgroup') === group; });
+        if (tabs.length === 0) {
+            continue;
+        }
+        var shown = tabs.indexOf(chosen) >= 0 ? chosen : null;
+        for (var j = 0; j < tabs.length && shown === null; j++) {
+            if (getTabLanguage(tabs[j]) === language) {
+                shown = tabs[j];
+            }
+        }
+        shown = shown || tabs[0];
+        for (var j = 0; j < tabs.length; j++) {
+            tabs[j].classList.toggle('b-btn--tab--is-active', tabs[j] === shown);
+        }
+        // An example tab shows the grabbed example, which has no data-lang,
+        // and a snippet tab shows the text with its language.
+        var example = getTabExample(shown);
+        var shownLanguage = example === null ? shown.getAttribute('data-lang') ||
+            /showSnippet\(\s*this\s*,\s*'([^']+)'/.exec(shown.getAttribute('onclick'))[1] : null;
+        for (var j = 0; j < texts.length; j++) {
+            texts[j].style.display =
+                texts[j].getAttribute('data-lang') === shownLanguage ? 'block' : 'none';
+        }
+        if (example !== null) {
+            grabExample(shown, example.project, example.name);
         }
     }
 }
 
-function selectFromMemory() {
-    var selectedTabs = [];
-    var selectedTabsString = readCookie('selectedTabs');
-    if (selectedTabsString !== null) {
-        selectedTabs = selectedTabsString.split(",");
-    }
-    selectedTabs.forEach(selectAllWithName);
+/**
+ * Choose the language of a tab, for every group on this page and for the
+ * rest of the visit.
+ * @param caller the tab button
+ */
+function chooseTab(caller) {
+    var language = getTabLanguage(caller);
+    writeSnippetLanguage(language);
+    showLanguage(language, caller);
 }
 
-$(document).ready(function() { selectFromMemory(); });
+$(document).ready(function() { showLanguage(readSnippetLanguage()); });
 
 /**
  * Grab the example from the target language project, parse, and place in
@@ -62,10 +194,23 @@ $(document).ready(function() { selectFromMemory(); });
  * @param name the name of the example to get e.g. '_hash_2_getting_started_8cpp'.
  */
 function grabExample(caller, project, name) {
+    // A visitor's click chooses the language first, and showLanguage then
+    // grabs the example of the tab shown in each group, this one included.
+    if (!showingLanguage) {
+        chooseTab(caller);
+        return;
+    }
+    // An example already shown is shown again rather than grabbed again.
+    var div = document.getElementById('grabbed-example');
+    var file = name + '-example.html';
+    if (div && div.getAttribute('data-example') === 'apis/' + project + '/' + file) {
+        div.style.display = 'block';
+        return;
+    }
     grabSnippet(
         caller,
         project,
-        name + '-example.html',
+        file,
         'primary',
         'examplebtn',
         'grabbed-example');
@@ -77,81 +222,51 @@ function grabSnippet(caller, project, file, tag, btnClass, divId) {
     // Load the example into the 'grabbed-example' div, then update the links.
     let element = document.getElementById(divId);
     element.style.display = 'block';
-
-    $('#' + divId)
-        .html('')
-        .load(url + ' #' + tag, function(response, status) {
-            if (status === 'error' && getVersion() === '4.5') {
-                url = 'apis/' + project + '/' + file;
-                $('#' + divId)
-                    .html('')
-                    .load(url + ' #' + tag, function() {
-                        updateLinks(project, divId);
-                        addLink(url, divId);
-                    });
-            } else {
-                updateLinks(project, divId);
+    // Only the answer to the latest request is shown, so a slow answer to an
+    // earlier click can't replace the example chosen since. data-example
+    // names the example only once it has loaded, so a failed one is tried
+    // again on the next click.
+    let request = (element.grabRequest || 0) + 1;
+    element.grabRequest = request;
+    element.removeAttribute('data-example');
+    $('#' + divId).html('');
+    $.get(url)
+        .done(function(html) {
+            if (element.grabRequest !== request) {
+                return;
+            }
+            $('#' + divId).html($('<div>').append($.parseHTML(html)).find('#' + tag));
+            updateLinks(project, divId);
+            addLink(url, divId);
+            element.setAttribute('data-example', url);
+        })
+        .fail(function() {
+            if (element.grabRequest === request) {
                 addLink(url, divId);
             }
         });
 }
 
+/**
+ * Highlight the button chosen among the buttons supplied, as the buttons
+ * that grab an example do.
+ * @param caller the button chosen
+ * @param btns the buttons to choose among
+ */
 function selectBtn(caller, btns) {
-    var selectedTabs = [];
-    var selectedTabsString = readCookie('selectedTabs');
-    if (selectedTabsString !== null) {
-        selectedTabs = selectedTabsString.split(",");
-    }
-    for (i = 0; i < btns.length; i++) {
-        if (btns[i] === caller) {
-            // This is the selected button, so highlight it.
-            if (!btns[i].classList.contains('b-btn--tab--is-active')) {
-                btns[i].classList.add('b-btn--tab--is-active');
-            }
-            if (selectedTabs.indexOf(btns[i].innerText) < 0) {
-                selectedTabs.push(btns[i].innerText);
-            }
-        }
-        else {
-            if (btns[i].classList.contains('b-btn--tab--is-active')) {
-                // This is not the selected button, and it is highlighted,
-                // so un highlight it.
-                btns[i].classList.remove('b-btn--tab--is-active');
-            }
-            if (selectedTabs.indexOf(btns[i].innerText) >= 0) {
-                selectedTabs.splice(selectedTabs.indexOf(btns[i].innerText), 1);
-            }
-			if(btns[i].classList.contains("c-tabgroup__main") && btns[i].getAttribute("data-lang") !== null){
-				btns[i].style.display = "none"
-			}
+    for (var i = 0; i < btns.length; i++) {
+        if (btns[i].classList.contains('b-btn--tab')) {
+            btns[i].classList.toggle('b-btn--tab--is-active', btns[i] === caller);
         }
     }
-    document.cookie = "selectedTabs=" + selectedTabs.toString();
 }
 
+/**
+ * Choose the language of a snippet tab, for every group on this page and
+ * for the rest of the visit.
+ * @param caller the tab button
+ * @param language the language e.g. 'php'
+ */
 function showSnippet(caller, language) {
-    selectBtn(caller, caller.parentElement.children);
-    var div = caller.parentElement;
-    for (i = 0; i < div.children.length; i++) {
-        var item = div.children.item(i);
-        if (item.classList.contains("c-tabgroup__main")) {
-            if (item.getAttribute("data-lang") === language) {
-                item.style.display = "block";
-            }
-            else {
-                item.style.display = "none";
-            }
-        }
-    }
-}
-
-function readCookie(name) {
-    var nameEQ = name + "=";
-    var ca = document.cookie.split(';');
-    for (var i = 0; i < ca.length; i++) {
-        var c = ca[i];
-        while (c.charAt(0) == ' ') c = c.substring(1, c.length);
-        if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length);
-    }
-    return "";
+    chooseTab(caller);
 }
