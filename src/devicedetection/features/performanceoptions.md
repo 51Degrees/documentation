@@ -26,7 +26,7 @@ The table below explains the options, from fastest performance and highest memor
 |Balanced (Default)|Some collections are loaded into memory at startup and the rest are read through caches of a fixed size. Frequently used items stay in memory, so disk reads are relatively uncommon for a typical web server workload.|Use for general workloads without extreme memory or performance requirements.|
 |LowMemory|Data always streamed from disk on-demand. | Recommended when the lowest possible memory usage is more important than performance. |
 
-The default is `Balanced`, except for the engine PHP builds when it starts. That engine is built from the php.ini file and always uses `MaxPerformance`, and any other profile set in the php.ini file is refused. PHP usually serves requests from worker processes copied from the process that built the engine. With a profile that reads from the data file, those workers would share one open data file and its read position, and corrupt each other's reads.
+The default is `Balanced`, with two exceptions. In Node.js the default is `LowMemory`, as it was in version 4.5. The engine PHP builds when it starts is built from the php.ini file and always uses `MaxPerformance`, and any other profile set in the php.ini file is refused. PHP usually serves requests from worker processes copied from the process that built the engine. With a profile that reads from the data file, those workers would share one open data file and its read position, and corrupt each other's reads.
 
 The precise values associated with each template can be seen in the source code on GitHub, for [Device Detection](https://github.com/51Degrees/51degrees-cxx/blob/cf087785f81f1d99fbdecc79eee0b01806b42125/src/dd/hash/hash.c#L307-L401) and for [IP Intelligence](https://github.com/51Degrees/51degrees-cxx/blob/cf087785f81f1d99fbdecc79eee0b01806b42125/src/ipi/ipi.c#L192-L290).
 
@@ -34,7 +34,7 @@ We measured throughput, startup time, and memory for Device Detection on seven m
 
 # Choosing a profile {#choosing-a-profile}
 
-Start with `Balanced`, the default. Change it when your service matches one of these.
+Start with `Balanced`, the default in every language except Node.js, which defaults to `LowMemory`. Change it when your service matches one of these.
 
 - **Memory is plentiful and every lookup must be as fast as possible.** Use `MaxPerformance`. It never waits on a lock, so it suits services that run lookups on many threads at once.
 - **You request every property, or most of them.** Use `MaxPerformance`. `Balanced` reads values through its caches, which is slow when every property is read. On an AWS Graviton3 instance (c7g.2xlarge), Device Detection gave 166,181 detections a second in memory with every property, against 3,374 with `Balanced`.
