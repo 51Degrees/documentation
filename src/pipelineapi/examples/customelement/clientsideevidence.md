@@ -23,6 +23,8 @@ The @flowelement will need a dependency on the @pipeline core package
 @showsnippet{dotnet,C#}
 @showsnippet{java,Java}
 @showsnippet{node,Node.js}
+@showsnippet{go,Go}
+@showsnippet{rust,Rust}
 @defaultsnippet{Select a tab to view language specific dependencies.}
 @startsnippet{dotnet}
 The only dependency needed for .NET is the `FiftyOne.Pipeline.Core` NuGet package.
@@ -41,6 +43,19 @@ To include this, add the following to the `<dependencies>` section of the projec
 @startsnippet{node}
 Add the `fiftyone.pipeline.core` npm package as a dependency in package.json, then load it with `require("fiftyone.pipeline.core")` in your source.
 @endsnippet
+@startsnippet{go}
+Import the core package for the @flowelement, the engines package for the no-value helper, and the web package for the @webintegration that serves the client-side JavaScript:
+```go
+import (
+    "github.com/51Degrees/51degrees-go/pipeline/v4/core"
+    "github.com/51Degrees/51degrees-go/pipeline/v4/engines"
+    "github.com/51Degrees/51degrees-go/pipeline/v4/web"
+)
+```
+@endsnippet
+@startsnippet{rust}
+The @flowelement needs the `fiftyone-pipeline-core` crate. Serving the client-side JavaScript also uses the web integration crates (`fiftyone-pipeline-web` and a server adapter such as `fiftyone-pipeline-web-axum`).
+@endsnippet
 @endsnippets
 
 
@@ -54,6 +69,8 @@ get the date of birth is also added using the appropriate type.
 @showsnippet{dotnet,C#}
 @showsnippet{java,Java}
 @showsnippet{node,Node.js}
+@showsnippet{go,Go}
+@showsnippet{rust,Rust}
 @defaultsnippet{Select a tab to view language specific @elementdata implementation.}
 @startsnippet{dotnet}
 .NET supports interfaces, so the @elementdata should have a public interface and an internal
@@ -91,6 +108,21 @@ not the `StarSignData` interface, as it only needs to be accessible by the @flow
 @startsnippet{node}
 Node's implementation of @elementdata does not require concrete getters for IDE autocompletion, so `elementDataDictionary` can be used.
 @endsnippet
+@startsnippet{go}
+Go stores the result in the base @elementdata, as in the [simple flow element example](@ref PipelineApi_Examples_CustomElement_FlowElement). The extra JavaScript value is stored with the `core.JavaScript` type, which is what tells the JavaScript builder to bundle it for the client.
+@endsnippet
+@startsnippet{rust}
+Rust reuses the `StarSignData` type from the [simple flow element example](@ref PipelineApi_Examples_CustomElement_FlowElement). It already carries a 'setter' for the JavaScript value, which stores the snippet as a `PropertyValue::JavaScript` so the JavaScript builder bundles it:
+```rust
+/// Set the client-side JavaScript that gathers the birth date.
+pub fn set_dob_javascript(&mut self, javascript: impl Into<String>) {
+    self.inner.insert(
+        "dobjavascript",
+        PropertyValue::JavaScript(javascript.into()),
+    );
+}
+```
+@endsnippet
 @endsnippets
 
 # JavaScript
@@ -121,6 +153,8 @@ can be used which deals with most of the logic. The @elementproperties,
 @showsnippet{dotnet,C#}
 @showsnippet{java,Java}
 @showsnippet{node,Node.js}
+@showsnippet{go,Go}
+@showsnippet{rust,Rust}
 @defaultsnippet{Select a tab to view language specific @flowelement implementation.}
 @startsnippet{dotnet}
 First let's define a class which extends `FlowElementBase` (and partially implements `IFlowElement`).
@@ -191,6 +225,113 @@ Now the abstract methods can be implemented to create a functional @flowelement.
 @snippet clientSideEvidenceFlowElement.js class
 
 @endsnippet
+@startsnippet{go}
+The element declares the `dobjavascript` @property alongside `starsign`, and links the two with `EvidenceProperties` so the star sign is known to depend on the client-gathered value. When the date of birth is not yet available, 'Process' sets the JavaScript snippet and leaves the star sign as a no-value; once the client has supplied it, the sign is computed.
+```go
+const dobJavaScript = `var d = (document.cookie.match(/(?:^|; )51D_date-of-birth=([^;]*)/)||[])[1];` +
+    `if (d) { document.cookie = "51D_date-of-birth=" + d; }`
+
+// ClientSideStarSignElement determines a star sign, or asks the client for the
+// date of birth via a JavaScript Property when it is not yet available.
+type ClientSideStarSignElement struct {
+    *core.BaseElement
+}
+
+// NewClientSideStarSignElement creates the element.
+func NewClientSideStarSignElement() *ClientSideStarSignElement {
+    e := &ClientSideStarSignElement{BaseElement: core.NewBaseElement(
+        "starsign", core.NewWhitelistFilter(evidenceDateOfBirth), nil)}
+    e.SetProperties([]core.PropertyMetadata{
+        {Name: "starsign", Element: e, Category: "Astrology", Available: true,
+            EvidenceProperties: []string{"starsign.dobjavascript"}},
+        {Name: "dobjavascript", Element: e, Category: "Astrology", Available: true},
+    })
+    return e
+}
+
+// Process either returns the star sign or a JavaScript snippet to gather the
+// date of birth from the client.
+func (e *ClientSideStarSignElement) Process(fd core.FlowData) error {
+    data := fd.GetOrAdd(e.DataKey(), func(core.FlowData) core.ElementData { return core.NewBaseElementData() })
+    raw, ok := fd.Evidence().Get(evidenceDateOfBirth)
+    if !ok {
+        // Ask the client to gather the value; the star sign has no value yet.
+        data.Set("dobjavascript", core.JavaScript(dobJavaScript))
+        data.Set("starsign", engines.NoValue[string]("Awaiting date of birth from client-side JavaScript."))
+        return nil
+    }
+    dob, err := starsign.ParseDate(fmt.Sprintf("%v", raw))
+    if err != nil {
+        return err
+    }
+    data.Set("starsign", starsign.SignForDate(dob.Month(), dob.Day()))
+    return nil
+}
+```
+@endsnippet
+@startsnippet{rust}
+The element publishes two properties: `starsign`, and `dobjavascript` typed as `PropertyValueType::JavaScript`, which is what makes the JavaScript builder bundle it into the client script. When the date-of-birth cookie is absent, 'process' emits the prompt snippet and leaves the sign Unknown; when it is present, the sign is computed and the JavaScript cleared.
+```rust
+struct SimpleClientSideElement {
+    filter: EvidenceKeyFilterWhitelist,
+    properties: Vec<PropertyMetaData>,
+}
+
+impl SimpleClientSideElement {
+    const KEY: TypedKey<StarSignData> = TypedKey::new("starsign");
+
+    fn new() -> Self {
+        SimpleClientSideElement {
+            filter: EvidenceKeyFilterWhitelist::new(["cookie.date-of-birth"]),
+            properties: vec![
+                PropertyMetaData::new("starsign", "starsign", PropertyValueType::String),
+                // Declaring the property as JavaScript-typed is what makes the
+                // JavaScript builder bundle it into 51Degrees.core.js.
+                PropertyMetaData::new("dobjavascript", "starsign", PropertyValueType::JavaScript),
+            ],
+        }
+    }
+}
+
+impl FlowElement for SimpleClientSideElement {
+    fn process(&self, data: &mut FlowData) -> Result<(), fiftyone_pipeline_core::Error> {
+        let parsed = data
+            .evidence()
+            .get("cookie.date-of-birth")
+            .and_then(parse_day_month);
+
+        let star_sign_data = data.get_or_add(Self::KEY, StarSignData::new)?;
+        match parsed.and_then(|(month, day)| star_sign_for(&STAR_SIGNS, month, day)) {
+            Some(sign) => {
+                star_sign_data.set_star_sign(sign);
+                star_sign_data.set_dob_javascript("");
+            }
+            None => {
+                star_sign_data.set_star_sign("Unknown");
+                star_sign_data.set_dob_javascript(
+                    "var dob = window.prompt('Enter your date of birth.', 'dd/mm/yyyy');\
+                     if (dob != null) { document.cookie = 'date-of-birth=' + dob; \
+                     location.reload(); }",
+                );
+            }
+        }
+        Ok(())
+    }
+
+    fn data_key(&self) -> &str {
+        "starsign"
+    }
+
+    fn evidence_key_filter(&self) -> &dyn EvidenceKeyFilter {
+        &self.filter
+    }
+
+    fn properties(&self) -> &[PropertyMetaData] {
+        &self.properties
+    }
+}
+```
+@endsnippet
 @endsnippets
 
 
@@ -204,6 +345,8 @@ as this example has no extra configuration options.
 @showsnippet{dotnet,C#}
 @showsnippet{java,Java}
 @showsnippet{node,Node.js}
+@showsnippet{go,Go}
+@showsnippet{rust,Rust}
 @defaultsnippet{Select a tab to view language specific @elementbuilder implementation.}
 @startsnippet{dotnet}
 The @elementbuilder has one important method, and that is `Build`. This returns a new @flowelement
@@ -228,6 +371,12 @@ logger factory.
 @startsnippet{node}
 The Node implementation does not use separate builder classes. Instead the options are provided by optional constructor parameters.
 @endsnippet
+@startsnippet{go}
+Go does not use a separate builder class. The element is created with its constructor, `NewClientSideStarSignElement`, and added straight to the @pipeline.
+@endsnippet
+@startsnippet{rust}
+Rust does not use a separate builder class. The element is created with `SimpleClientSideElement::new`, wrapped in an `Arc`, and added straight to the @pipeline.
+@endsnippet
 @endsnippets
 
 # Usage
@@ -240,6 +389,8 @@ client-side JavaScript automatically run.
 @showsnippet{dotnet,C#}
 @showsnippet{java,Java}
 @showsnippet{node,Node.js}
+@showsnippet{go,Go}
+@showsnippet{rust,Rust}
 @defaultsnippet{Select a tab to view language specific usage.}
 @startsnippet{dotnet}
 Using an ASP.NET Core project (full example included in the source), a [pipeline configuration](@ref PipelineApi_Concepts_Configuration_Builders_BuildFromConfiguration) file can be
@@ -347,5 +498,46 @@ ${js}
 The message is constructed and returned:
 
 @snippet clientSideEvidenceFlowElement.js usage
+@endsnippet
+@startsnippet{go}
+Assemble the @pipeline with the @webintegration and mount its middleware on an HTTP server. The middleware serves '/51Degrees.core.js' (the bundled client JavaScript) and the JSON endpoint the client posts the gathered date of birth back to. The application handler reads the result from the @flowdata with `web.FromContext`:
+```go
+pipeline, err := web.AssemblePipeline(web.PipelineConfig{}, NewClientSideStarSignElement())
+if err != nil {
+    log.Fatal(err)
+}
+defer pipeline.Close()
+
+mw := web.NewMiddleware(pipeline)
+app := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+    if fd, ok := web.FromContext(r.Context()); ok {
+        if d, err := fd.Get("starsign"); err == nil {
+            sign, _ := d.Get("starsign")
+            fmt.Fprintf(w, "Your star sign is %v.", sign)
+        }
+    }
+})
+log.Fatal(http.ListenAndServe(":3000", mw.Handler(app)))
+```
+The served page includes the client script so the prompt runs in the browser:
+```html
+<script type="application/javascript" src="/51Degrees.core.js"></script>
+```
+@endsnippet
+@startsnippet{rust}
+Build the web @pipeline and register its endpoints and middleware onto the server. The default web options enable the client-side endpoints, so '/51Degrees.core.js' and the JSON callback are mounted. The home handler reads the processed star sign from the request's @flowdata:
+```rust
+let web = WebPipeline::build(
+    vec![Arc::new(SimpleClientSideElement::new())],
+    WebIntegrationOptions::default(),
+)?;
+
+let state = FiftyOneState::from_web_pipeline(&web);
+let app = register(Router::new().route("/", get(home)), state);
+```
+The home page includes the client script so the prompt runs in the browser:
+```html
+<script type="application/javascript" src="/51Degrees.core.js"></script>
+```
 @endsnippet
 @endsnippets
