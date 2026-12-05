@@ -10,7 +10,7 @@ You can split that out yourself by sending Human Confidence and the crawler prop
 
 | Property | What it tells you | Example values | Custom dimension name |
 | -------- | ----------------- | -------------- | --------------------- |
-| HumanConfidence | How likely it is that a person is looking at the page. | High, Medium, Low, Unknown | `derived_humanconfidence` |
+| HumanConfidence | How likely it is that a person is looking at the page. | High, Medium, Low, or no value | `derived_humanconfidence` |
 | IsCrawler | Whether the request says it's an automated process. | true, false | `device_iscrawler` |
 | CrawlerName | Which crawler. | OpenAI GPTBot, NotCrawler | `device_crawlername` |
 | CrawlerUsage | What the crawler uses your content for. | Train, Input, Index, Search, N/A | `device_crawlerusage` |
