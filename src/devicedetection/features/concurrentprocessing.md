@@ -24,7 +24,7 @@ How these apply depends on the performance profile.
 | `HighPerformance` | Every collection is held in memory, so Concurrency has no effect, unless you name only some of the properties. Then the values and text those properties do not read stay in the data file, so the number of file handles applies. |
 | `MaxPerformance` | The whole data file is held in memory, so Concurrency has no effect. |
 
-Choosing a performance profile does not change Concurrency, so the two can be set in either order.
+In every language package, and with the C++ `ConfigHash` setters, choosing a performance profile does not change Concurrency, so the two can be set in either order. In C, copy the profile's configuration first and then set Concurrency, as the C example below does.
 
 # Limits
 
@@ -39,18 +39,21 @@ The table gives the default in the current release of each language.
 | C | The number of processors. `FIFTYONE_DEGREES_CACHE_CONCURRENCY` is 0, which means one for each processor (1 when compiled with `FIFTYONE_DEGREES_NO_THREADING`). |
 | C++ | The number of processors, set by the `ConfigHash` constructor. |
 | .NET | The number of processors, unless `SetConcurrency` is called. |
-| Java | The number of processors, from `Runtime.availableProcessors()`. `setConcurrency` on `DeviceDetectionPipelineBuilder` passes on only a value above 1. |
+| Java | The number of processors, from `Runtime.availableProcessors()`. `setConcurrency` on the on-premise pipeline builder (`DeviceDetectionOnPremisePipelineBuilder`, from `useOnPremise`) passes on only a value above 1. |
 | Node.js | The number of processors, from `os.cpus().length`. |
 | Python | The number of processors, from `multiprocessing.cpu_count()`. |
 | PHP | Not used, because the PHP extension always holds the data in memory. |
+| Go | The number of processors, from the C default, unless `SetConcurrency` is called on the `ConfigHash` passed with `WithConfigHash`. |
 | Rust | The number of processors. |
 
 # Choose a value
 
 1. Count the threads that will use the engine at the same time. For a web server, that number is the most requests the server processes at once.
 2. With `LowMemory`, set Concurrency to that number.
-3. With `Balanced`, set Concurrency to that number. With more than 64 threads some operations wait for a file handle, so where that matters use `MaxPerformance`, which holds the data in memory and needs no file handles.
+3. With `Balanced`, set Concurrency to that number.
 4. With `MaxPerformance`, or `HighPerformance` without naming properties, leave Concurrency unset. With `HighPerformance` and only some properties named, set it as for `LowMemory`.
+
+With `LowMemory` or `Balanced` and more than 64 threads, some operations wait for a file handle, so where that matters use `MaxPerformance`, which holds the data in memory and needs no file handles.
 
 # Configure concurrency
 
