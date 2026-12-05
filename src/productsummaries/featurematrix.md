@@ -11,12 +11,11 @@
 | Node.js              | <center>@tick</center>            | <center>@tick</center>            | <center>Cloud only</center>        | <center>@tick</center>     |
 | PHP                  | <center>@tick*</center>           | <center>@tick†</center>            | <center>Cloud only</center>        | <center>@tick</center>     |
 | Python               | <center>@tick</center>            | <center>@tick</center>            | <center>Cloud only</center>        | <center>@tick</center>     |
-| Go                   | <center>On-premise only</center>  | <center>@tick</center>            |                   | <center>@tick‡</center>    |
+| Go                   | <center>@tick</center>            | <center>@tick</center>            |                   | <center>@tick</center>     |
 | Rust                 | <center>@tick</center>            | <center>@tick</center>            |                   | <center>@tick</center>     |
 
 *On-premise is not on Packagist. Install it from a clone of [51degrees-php](https://github.com/51Degrees/51degrees-php).<BR>
 †Not on Packagist yet, for the cloud or on-premise. Install it from a clone of [51degrees-php](https://github.com/51Degrees/51degrees-php).<BR>
-‡The Go Device Detection and IP Intelligence on-premise engines do not run in the Pipeline yet. The Pipeline runs the IP Intelligence cloud engine and your own elements.<BR>
 
 # Web integrations and plugins
 
@@ -43,9 +42,10 @@
 | [Asynchronous execution](@ref PipelineApi_Features_AsynchronousExecution) |  |  | <center>@tick</center> |  |  |  |  |
 | [Lazy loading](@ref PipelineApi_Features_LazyLoading) | <center>@tick</center> | <center>@tick</center> |  |  |  | <center>@tick</center> |  |
 | [Parallel execution](@ref PipelineApi_Features_ParallelExecution) | <center>@tick</center> | <center>@tick</center> | <center>@tick</center> |  |  | <center>@tick</center> | <center>@tick</center> |
-| [Result caching](@ref PipelineApi_Features_ResultCaching) | <center>@tick†</center> | <center>@tick†</center> | <center>@tick†</center> | <center>@tick*</center> | <center>@tick†</center> | <center>@tick†</center> | <center>@tick†</center> |
-| [Derived properties](@ref PipelineApi_Features_DerivedProperties) | <center>@tick</center> |  |  | <center>@tick</center> | <center>@tick</center> | <center>@tick</center> | <center>@tick</center> |
+| [Result caching](@ref PipelineApi_Features_ResultCaching) | <center>@tick§</center> | <center>@tick§</center> | <center>@tick§</center> | <center>@tick¶</center> | <center>@tick§</center> | <center>@tick§</center> | <center>@tick§</center> |
+| [Derived properties](@ref PipelineApi_Features_DerivedProperties) | <center>@tick</center> | <center>@tick</center> | <center>@tick‖</center> | <center>@tick‖</center> | <center>@tick‖</center> | <center>@tick</center> | <center>@tick</center> |
 | [Agent signature](@ref PipelineApi_Features_AgentSignature) | <center>@tick</center> |  |  |  |  |  | <center>@tick</center> |
 
-*Session cache only.<BR>
-†For cloud engines and your own engines. The on-premise Device Detection and IP Intelligence engines take no results cache, because each result reads its values from memory the native code owns. See @ref PipelineApi_Features_ResultCaching.<BR>
+¶Session cache only.<BR>
+§For cloud engines and your own engines. The on-premise Device Detection and IP Intelligence engines take no results cache, because each result reads its values from memory the native code owns. See @ref PipelineApi_Features_ResultCaching.<BR>
+‖Not on npm, Packagist, or PyPI yet. Install it from a clone of the language's repository: [51degrees-node](https://github.com/51Degrees/51degrees-node), [51degrees-php](https://github.com/51Degrees/51degrees-php), or [51degrees-python](https://github.com/51Degrees/51degrees-python).<BR>
