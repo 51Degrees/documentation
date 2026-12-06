@@ -101,7 +101,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 </div><!-- fragment --><p>Everything on the classpath belongs to the unnamed module, so <code>ALL-UNNAMED</code> is the only name the JVM will accept there. This is a rule of the module system, not something these packages can improve on.</p>
 <h2>Naming 51Degrees code alone</h2>
 <p>If granting native access to every jar on the classpath is too broad, move <b>only</b> <code>pipeline.engines.fiftyone</code> onto the module path and leave your application and all other dependencies - including the other four 51Degrees jars - on the classpath:</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line">java -cp &quot;libs/*&quot; --module-path mods/pipeline.engines.fiftyone-4.5.7.jar --add-modules fiftyone.pipeline.engines.fiftyone --enable-native-access=fiftyone.pipeline.engines.fiftyone com.example.Main</div>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">java -cp &quot;libs/*&quot; --module-path mods/pipeline.engines.fiftyone-4.6.2.jar --add-modules fiftyone.pipeline.engines.fiftyone --enable-native-access=fiftyone.pipeline.engines.fiftyone com.example.Main</div>
 </div><!-- fragment --><p>The same jar must not appear on both paths, so keep it in a directory of its own rather than in the one the classpath wildcard covers.</p>
 <p>All five packages carry a module name, so any of them can be moved to the module path the same way, but only <code>fiftyone.pipeline.engines.fiftyone</code> needs to be:</p>
 <table class="c-table">

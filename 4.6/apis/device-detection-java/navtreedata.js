@@ -26,7 +26,7 @@ var NAVTREE =
 [
   [ "51Degrees Device Detection Java", "index.html", [
     [ "51Degrees Device Detection Engines", "index.html", null ],
-    [ "General Docs", "/documentation/4.5/index.html", null ],
+    [ "General Docs", "/documentation/4.6/index.html", null ],
     [ "Deprecated List", "deprecated.html", null ],
     [ "Classes", "annotated.html", "annotated" ],
     [ "Examples", "examples.html", "examples" ]
@@ -39,7 +39,7 @@ var NAVTREEHIDESYNC = true;
 
 var NAVTREEINDEX =
 [
-"/documentation/4.5/index.html",
+"/documentation/4.6/index.html",
 "classfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence.html#a789f7b497ffe59081a0820a2f8cf1a28",
 "classfiftyone_1_1devicedetection_1_1hash_1_1engine_1_1onpremise_1_1interop_1_1swig_1_1_required_properties_config_swig.html#aef82a5ce806e9d925ec5829f16aee5ea",
 "classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base.html#a887b42023343069c5549123e10f825a9",

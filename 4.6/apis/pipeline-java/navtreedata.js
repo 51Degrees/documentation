@@ -26,7 +26,7 @@ var NAVTREE =
 [
   [ "51Degrees Pipeline Java", "index.html", [
     [ "51Degrees Pipeline", "index.html", null ],
-    [ "General Docs", "/documentation/4.5/index.html", null ],
+    [ "General Docs", "/documentation/4.6/index.html", null ],
     [ "Deprecated List", "deprecated.html", null ],
     [ "Classes", "annotated.html", "annotated" ],
     [ "Examples", "examples.html", "examples" ]
@@ -39,7 +39,7 @@ var NAVTREEHIDESYNC = true;
 
 var NAVTREEINDEX =
 [
-"/documentation/4.5/index.html",
+"/documentation/4.6/index.html",
 "classfiftyone_1_1pipeline_1_1cloudrequestengine_1_1flowelements_1_1_human_confidence_page.html#a76f1b80002be013517ccf5802bf30919",
 "classfiftyone_1_1pipeline_1_1engines_1_1_constants.html#af2999f4c129535cc0878c8033afed0ff",
 "classfiftyone_1_1pipeline_1_1engines_1_1fiftyone_1_1exceptions_1_1_http_exception.html#a4e7d0b1249937428db1b7270fe1001bd",

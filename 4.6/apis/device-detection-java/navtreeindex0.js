@@ -1,6 +1,6 @@
 var NAVTREEINDEX0 =
 {
-"/documentation/4.5/index.html":[1],
+"/documentation/4.6/index.html":[1],
 "_getting_started_web_cloud_8java-example.html":[4,11],
 "_getting_started_web_on_prem_8java-example.html":[4,12],
 "_metadata_cloud_8java-example.html":[4,4],
