@@ -26,7 +26,7 @@ var NAVTREE =
 [
   [ "51Degrees Device Detection Python", "index.html", [
     [ "51Degrees Device Detection Engines", "index.html", null ],
-    [ "General Docs", "/documentation/4.5/index.html", null ],
+    [ "General Docs", "/documentation/4.6/index.html", null ],
     [ "Classes", "annotated.html", "annotated" ],
     [ "Examples", "examples.html", "examples" ]
   ] ]
@@ -38,7 +38,7 @@ var NAVTREEHIDESYNC = true;
 
 var NAVTREEINDEX =
 [
-"/documentation/4.5/index.html",
+"/documentation/4.6/index.html",
 "classfiftyone__devicedetection__onpremise_1_1_device_detection_hash_engine_module_1_1_engine_base_swig.html#aed57dac5951e5a4b4d92328e77434e6a",
 "classfiftyone__devicedetection__onpremise_1_1_device_detection_hash_engine_module_1_1_vector_string_swig.html#a2719027ff877a729d33185f4dcc8376c",
 "classtests_1_1test__cloud__lookups__without__hardware_1_1_stand_in_handler.html#ac7738856a81cf7cfe400fae440f72739",

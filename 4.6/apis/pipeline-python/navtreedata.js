@@ -26,7 +26,7 @@ var NAVTREE =
 [
   [ "51Degrees Pipeline Python", "index.html", [
     [ "51Degrees Pipeline API", "index.html", null ],
-    [ "General Docs", "/documentation/4.5/index.html", null ],
+    [ "General Docs", "/documentation/4.6/index.html", null ],
     [ "Classes", "annotated.html", "annotated" ],
     [ "Examples", "examples.html", "examples" ]
   ] ]
@@ -38,7 +38,7 @@ var NAVTREEHIDESYNC = true;
 
 var NAVTREEINDEX =
 [
-"/documentation/4.5/index.html",
+"/documentation/4.6/index.html",
 "classfiftyone__pipeline__core_1_1elementdata__dictionary_1_1_element_data_dictionary.html",
 "classfiftyone__pipeline__engines_1_1datafile__update__service_1_1_data_file_update_service.html#a18ab4b88bdda4d5c52585556b7a1dc20",
 "classfiftyone__pipeline__examples_1_1example__utils_1_1_example_utils.html#a6008236aad9dcaa162277f6231630acd",

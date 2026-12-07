@@ -1,6 +1,6 @@
 var NAVTREEINDEX0 =
 {
-"/documentation/4.5/index.html":[1],
+"/documentation/4.6/index.html":[1],
 "annotated.html":[2],
 "classfiftyone__devicedetection_1_1devicedetection__pipelinebuilder_1_1_device_detection_pipeline_builder.html":[2,0,0,0],
 "classfiftyone__devicedetection_1_1devicedetection__pipelinebuilder_1_1_device_detection_pipeline_builder.html#a7948e53a4c0f37a79b2aef538efaeac4":[2,0,0,0,0],

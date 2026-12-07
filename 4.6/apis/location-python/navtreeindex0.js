@@ -1,6 +1,6 @@
 var NAVTREEINDEX0 =
 {
-"/documentation/4.5/index.html":[1],
+"/documentation/4.6/index.html":[1],
 "annotated.html":[2],
 "classfiftyone__location_1_1location__cloud_1_1_location_cloud.html":[2,0,0,0],
 "classfiftyone__location_1_1location__cloud_1_1_location_cloud.html#a9c73874f0d4719a9bdd3f71142ec0349":[2,0,0,0,0],
