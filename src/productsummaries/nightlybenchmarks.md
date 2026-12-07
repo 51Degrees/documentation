@@ -15,14 +15,16 @@
 
 # How we test
 
-These tests are run using a console performance example. If language
+These tests run a console performance example, so they measure the 51Degrees
+API on its own, outside any web server or HTTP request. If language
 appropriate, multiple threads are used to run the tests. For technical details,
 see the example repositories on [GitHub](https://github.com/51Degrees?q=example).
 
-NGINX and Varnish have no console example, so their figures come from requests
-through NGINX or Varnish, each making one detection, with as many concurrent
-requests as the machine has processors, timed in the same way. They include the
-server's own request handling and the program making the requests, so look at
+NGINX and Varnish have no console example, so their figures come from HTTP
+requests through NGINX or Varnish, each making one detection, with as many
+concurrent requests as the machine has processors, timed in the same way. The
+HTTP layer, meaning the server's own request handling and the program making
+the requests, is what makes their figures lower than the other rows. Look at
 their trend rather than comparing their values with the other rows.
 
 We run performance tests regularly on GitHub Actions to track consistency over time. Throughput on a hosted runner may differ from throughput on a dedicated machine. See the [hardware benchmarks](@ref ProductSummaries_Benchmarks_Hardware) for dedicated-machine results.
