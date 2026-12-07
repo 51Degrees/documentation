@@ -25,7 +25,7 @@
 var NAVTREE =
 [
   [ "51Degrees Pipeline PHP", "index.html", [
-    [ "General Docs", "/documentation/4.5/index.html", null ],
+    [ "General Docs", "/documentation/4.6/index.html", null ],
     [ "Deprecated List", "deprecated.html", null ],
     [ "Classes", "annotated.html", "annotated" ]
   ] ]
@@ -37,7 +37,7 @@ var NAVTREEHIDESYNC = true;
 
 var NAVTREEINDEX =
 [
-"/documentation/4.5/index.html",
+"/documentation/4.6/index.html",
 "classfiftyone_1_1pipeline_1_1core_1_1_pipeline.html#a0d50a892d742b86da21696122d007463",
 "classfiftyone_1_1pipeline_1_1ipintelligence_1_1_ip_intelligence_on_premise.html#a1a32df46822205fe136c1a617114ad80"
 ];

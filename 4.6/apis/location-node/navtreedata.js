@@ -26,7 +26,7 @@ var NAVTREE =
 [
   [ "51Degrees Geo-Location Node.js", "index.html", [
     [ "51Degrees Geo-Location Engines", "index.html", null ],
-    [ "General Docs", "/documentation/4.5/index.html", null ],
+    [ "General Docs", "/documentation/4.6/index.html", null ],
     [ "Classes", "annotated.html", "annotated" ],
     [ "Examples", "examples.html", "examples" ]
   ] ]
@@ -38,7 +38,7 @@ var NAVTREEHIDESYNC = true;
 
 var NAVTREEINDEX =
 [
-"/documentation/4.5/index.html"
+"/documentation/4.6/index.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

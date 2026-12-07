@@ -34,7 +34,7 @@ var NAVTREE =
       [ "Development", "index.html#development", null ],
       [ "Find out more", "index.html#find-out-more", null ]
     ] ],
-    [ "General Docs", "/documentation/4.5/index.html", null ],
+    [ "General Docs", "/documentation/4.6/index.html", null ],
     [ "Deprecated List", "deprecated.html", null ],
     [ "Classes", "annotated.html", "annotated" ],
     [ "Examples", "examples.html", "examples" ]
@@ -47,7 +47,7 @@ var NAVTREEHIDESYNC = true;
 
 var NAVTREEINDEX =
 [
-"/documentation/4.5/index.html"
+"/documentation/4.6/index.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';
