@@ -107,6 +107,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_getti
 <div class="c-code__line"><span class="c-code__keyword">using </span>FiftyOne.Pipeline.CloudRequestEngine.FlowElements;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>FiftyOne.Pipeline.Core.Configuration;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>FiftyOne.Pipeline.Core.FlowElements;</div>
+<div class="c-code__line"><span class="c-code__keyword">using </span>FiftyOne.Pipeline.Engines;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>FiftyOne.Pipeline.Engines.Data;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>FiftyOne.Pipeline.Engines.FiftyOne.FlowElements;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>Microsoft.Extensions.Configuration;</div>
@@ -124,6 +125,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_getti
 <div class="c-code__line">    {</div>
 <div class="c-code__line">        <span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>Example</div>
 <div class="c-code__line">        {</div>
+<div class="c-code__line">            <span class="c-code__keyword">public</span> <span class="c-code__keyword">const</span> <span class="c-code__keywordtype">string</span> NotInKey = <span class="c-code__stringliteral">&quot;not in the resource key in use&quot;</span>;</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__keyword">public</span> <span class="c-code__keywordtype">void</span> Run(IServiceProvider serviceProvider, TextWriter output)</div>
 <div class="c-code__line">            {</div>
 <div class="c-code__line">                var pipelineOptions = serviceProvider.GetRequiredService&lt;PipelineOptions&gt;();</div>
@@ -141,6 +144,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_getti
 <div class="c-code__line">                    <span class="c-code__keywordflow">foreach</span> (var values <span class="c-code__keywordflow">in</span> ExampleUtils.EvidenceValues)</div>
 <div class="c-code__line">                    {</div>
 <div class="c-code__line">                        AnalyseEvidence(values, pipeline, output);</div>
+<div class="c-code__line">                    }</div>
+<div class="c-code__line">                    <span class="c-code__comment">// Only a key that lacks the paid properties gets the</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// message. A value that is empty for some evidence, or a</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// property list that could not be fetched, does not.</span></div>
+<div class="c-code__line">                    var missing = ExampleUtils.MissingPaidProperties(pipeline);</div>
+<div class="c-code__line">                    <span class="c-code__keywordflow">if</span> (missing.Count &gt; 0)</div>
+<div class="c-code__line">                    {</div>
+<div class="c-code__line">                        ExampleUtils.WritePaidKeyNote(</div>
+<div class="c-code__line">                            output, ContentSlug, missing);</div>
 <div class="c-code__line">                    }</div>
 <div class="c-code__line">                }</div>
 <div class="c-code__line">            }</div>
@@ -184,31 +196,44 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_getti
 <div class="c-code__line">                    <span class="c-code__comment">// can get by asking for a result matching the `IIpIntelligenceData` interface.</span></div>
 <div class="c-code__line">                    var ipData = data.Get&lt;IIpIntelligenceData&gt;();</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">                    <span class="c-code__comment">// Output all the properties</span></div>
-<div class="c-code__line">                    OutputProperty(nameof(ipData.RegisteredName), ipData.RegisteredName, message);</div>
-<div class="c-code__line">                    OutputProperty(nameof(ipData.RegisteredOwner), ipData.RegisteredOwner, message);</div>
-<div class="c-code__line">                    OutputProperty(nameof(ipData.RegisteredCountry), ipData.RegisteredCountry, message);</div>
-<div class="c-code__line">                    OutputProperty(nameof(ipData.IpRangeStart), ipData.IpRangeStart, message);</div>
-<div class="c-code__line">                    OutputProperty(nameof(ipData.IpRangeEnd), ipData.IpRangeEnd, message);</div>
-<div class="c-code__line">                    OutputProperty(nameof(ipData.Country), ipData.Country, message);</div>
-<div class="c-code__line">                    OutputProperty(nameof(ipData.CountryCode), ipData.CountryCode, message);</div>
-<div class="c-code__line">                    OutputProperty(nameof(ipData.CountryCode3), ipData.CountryCode3, message);</div>
-<div class="c-code__line">                    OutputProperty(nameof(ipData.Region), ipData.Region, message);</div>
-<div class="c-code__line">                    OutputProperty(nameof(ipData.State), ipData.State, message);</div>
-<div class="c-code__line">                    OutputProperty(nameof(ipData.Town), ipData.Town, message);</div>
-<div class="c-code__line">                    OutputProperty(nameof(ipData.Latitude), ipData.Latitude, message);</div>
-<div class="c-code__line">                    OutputProperty(nameof(ipData.Longitude), ipData.Longitude, message);</div>
-<div class="c-code__line">                    OutputProperty(nameof(ipData.Areas), ipData.Areas, message);</div>
-<div class="c-code__line">                    OutputProperty(nameof(ipData.AccuracyRadiusMin), ipData.AccuracyRadiusMin, message);</div>
-<div class="c-code__line">                    OutputProperty(nameof(ipData.TimeZoneOffset), ipData.TimeZoneOffset, message);</div>
+<div class="c-code__line">                    <span class="c-code__comment">// Output all the properties. A free resource key locates</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// an IP address to its country only, so the others need a</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// paid one, and reading a property the key does not</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// include throws. So each is read inside OutputProperty.</span></div>
+<div class="c-code__line">                    OutputProperty(nameof(ipData.RegisteredName), () =&gt; ipData.RegisteredName, message);</div>
+<div class="c-code__line">                    OutputProperty(nameof(ipData.RegisteredOwner), () =&gt; ipData.RegisteredOwner, message);</div>
+<div class="c-code__line">                    OutputProperty(nameof(ipData.RegisteredCountry), () =&gt; ipData.RegisteredCountry, message);</div>
+<div class="c-code__line">                    OutputProperty(nameof(ipData.IpRangeStart), () =&gt; ipData.IpRangeStart, message);</div>
+<div class="c-code__line">                    OutputProperty(nameof(ipData.IpRangeEnd), () =&gt; ipData.IpRangeEnd, message);</div>
+<div class="c-code__line">                    OutputProperty(nameof(ipData.Country), () =&gt; ipData.Country, message);</div>
+<div class="c-code__line">                    OutputProperty(nameof(ipData.CountryCode), () =&gt; ipData.CountryCode, message);</div>
+<div class="c-code__line">                    OutputProperty(nameof(ipData.CountryCode3), () =&gt; ipData.CountryCode3, message);</div>
+<div class="c-code__line">                    OutputProperty(nameof(ipData.Region), () =&gt; ipData.Region, message);</div>
+<div class="c-code__line">                    OutputProperty(nameof(ipData.State), () =&gt; ipData.State, message);</div>
+<div class="c-code__line">                    OutputProperty(nameof(ipData.Town), () =&gt; ipData.Town, message);</div>
+<div class="c-code__line">                    OutputProperty(nameof(ipData.Latitude), () =&gt; ipData.Latitude, message);</div>
+<div class="c-code__line">                    OutputProperty(nameof(ipData.Longitude), () =&gt; ipData.Longitude, message);</div>
+<div class="c-code__line">                    OutputProperty(nameof(ipData.Areas), () =&gt; ipData.Areas, message);</div>
+<div class="c-code__line">                    OutputProperty(nameof(ipData.AccuracyRadiusMin), () =&gt; ipData.AccuracyRadiusMin, message);</div>
+<div class="c-code__line">                    OutputProperty(nameof(ipData.TimeZoneOffset), () =&gt; ipData.TimeZoneOffset, message);</div>
 <div class="c-code__line">                    output.WriteLine(message.ToString());</div>
 <div class="c-code__line">                }</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            <span class="c-code__keyword">private</span> <span class="c-code__keywordtype">void</span> OutputProperty&lt;T&gt;(<span class="c-code__keywordtype">string</span> name,</div>
-<div class="c-code__line">                IAspectPropertyValue&lt;T&gt; property,</div>
+<div class="c-code__line">                Func&lt;IAspectPropertyValue&lt;T&gt;&gt; read,</div>
 <div class="c-code__line">                StringBuilder message)</div>
 <div class="c-code__line">            {</div>
+<div class="c-code__line">                IAspectPropertyValue&lt;T&gt; property;</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">try</span></div>
+<div class="c-code__line">                {</div>
+<div class="c-code__line">                    <span class="c-code__keyword">property</span> = read();</div>
+<div class="c-code__line">                }</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">catch</span> (PropertyMissingException)</div>
+<div class="c-code__line">                {</div>
+<div class="c-code__line">                    message.AppendLine($<span class="c-code__stringliteral">&quot;\t{name}: {NotInKey}&quot;</span>);</div>
+<div class="c-code__line">                    <span class="c-code__keywordflow">return</span>;</div>
+<div class="c-code__line">                }</div>
 <div class="c-code__line">                <span class="c-code__keywordflow">if</span> (property == <span class="c-code__keyword">null</span>)</div>
 <div class="c-code__line">                {</div>
 <div class="c-code__line">                    message.AppendLine($<span class="c-code__stringliteral">&quot;\t{name}: (not available)&quot;</span>);</div>
@@ -310,7 +335,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_getti
 <div class="c-code__line">}</div>
 <div class="ttc" id="aclass_fifty_one_1_1_ip_intelligence_1_1_cloud_1_1_flow_elements_1_1_ipi_cloud_engine_builder_html"><div class="ttname"><a href="class_fifty_one_1_1_ip_intelligence_1_1_cloud_1_1_flow_elements_1_1_ipi_cloud_engine_builder.html">FiftyOne.IpIntelligence.Cloud.FlowElements.IpiCloudEngineBuilder</a></div><div class="ttdoc">Fluent builder used to create a cloud-based IP intelligence engine.</div><div class="ttdef"><b>Definition</b> IpiCloudEngineBuilder.cs:40</div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_cloud_1_1_flow_elements_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_cloud_1_1_flow_elements.html">FiftyOne.IpIntelligence.Cloud.FlowElements</a></div><div class="ttdef"><b>Definition</b> CloudCountriesTranslationEngine.cs:40</div></div>
-<div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_cloud_1_1_getting_started_console_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_cloud_1_1_getting_started_console.html">FiftyOne.IpIntelligence.Examples.Cloud.GettingStartedConsole</a></div><div class="ttdef"><b>Definition</b> Cloud/GettingStarted-Console/Program.cs:60</div></div>
+<div class="ttc" id="anamespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_cloud_1_1_getting_started_console_html"><div class="ttname"><a href="namespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_cloud_1_1_getting_started_console.html">FiftyOne.IpIntelligence.Examples.Cloud.GettingStartedConsole</a></div><div class="ttdef"><b>Definition</b> Cloud/GettingStarted-Console/Program.cs:61</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

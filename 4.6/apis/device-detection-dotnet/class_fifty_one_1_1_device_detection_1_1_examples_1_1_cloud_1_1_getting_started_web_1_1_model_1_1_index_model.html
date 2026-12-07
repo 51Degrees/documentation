@@ -73,6 +73,11 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:ad2f7ff27fdf3c598e19fb11795e76ca2" id="r_ad2f7ff27fdf3c598e19fb11795e76ca2"><td class="c-table__cell"><a id="ad2f7ff27fdf3c598e19fb11795e76ca2" name="ad2f7ff27fdf3c598e19fb11795e76ca2"></a>
 &#160;</td><td class="c-table__cell"><b>IndexModel</b> (<a class="elRef" href="../pipeline-dotnet/interface_fifty_one_1_1_pipeline_1_1_core_1_1_data_1_1_i_flow_data.html">IFlowData</a> flowData, IHeaderDictionary responseHeaders)</td></tr>
 </table><table class="c-table c-table--directory">
+<tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-static-attribs" class="g-docs__section-heading"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="c-table__row memitem:a3768a6f613d1a906e77e8e51efd02392" id="r_a3768a6f613d1a906e77e8e51efd02392"><td class="c-table__cell">static&#160;readonly&#160;string[]&#160;</td><td class="c-table__cell"><a class="el" href="#a3768a6f613d1a906e77e8e51efd02392">PaidProperties</a></td></tr>
+<tr class="c-table__row memdesc:a3768a6f613d1a906e77e8e51efd02392"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The properties this page looks for to tell whether the Resource Key in use has the paid properties it shows.  <br /></td></tr>
+</table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-properties" class="g-docs__section-heading"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
 <tr class="c-table__row memitem:afea87d10a9ca1a21e8832fe763602c98" id="r_afea87d10a9ca1a21e8832fe763602c98"><td class="c-table__cell"><a id="afea87d10a9ca1a21e8832fe763602c98" name="afea87d10a9ca1a21e8832fe763602c98"></a>
@@ -101,8 +106,12 @@ string&#160;</td><td class="c-table__cell"><b>ScreenHeight</b><code> [get]</code
 string&#160;</td><td class="c-table__cell"><b>DeviceId</b><code> [get]</code></td></tr>
 <tr class="c-table__row memitem:a0da4dbac8d9d725d8929605cfcd78882" id="r_a0da4dbac8d9d725d8929605cfcd78882"><td class="c-table__cell"><a id="a0da4dbac8d9d725d8929605cfcd78882" name="a0da4dbac8d9d725d8929605cfcd78882"></a>
 string&#160;</td><td class="c-table__cell"><b>PriceBand</b><code> [get]</code></td></tr>
-<tr class="c-table__row memitem:ace9cb5c647325fc8457c776c92ab6665" id="r_ace9cb5c647325fc8457c776c92ab6665"><td class="c-table__cell">bool&#160;</td><td class="c-table__cell"><a class="el" href="#ace9cb5c647325fc8457c776c92ab6665">AnyValueMissing</a><code> [get]</code></td></tr>
-<tr class="c-table__row memdesc:ace9cb5c647325fc8457c776c92ab6665"><td class="c-table__cell">&#160;</td><td class="c-table__cell">True if any of the properties displayed by this example did not have a value.  <br /></td></tr>
+<tr class="c-table__row memitem:ab3356bd939200563911c9678ce94b3a0" id="r_ab3356bd939200563911c9678ce94b3a0"><td class="c-table__cell"><a id="ab3356bd939200563911c9678ce94b3a0" name="ab3356bd939200563911c9678ce94b3a0"></a>
+IReadOnlyList&lt;&#160;string&#160;&gt;&#160;</td><td class="c-table__cell"><b>MissingPaidProperties</b><code> [get]</code></td></tr>
+<tr class="c-table__row memdesc:ab3356bd939200563911c9678ce94b3a0"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The PaidProperties that the Resource Key in use doesn't include, which decide the key the page says they need. <br /></td></tr>
+<tr class="c-table__row memitem:a669f31c3f0dfb532c96b66b080669e7c" id="r_a669f31c3f0dfb532c96b66b080669e7c"><td class="c-table__cell"><a id="a669f31c3f0dfb532c96b66b080669e7c" name="a669f31c3f0dfb532c96b66b080669e7c"></a>
+bool&#160;</td><td class="c-table__cell"><b>PaidPropertyMissing</b><code> [get]</code></td></tr>
+<tr class="c-table__row memdesc:a669f31c3f0dfb532c96b66b080669e7c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">True when the Resource Key in use doesn't include some of the properties that need a paid key, such as HardwareVendor, PlatformName, and PriceBand, so the page says how to get them. <br /></td></tr>
 <tr class="c-table__row memitem:a07ff05e46f40e742a6785416a349fc1c" id="r_a07ff05e46f40e742a6785416a349fc1c"><td class="c-table__cell"><a id="a07ff05e46f40e742a6785416a349fc1c" name="a07ff05e46f40e742a6785416a349fc1c"></a>
 <a class="elRef" href="../pipeline-dotnet/interface_fifty_one_1_1_pipeline_1_1_core_1_1_data_1_1_i_flow_data.html">IFlowData</a>&#160;</td><td class="c-table__cell"><b>FlowData</b><code> [get]</code></td></tr>
 <tr class="c-table__row memitem:a8fba735ed603a1672030193c3e968810" id="r_a8fba735ed603a1672030193c3e968810"><td class="c-table__cell"><a id="a8fba735ed603a1672030193c3e968810" name="a8fba735ed603a1672030193c3e968810"></a>
@@ -112,9 +121,9 @@ List&lt;&#160;<a class="el" href="class_fifty_one_1_1_device_detection_1_1_examp
 <tr class="c-table__row memitem:adb06b70fe7075d02a916d67b4fbb4c49" id="r_adb06b70fe7075d02a916d67b4fbb4c49"><td class="c-table__cell"><a id="adb06b70fe7075d02a916d67b4fbb4c49" name="adb06b70fe7075d02a916d67b4fbb4c49"></a>
 IHeaderDictionary&#160;</td><td class="c-table__cell"><b>ResponseHeaders</b><code> [get]</code></td></tr>
 </table>
-<a name="doc-property-members" id="doc-property-members"></a><h2 id="header-doc-property-members" class="g-docs__section-heading">Property Documentation</h2>
-<a id="ace9cb5c647325fc8457c776c92ab6665" name="ace9cb5c647325fc8457c776c92ab6665"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ace9cb5c647325fc8457c776c92ab6665">&#9670;&#160;</a></span>AnyValueMissing</h2>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="g-docs__section-heading">Member Data Documentation</h2>
+<a id="a3768a6f613d1a906e77e8e51efd02392" name="a3768a6f613d1a906e77e8e51efd02392"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a3768a6f613d1a906e77e8e51efd02392">&#9670;&#160;</a></span>PaidProperties</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -125,20 +134,24 @@ IHeaderDictionary&#160;</td><td class="c-table__cell"><b>ResponseHeaders</b><cod
         <div class="g-table g-table--overflow">
           <table class="c-table c-table--article">
             <tr class="c-table__row">
-              <td class="c-table__cell">bool FiftyOne.DeviceDetection.Examples.Cloud.GettingStartedWeb.Model.IndexModel.AnyValueMissing</td>
+              <td class="c-table__cell">readonly string [] FiftyOne.DeviceDetection.Examples.Cloud.GettingStartedWeb.Model.IndexModel.PaidProperties</td>
             </tr>
           </table>
         </div>
       </div>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
   </tr>
 </table>
 </div><div class="c-member__body">
-
-<p>True if any of the properties displayed by this example did not have a value. </p>
-<p>This usually means the resource key does not include them. </p>
+<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">                                         =</div>
+<div class="c-code__line">{ <a class="code hl_class" href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_example_utils.html">ExampleUtils</a>.<a class="code hl_variable" href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_example_utils.html#a883944d83f525f1346c2c6c68df789cf">PAID_PROPERTY</a>, <span class="c-code__stringliteral">&quot;PriceBand&quot;</span> }</div>
+<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_examples_1_1_example_utils_html"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_example_utils.html">FiftyOne.DeviceDetection.Examples.ExampleUtils</a></div><div class="ttdef"><b>Definition</b> ExampleUtils.cs:42</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_examples_1_1_example_utils_html_a883944d83f525f1346c2c6c68df789cf"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_example_utils.html#a883944d83f525f1346c2c6c68df789cf">FiftyOne.DeviceDetection.Examples.ExampleUtils.PAID_PROPERTY</a></div><div class="ttdeci">const string PAID_PROPERTY</div><div class="ttdoc">A property that needs a paid Resource Key, which the cloud examples look for to tell whether the key ...</div><div class="ttdef"><b>Definition</b> ExampleUtils.cs:75</div></div>
+</div><!-- fragment -->
+<p>The properties this page looks for to tell whether the Resource Key in use has the paid properties it shows. </p>
+<p>HardwareVendor is in every paid key, and PriceBand only in a Pro or Bespoke one. </p>
 
 </div>
 </div>

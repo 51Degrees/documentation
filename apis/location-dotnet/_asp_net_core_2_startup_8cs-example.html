@@ -179,6 +179,7 @@ You can create a Resource Key at
 <div class="c-code__line"><span class="c-code__keyword">using </span>System.Linq;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>System.Threading.Tasks;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span><a class="code hl_namespace" href="namespace_fifty_one_1_1_geo_location_1_1_core_1_1_data.html">FiftyOne.GeoLocation.Core.Data</a>;</div>
+<div class="c-code__line"><span class="c-code__keyword">using </span><a class="code hl_namespaceRef" href="../pipeline-dotnet/namespace_fifty_one_1_1_pipeline_1_1_core_1_1_flow_elements.html">FiftyOne.Pipeline.Core.FlowElements</a>;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span><a class="code hl_namespaceRef" href="../pipeline-dotnet/namespace_fifty_one_1_1_pipeline_1_1_web_1_1_services.html">FiftyOne.Pipeline.Web.Services</a>;</div>
 <div class="c-code__line"><span class="c-code__keyword">using </span>Microsoft.AspNetCore.Mvc;</div>
 <div class="c-code__line"> </div>
@@ -186,7 +187,55 @@ You can create a Resource Key at
 <div class="c-code__line">{</div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">class </span>HomeController : Controller</div>
 <div class="c-code__line">    {</div>
-<div class="c-code__line">        <span class="c-code__keyword">private</span> <a id="_a0" name="_a0"></a><a class="code hl_interfaceRef" href="../pipeline-dotnet/interface_fifty_one_1_1_pipeline_1_1_web_1_1_services_1_1_i_flow_data_provider.html">IFlowDataProvider</a> _flow;</div>
+<div class="c-code__line">        <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> readonly IReadOnlyList&lt;string&gt; <a id="a0" name="a0"></a><a class="code hl_variable" href="class_asp_net_core_1_1_controllers_1_1_home_controller.html#a1a19aae51a6fa5f80b2449f4abe17f9b">PaidProperties</a> =</div>
+<div class="c-code__line">            <span class="c-code__keyword">new</span>[] { <span class="c-code__stringliteral">&quot;State&quot;</span>, <span class="c-code__stringliteral">&quot;County&quot;</span>, <span class="c-code__stringliteral">&quot;Town&quot;</span>, <span class="c-code__stringliteral">&quot;Road&quot;</span> };</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">        <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> readonly IReadOnlyCollection&lt;string&gt;</div>
+<div class="c-code__line">            <a id="a1" name="a1"></a><a class="code hl_variable" href="class_asp_net_core_1_1_controllers_1_1_home_controller.html#ae18f1d09936b448edb1f9513b8fb2da9">ProOrBespokeProperties</a> = <span class="c-code__keyword">new</span>[] { <span class="c-code__stringliteral">&quot;State&quot;</span>, <span class="c-code__stringliteral">&quot;County&quot;</span>, <span class="c-code__stringliteral">&quot;Road&quot;</span> };</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">        <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">string</span> <a id="a2" name="a2"></a><a class="code hl_function" href="class_asp_net_core_1_1_controllers_1_1_home_controller.html#a3fb6b18087134c54fb3f7f0c902ca858">NotInKey</a>(IReadOnlyList&lt;string&gt; missing)</div>
+<div class="c-code__line">        {</div>
+<div class="c-code__line">            var one = missing.Count == 1;</div>
+<div class="c-code__line">            var pro = missing.Where(<a class="code hl_variable" href="class_asp_net_core_1_1_controllers_1_1_home_controller.html#ae18f1d09936b448edb1f9513b8fb2da9">ProOrBespokeProperties</a>.Contains).ToList();</div>
+<div class="c-code__line">            <span class="c-code__keywordtype">string</span> tier;</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">if</span> (pro.Count == missing.Count)</div>
+<div class="c-code__line">            {</div>
+<div class="c-code__line">                tier = <span class="c-code__stringliteral">&quot;a Pro or Bespoke Resource Key&quot;</span>;</div>
+<div class="c-code__line">            }</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">else</span> <span class="c-code__keywordflow">if</span> (pro.Count == 0)</div>
+<div class="c-code__line">            {</div>
+<div class="c-code__line">                tier = <span class="c-code__stringliteral">&quot;a paid Resource Key&quot;</span>;</div>
+<div class="c-code__line">            }</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">else</span></div>
+<div class="c-code__line">            {</div>
+<div class="c-code__line">                tier = <span class="c-code__stringliteral">&quot;a paid Resource Key, and &quot;</span> + JoinNames(pro) +</div>
+<div class="c-code__line">                    (pro.Count == 1 ? <span class="c-code__stringliteral">&quot; needs&quot;</span> : <span class="c-code__stringliteral">&quot; need&quot;</span>) +</div>
+<div class="c-code__line">                    <span class="c-code__stringliteral">&quot; a Pro or Bespoke one&quot;</span>;</div>
+<div class="c-code__line">            }</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span> JoinNames(missing) + (one ? <span class="c-code__stringliteral">&quot; is&quot;</span> : <span class="c-code__stringliteral">&quot; are&quot;</span>) +</div>
+<div class="c-code__line">                <span class="c-code__stringliteral">&quot; not in the Resource Key in use. &quot;</span> +</div>
+<div class="c-code__line">                (one ? <span class="c-code__stringliteral">&quot;It needs &quot;</span> : <span class="c-code__stringliteral">&quot;They need &quot;</span>) + tier;</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">        <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">string</span> JoinNames(IReadOnlyList&lt;string&gt; names)</div>
+<div class="c-code__line">        {</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">switch</span> (names.Count)</div>
+<div class="c-code__line">            {</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">case</span> 1:</div>
+<div class="c-code__line">                    <span class="c-code__keywordflow">return</span> names[0];</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">case</span> 2:</div>
+<div class="c-code__line">                    <span class="c-code__keywordflow">return</span> $<span class="c-code__stringliteral">&quot;{names[0]} and {names[1]}&quot;</span>;</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">default</span>:</div>
+<div class="c-code__line">                    <span class="c-code__keywordflow">return</span> <span class="c-code__keywordtype">string</span>.Join(<span class="c-code__stringliteral">&quot;, &quot;</span>, names.Take(names.Count - 1)) +</div>
+<div class="c-code__line">                        <span class="c-code__stringliteral">&quot;, and &quot;</span> + names[names.Count - 1];</div>
+<div class="c-code__line">            }</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">        <span class="c-code__keyword">public</span> <span class="c-code__keyword">const</span> <span class="c-code__keywordtype">string</span> <a id="a3" name="a3"></a><a class="code hl_variable" href="class_asp_net_core_1_1_controllers_1_1_home_controller.html#aa5c6f042c13ecff065a15796a16cd7d6">MissingPaidProperties</a> = <span class="c-code__stringliteral">&quot;MissingPaidProperties&quot;</span>;</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">        <span class="c-code__keyword">public</span> <span class="c-code__keyword">const</span> <span class="c-code__keywordtype">string</span> <a id="a4" name="a4"></a><a class="code hl_variable" href="class_asp_net_core_1_1_controllers_1_1_home_controller.html#a1d54e43f35d2803f43e55c0ba2b2ead1">IncludedPaidProperties</a> = <span class="c-code__stringliteral">&quot;IncludedPaidProperties&quot;</span>;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        <span class="c-code__keyword">private</span> <a id="_a5" name="_a5"></a><a class="code hl_interfaceRef" href="../pipeline-dotnet/interface_fifty_one_1_1_pipeline_1_1_web_1_1_services_1_1_i_flow_data_provider.html">IFlowDataProvider</a> _flow;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__keyword">public</span> HomeController(<a class="code hl_interfaceRef" href="../pipeline-dotnet/interface_fifty_one_1_1_pipeline_1_1_web_1_1_services_1_1_i_flow_data_provider.html">IFlowDataProvider</a> flow)</div>
 <div class="c-code__line">        {</div>
@@ -198,16 +247,47 @@ You can create a Resource Key at
 <div class="c-code__line">            <span class="c-code__comment">// A Flow Data cannot be used by two threads at once. Work handed to</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// another thread or task gets the values it needs, read here on the</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// request&#39;s thread, not the Flow Data.</span></div>
-<div class="c-code__line">            var data = _flow.<a id="a1" name="a1"></a><a class="code hl_functionRef" href="../pipeline-dotnet/interface_fifty_one_1_1_pipeline_1_1_web_1_1_services_1_1_i_flow_data_provider.html#a490f8b75b90a1565cacf9425f46f2e47">GetFlowData</a>().Get&lt;<a id="_a2" name="_a2"></a><a class="code hl_interface" href="interface_fifty_one_1_1_geo_location_1_1_core_1_1_data_1_1_i_geo_data.html">IGeoData</a>&gt;();</div>
+<div class="c-code__line">            var flowData = _flow.<a id="a6" name="a6"></a><a class="code hl_functionRef" href="../pipeline-dotnet/interface_fifty_one_1_1_pipeline_1_1_web_1_1_services_1_1_i_flow_data_provider.html#a490f8b75b90a1565cacf9425f46f2e47">GetFlowData</a>();</div>
+<div class="c-code__line">            <span class="c-code__comment">// Reading a property the key does not include throws, so the</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// page is told which of the paid properties the key has.</span></div>
+<div class="c-code__line">            var (missing, included) = SortPaidProperties(flowData.Pipeline);</div>
+<div class="c-code__line">            ViewData[<a class="code hl_variable" href="class_asp_net_core_1_1_controllers_1_1_home_controller.html#aa5c6f042c13ecff065a15796a16cd7d6">MissingPaidProperties</a>] = missing;</div>
+<div class="c-code__line">            ViewData[<a class="code hl_variable" href="class_asp_net_core_1_1_controllers_1_1_home_controller.html#a1d54e43f35d2803f43e55c0ba2b2ead1">IncludedPaidProperties</a>] = included;</div>
+<div class="c-code__line">            var data = flowData.Get&lt;<a id="_a7" name="_a7"></a><a class="code hl_interface" href="interface_fifty_one_1_1_geo_location_1_1_core_1_1_data_1_1_i_geo_data.html">IGeoData</a>&gt;();</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">return</span> View(data);</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">        <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> (IReadOnlyList&lt;string&gt; <a id="a8" name="a8"></a><a class="code hl_variable" href="class_asp_net_core_1_1_controllers_1_1_home_controller.html#a57d01e51196fe2d3fa67b2a1a59154a6">Missing</a>,</div>
+<div class="c-code__line">            IReadOnlyList&lt;string&gt; Included) SortPaidProperties(</div>
+<div class="c-code__line">            <a id="_a9" name="_a9"></a><a class="code hl_interfaceRef" href="../pipeline-dotnet/interface_fifty_one_1_1_pipeline_1_1_core_1_1_flow_elements_1_1_i_pipeline.html">IPipeline</a> pipeline)</div>
+<div class="c-code__line">        {</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">if</span> (pipeline.<a id="a10" name="a10"></a><a class="code hl_propertyRef" href="../pipeline-dotnet/interface_fifty_one_1_1_pipeline_1_1_core_1_1_flow_elements_1_1_i_pipeline.html#ab4022ac9f96e0dc92efddcea55a86aa1">ElementAvailableProperties</a>.TryGetValue(</div>
+<div class="c-code__line">                <span class="c-code__stringliteral">&quot;location&quot;</span>, out var properties) == <span class="c-code__keyword">false</span>)</div>
+<div class="c-code__line">            {</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">return</span> (Array.Empty&lt;<span class="c-code__keywordtype">string</span>&gt;(), Array.Empty&lt;<span class="c-code__keywordtype">string</span>&gt;());</div>
+<div class="c-code__line">            }</div>
+<div class="c-code__line">            var included = <a class="code hl_variable" href="class_asp_net_core_1_1_controllers_1_1_home_controller.html#a1a19aae51a6fa5f80b2449f4abe17f9b">PaidProperties</a></div>
+<div class="c-code__line">                .Where(p =&gt; properties.Keys.Any(k =&gt; <span class="c-code__keywordtype">string</span>.Equals(</div>
+<div class="c-code__line">                    k, p, StringComparison.OrdinalIgnoreCase)))</div>
+<div class="c-code__line">                .ToList();</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span> (<a class="code hl_variable" href="class_asp_net_core_1_1_controllers_1_1_home_controller.html#a1a19aae51a6fa5f80b2449f4abe17f9b">PaidProperties</a>.Except(included).ToList(), included);</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
+<div class="ttc" id="aclass_asp_net_core_1_1_controllers_1_1_home_controller_html_a1a19aae51a6fa5f80b2449f4abe17f9b"><div class="ttname"><a href="class_asp_net_core_1_1_controllers_1_1_home_controller.html#a1a19aae51a6fa5f80b2449f4abe17f9b">AspNetCore.Controllers.HomeController.PaidProperties</a></div><div class="ttdeci">static readonly IReadOnlyList&lt; string &gt; PaidProperties</div><div class="ttdoc">The properties the page shows that need a paid Resource Key.</div><div class="ttdef"><b>Definition</b> HomeController.cs:41</div></div>
+<div class="ttc" id="aclass_asp_net_core_1_1_controllers_1_1_home_controller_html_a1d54e43f35d2803f43e55c0ba2b2ead1"><div class="ttname"><a href="class_asp_net_core_1_1_controllers_1_1_home_controller.html#a1d54e43f35d2803f43e55c0ba2b2ead1">AspNetCore.Controllers.HomeController.IncludedPaidProperties</a></div><div class="ttdeci">const string IncludedPaidProperties</div><div class="ttdoc">The view data entry holding the properties in PaidProperties that the Resource Key is known to includ...</div><div class="ttdef"><b>Definition</b> HomeController.cs:119</div></div>
+<div class="ttc" id="aclass_asp_net_core_1_1_controllers_1_1_home_controller_html_a3fb6b18087134c54fb3f7f0c902ca858"><div class="ttname"><a href="class_asp_net_core_1_1_controllers_1_1_home_controller.html#a3fb6b18087134c54fb3f7f0c902ca858">AspNetCore.Controllers.HomeController.NotInKey</a></div><div class="ttdeci">static string NotInKey(IReadOnlyList&lt; string &gt; missing)</div><div class="ttdoc">Says which of PaidProperties the Resource Key in use does not include and which key they need,...</div><div class="ttdef"><b>Definition</b> HomeController.cs:66</div></div>
+<div class="ttc" id="aclass_asp_net_core_1_1_controllers_1_1_home_controller_html_a57d01e51196fe2d3fa67b2a1a59154a6"><div class="ttname"><a href="class_asp_net_core_1_1_controllers_1_1_home_controller.html#a57d01e51196fe2d3fa67b2a1a59154a6">AspNetCore.Controllers.HomeController.Missing</a></div><div class="ttdeci">static IReadOnlyList&lt; string &gt; Missing</div><div class="ttdoc">Sorts PaidProperties into those the Resource Key is known not to include and those it is known to inc...</div><div class="ttdef"><b>Definition</b> HomeController.cs:149</div></div>
+<div class="ttc" id="aclass_asp_net_core_1_1_controllers_1_1_home_controller_html_aa5c6f042c13ecff065a15796a16cd7d6"><div class="ttname"><a href="class_asp_net_core_1_1_controllers_1_1_home_controller.html#aa5c6f042c13ecff065a15796a16cd7d6">AspNetCore.Controllers.HomeController.MissingPaidProperties</a></div><div class="ttdeci">const string MissingPaidProperties</div><div class="ttdoc">The view data entry holding the properties in PaidProperties that the Resource Key is known not to in...</div><div class="ttdef"><b>Definition</b> HomeController.cs:112</div></div>
+<div class="ttc" id="aclass_asp_net_core_1_1_controllers_1_1_home_controller_html_ae18f1d09936b448edb1f9513b8fb2da9"><div class="ttname"><a href="class_asp_net_core_1_1_controllers_1_1_home_controller.html#ae18f1d09936b448edb1f9513b8fb2da9">AspNetCore.Controllers.HomeController.ProOrBespokeProperties</a></div><div class="ttdeci">static readonly IReadOnlyCollection&lt; string &gt; ProOrBespokeProperties</div><div class="ttdoc">The properties in PaidProperties that only a Pro or Bespoke Resource Key has.</div><div class="ttdef"><b>Definition</b> HomeController.cs:49</div></div>
 <div class="ttc" id="ainterface_fifty_one_1_1_geo_location_1_1_core_1_1_data_1_1_i_geo_data_html"><div class="ttname"><a href="interface_fifty_one_1_1_geo_location_1_1_core_1_1_data_1_1_i_geo_data.html">FiftyOne.GeoLocation.Core.Data.IGeoData</a></div><div class="ttdoc">Represents an object that contains postal address information.</div><div class="ttdef"><b>Definition</b> IGeoData.cs:34</div></div>
+<div class="ttc" id="ainterface_fifty_one_1_1_pipeline_1_1_core_1_1_flow_elements_1_1_i_pipeline_html"><div class="ttname"><a href="../pipeline-dotnet/interface_fifty_one_1_1_pipeline_1_1_core_1_1_flow_elements_1_1_i_pipeline.html">FiftyOne::Pipeline::Core::FlowElements::IPipeline</a></div></div>
+<div class="ttc" id="ainterface_fifty_one_1_1_pipeline_1_1_core_1_1_flow_elements_1_1_i_pipeline_html_ab4022ac9f96e0dc92efddcea55a86aa1"><div class="ttname"><a href="../pipeline-dotnet/interface_fifty_one_1_1_pipeline_1_1_core_1_1_flow_elements_1_1_i_pipeline.html#ab4022ac9f96e0dc92efddcea55a86aa1">FiftyOne::Pipeline::Core::FlowElements::IPipeline::ElementAvailableProperties</a></div><div class="ttdeci">IReadOnlyDictionary&lt; string, IReadOnlyDictionary&lt; string, IElementPropertyMetaData &gt; &gt; ElementAvailableProperties</div></div>
 <div class="ttc" id="ainterface_fifty_one_1_1_pipeline_1_1_web_1_1_services_1_1_i_flow_data_provider_html"><div class="ttname"><a href="../pipeline-dotnet/interface_fifty_one_1_1_pipeline_1_1_web_1_1_services_1_1_i_flow_data_provider.html">FiftyOne::Pipeline::Web::Services::IFlowDataProvider</a></div></div>
 <div class="ttc" id="ainterface_fifty_one_1_1_pipeline_1_1_web_1_1_services_1_1_i_flow_data_provider_html_a490f8b75b90a1565cacf9425f46f2e47"><div class="ttname"><a href="../pipeline-dotnet/interface_fifty_one_1_1_pipeline_1_1_web_1_1_services_1_1_i_flow_data_provider.html#a490f8b75b90a1565cacf9425f46f2e47">FiftyOne::Pipeline::Web::Services::IFlowDataProvider::GetFlowData</a></div><div class="ttdeci">IFlowData GetFlowData()</div></div>
-<div class="ttc" id="anamespace_asp_net_core_1_1_controllers_html"><div class="ttname"><a href="namespace_asp_net_core_1_1_controllers.html">AspNetCore.Controllers</a></div><div class="ttdef"><b>Definition</b> HomeController.cs:33</div></div>
+<div class="ttc" id="anamespace_asp_net_core_1_1_controllers_html"><div class="ttname"><a href="namespace_asp_net_core_1_1_controllers.html">AspNetCore.Controllers</a></div><div class="ttdef"><b>Definition</b> HomeController.cs:34</div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_geo_location_1_1_core_1_1_data_html"><div class="ttname"><a href="namespace_fifty_one_1_1_geo_location_1_1_core_1_1_data.html">FiftyOne.GeoLocation.Core.Data</a></div><div class="ttdef"><b>Definition</b> GeoDataBase.cs:36</div></div>
+<div class="ttc" id="anamespace_fifty_one_1_1_pipeline_1_1_core_1_1_flow_elements_html"><div class="ttname"><a href="../pipeline-dotnet/namespace_fifty_one_1_1_pipeline_1_1_core_1_1_flow_elements.html">FiftyOne::Pipeline::Core::FlowElements</a></div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_pipeline_1_1_web_1_1_services_html"><div class="ttname"><a href="../pipeline-dotnet/namespace_fifty_one_1_1_pipeline_1_1_web_1_1_services.html">FiftyOne::Pipeline::Web::Services</a></div></div>
 </div><!-- fragment --><h2>View</h2>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">@* *********************************************************************</div>
@@ -236,9 +316,24 @@ You can create a Resource Key at
 <div class="c-code__line">@{</div>
 <div class="c-code__line">    ViewData[&quot;Title&quot;] = &quot;Location example&quot;;</div>
 <div class="c-code__line">    var country = Model.Country;</div>
-<div class="c-code__line">    var state = Model.State;</div>
-<div class="c-code__line">    var county = Model.County;</div>
-<div class="c-code__line">    var town = Model.Town;</div>
+<div class="c-code__line">    var missing = (IReadOnlyList&lt;string&gt;)ViewData[</div>
+<div class="c-code__line">        AspNetCore.Controllers.HomeController.MissingPaidProperties];</div>
+<div class="c-code__line">    var included = (IReadOnlyList&lt;string&gt;)ViewData[</div>
+<div class="c-code__line">        AspNetCore.Controllers.HomeController.IncludedPaidProperties];</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    // State, County, Town, and Road need a paid Resource Key, so each is</div>
+<div class="c-code__line">    // read only when the key is known to include it.</div>
+<div class="c-code__line">    string Paid(string name,</div>
+<div class="c-code__line">        Func&lt;FiftyOne.Pipeline.Engines.Data.AspectPropertyValue&lt;string&gt;&gt; get)</div>
+<div class="c-code__line">    {</div>
+<div class="c-code__line">        if (included.Contains(name))</div>
+<div class="c-code__line">        {</div>
+<div class="c-code__line">            var value = get();</div>
+<div class="c-code__line">            return value.HasValue ? value.Value : $&quot;Unknown ({value.NoValueMessage})&quot;;</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        return missing.Contains(name) ? &quot;Needs a paid Resource Key&quot; :</div>
+<div class="c-code__line">            &quot;Unknown (the resource key&#39;s properties could not be fetched)&quot;;</div>
+<div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">&lt;h2&gt;Example&lt;/h2&gt;</div>
@@ -253,12 +348,22 @@ You can create a Resource Key at
 <div class="c-code__line">        &lt;dt&gt;&lt;strong&gt;Country&lt;/strong&gt;&lt;/dt&gt;</div>
 <div class="c-code__line">        &lt;dv&gt;@(country.HasValue ? country.Value : $&quot;Unknown ({country.NoValueMessage})&quot;)&lt;/dv&gt;</div>
 <div class="c-code__line">        &lt;dt&gt;&lt;strong&gt;State&lt;/strong&gt;&lt;/dt&gt;</div>
-<div class="c-code__line">        &lt;dv&gt;@(state.HasValue ? state.Value : $&quot;Unknown ({state.NoValueMessage})&quot;)&lt;/dv&gt;</div>
+<div class="c-code__line">        &lt;dv&gt;@Paid(&quot;State&quot;, () =&gt; Model.State)&lt;/dv&gt;</div>
 <div class="c-code__line">        &lt;dt&gt;&lt;strong&gt;County&lt;/strong&gt;&lt;/dt&gt;</div>
-<div class="c-code__line">        &lt;dv&gt;@(county.HasValue ? county.Value : $&quot;Unknown ({county.NoValueMessage})&quot;)&lt;/dv&gt;</div>
+<div class="c-code__line">        &lt;dv&gt;@Paid(&quot;County&quot;, () =&gt; Model.County)&lt;/dv&gt;</div>
 <div class="c-code__line">        &lt;dt&gt;&lt;strong&gt;Town/City&lt;/strong&gt;&lt;/dt&gt;</div>
-<div class="c-code__line">        &lt;dv&gt;@(town.HasValue ? town.Value : $&quot;Unknown ({town.NoValueMessage})&quot;)&lt;/dv&gt;</div>
+<div class="c-code__line">        &lt;dv&gt;@Paid(&quot;Town&quot;, () =&gt; Model.Town)&lt;/dv&gt;</div>
+<div class="c-code__line">        &lt;dt&gt;&lt;strong&gt;Road&lt;/strong&gt;&lt;/dt&gt;</div>
+<div class="c-code__line">        &lt;dv&gt;@Paid(&quot;Road&quot;, () =&gt; Model.Road)&lt;/dv&gt;</div>
 <div class="c-code__line">    &lt;/dl&gt;</div>
+<div class="c-code__line">    @if (missing.Count &gt; 0)</div>
+<div class="c-code__line">    {</div>
+<div class="c-code__line">        &lt;p id=&quot;paid-properties&quot;&gt;</div>
+<div class="c-code__line">            @AspNetCore.Controllers.HomeController.NotInKey(missing): create one that includes @(missing.Count == 1 ? &quot;it&quot; : &quot;them&quot;) on the</div>
+<div class="c-code__line">            &lt;a href=&quot;https://51degrees.com/configure?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-cloud-aspnetcore-views-home-index.cshtml&amp;amp;utm_term=create-key&quot;&gt;configuration page&lt;/a&gt;,</div>
+<div class="c-code__line">            or &lt;a href=&quot;https://51degrees.com/contact-us?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-dotnet&amp;amp;utm_content=examples-cloud-aspnetcore-views-home-index.cshtml&amp;amp;utm_term=paid-properties&quot;&gt;contact us&lt;/a&gt; about which key you need.</div>
+<div class="c-code__line">        &lt;/p&gt;</div>
+<div class="c-code__line">    }</div>
 <div class="c-code__line">    &lt;p&gt;</div>
 <div class="c-code__line">        When the button below is clicked, JavaScript running on the client-side will be used to obtain additional evidence (i.e. the location information from the device). If no additional information appears then it may indicate an external problem such as JavaScript being disabled in your browser.</div>
 <div class="c-code__line">    &lt;/p&gt;</div>
@@ -285,9 +390,16 @@ You can create a Resource Key at
 <div class="c-code__line">            let fieldValues = [];</div>
 <div class="c-code__line">            if (data.location) {</div>
 <div class="c-code__line">                fieldValues.push([&quot;Country&quot;, data.location.country]);</div>
-<div class="c-code__line">                fieldValues.push([&quot;State&quot;, data.location.state]);</div>
-<div class="c-code__line">                fieldValues.push([&quot;County&quot;, data.location.country]);</div>
-<div class="c-code__line">                fieldValues.push([&quot;Town/City&quot;, data.location.town]);</div>
+<div class="c-code__line">                // A key without one of the paid properties, State, County,</div>
+<div class="c-code__line">                // Town, and Road, leaves it out of the results.</div>
+<div class="c-code__line">                var paid = function (value) {</div>
+<div class="c-code__line">                    return value === undefined ?</div>
+<div class="c-code__line">                        &quot;Needs a paid Resource Key&quot; : value;</div>
+<div class="c-code__line">                };</div>
+<div class="c-code__line">                fieldValues.push([&quot;State&quot;, paid(data.location.state)]);</div>
+<div class="c-code__line">                fieldValues.push([&quot;County&quot;, paid(data.location.county)]);</div>
+<div class="c-code__line">                fieldValues.push([&quot;Town/City&quot;, paid(data.location.town)]);</div>
+<div class="c-code__line">                fieldValues.push([&quot;Road&quot;, paid(data.location.road)]);</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line">            else {</div>
 <div class="c-code__line">                fieldValue.push([&quot;Location data is empty. This probably means that something has gone wrong with the JavaScript evaluation.&quot;, &quot;&quot;])</div>
@@ -384,10 +496,10 @@ You can create a Resource Key at
 <div class="c-code__line">        {</div>
 <div class="c-code__line">            <span class="c-code__comment">// This section is not really necessary. We&#39;re just checking</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// if the resource key has been set to a new value.</span></div>
-<div class="c-code__line">            var pipelineConfig = <span class="c-code__keyword">new</span> <a id="_a3" name="_a3"></a><a class="code hl_classRef" href="../pipeline-dotnet/class_fifty_one_1_1_pipeline_1_1_core_1_1_configuration_1_1_pipeline_options.html">PipelineOptions</a>();</div>
+<div class="c-code__line">            var pipelineConfig = <span class="c-code__keyword">new</span> <a id="_a11" name="_a11"></a><a class="code hl_classRef" href="../pipeline-dotnet/class_fifty_one_1_1_pipeline_1_1_core_1_1_configuration_1_1_pipeline_options.html">PipelineOptions</a>();</div>
 <div class="c-code__line">            Configuration.Bind(<span class="c-code__stringliteral">&quot;PipelineOptions&quot;</span>, pipelineConfig);</div>
 <div class="c-code__line">            var cloudConfig = pipelineConfig.Elements.Where(e =&gt;</div>
-<div class="c-code__line">                e.BuilderName.Contains(nameof(<a id="_a4" name="_a4"></a><a class="code hl_classRef" href="../pipeline-dotnet/class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine.html">CloudRequestEngine</a>),</div>
+<div class="c-code__line">                e.BuilderName.Contains(nameof(<a id="_a12" name="_a12"></a><a class="code hl_classRef" href="../pipeline-dotnet/class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine.html">CloudRequestEngine</a>),</div>
 <div class="c-code__line">                    StringComparison.OrdinalIgnoreCase));</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> (cloudConfig.Count() &gt; 0)</div>
 <div class="c-code__line">            {</div>
@@ -411,8 +523,8 @@ You can create a Resource Key at
 <div class="c-code__line"> </div>
 <div class="c-code__line">            services.AddMvc();</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">            services.AddSingleton&lt;<a id="_a5" name="_a5"></a><a class="code hl_class" href="class_fifty_one_1_1_geo_location_1_1_cloud_1_1_flow_elements_1_1_geo_location_cloud_engine_builder.html">GeoLocationCloudEngineBuilder</a>&gt;();</div>
-<div class="c-code__line">            services.AddSingleton&lt;<a id="_a6" name="_a6"></a><a class="code hl_classRef" href="../pipeline-dotnet/class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine_builder.html">CloudRequestEngineBuilder</a>&gt;();</div>
+<div class="c-code__line">            services.AddSingleton&lt;<a id="_a13" name="_a13"></a><a class="code hl_class" href="class_fifty_one_1_1_geo_location_1_1_cloud_1_1_flow_elements_1_1_geo_location_cloud_engine_builder.html">GeoLocationCloudEngineBuilder</a>&gt;();</div>
+<div class="c-code__line">            services.AddSingleton&lt;<a id="_a14" name="_a14"></a><a class="code hl_classRef" href="../pipeline-dotnet/class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine_builder.html">CloudRequestEngineBuilder</a>&gt;();</div>
 <div class="c-code__line">            services.AddSingleton&lt;HttpClient&gt;();</div>
 <div class="c-code__line">            services.AddFiftyOne(Configuration);</div>
 <div class="c-code__line">        }</div>
@@ -455,7 +567,7 @@ You can create a Resource Key at
 <div class="ttc" id="aclass_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine_builder_html"><div class="ttname"><a href="../pipeline-dotnet/class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine_builder.html">FiftyOne::Pipeline::CloudRequestEngine::FlowElements::CloudRequestEngineBuilder</a></div></div>
 <div class="ttc" id="aclass_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine_html"><div class="ttname"><a href="../pipeline-dotnet/class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine.html">FiftyOne::Pipeline::CloudRequestEngine::FlowElements::CloudRequestEngine</a></div></div>
 <div class="ttc" id="aclass_fifty_one_1_1_pipeline_1_1_core_1_1_configuration_1_1_pipeline_options_html"><div class="ttname"><a href="../pipeline-dotnet/class_fifty_one_1_1_pipeline_1_1_core_1_1_configuration_1_1_pipeline_options.html">FiftyOne::Pipeline::Core::Configuration::PipelineOptions</a></div></div>
-<div class="ttc" id="anamespace_asp_net_core_html"><div class="ttname"><a href="namespace_asp_net_core.html">AspNetCore</a></div><div class="ttdef"><b>Definition</b> HomeController.cs:33</div></div>
+<div class="ttc" id="anamespace_asp_net_core_html"><div class="ttname"><a href="namespace_asp_net_core.html">AspNetCore</a></div><div class="ttdef"><b>Definition</b> HomeController.cs:34</div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_geo_location_1_1_cloud_1_1_flow_elements_html"><div class="ttname"><a href="namespace_fifty_one_1_1_geo_location_1_1_cloud_1_1_flow_elements.html">FiftyOne.GeoLocation.Cloud.FlowElements</a></div><div class="ttdef"><b>Definition</b> GeoLocationCloudEngineBuilder.cs:40</div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_html"><div class="ttname"><a href="../pipeline-dotnet/namespace_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements.html">FiftyOne::Pipeline::CloudRequestEngine::FlowElements</a></div></div>
 <div class="ttc" id="anamespace_fifty_one_1_1_pipeline_1_1_core_1_1_configuration_html"><div class="ttname"><a href="../pipeline-dotnet/namespace_fifty_one_1_1_pipeline_1_1_core_1_1_configuration.html">FiftyOne::Pipeline::Core::Configuration</a></div></div>

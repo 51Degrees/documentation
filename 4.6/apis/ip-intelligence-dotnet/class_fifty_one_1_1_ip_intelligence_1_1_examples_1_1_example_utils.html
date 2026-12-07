@@ -89,6 +89,23 @@ Static Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a436dbfd8b71e00d2a259e7dcbe2b712c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the resource key from the environment and run the action with the value, or an empty string if no resource key is set.  <br /></td></tr>
 <tr class="c-table__row memitem:a89ecde09a8fa15874b9891b20c546b0e" id="r_a89ecde09a8fa15874b9891b20c546b0e"><td class="c-table__cell">static&#160;string&#160;</td><td class="c-table__cell"><a class="el" href="#a89ecde09a8fa15874b9891b20c546b0e">FindOutMoreLink</a> (string page, string content)</td></tr>
 <tr class="c-table__row memdesc:a89ecde09a8fa15874b9891b20c546b0e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A link to a 51degrees.com page, tagged with the example's file so that a visit can be traced to the example.  <br /></td></tr>
+<tr class="c-table__row memitem:a10fef31ccef09a53a3591e011b3c1df0" id="r_a10fef31ccef09a53a3591e011b3c1df0"><td class="c-table__cell">static&#160;string&#160;</td><td class="c-table__cell"><a class="el" href="#a10fef31ccef09a53a3591e011b3c1df0">TaggedLink</a> (string page, string content, string term)</td></tr>
+<tr class="c-table__row memdesc:a10fef31ccef09a53a3591e011b3c1df0"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A link to a 51degrees.com page, tagged with the example's file and the place in its output, so that a visit can be traced to both.  <br /></td></tr>
+<tr class="c-table__row memitem:a419999f8e4c84a3bd818d72733a8128d" id="r_a419999f8e4c84a3bd818d72733a8128d"><td class="c-table__cell">static&#160;string&#160;</td><td class="c-table__cell"><a class="el" href="#a419999f8e4c84a3bd818d72733a8128d">PaidKeyMessage</a> (string content, IEnumerable&lt; string &gt; missing)</td></tr>
+<tr class="c-table__row memdesc:a419999f8e4c84a3bd818d72733a8128d"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The message shown when the Resource Key in use doesn't include paid properties an example asks for.  <br /></td></tr>
+<tr class="c-table__row memitem:ab2ee7d2b4f33293b1b4b4ffc5af6845c" id="r_ab2ee7d2b4f33293b1b4b4ffc5af6845c"><td class="c-table__cell">static&#160;string&#160;</td><td class="c-table__cell"><a class="el" href="#ab2ee7d2b4f33293b1b4b4ffc5af6845c">PaidKeyMessageHtml</a> (string content, IEnumerable&lt; string &gt; missing)</td></tr>
+<tr class="c-table__row memdesc:ab2ee7d2b4f33293b1b4b4ffc5af6845c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">PaidKeyMessage as HTML for a web example's page, with the links as anchors.  <br /></td></tr>
+<tr class="c-table__row memitem:aae16a9d27ec8d89daafdf23fc5b18460" id="r_aae16a9d27ec8d89daafdf23fc5b18460"><td class="c-table__cell">static&#160;void&#160;</td><td class="c-table__cell"><a class="el" href="#aae16a9d27ec8d89daafdf23fc5b18460">WritePaidKeyNote</a> (TextWriter output, string content, IEnumerable&lt; string &gt; missing)</td></tr>
+<tr class="c-table__row memdesc:aae16a9d27ec8d89daafdf23fc5b18460"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Writes PaidKeyMessage after an example's results.  <br /></td></tr>
+<tr class="c-table__row memitem:a0c04930765f73f4ffc5199ac224ca756" id="r_a0c04930765f73f4ffc5199ac224ca756"><td class="c-table__cell">static&#160;IReadOnlyList&lt;&#160;string&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#a0c04930765f73f4ffc5199ac224ca756">MissingPaidProperties</a> (IPipeline pipeline)</td></tr>
+<tr class="c-table__row memdesc:a0c04930765f73f4ffc5199ac224ca756"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The PAID_PROPERTIES that the pipeline's IP Intelligence properties are known not to include.  <br /></td></tr>
+<tr class="c-table__row memitem:a30a091659eefd2ad4b1257cd199a3a36" id="r_a30a091659eefd2ad4b1257cd199a3a36"><td class="c-table__cell"><a id="a30a091659eefd2ad4b1257cd199a3a36" name="a30a091659eefd2ad4b1257cd199a3a36"></a>
+static&#160;bool&#160;</td><td class="c-table__cell"><b>LacksPaidProperties</b> (IPipeline pipeline)</td></tr>
+<tr class="c-table__row memdesc:a30a091659eefd2ad4b1257cd199a3a36"><td class="c-table__cell">&#160;</td><td class="c-table__cell">True when the pipeline's IP Intelligence properties are known and don't include one of PAID_PROPERTIES, so the Resource Key in use is missing some of the properties a paid key has. <br /></td></tr>
+<tr class="c-table__row memitem:aebe3c9adf762bbf98c1f329e98511897" id="r_aebe3c9adf762bbf98c1f329e98511897"><td class="c-table__cell">static&#160;IReadOnlyList&lt;&#160;string&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#aebe3c9adf762bbf98c1f329e98511897">MissingProperties</a> (IPipeline pipeline, string elementDataKey, IEnumerable&lt; string &gt; properties)</td></tr>
+<tr class="c-table__row memdesc:aebe3c9adf762bbf98c1f329e98511897"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The properties that the pipeline's properties for an element are known not to include.  <br /></td></tr>
+<tr class="c-table__row memitem:a104c825444b02753782760aa845bd34f" id="r_a104c825444b02753782760aa845bd34f"><td class="c-table__cell">static&#160;bool&#160;</td><td class="c-table__cell"><a class="el" href="#a104c825444b02753782760aa845bd34f">LacksProperty</a> (IPipeline pipeline, string elementDataKey, string property)</td></tr>
+<tr class="c-table__row memdesc:a104c825444b02753782760aa845bd34f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">True when the pipeline's properties for an element are known and do not include the property, as for a resource key without it.  <br /></td></tr>
 <tr class="c-table__row memitem:ad9cbb47965a69ca2afc4fe84f6d9233f" id="r_ad9cbb47965a69ca2afc4fe84f6d9233f"><td class="c-table__cell">static&#160;void&#160;</td><td class="c-table__cell"><a class="el" href="#ad9cbb47965a69ca2afc4fe84f6d9233f">WriteFindOutMore</a> (TextWriter output, string content, bool deviceDetection=false, bool onPremise=true)</td></tr>
 <tr class="c-table__row memdesc:ad9cbb47965a69ca2afc4fe84f6d9233f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Writes the section every example ends with, which says where to find out more about what the example showed.  <br /></td></tr>
 </table><table class="c-table c-table--directory">
@@ -104,6 +121,16 @@ const&#160;int&#160;</td><td class="c-table__cell"><b>DataFileAgeWarning</b> = 3
 <tr class="c-table__row memdesc:a07b058b2a64a0bc543f2efd6e9c89e79"><td class="c-table__cell">&#160;</td><td class="c-table__cell">If data file is older than this number of days then a warning will be displayed. <br /></td></tr>
 <tr class="c-table__row memitem:a1637955c78e19f72f5b4c6cec6a638a9" id="r_a1637955c78e19f72f5b4c6cec6a638a9"><td class="c-table__cell">static&#160;readonly&#160;List&lt;&#160;Dictionary&lt;&#160;string,&#160;object&#160;&gt;&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#a1637955c78e19f72f5b4c6cec6a638a9">EvidenceValues</a></td></tr>
 <tr class="c-table__row memdesc:a1637955c78e19f72f5b4c6cec6a638a9"><td class="c-table__cell">&#160;</td><td class="c-table__cell">This collection contains the various input values that will be passed to the IP Intelligence algorithm when running examples.  <br /></td></tr>
+<tr class="c-table__row memitem:a66b9315d21dc2a00247a5715ad23306f" id="r_a66b9315d21dc2a00247a5715ad23306f"><td class="c-table__cell"><a id="a66b9315d21dc2a00247a5715ad23306f" name="a66b9315d21dc2a00247a5715ad23306f"></a>
+const&#160;string&#160;</td><td class="c-table__cell"><b>PAID_PROPERTIES_TERM</b> = &quot;paid-properties&quot;</td></tr>
+<tr class="c-table__row memdesc:a66b9315d21dc2a00247a5715ad23306f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The term that tags a link shown because the resource key in use leaves some of the properties an example asks for without values. <br /></td></tr>
+<tr class="c-table__row memitem:a0a0964fb2c192d66352e3c4b8170a8c8" id="r_a0a0964fb2c192d66352e3c4b8170a8c8"><td class="c-table__cell">static&#160;readonly&#160;IReadOnlyList&lt;&#160;string&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#a0a0964fb2c192d66352e3c4b8170a8c8">PAID_PROPERTIES</a></td></tr>
+<tr class="c-table__row memdesc:a0a0964fb2c192d66352e3c4b8170a8c8"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Properties that need a paid Resource Key, which the cloud examples look for to tell whether the key has the paid properties they show.  <br /></td></tr>
+<tr class="c-table__row memitem:a0c53d2abfb920f514091802e28692c0f" id="r_a0c53d2abfb920f514091802e28692c0f"><td class="c-table__cell"><a id="a0c53d2abfb920f514091802e28692c0f" name="a0c53d2abfb920f514091802e28692c0f"></a>
+const&#160;string&#160;</td><td class="c-table__cell"><b>CREATE_KEY_TERM</b> = &quot;create-key&quot;</td></tr>
+<tr class="c-table__row memdesc:a0c53d2abfb920f514091802e28692c0f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The term that tags a configuration link shown so that a Resource Key with the missing properties can be created. <br /></td></tr>
+<tr class="c-table__row memitem:a67163e8ea110d1055fcad6ad9d9fff89" id="r_a67163e8ea110d1055fcad6ad9d9fff89"><td class="c-table__cell">static&#160;readonly&#160;IReadOnlyCollection&lt;&#160;string&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#a67163e8ea110d1055fcad6ad9d9fff89">PRO_OR_BESPOKE_PROPERTIES</a></td></tr>
+<tr class="c-table__row memdesc:a67163e8ea110d1055fcad6ad9d9fff89"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The properties the examples show that only a Pro or Bespoke Resource Key includes.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
 <a id="a287673a13fb50326d4280b8c3905869d" name="a287673a13fb50326d4280b8c3905869d"></a>
@@ -428,6 +455,55 @@ const&#160;int&#160;</td><td class="c-table__cell"><b>DataFileAgeWarning</b> = 3
 
 </div>
 </div>
+<a id="a104c825444b02753782760aa845bd34f" name="a104c825444b02753782760aa845bd34f"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a104c825444b02753782760aa845bd34f">&#9670;&#160;</a></span>LacksProperty()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">bool FiftyOne.IpIntelligence.Examples.ExampleUtils.LacksProperty </td>
+          <td>(</td>
+          <td class="c-table__cell">IPipeline</td>          <td class="c-table__cell"><span class="paramname"><em>pipeline</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>elementDataKey</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>property</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>True when the pipeline's properties for an element are known and do not include the property, as for a resource key without it. </p>
+<p>When the properties could not be fetched, the element has no entry, which is unknown rather than missing, so the result is false.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pipeline</td><td>The pipeline to look in.</td></tr>
+    <tr><td class="paramname">elementDataKey</td><td>The element's key, as "device".</td></tr>
+    <tr><td class="paramname">property</td><td>The property's name.</td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a638905b0d959dd8804be539e11ea54af" name="a638905b0d959dd8804be539e11ea54af"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a638905b0d959dd8804be539e11ea54af">&#9670;&#160;</a></span>LogDataFileInfo()</h2>
 
@@ -513,6 +589,172 @@ const&#160;int&#160;</td><td class="c-table__cell"><b>DataFileAgeWarning</b> = 3
 
 </div>
 </div>
+<a id="a0c04930765f73f4ffc5199ac224ca756" name="a0c04930765f73f4ffc5199ac224ca756"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a0c04930765f73f4ffc5199ac224ca756">&#9670;&#160;</a></span>MissingPaidProperties()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">IReadOnlyList&lt; string &gt; FiftyOne.IpIntelligence.Examples.ExampleUtils.MissingPaidProperties </td>
+          <td>(</td>
+          <td class="c-table__cell">IPipeline</td>          <td class="c-table__cell"><span class="paramname"><em>pipeline</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The PAID_PROPERTIES that the pipeline's IP Intelligence properties are known not to include. </p>
+<p>The list is empty when they include them all or aren't known. See MissingProperties. </p>
+
+</div>
+</div>
+<a id="aebe3c9adf762bbf98c1f329e98511897" name="aebe3c9adf762bbf98c1f329e98511897"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aebe3c9adf762bbf98c1f329e98511897">&#9670;&#160;</a></span>MissingProperties()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">IReadOnlyList&lt; string &gt; FiftyOne.IpIntelligence.Examples.ExampleUtils.MissingProperties </td>
+          <td>(</td>
+          <td class="c-table__cell">IPipeline</td>          <td class="c-table__cell"><span class="paramname"><em>pipeline</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>elementDataKey</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">IEnumerable&lt; string &gt;</td>          <td class="c-table__cell"><span class="paramname"><em>properties</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The properties that the pipeline's properties for an element are known not to include. </p>
+<p>See LacksProperty.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pipeline</td><td>The pipeline to look in.</td></tr>
+    <tr><td class="paramname">elementDataKey</td><td>The element's key, as "device".</td></tr>
+    <tr><td class="paramname">properties</td><td>The properties' names.</td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a419999f8e4c84a3bd818d72733a8128d" name="a419999f8e4c84a3bd818d72733a8128d"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a419999f8e4c84a3bd818d72733a8128d">&#9670;&#160;</a></span>PaidKeyMessage()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">string FiftyOne.IpIntelligence.Examples.ExampleUtils.PaidKeyMessage </td>
+          <td>(</td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>content</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">IEnumerable&lt; string &gt;</td>          <td class="c-table__cell"><span class="paramname"><em>missing</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The message shown when the Resource Key in use doesn't include paid properties an example asks for. </p>
+<p>The properties a Resource Key has are chosen when it's created and can't be changed afterwards, so the message says which key they need, links to the configuration page to create one that includes them, and links to the contact page to ask which key is needed.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">content</td><td>The example's file as a lower case slug, which tags the links. </td></tr>
+    <tr><td class="paramname">missing</td><td>The properties the example looked for that the key doesn't include, which decide the key the message names. See KeyTier. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ab2ee7d2b4f33293b1b4b4ffc5af6845c" name="ab2ee7d2b4f33293b1b4b4ffc5af6845c"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ab2ee7d2b4f33293b1b4b4ffc5af6845c">&#9670;&#160;</a></span>PaidKeyMessageHtml()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">string FiftyOne.IpIntelligence.Examples.ExampleUtils.PaidKeyMessageHtml </td>
+          <td>(</td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>content</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">IEnumerable&lt; string &gt;</td>          <td class="c-table__cell"><span class="paramname"><em>missing</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>PaidKeyMessage as HTML for a web example's page, with the links as anchors. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">content</td><td>The page's file as a lower case slug, which tags the links. </td></tr>
+    <tr><td class="paramname">missing</td><td>The properties the page looked for that the key doesn't include. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a846e767230c1551375ba747556122e1f" name="a846e767230c1551375ba747556122e1f"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a846e767230c1551375ba747556122e1f">&#9670;&#160;</a></span>ParseOptions()</h2>
 
@@ -551,6 +793,54 @@ const&#160;int&#160;</td><td class="c-table__cell"><b>DataFileAgeWarning</b> = 3
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">ArgumentException</td><td>If an invalid argument is passed. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a10fef31ccef09a53a3591e011b3c1df0" name="a10fef31ccef09a53a3591e011b3c1df0"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a10fef31ccef09a53a3591e011b3c1df0">&#9670;&#160;</a></span>TaggedLink()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">string FiftyOne.IpIntelligence.Examples.ExampleUtils.TaggedLink </td>
+          <td>(</td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>page</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>content</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>term</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>A link to a 51degrees.com page, tagged with the example's file and the place in its output, so that a visit can be traced to both. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">page</td><td>The page's path, without a leading slash. </td></tr>
+    <tr><td class="paramname">content</td><td>The example's file as a lower case slug. </td></tr>
+    <tr><td class="paramname">term</td><td>The place in the output as a lower case slug. </td></tr>
   </table>
   </dd>
 </dl>
@@ -609,6 +899,54 @@ const&#160;int&#160;</td><td class="c-table__cell"><b>DataFileAgeWarning</b> = 3
   </dd>
 </dl>
 <dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="_on_premise_2_mixed_2_getting_started-_console_2_program_8cs-example.html#a6">OnPremise/Mixed/GettingStarted-Console/Program.cs</a>.</dd>
+</dl>
+
+</div>
+</div>
+<a id="aae16a9d27ec8d89daafdf23fc5b18460" name="aae16a9d27ec8d89daafdf23fc5b18460"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aae16a9d27ec8d89daafdf23fc5b18460">&#9670;&#160;</a></span>WritePaidKeyNote()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">void FiftyOne.IpIntelligence.Examples.ExampleUtils.WritePaidKeyNote </td>
+          <td>(</td>
+          <td class="c-table__cell">TextWriter</td>          <td class="c-table__cell"><span class="paramname"><em>output</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>content</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">IEnumerable&lt; string &gt;</td>          <td class="c-table__cell"><span class="paramname"><em>missing</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Writes PaidKeyMessage after an example's results. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">output</td><td>Where to write the message. </td></tr>
+    <tr><td class="paramname">content</td><td>The example's file as a lower case slug, which tags the links. </td></tr>
+    <tr><td class="paramname">missing</td><td>The properties the example looked for that the key doesn't include. </td></tr>
+  </table>
+  </dd>
 </dl>
 
 </div>
@@ -687,6 +1025,74 @@ const&#160;int&#160;</td><td class="c-table__cell"><b>DataFileAgeWarning</b> = 3
 <div class="c-code__line">}</div>
 </div><!-- fragment -->
 <p>This collection contains the various input values that will be passed to the IP Intelligence algorithm when running examples. </p>
+
+</div>
+</div>
+<a id="a0a0964fb2c192d66352e3c4b8170a8c8" name="a0a0964fb2c192d66352e3c4b8170a8c8"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a0a0964fb2c192d66352e3c4b8170a8c8">&#9670;&#160;</a></span>PAID_PROPERTIES</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">readonly IReadOnlyList&lt;string&gt; FiftyOne.IpIntelligence.Examples.ExampleUtils.PAID_PROPERTIES</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">                                                 =</div>
+<div class="c-code__line"><span class="c-code__keyword">new</span>[] { <span class="c-code__stringliteral">&quot;Town&quot;</span>, <span class="c-code__stringliteral">&quot;RegisteredName&quot;</span> }</div>
+</div><!-- fragment -->
+<p>Properties that need a paid Resource Key, which the cloud examples look for to tell whether the key has the paid properties they show. </p>
+<p>A free key locates an IP address to its country only. Town comes with every paid key, as do Latitude, Longitude, AccuracyRadiusMin, and TimeZoneOffset. RegisteredName comes only with a Pro or Bespoke key, as do RegisteredOwner, RegisteredCountry, CountryCode, Region, State, Areas, IpRangeStart, and IpRangeEnd. So a key without either lacks some of the paid properties the examples show. </p>
+
+</div>
+</div>
+<a id="a67163e8ea110d1055fcad6ad9d9fff89" name="a67163e8ea110d1055fcad6ad9d9fff89"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a67163e8ea110d1055fcad6ad9d9fff89">&#9670;&#160;</a></span>PRO_OR_BESPOKE_PROPERTIES</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">readonly IReadOnlyCollection&lt;string&gt; FiftyOne.IpIntelligence.Examples.ExampleUtils.PRO_OR_BESPOKE_PROPERTIES</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">                      = <span class="c-code__keyword">new</span> HashSet&lt;string&gt;(</div>
+<div class="c-code__line"><span class="c-code__keyword">new</span>[]</div>
+<div class="c-code__line">{</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;CountryCode&quot;</span>, <span class="c-code__stringliteral">&quot;Region&quot;</span>, <span class="c-code__stringliteral">&quot;State&quot;</span>, <span class="c-code__stringliteral">&quot;County&quot;</span>, <span class="c-code__stringliteral">&quot;Areas&quot;</span>, <span class="c-code__stringliteral">&quot;Road&quot;</span>,</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;RegisteredName&quot;</span>, <span class="c-code__stringliteral">&quot;RegisteredOwner&quot;</span>, <span class="c-code__stringliteral">&quot;RegisteredCountry&quot;</span>,</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;IpRangeStart&quot;</span>, <span class="c-code__stringliteral">&quot;IpRangeEnd&quot;</span>, <span class="c-code__stringliteral">&quot;Asn&quot;</span>, <span class="c-code__stringliteral">&quot;AsnName&quot;</span>,</div>
+<div class="c-code__line">},</div>
+<div class="c-code__line">StringComparer.OrdinalIgnoreCase)</div>
+</div><!-- fragment -->
+<p>The properties the examples show that only a Pro or Bespoke Resource Key includes. </p>
+<p>The other paid properties, such as Town, Latitude and Longitude, are in every paid key. </p>
 
 </div>
 </div>

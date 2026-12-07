@@ -83,6 +83,8 @@ Classes</h2></td></tr>
 <tr class="c-table__row memdesc:"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Checks which printed lines the live hardware lookup tests count as a device with a vendor and a model, and that they fail when a lookup lists none.  <a href="class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_hardware_lookup_output_tests.html#details">More...</a><br /></td></tr>
 <tr class="c-table__row memitem:HardwareLookupWithoutTheLookupTests" id="r_HardwareLookupWithoutTheLookupTests"><td class="c-table__cell">class &#160;</td><td class="c-table__cell"><a class="el" href="class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_hardware_lookup_without_the_lookup_tests.html">HardwareLookupWithoutTheLookupTests</a></td></tr>
 <tr class="c-table__row memdesc:"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Runs each hardware lookup example against a stand-in for the cloud service that answers as it does for a resource key without the hardware lookup.  <a href="class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_hardware_lookup_without_the_lookup_tests.html#details">More...</a><br /></td></tr>
+<tr class="c-table__row memitem:PaidPropertiesTests" id="r_PaidPropertiesTests"><td class="c-table__cell">class &#160;</td><td class="c-table__cell"><a class="el" href="class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_paid_properties_tests.html">PaidPropertiesTests</a></td></tr>
+<tr class="c-table__row memdesc:"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Checks what the cloud examples say when the resource key lacks the properties a paid key has.  <a href="class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_paid_properties_tests.html#details">More...</a><br /></td></tr>
 <tr class="c-table__row memitem:PmpWebTemplateTests" id="r_PmpWebTemplateTests"><td class="c-table__cell">class &#160;</td><td class="c-table__cell"><a class="el" href="class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_pmp_web_template_tests.html">PmpWebTemplateTests</a></td></tr>
 <tr class="c-table__row memdesc:"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Checks the addresses the PMP web demo's templates carry once their placeholders are filled.  <a href="class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_pmp_web_template_tests.html#details">More...</a><br /></td></tr>
 <tr class="c-table__row memitem:TestExamples" id="r_TestExamples"><td class="c-table__cell">class &#160;</td><td class="c-table__cell"><a class="el" href="class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_test_examples.html">TestExamples</a></td></tr>
@@ -102,6 +104,10 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#a33038c2577e481bd0740fab3e47ba26fa2e7339c4240204f91b5908ef70b1dda1">RefusesTheKey</a>
 , <a class="el" href="#a33038c2577e481bd0740fab3e47ba26fa3d5fd82d4b5276992e64348791341a1d">LookupFails</a>
 , <a class="el" href="#a33038c2577e481bd0740fab3e47ba26fa369fab1025d54c2eb8a729ffd3dd101b">UnknownProfileProperty</a>
+, <br />
+&#160;&#160;<a class="el" href="#a33038c2577e481bd0740fab3e47ba26fac6d76f85d814961e08521fb771448df0">FreeKey</a>
+, <a class="el" href="#a33038c2577e481bd0740fab3e47ba26fabd0f85995448f92fa8f8e7167c17746e">PaidKey</a>
+, <a class="el" href="#a33038c2577e481bd0740fab3e47ba26fa5676c9d64dfb413a978083b3bf274f1a">EssentialsKey</a>
 <br />
  }</td></tr>
 <tr class="c-table__row memdesc:a33038c2577e481bd0740fab3e47ba26f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">How the stand-in for the cloud service answers.  <a href="#a33038c2577e481bd0740fab3e47ba26f">More...</a><br /></td></tr>
@@ -143,6 +149,12 @@ Enumerations</h2></td></tr>
 <tr class="c-table__row"><td class="c-table__cell"><a id="a33038c2577e481bd0740fab3e47ba26fa3d5fd82d4b5276992e64348791341a1d" name="a33038c2577e481bd0740fab3e47ba26fa3d5fd82d4b5276992e64348791341a1d"></a>LookupFails&#160;</td><td class="c-table__cell"><p>As NoDevices for the key's properties, then with status 500 to every lookup. </p>
 </td></tr>
 <tr class="c-table__row"><td class="c-table__cell"><a id="a33038c2577e481bd0740fab3e47ba26fa369fab1025d54c2eb8a729ffd3dd101b" name="a33038c2577e481bd0740fab3e47ba26fa369fab1025d54c2eb8a729ffd3dd101b"></a>UnknownProfileProperty&#160;</td><td class="c-table__cell"><p>As NoDevices, with one more profile property whose name and list type the SDK does not know. </p>
+</td></tr>
+<tr class="c-table__row"><td class="c-table__cell"><a id="a33038c2577e481bd0740fab3e47ba26fac6d76f85d814961e08521fb771448df0" name="a33038c2577e481bd0740fab3e47ba26fac6d76f85d814961e08521fb771448df0"></a>FreeKey&#160;</td><td class="c-table__cell"><p>As for a free Resource Key, which of the properties the examples show includes only IsMobile and DeviceType, answering every lookup with a mobile device. </p>
+</td></tr>
+<tr class="c-table__row"><td class="c-table__cell"><a id="a33038c2577e481bd0740fab3e47ba26fabd0f85995448f92fa8f8e7167c17746e" name="a33038c2577e481bd0740fab3e47ba26fabd0f85995448f92fa8f8e7167c17746e"></a>PaidKey&#160;</td><td class="c-table__cell"><p>As for a Pro Resource Key, which also includes the platform, browser, and hardware properties and PriceBand, answering every lookup with no HardwareVendor, as for a device the data can't name. </p>
+</td></tr>
+<tr class="c-table__row"><td class="c-table__cell"><a id="a33038c2577e481bd0740fab3e47ba26fa5676c9d64dfb413a978083b3bf274f1a" name="a33038c2577e481bd0740fab3e47ba26fa5676c9d64dfb413a978083b3bf274f1a"></a>EssentialsKey&#160;</td><td class="c-table__cell"><p>As PaidKey, for an Essentials Resource Key, which has the platform, browser, and hardware properties but not PriceBand. </p>
 </td></tr>
 </tbody>
 </table>

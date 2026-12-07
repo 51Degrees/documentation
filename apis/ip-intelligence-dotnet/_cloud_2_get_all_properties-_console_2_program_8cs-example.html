@@ -129,6 +129,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_get_a
 <div class="c-code__line">                {</div>
 <div class="c-code__line">                    <span class="c-code__comment">// Output details for the IP address</span></div>
 <div class="c-code__line">                    AnalyseEvidence(SomeIpAddress, pipeline);</div>
+<div class="c-code__line">                    <span class="c-code__comment">// Town needs a paid Resource Key, and RegisteredName a</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// Pro or Bespoke one. When the key in use lacks either,</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// say which key the missing ones need.</span></div>
+<div class="c-code__line">                    var missing = ExampleUtils.MissingPaidProperties(pipeline);</div>
+<div class="c-code__line">                    <span class="c-code__keywordflow">if</span> (missing.Count &gt; 0)</div>
+<div class="c-code__line">                    {</div>
+<div class="c-code__line">                        ExampleUtils.WritePaidKeyNote(</div>
+<div class="c-code__line">                            Console.Out, ContentSlug, missing);</div>
+<div class="c-code__line">                    }</div>
 <div class="c-code__line">                }</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line"> </div>

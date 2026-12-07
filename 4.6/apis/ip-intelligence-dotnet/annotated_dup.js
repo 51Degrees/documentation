@@ -51,6 +51,8 @@ var annotated_dup =
           [ "Tests", "namespace_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests.html", [
             [ "Cloud", "namespace_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_cloud.html", [
               [ "CloudExamplesWithoutKeyTests", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_cloud_1_1_cloud_examples_without_key_tests.html", null ],
+              [ "GettingStartedConsoleKeyTests", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_cloud_1_1_getting_started_console_key_tests.html", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_cloud_1_1_getting_started_console_key_tests" ],
+              [ "PaidKeyMessageTests", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_cloud_1_1_paid_key_message_tests.html", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_cloud_1_1_paid_key_message_tests" ],
               [ "TestCloudExamples", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_cloud_1_1_test_cloud_examples.html", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_cloud_1_1_test_cloud_examples" ],
               [ "TestCloudMixedWebExample", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_cloud_1_1_test_cloud_mixed_web_example.html", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_cloud_1_1_test_cloud_mixed_web_example" ],
               [ "TestCloudWebExample", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_cloud_1_1_test_cloud_web_example.html", "class_fifty_one_1_1_ip_intelligence_1_1_example_1_1_tests_1_1_cloud_1_1_test_cloud_web_example" ]
@@ -87,7 +89,7 @@ var annotated_dup =
               ] ],
               [ "Model", "namespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_cloud_1_1_getting_started_web_1_1_model.html", [
                 [ "EvidenceModel", "class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_cloud_1_1_getting_started_web_1_1_model_1_1_evidence_model.html", null ],
-                [ "IndexModel", "class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_cloud_1_1_getting_started_web_1_1_model_1_1_index_model.html", null ]
+                [ "IndexModel", "class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_cloud_1_1_getting_started_web_1_1_model_1_1_index_model.html", "class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_cloud_1_1_getting_started_web_1_1_model_1_1_index_model" ]
               ] ],
               [ "Pages", "namespace_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_cloud_1_1_getting_started_web_1_1_pages.html", [
                 [ "IndexModel", "class_fifty_one_1_1_ip_intelligence_1_1_examples_1_1_cloud_1_1_getting_started_web_1_1_pages_1_1_index_model.html", null ]

@@ -62,6 +62,7 @@ var annotated =
               [ "HardwareLookupMatchingNothingTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_hardware_lookup_matching_nothing_tests.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_hardware_lookup_matching_nothing_tests" ],
               [ "HardwareLookupOutputTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_hardware_lookup_output_tests.html", null ],
               [ "HardwareLookupWithoutTheLookupTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_hardware_lookup_without_the_lookup_tests.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_hardware_lookup_without_the_lookup_tests" ],
+              [ "PaidPropertiesTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_paid_properties_tests.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_paid_properties_tests" ],
               [ "PmpWebTemplateTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_pmp_web_template_tests.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_pmp_web_template_tests" ],
               [ "TestExamples", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_test_examples.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_test_examples" ]
             ] ],
@@ -96,6 +97,7 @@ var annotated =
                 [ "GettingStartedSeleniumTest", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_getting_started_selenium_test.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_getting_started_selenium_test" ],
                 [ "GettingStartedTest", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_getting_started_test.html", null ],
                 [ "LegacyWebWithoutKeyTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_legacy_web_without_key_tests.html", null ],
+                [ "PaidPropertyBoxTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_paid_property_box_tests.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_paid_property_box_tests" ],
                 [ "Parameters", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_parameters.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_parameters" ],
                 [ "ParametersTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_parameters_tests.html", null ]
               ] ],

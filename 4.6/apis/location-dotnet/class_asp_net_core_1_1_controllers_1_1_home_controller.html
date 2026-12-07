@@ -81,7 +81,168 @@ Public Member Functions</h2></td></tr>
 &#160;</td><td class="c-table__cell"><b>HomeController</b> (<a class="elRef" href="../pipeline-dotnet/interface_fifty_one_1_1_pipeline_1_1_web_1_1_services_1_1_i_flow_data_provider.html">IFlowDataProvider</a> flow)</td></tr>
 <tr class="c-table__row memitem:a0cc82682c5d4d3f9c980ad4074af0323" id="r_a0cc82682c5d4d3f9c980ad4074af0323"><td class="c-table__cell"><a id="a0cc82682c5d4d3f9c980ad4074af0323" name="a0cc82682c5d4d3f9c980ad4074af0323"></a>
 IActionResult&#160;</td><td class="c-table__cell"><b>Index</b> ()</td></tr>
+</table><table class="c-table c-table--directory">
+<tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-static-methods" class="g-docs__section-heading"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="c-table__row memitem:a3fb6b18087134c54fb3f7f0c902ca858" id="r_a3fb6b18087134c54fb3f7f0c902ca858"><td class="c-table__cell">static&#160;string&#160;</td><td class="c-table__cell"><a class="el" href="#a3fb6b18087134c54fb3f7f0c902ca858">NotInKey</a> (IReadOnlyList&lt; string &gt; missing)</td></tr>
+<tr class="c-table__row memdesc:a3fb6b18087134c54fb3f7f0c902ca858"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Says which of PaidProperties the Resource Key in use does not include and which key they need, for the page to follow with where to create one.  <br /></td></tr>
+<tr class="c-table__row memitem:ae2e12de7bd957e885fb7e69dd442f38f" id="r_ae2e12de7bd957e885fb7e69dd442f38f"><td class="c-table__cell"><a id="ae2e12de7bd957e885fb7e69dd442f38f" name="ae2e12de7bd957e885fb7e69dd442f38f"></a>
+static&#160;IReadOnlyList&lt;&#160;string&#160;&gt;&#160;IReadOnlyList&lt;&#160;string&#160;&gt;&#160;Included&#160;</td><td class="c-table__cell"><b>SortPaidProperties</b> (<a class="elRef" href="../pipeline-dotnet/interface_fifty_one_1_1_pipeline_1_1_core_1_1_flow_elements_1_1_i_pipeline.html">IPipeline</a> pipeline)</td></tr>
+</table><table class="c-table c-table--directory">
+<tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-static-attribs" class="g-docs__section-heading"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="c-table__row memitem:a1a19aae51a6fa5f80b2449f4abe17f9b" id="r_a1a19aae51a6fa5f80b2449f4abe17f9b"><td class="c-table__cell">static&#160;readonly&#160;IReadOnlyList&lt;&#160;string&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#a1a19aae51a6fa5f80b2449f4abe17f9b">PaidProperties</a></td></tr>
+<tr class="c-table__row memdesc:a1a19aae51a6fa5f80b2449f4abe17f9b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The properties the page shows that need a paid Resource Key.  <br /></td></tr>
+<tr class="c-table__row memitem:ae18f1d09936b448edb1f9513b8fb2da9" id="r_ae18f1d09936b448edb1f9513b8fb2da9"><td class="c-table__cell">static&#160;readonly&#160;IReadOnlyCollection&lt;&#160;string&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#ae18f1d09936b448edb1f9513b8fb2da9">ProOrBespokeProperties</a> = new[] { &quot;State&quot;, &quot;County&quot;, &quot;Road&quot; }</td></tr>
+<tr class="c-table__row memdesc:ae18f1d09936b448edb1f9513b8fb2da9"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The properties in PaidProperties that only a Pro or Bespoke Resource Key has.  <br /></td></tr>
+<tr class="c-table__row memitem:aa5c6f042c13ecff065a15796a16cd7d6" id="r_aa5c6f042c13ecff065a15796a16cd7d6"><td class="c-table__cell"><a id="aa5c6f042c13ecff065a15796a16cd7d6" name="aa5c6f042c13ecff065a15796a16cd7d6"></a>
+const&#160;string&#160;</td><td class="c-table__cell"><b>MissingPaidProperties</b> = &quot;MissingPaidProperties&quot;</td></tr>
+<tr class="c-table__row memdesc:aa5c6f042c13ecff065a15796a16cd7d6"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The view data entry holding the properties in PaidProperties that the Resource Key is known not to include. <br /></td></tr>
+<tr class="c-table__row memitem:a1d54e43f35d2803f43e55c0ba2b2ead1" id="r_a1d54e43f35d2803f43e55c0ba2b2ead1"><td class="c-table__cell"><a id="a1d54e43f35d2803f43e55c0ba2b2ead1" name="a1d54e43f35d2803f43e55c0ba2b2ead1"></a>
+const&#160;string&#160;</td><td class="c-table__cell"><b>IncludedPaidProperties</b> = &quot;IncludedPaidProperties&quot;</td></tr>
+<tr class="c-table__row memdesc:a1d54e43f35d2803f43e55c0ba2b2ead1"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The view data entry holding the properties in PaidProperties that the Resource Key is known to include, so the page can read them. <br /></td></tr>
+<tr class="c-table__row memitem:a57d01e51196fe2d3fa67b2a1a59154a6" id="r_a57d01e51196fe2d3fa67b2a1a59154a6"><td class="c-table__cell">static&#160;IReadOnlyList&lt;&#160;string&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#a57d01e51196fe2d3fa67b2a1a59154a6">Missing</a></td></tr>
+<tr class="c-table__row memdesc:a57d01e51196fe2d3fa67b2a1a59154a6"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Sorts PaidProperties into those the Resource Key is known not to include and those it is known to include.  <br /></td></tr>
 </table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
+<a id="a3fb6b18087134c54fb3f7f0c902ca858" name="a3fb6b18087134c54fb3f7f0c902ca858"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a3fb6b18087134c54fb3f7f0c902ca858">&#9670;&#160;</a></span>NotInKey()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">string AspNetCore.Controllers.HomeController.NotInKey </td>
+          <td>(</td>
+          <td class="c-table__cell">IReadOnlyList&lt; string &gt;</td>          <td class="c-table__cell"><span class="paramname"><em>missing</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Says which of PaidProperties the Resource Key in use does not include and which key they need, for the page to follow with where to create one. </p>
+<p>A key's properties are chosen when it is created and can't be changed afterwards, so the page says to create a key that includes them.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">missing</td><td>The missing properties, at least one, as SortPaidProperties gives them. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">For example, "Town is not in the Resource Key in use. It needs a
+paid Resource Key". </dd></dl>
+<dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="_asp_net_core_2_startup_8cs-example.html#a2">AspNetCore/Startup.cs</a>.</dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="g-docs__section-heading">Member Data Documentation</h2>
+<a id="a57d01e51196fe2d3fa67b2a1a59154a6" name="a57d01e51196fe2d3fa67b2a1a59154a6"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a57d01e51196fe2d3fa67b2a1a59154a6">&#9670;&#160;</a></span>Missing</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">IReadOnlyList&lt;string&gt; AspNetCore.Controllers.HomeController.Missing</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Sorts PaidProperties into those the Resource Key is known not to include and those it is known to include. </p>
+<p>A property list that could not be fetched has no entry, which says nothing about the key either way, so both are then empty. </p>
+<dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="_asp_net_core_2_startup_8cs-example.html#a8">AspNetCore/Startup.cs</a>.</dd>
+</dl>
+
+</div>
+</div>
+<a id="a1a19aae51a6fa5f80b2449f4abe17f9b" name="a1a19aae51a6fa5f80b2449f4abe17f9b"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a1a19aae51a6fa5f80b2449f4abe17f9b">&#9670;&#160;</a></span>PaidProperties</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">readonly IReadOnlyList&lt;string&gt; AspNetCore.Controllers.HomeController.PaidProperties</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">                                                =</div>
+<div class="c-code__line"><span class="c-code__keyword">new</span>[] { <span class="c-code__stringliteral">&quot;State&quot;</span>, <span class="c-code__stringliteral">&quot;County&quot;</span>, <span class="c-code__stringliteral">&quot;Town&quot;</span>, <span class="c-code__stringliteral">&quot;Road&quot;</span> }</div>
+</div><!-- fragment -->
+<p>The properties the page shows that need a paid Resource Key. </p>
+<p>A free key has Country and none of these. </p>
+<dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="_asp_net_core_2_startup_8cs-example.html#a0">AspNetCore/Startup.cs</a>.</dd>
+</dl>
+
+</div>
+</div>
+<a id="ae18f1d09936b448edb1f9513b8fb2da9" name="ae18f1d09936b448edb1f9513b8fb2da9"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ae18f1d09936b448edb1f9513b8fb2da9">&#9670;&#160;</a></span>ProOrBespokeProperties</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">readonly IReadOnlyCollection&lt;string&gt; AspNetCore.Controllers.HomeController.ProOrBespokeProperties = new[] { &quot;State&quot;, &quot;County&quot;, &quot;Road&quot; }</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The properties in PaidProperties that only a Pro or Bespoke Resource Key has. </p>
+<p>Town is in every paid key. </p>
+<dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="_asp_net_core_2_startup_8cs-example.html#a1">AspNetCore/Startup.cs</a>.</dd>
+</dl>
+
+</div>
+</div>
 </div><!-- primary -->
 </div><!-- inner -->
 <div id="page-nav" class="page-nav-panel">

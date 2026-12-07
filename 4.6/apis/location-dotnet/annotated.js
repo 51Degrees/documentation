@@ -2,7 +2,7 @@ var annotated =
 [
     [ "AspNetCore", "namespace_asp_net_core.html", [
       [ "Controllers", "namespace_asp_net_core_1_1_controllers.html", [
-        [ "HomeController", "class_asp_net_core_1_1_controllers_1_1_home_controller.html", null ]
+        [ "HomeController", "class_asp_net_core_1_1_controllers_1_1_home_controller.html", "class_asp_net_core_1_1_controllers_1_1_home_controller" ]
       ] ],
       [ "Program", "class_asp_net_core_1_1_program.html", null ],
       [ "Startup", "class_asp_net_core_1_1_startup.html", null ]

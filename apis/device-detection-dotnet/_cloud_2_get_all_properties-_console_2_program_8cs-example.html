@@ -153,6 +153,13 @@ You can create a Resource Key at
 <div class="c-code__line">                {</div>
 <div class="c-code__line">                    <span class="c-code__comment">// Output details for a mobile User-Agent.</span></div>
 <div class="c-code__line">                    AnalyseUserAgent(mobileUserAgent, pipeline);</div>
+<div class="c-code__line">                    <span class="c-code__comment">// HardwareVendor needs a paid resource key. When the key</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// in use lacks it, say how to get it.</span></div>
+<div class="c-code__line">                    <span class="c-code__keywordflow">if</span> (ExampleUtils.LacksPaidProperties(pipeline))</div>
+<div class="c-code__line">                    {</div>
+<div class="c-code__line">                        ExampleUtils.WritePaidKeyNote(</div>
+<div class="c-code__line">                            Console.Out, ContentSlug, ExampleUtils.PAID_PROPERTY);</div>
+<div class="c-code__line">                    }</div>
 <div class="c-code__line">                }</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line"> </div>

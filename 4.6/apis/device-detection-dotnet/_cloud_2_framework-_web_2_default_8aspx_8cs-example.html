@@ -241,8 +241,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_frame
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
 <div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_cloud_1_1_flow_elements_1_1_device_detection_cloud_engine_html"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_cloud_1_1_flow_elements_1_1_device_detection_cloud_engine.html">FiftyOne.DeviceDetection.Cloud.FlowElements.DeviceDetectionCloudEngine</a></div><div class="ttdoc">Engine that takes the JSON response from the CloudRequestEngine and uses it populate a DeviceDataClou...</div><div class="ttdef"><b>Definition</b> DeviceDetectionCloudEngine.cs:44</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_examples_1_1_example_utils_html"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_example_utils.html">FiftyOne.DeviceDetection.Examples.ExampleUtils</a></div><div class="ttdef"><b>Definition</b> ExampleUtils.cs:41</div></div>
-<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_examples_1_1_example_utils_html_ad66ea95cdc39a6a151204c5e9b4c1fa5"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_example_utils.html#ad66ea95cdc39a6a151204c5e9b4c1fa5">FiftyOne.DeviceDetection.Examples.ExampleUtils.GetResourceKeyFromEnv</a></div><div class="ttdeci">static string GetResourceKeyFromEnv()</div><div class="ttdoc">Get the resource key from the &#39;_51DEGREES_RESOURCE_KEY&#39; environment variable.</div><div class="ttdef"><b>Definition</b> ExampleUtils.cs:854</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_examples_1_1_example_utils_html"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_example_utils.html">FiftyOne.DeviceDetection.Examples.ExampleUtils</a></div><div class="ttdef"><b>Definition</b> ExampleUtils.cs:42</div></div>
+<div class="ttc" id="aclass_fifty_one_1_1_device_detection_1_1_examples_1_1_example_utils_html_ad66ea95cdc39a6a151204c5e9b4c1fa5"><div class="ttname"><a href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_example_utils.html#ad66ea95cdc39a6a151204c5e9b4c1fa5">FiftyOne.DeviceDetection.Examples.ExampleUtils.GetResourceKeyFromEnv</a></div><div class="ttdeci">static string GetResourceKeyFromEnv()</div><div class="ttdoc">Get the resource key from the &#39;_51DEGREES_RESOURCE_KEY&#39; environment variable.</div><div class="ttdef"><b>Definition</b> ExampleUtils.cs:1051</div></div>
 <div class="ttc" id="aclass_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine_html"><div class="ttname"><a href="../pipeline-dotnet/class_fifty_one_1_1_pipeline_1_1_cloud_request_engine_1_1_flow_elements_1_1_cloud_request_engine.html">FiftyOne::Pipeline::CloudRequestEngine::FlowElements::CloudRequestEngine</a></div></div>
 <div class="ttc" id="aclass_fifty_one_1_1_pipeline_1_1_engines_1_1_fifty_one_1_1_flow_elements_1_1_sequence_element_builder_html"><div class="ttname"><a href="../pipeline-dotnet/class_fifty_one_1_1_pipeline_1_1_engines_1_1_fifty_one_1_1_flow_elements_1_1_sequence_element_builder.html">FiftyOne::Pipeline::Engines::FiftyOne::FlowElements::SequenceElementBuilder</a></div></div>
 <div class="ttc" id="aclass_fifty_one_1_1_pipeline_1_1_java_script_builder_1_1_flow_element_1_1_java_script_builder_element_html"><div class="ttname"><a href="../pipeline-dotnet/class_fifty_one_1_1_pipeline_1_1_java_script_builder_1_1_flow_element_1_1_java_script_builder_element.html">FiftyOne::Pipeline::JavaScriptBuilder::FlowElement::JavaScriptBuilderElement</a></div></div>
@@ -423,6 +423,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_frame
 <div class="c-code__line">                %&gt;</div>
 <div class="c-code__line">                &lt;/tbody&gt;</div>
 <div class="c-code__line">            &lt;/table&gt;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">            &lt;%-- The hardware, platform, and browser properties need a paid</div>
+<div class="c-code__line">                Resource Key. Of those shown, a free key has only Device Type</div>
+<div class="c-code__line">                and the screen size. When the key in use lacks them, say how</div>
+<div class="c-code__line">                to get them. --%&gt;</div>
+<div class="c-code__line">            &lt;% if (ExampleUtils.LacksPaidProperties(flowData.Pipeline)) { %&gt;</div>
+<div class="c-code__line">            &lt;div class=&quot;c-eg-message&quot; id=&quot;paid-properties&quot;&gt;</div>
+<div class="c-code__line">                &lt;p class=&quot;c-eg-message__text&quot;&gt;&lt;%= ExampleUtils.PaidKeyMessageHtml(&quot;examples-cloud-framework-web-default.aspx&quot;) %&gt;&lt;/p&gt;</div>
+<div class="c-code__line">            &lt;/div&gt;</div>
+<div class="c-code__line">            &lt;% } %&gt;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">            &lt;div id=&quot;evidence&quot;&gt;</div>
 <div class="c-code__line">                &lt;h3 class=&quot;c-eg-page__heading&quot;&gt;Evidence used&lt;/h3&gt;</div>

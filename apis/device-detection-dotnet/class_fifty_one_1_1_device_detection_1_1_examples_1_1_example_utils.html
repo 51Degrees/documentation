@@ -74,6 +74,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_fifty_on
 Static Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:af03bf7c0bb1712daf1daa4b84f31d333" id="r_af03bf7c0bb1712daf1daa4b84f31d333"><td class="c-table__cell">static&#160;string&#160;</td><td class="c-table__cell"><a class="el" href="#af03bf7c0bb1712daf1daa4b84f31d333">FromEnvironment</a> (string name)</td></tr>
 <tr class="c-table__row memdesc:af03bf7c0bb1712daf1daa4b84f31d333"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The value of an environment variable.  <br /></td></tr>
+<tr class="c-table__row memitem:a3be5d6692045ae813c504ff82ec83d5f" id="r_a3be5d6692045ae813c504ff82ec83d5f"><td class="c-table__cell">static&#160;string&#160;</td><td class="c-table__cell"><a class="el" href="#a3be5d6692045ae813c504ff82ec83d5f">TaggedLink</a> (string page, string content, string term)</td></tr>
+<tr class="c-table__row memdesc:a3be5d6692045ae813c504ff82ec83d5f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A link to a 51degrees.com page, tagged with the example's file and the place in its output, so that a visit can be traced to both.  <br /></td></tr>
+<tr class="c-table__row memitem:ab49d31f3f8586c2a99f57f4394384971" id="r_ab49d31f3f8586c2a99f57f4394384971"><td class="c-table__cell">static&#160;string&#160;</td><td class="c-table__cell"><a class="el" href="#ab49d31f3f8586c2a99f57f4394384971">PaidKeyMessage</a> (string content, string property=null, string configureUrl=null, IEnumerable&lt; string &gt; missing=null)</td></tr>
+<tr class="c-table__row memdesc:ab49d31f3f8586c2a99f57f4394384971"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The message shown when the Resource Key in use doesn't include paid properties an example asks for.  <br /></td></tr>
+<tr class="c-table__row memitem:a5843a36dc27e52de67ddf08ee251aa74" id="r_a5843a36dc27e52de67ddf08ee251aa74"><td class="c-table__cell">static&#160;string&#160;</td><td class="c-table__cell"><a class="el" href="#a5843a36dc27e52de67ddf08ee251aa74">PaidKeyMessageHtml</a> (string content, IEnumerable&lt; string &gt; missing=null)</td></tr>
+<tr class="c-table__row memdesc:a5843a36dc27e52de67ddf08ee251aa74"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The message for some of the properties an example uses as HTML for a web example's page, with the links as anchors.  <br /></td></tr>
+<tr class="c-table__row memitem:af62589ece74a6f8a11aaf7f55e92391d" id="r_af62589ece74a6f8a11aaf7f55e92391d"><td class="c-table__cell">static&#160;void&#160;</td><td class="c-table__cell"><a class="el" href="#af62589ece74a6f8a11aaf7f55e92391d">WritePaidKeyNote</a> (TextWriter output, string content, string property=null)</td></tr>
+<tr class="c-table__row memdesc:af62589ece74a6f8a11aaf7f55e92391d"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Writes PaidKeyMessage after an example's results.  <br /></td></tr>
+<tr class="c-table__row memitem:a1b44590b885d67a85fd518f0f769fafc" id="r_a1b44590b885d67a85fd518f0f769fafc"><td class="c-table__cell">static&#160;bool&#160;</td><td class="c-table__cell"><a class="el" href="#a1b44590b885d67a85fd518f0f769fafc">LacksPaidProperties</a> (<a class="elRef" href="../pipeline-dotnet/interface_fifty_one_1_1_pipeline_1_1_core_1_1_flow_elements_1_1_i_pipeline.html">IPipeline</a> pipeline)</td></tr>
+<tr class="c-table__row memdesc:a1b44590b885d67a85fd518f0f769fafc"><td class="c-table__cell">&#160;</td><td class="c-table__cell">True when the pipeline's device properties are known and don't include PAID_PROPERTY, so the Resource Key in use is missing the properties a paid key has.  <br /></td></tr>
+<tr class="c-table__row memitem:a3386cff0390aa9a1a477ef4507010db8" id="r_a3386cff0390aa9a1a477ef4507010db8"><td class="c-table__cell">static&#160;IReadOnlyList&lt;&#160;string&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#a3386cff0390aa9a1a477ef4507010db8">MissingProperties</a> (<a class="elRef" href="../pipeline-dotnet/interface_fifty_one_1_1_pipeline_1_1_core_1_1_flow_elements_1_1_i_pipeline.html">IPipeline</a> pipeline, params string[] names)</td></tr>
+<tr class="c-table__row memdesc:a3386cff0390aa9a1a477ef4507010db8"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The properties that the pipeline's device properties are known not to include.  <br /></td></tr>
 <tr class="c-table__row memitem:afd3a8a2e000ef899e551acafbf3ca3a1" id="r_afd3a8a2e000ef899e551acafbf3ca3a1"><td class="c-table__cell"><a id="afd3a8a2e000ef899e551acafbf3ca3a1" name="afd3a8a2e000ef899e551acafbf3ca3a1"></a>
 static&#160;bool&#160;</td><td class="c-table__cell"><b>IsCloudFailure</b> (Exception exception)</td></tr>
 <tr class="c-table__row memdesc:afd3a8a2e000ef899e551acafbf3ca3a1"><td class="c-table__cell">&#160;</td><td class="c-table__cell">True when the exception, or one it wraps, comes from a request to the cloud service that failed, including a failure to read which properties the resource key includes. <br /></td></tr>
@@ -81,8 +93,8 @@ static&#160;bool&#160;</td><td class="c-table__cell"><b>IsCloudFailure</b> (Exce
 <tr class="c-table__row memdesc:a98eb819ba096893bfd03bde2605ad8c6"><td class="c-table__cell">&#160;</td><td class="c-table__cell">True when the exception is the one <a class="elRef" href="../pipeline-dotnet/namespace_fifty_one_1_1_pipeline_1_1_cloud_request_engine.html">FiftyOne.Pipeline.CloudRequestEngine</a> 4.5.130 and earlier throw while building the pipeline for a resource key that includes none of an engine's properties.  <br /></td></tr>
 <tr class="c-table__row memitem:ad2d6e681ea1ce5eb614d5d243439f865" id="r_ad2d6e681ea1ce5eb614d5d243439f865"><td class="c-table__cell">static&#160;void&#160;</td><td class="c-table__cell"><a class="el" href="#ad2d6e681ea1ce5eb614d5d243439f865">ReportCloudFailure</a> (Exception exception, TextWriter output)</td></tr>
 <tr class="c-table__row memdesc:ad2d6e681ea1ce5eb614d5d243439f865"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Reports in one line that a request to the cloud service failed, with the service's message and status code and the underlying cause, rather than as an unhandled exception and a stack trace.  <br /></td></tr>
-<tr class="c-table__row memitem:a672a2c346c911f27d5d4ea79a7a041bd" id="r_a672a2c346c911f27d5d4ea79a7a041bd"><td class="c-table__cell">static&#160;void&#160;</td><td class="c-table__cell"><a class="el" href="#a672a2c346c911f27d5d4ea79a7a041bd">ReportMissingProperties</a> (Exception exception, TextWriter output, string exampleNeeds, string configureUrl)</td></tr>
-<tr class="c-table__row memdesc:a672a2c346c911f27d5d4ea79a7a041bd"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Reports that the resource key in use does not carry the properties an example needs, in plain words rather than as an unhandled exception and a stack trace.  <br /></td></tr>
+<tr class="c-table__row memitem:a08bea41f958b146e8bd83c2e94e0ed54" id="r_a08bea41f958b146e8bd83c2e94e0ed54"><td class="c-table__cell">static&#160;void&#160;</td><td class="c-table__cell"><a class="el" href="#a08bea41f958b146e8bd83c2e94e0ed54">ReportMissingProperties</a> (Exception exception, TextWriter output, string exampleNeeds, string configureUrl, string content, IEnumerable&lt; string &gt; missing=null)</td></tr>
+<tr class="c-table__row memdesc:a08bea41f958b146e8bd83c2e94e0ed54"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Reports that the resource key in use does not carry the properties an example needs, in plain words rather than as an unhandled exception and a stack trace.  <br /></td></tr>
 <tr class="c-table__row memitem:ab10d4c619b5e6f2ffcef2f61acd0343e" id="r_ab10d4c619b5e6f2ffcef2f61acd0343e"><td class="c-table__cell">static&#160;<a class="el" href="class_fifty_one_1_1_device_detection_1_1_examples_1_1_example_options.html">ExampleOptions</a>&#160;</td><td class="c-table__cell"><a class="el" href="#ab10d4c619b5e6f2ffcef2f61acd0343e">ParseOptions</a> (string[] args)</td></tr>
 <tr class="c-table__row memdesc:ab10d4c619b5e6f2ffcef2f61acd0343e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Parse the command line arguments passed to the example to get the common options.  <br /></td></tr>
 <tr class="c-table__row memitem:a54667c0d9989760b8cd9dcaac814c938" id="r_a54667c0d9989760b8cd9dcaac814c938"><td class="c-table__cell">static&#160;string&#160;</td><td class="c-table__cell"><a class="el" href="#a54667c0d9989760b8cd9dcaac814c938">FindFile</a> (string filename, DirectoryInfo dir=null)</td></tr>
@@ -134,8 +146,17 @@ const&#160;string&#160;</td><td class="c-table__cell"><b>CLOUD_RESOURCE_KEY_ENV_
 <tr class="c-table__row memdesc:a3a1fd7c069d5b3b33014f1681b46e1eb"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The default environment variable key used to get the resource key to use when running cloud examples. <br /></td></tr>
 <tr class="c-table__row memitem:a13df6c969c7b318117cae09899a8df66" id="r_a13df6c969c7b318117cae09899a8df66"><td class="c-table__cell">const&#160;string&#160;</td><td class="c-table__cell"><a class="el" href="#a13df6c969c7b318117cae09899a8df66">CLOUD_ENDPOINT_ENV_VAR</a> = &quot;_51DEGREES_CLOUD_ENDPOINT&quot;</td></tr>
 <tr class="c-table__row memdesc:a13df6c969c7b318117cae09899a8df66"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The default environment variable key used to get the end point URL to use when running cloud examples.  <br /></td></tr>
-<tr class="c-table__row memitem:a747635d339e89b248d260961e53e450e" id="r_a747635d339e89b248d260961e53e450e"><td class="c-table__cell">const&#160;string&#160;</td><td class="c-table__cell"><a class="el" href="#a747635d339e89b248d260961e53e450e">PRICING_MESSAGE</a></td></tr>
-<tr class="c-table__row memdesc:a747635d339e89b248d260961e53e450e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Message displayed when a resource key leaves some of the properties used by an example without values.  <br /></td></tr>
+<tr class="c-table__row memitem:a6744f0cd63ff8e0f854124a04ee1e173" id="r_a6744f0cd63ff8e0f854124a04ee1e173"><td class="c-table__cell"><a id="a6744f0cd63ff8e0f854124a04ee1e173" name="a6744f0cd63ff8e0f854124a04ee1e173"></a>
+const&#160;string&#160;</td><td class="c-table__cell"><b>PAID_PROPERTIES_TERM</b> = &quot;paid-properties&quot;</td></tr>
+<tr class="c-table__row memdesc:a6744f0cd63ff8e0f854124a04ee1e173"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The term that tags a contact link shown because the Resource Key in use leaves some of the properties an example asks for without values. <br /></td></tr>
+<tr class="c-table__row memitem:a883944d83f525f1346c2c6c68df789cf" id="r_a883944d83f525f1346c2c6c68df789cf"><td class="c-table__cell"><a id="a883944d83f525f1346c2c6c68df789cf" name="a883944d83f525f1346c2c6c68df789cf"></a>
+const&#160;string&#160;</td><td class="c-table__cell"><b>PAID_PROPERTY</b> = &quot;HardwareVendor&quot;</td></tr>
+<tr class="c-table__row memdesc:a883944d83f525f1346c2c6c68df789cf"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A property that needs a paid Resource Key, which the cloud examples look for to tell whether the key has the paid properties. <br /></td></tr>
+<tr class="c-table__row memitem:affd0dea2750303addacac614dbd24e70" id="r_affd0dea2750303addacac614dbd24e70"><td class="c-table__cell"><a id="affd0dea2750303addacac614dbd24e70" name="affd0dea2750303addacac614dbd24e70"></a>
+const&#160;string&#160;</td><td class="c-table__cell"><b>CREATE_KEY_TERM</b> = &quot;create-key&quot;</td></tr>
+<tr class="c-table__row memdesc:affd0dea2750303addacac614dbd24e70"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The term that tags a configuration link shown so that a Resource Key with the missing properties can be created. <br /></td></tr>
+<tr class="c-table__row memitem:a5cb2f08784333382a862e6df73dc5a1a" id="r_a5cb2f08784333382a862e6df73dc5a1a"><td class="c-table__cell">static&#160;readonly&#160;IReadOnlyCollection&lt;&#160;string&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#a5cb2f08784333382a862e6df73dc5a1a">PRO_OR_BESPOKE_PROPERTIES</a></td></tr>
+<tr class="c-table__row memdesc:a5cb2f08784333382a862e6df73dc5a1a"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The properties the examples use that only a Pro or Bespoke Resource Key includes.  <br /></td></tr>
 <tr class="c-table__row memitem:a487969e4008ceba0b413347dcf6c9815" id="r_a487969e4008ceba0b413347dcf6c9815"><td class="c-table__cell"><a id="a487969e4008ceba0b413347dcf6c9815" name="a487969e4008ceba0b413347dcf6c9815"></a>
 const&#160;int&#160;</td><td class="c-table__cell"><b>DataFileAgeWarning</b> = 30</td></tr>
 <tr class="c-table__row memdesc:a487969e4008ceba0b413347dcf6c9815"><td class="c-table__cell">&#160;</td><td class="c-table__cell">If data file is older than this number of days then a warning will be displayed. <br /></td></tr>
@@ -784,6 +805,38 @@ static&#160;readonly&#160;List&lt;&#160;Dictionary&lt;&#160;string,&#160;object&
 
 </div>
 </div>
+<a id="a1b44590b885d67a85fd518f0f769fafc" name="a1b44590b885d67a85fd518f0f769fafc"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a1b44590b885d67a85fd518f0f769fafc">&#9670;&#160;</a></span>LacksPaidProperties()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">bool FiftyOne.DeviceDetection.Examples.ExampleUtils.LacksPaidProperties </td>
+          <td>(</td>
+          <td class="c-table__cell"><a class="elRef" href="../pipeline-dotnet/interface_fifty_one_1_1_pipeline_1_1_core_1_1_flow_elements_1_1_i_pipeline.html">IPipeline</a></td>          <td class="c-table__cell"><span class="paramname"><em>pipeline</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>True when the pipeline's device properties are known and don't include PAID_PROPERTY, so the Resource Key in use is missing the properties a paid key has. </p>
+<p>See MissingProperties. </p>
+
+</div>
+</div>
 <a id="a2526d1ab2497da2389e173a47e13a3a3" name="a2526d1ab2497da2389e173a47e13a3a3"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a2526d1ab2497da2389e173a47e13a3a3">&#9670;&#160;</a></span>LogDataFileInfo()</h2>
 
@@ -863,6 +916,146 @@ static&#160;readonly&#160;List&lt;&#160;Dictionary&lt;&#160;string,&#160;object&
   <table class="params">
     <tr><td class="paramname">engine</td><td></td></tr>
     <tr><td class="paramname">logger</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3386cff0390aa9a1a477ef4507010db8" name="a3386cff0390aa9a1a477ef4507010db8"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a3386cff0390aa9a1a477ef4507010db8">&#9670;&#160;</a></span>MissingProperties()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">IReadOnlyList&lt; string &gt; FiftyOne.DeviceDetection.Examples.ExampleUtils.MissingProperties </td>
+          <td>(</td>
+          <td class="c-table__cell"><a class="elRef" href="../pipeline-dotnet/interface_fifty_one_1_1_pipeline_1_1_core_1_1_flow_elements_1_1_i_pipeline.html">IPipeline</a></td>          <td class="c-table__cell"><span class="paramname"><em>pipeline</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">params string[]</td>          <td class="c-table__cell"><span class="paramname"><em>names</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The properties that the pipeline's device properties are known not to include. </p>
+<p>A cloud pipeline knows its properties once it has asked the cloud service for them. When it couldn't, the device element has no entry, which is unknown rather than missing, so the list is empty.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pipeline</td><td>The pipeline to look in.</td></tr>
+    <tr><td class="paramname">names</td><td>The properties to look for.</td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ab49d31f3f8586c2a99f57f4394384971" name="ab49d31f3f8586c2a99f57f4394384971"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ab49d31f3f8586c2a99f57f4394384971">&#9670;&#160;</a></span>PaidKeyMessage()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">string FiftyOne.DeviceDetection.Examples.ExampleUtils.PaidKeyMessage </td>
+          <td>(</td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>content</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>property</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>configureUrl</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">IEnumerable&lt; string &gt;</td>          <td class="c-table__cell"><span class="paramname"><em>missing</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The message shown when the Resource Key in use doesn't include paid properties an example asks for. </p>
+<p>The properties a Resource Key has are chosen when it's created and can't be changed afterwards, so the message says which key they need, links to the configuration page to create one that includes them, and links to the contact page to ask which key is needed.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">content</td><td>The example's file as a lower case slug, which tags the links. </td></tr>
+    <tr><td class="paramname">property</td><td>The one property that is missing, or null for some of those the example uses. </td></tr>
+    <tr><td class="paramname">configureUrl</td><td>The configurator link for the properties the example needs, or null for the configuration page. </td></tr>
+    <tr><td class="paramname">missing</td><td>When property is null, the properties the example looked for that the key doesn't include, which decide the key the message names. See KeyTier. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a5843a36dc27e52de67ddf08ee251aa74" name="a5843a36dc27e52de67ddf08ee251aa74"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a5843a36dc27e52de67ddf08ee251aa74">&#9670;&#160;</a></span>PaidKeyMessageHtml()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">string FiftyOne.DeviceDetection.Examples.ExampleUtils.PaidKeyMessageHtml </td>
+          <td>(</td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>content</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">IEnumerable&lt; string &gt;</td>          <td class="c-table__cell"><span class="paramname"><em>missing</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The message for some of the properties an example uses as HTML for a web example's page, with the links as anchors. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">content</td><td>The page's file as a lower case slug, which tags the links. </td></tr>
+    <tr><td class="paramname">missing</td><td>The properties the page looked for that the key doesn't include, or null for PAID_PROPERTY. </td></tr>
   </table>
   </dd>
 </dl>
@@ -958,8 +1151,8 @@ static&#160;readonly&#160;List&lt;&#160;Dictionary&lt;&#160;string,&#160;object&
 
 </div>
 </div>
-<a id="a672a2c346c911f27d5d4ea79a7a041bd" name="a672a2c346c911f27d5d4ea79a7a041bd"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a672a2c346c911f27d5d4ea79a7a041bd">&#9670;&#160;</a></span>ReportMissingProperties()</h2>
+<a id="a08bea41f958b146e8bd83c2e94e0ed54" name="a08bea41f958b146e8bd83c2e94e0ed54"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a08bea41f958b146e8bd83c2e94e0ed54">&#9670;&#160;</a></span>ReportMissingProperties()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -987,7 +1180,17 @@ static&#160;readonly&#160;List&lt;&#160;Dictionary&lt;&#160;string,&#160;object&
         <tr class="c-table__row">
           <td class="c-table__cell"></td>
           <td></td>
-          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>configureUrl</em></span>&#160;)</td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>configureUrl</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>content</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">IEnumerable&lt; string &gt;</td>          <td class="c-table__cell"><span class="paramname"><em>missing</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>&#160;)</td>
         </tr>
           </table>
         </div>
@@ -1008,6 +1211,56 @@ static&#160;readonly&#160;List&lt;&#160;Dictionary&lt;&#160;string,&#160;object&
     <tr><td class="paramname">exampleNeeds</td><td>What this example needs, in words, for example "the 'hardware'
 properties returned by a TAC lookup". </td></tr>
     <tr><td class="paramname">configureUrl</td><td>The configurator link to create a key with those properties. </td></tr>
+    <tr><td class="paramname">content</td><td>The example's file as a lower case slug, which tags the contact link. </td></tr>
+    <tr><td class="paramname">missing</td><td>The properties the example needs that decide the key the message names, or null for any paid key. See KeyTier. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3be5d6692045ae813c504ff82ec83d5f" name="a3be5d6692045ae813c504ff82ec83d5f"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a3be5d6692045ae813c504ff82ec83d5f">&#9670;&#160;</a></span>TaggedLink()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">string FiftyOne.DeviceDetection.Examples.ExampleUtils.TaggedLink </td>
+          <td>(</td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>page</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>content</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>term</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>A link to a 51degrees.com page, tagged with the example's file and the place in its output, so that a visit can be traced to both. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">page</td><td>The page's path, without a leading slash. </td></tr>
+    <tr><td class="paramname">content</td><td>The example's file as a lower case slug. </td></tr>
+    <tr><td class="paramname">term</td><td>The place in the output as a lower case slug. </td></tr>
   </table>
   </dd>
 </dl>
@@ -1150,6 +1403,54 @@ properties returned by a TAC lookup". </td></tr>
 
 </div>
 </div>
+<a id="af62589ece74a6f8a11aaf7f55e92391d" name="af62589ece74a6f8a11aaf7f55e92391d"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#af62589ece74a6f8a11aaf7f55e92391d">&#9670;&#160;</a></span>WritePaidKeyNote()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">void FiftyOne.DeviceDetection.Examples.ExampleUtils.WritePaidKeyNote </td>
+          <td>(</td>
+          <td class="c-table__cell">TextWriter</td>          <td class="c-table__cell"><span class="paramname"><em>output</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>content</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">string</td>          <td class="c-table__cell"><span class="paramname"><em>property</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Writes PaidKeyMessage after an example's results. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">output</td><td>Where to write the message. </td></tr>
+    <tr><td class="paramname">content</td><td>The example's file as a lower case slug, which tags the links. </td></tr>
+    <tr><td class="paramname">property</td><td>The one property that is missing, or null for some of those the example uses. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="g-docs__section-heading">Member Data Documentation</h2>
 <a id="a13df6c969c7b318117cae09899a8df66" name="a13df6c969c7b318117cae09899a8df66"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a13df6c969c7b318117cae09899a8df66">&#9670;&#160;</a></span>CLOUD_ENDPOINT_ENV_VAR</h2>
@@ -1209,8 +1510,8 @@ properties returned by a TAC lookup". </td></tr>
 
 </div>
 </div>
-<a id="a747635d339e89b248d260961e53e450e" name="a747635d339e89b248d260961e53e450e"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a747635d339e89b248d260961e53e450e">&#9670;&#160;</a></span>PRICING_MESSAGE</h2>
+<a id="a5cb2f08784333382a862e6df73dc5a1a" name="a5cb2f08784333382a862e6df73dc5a1a"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a5cb2f08784333382a862e6df73dc5a1a">&#9670;&#160;</a></span>PRO_OR_BESPOKE_PROPERTIES</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -1221,7 +1522,7 @@ properties returned by a TAC lookup". </td></tr>
         <div class="g-table g-table--overflow">
           <table class="c-table c-table--article">
             <tr class="c-table__row">
-              <td class="c-table__cell">const string FiftyOne.DeviceDetection.Examples.ExampleUtils.PRICING_MESSAGE</td>
+              <td class="c-table__cell">readonly IReadOnlyCollection&lt;string&gt; FiftyOne.DeviceDetection.Examples.ExampleUtils.PRO_OR_BESPOKE_PROPERTIES</td>
             </tr>
           </table>
         </div>
@@ -1232,12 +1533,15 @@ properties returned by a TAC lookup". </td></tr>
   </tr>
 </table>
 </div><div class="c-member__body">
-<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">                                =</div>
-<div class="c-code__line"><span class="c-code__stringliteral">&quot;Some properties used by this example are not available &quot;</span> +</div>
-<div class="c-code__line"><span class="c-code__stringliteral">&quot;with a free resource key. See https://51degrees.com/pricing?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-dotnet&amp;utm_content=examples-examplebase-exampleutils.cs&amp;utm_term=pricing-message &quot;</span> +</div>
-<div class="c-code__line"><span class="c-code__stringliteral">&quot;to get a paid subscription with more properties.&quot;</span></div>
+<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">                      = <span class="c-code__keyword">new</span> HashSet&lt;string&gt;(</div>
+<div class="c-code__line"><span class="c-code__keyword">new</span>[]</div>
+<div class="c-code__line">{</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;PriceBand&quot;</span>, <span class="c-code__stringliteral">&quot;TAC&quot;</span>, <span class="c-code__stringliteral">&quot;NativeModel&quot;</span>,</div>
+<div class="c-code__line">},</div>
+<div class="c-code__line">StringComparer.OrdinalIgnoreCase)</div>
 </div><!-- fragment -->
-<p>Message displayed when a resource key leaves some of the properties used by an example without values. </p>
+<p>The properties the examples use that only a Pro or Bespoke Resource Key includes. </p>
+<p>PriceBand is shown by GettingStarted-Web, and TAC and NativeModel are the evidence the TAC and NativeModel examples look up. The other paid properties, such as HardwareVendor, PlatformName, and BrowserName, are in every paid key. </p>
 
 </div>
 </div>

@@ -402,6 +402,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_frame
 <div class="c-code__line">                &lt;/tbody&gt;</div>
 <div class="c-code__line">            &lt;/table&gt;</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">            &lt;%-- Town and the other properties beyond the country need a paid</div>
+<div class="c-code__line">                Resource Key. When the key in use lacks them, say which key</div>
+<div class="c-code__line">                the missing ones need. --%&gt;</div>
+<div class="c-code__line">            &lt;% var missingPaidProperties = ExampleUtils.MissingPaidProperties(flowData.Pipeline); %&gt;</div>
+<div class="c-code__line">            &lt;% if (missingPaidProperties.Count &gt; 0) { %&gt;</div>
+<div class="c-code__line">            &lt;div class=&quot;c-eg-message&quot; id=&quot;paid-properties&quot;&gt;</div>
+<div class="c-code__line">                &lt;p class=&quot;c-eg-message__text&quot;&gt;&lt;%= ExampleUtils.PaidKeyMessageHtml(&quot;examples-cloud-framework-web-default.aspx&quot;, missingPaidProperties) %&gt;&lt;/p&gt;</div>
+<div class="c-code__line">            &lt;/div&gt;</div>
+<div class="c-code__line">            &lt;% } %&gt;</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">            &lt;div id=&quot;evidence&quot;&gt;</div>
 <div class="c-code__line">                &lt;h3 class=&quot;c-eg-page__heading&quot;&gt;Evidence used&lt;/h3&gt;</div>
 <div class="c-code__line">                &lt;p class=&quot;c-eg-legend&quot;&gt;</div>

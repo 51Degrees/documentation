@@ -1,0 +1,5 @@
+var class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_paid_property_box_tests =
+[
+    [ "CloudUach_EssentialsKey_HasNoBox", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_paid_property_box_tests.html#a3505379ef835b1b0f07c296ca7728463", null ],
+    [ "GettingStartedWeb_EssentialsKey_ShowsTheBoxForPriceBand", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_cloud_1_1_paid_property_box_tests.html#a44c3efa6a292a7bc5f6e13b30bdcfc69", null ]
+];

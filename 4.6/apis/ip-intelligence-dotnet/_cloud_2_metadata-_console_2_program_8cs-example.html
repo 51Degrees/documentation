@@ -137,6 +137,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_metad
 <div class="c-code__line">                    <span class="c-code__comment">// The CloudRequestEngine is actually taking the evidence values and passing</span></div>
 <div class="c-code__line">                    <span class="c-code__comment">// them to the cloud, so that&#39;s the engine we want the keys from.</span></div>
 <div class="c-code__line">                    OutputEvidenceKeyDetails(pipeline.GetElement&lt;CloudRequestEngine&gt;(), output);</div>
+<div class="c-code__line">                    <span class="c-code__comment">// Town needs a paid Resource Key, and RegisteredName a</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// Pro or Bespoke one. When the key in use lacks either,</span></div>
+<div class="c-code__line">                    <span class="c-code__comment">// say which key the missing ones need.</span></div>
+<div class="c-code__line">                    var missing = ExampleUtils.MissingPaidProperties(pipeline);</div>
+<div class="c-code__line">                    <span class="c-code__keywordflow">if</span> (missing.Count &gt; 0)</div>
+<div class="c-code__line">                    {</div>
+<div class="c-code__line">                        ExampleUtils.WritePaidKeyNote(</div>
+<div class="c-code__line">                            output, ContentSlug, missing);</div>
+<div class="c-code__line">                    }</div>
 <div class="c-code__line">                }</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line"> </div>

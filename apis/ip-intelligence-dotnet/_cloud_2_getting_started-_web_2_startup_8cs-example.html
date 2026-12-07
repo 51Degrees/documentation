@@ -325,6 +325,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_cloud_2_getti
 <div class="c-code__line">            &lt;/tbody&gt;</div>
 <div class="c-code__line">        &lt;/table&gt;</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">        @if (Model.PaidPropertyMissing)</div>
+<div class="c-code__line">        {</div>
+<div class="c-code__line">            &lt;div class=&quot;c-eg-message&quot; id=&quot;paid-properties&quot;&gt;</div>
+<div class="c-code__line">                &lt;p class=&quot;c-eg-message__text&quot;&gt;@Html.Raw(ExampleUtils.PaidKeyMessageHtml(&quot;examples-cloud-gettingstarted-web-views-home-index.cshtml&quot;, Model.MissingPaidProperties))&lt;/p&gt;</div>
+<div class="c-code__line">            &lt;/div&gt;</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">        &lt;h3 class=&quot;c-eg-page__heading&quot;&gt;Evidence used&lt;/h3&gt;</div>
 <div class="c-code__line">        &lt;p class=&quot;c-eg-legend&quot;&gt;</div>
 <div class="c-code__line">            Evidence was</div>
