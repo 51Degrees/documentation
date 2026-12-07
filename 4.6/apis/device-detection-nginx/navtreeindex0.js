@@ -1,6 +1,6 @@
 var NAVTREEINDEX0 =
 {
-"/documentation/4.5/index.html":[1],
+"/documentation/4.6/index.html":[1],
 "examples.html":[3],
 "hash_2config_8conf-example.html":[3,0],
 "hash_2getting_started_8conf-example.html":[3,1],
