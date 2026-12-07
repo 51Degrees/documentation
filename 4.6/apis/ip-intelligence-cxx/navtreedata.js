@@ -25,7 +25,7 @@
 var NAVTREE =
 [
   [ "51Degrees IP Intelligence C/C++", "index.html", [
-    [ "General Docs", "/documentation/4.5/index.html", null ],
+    [ "General Docs", "/documentation/4.6/index.html", null ],
     [ "51Degrees Ip Intelligence API", "md__r_e_a_d_m_e.html", null ],
     [ "Deprecated List", "deprecated.html", null ],
     [ "C++ Namespaces", "namespaces.html", "namespaces" ],
@@ -39,7 +39,7 @@ var NAVTREEHIDESYNC = true;
 
 var NAVTREEINDEX =
 [
-"/documentation/4.5/index.html",
+"/documentation/4.6/index.html",
 "class_fiftyone_degrees_1_1_common_1_1_value_meta_data.html#ae76f7a44aa6bdd30513a451a86e08371",
 "class_fiftyone_degrees_1_1_ip_intelligence_1_1_meta_data_ipi.html#aaa2ab1ef89eebd10212d77c489d59361"
 ];

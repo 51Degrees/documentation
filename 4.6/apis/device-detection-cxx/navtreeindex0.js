@@ -1,6 +1,6 @@
 var NAVTREEINDEX0 =
 {
-"/documentation/4.5/index.html":[0],
+"/documentation/4.6/index.html":[0],
 "_2home_2runner_2work_2documentation_2documentation_2apis_251degrees-cxx_2src_2common_2stored_binary_value_8h-example.html":[4,0],
 "_2home_2runner_2work_2documentation_2documentation_2apis_251degrees-cxx_2src_2common_2string_8h-example.html":[4,1],
 "_hash_2_getting_started_8c-example.html":[4,8],
