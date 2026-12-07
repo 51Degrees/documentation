@@ -200,6 +200,10 @@ var annotated =
     [ "test_cloud_humanconfidence_web_port", "namespacetest__cloud__humanconfidence__web__port.html", [
       [ "CloudHumanConfidenceWebPortTests", "classtest__cloud__humanconfidence__web__port_1_1_cloud_human_confidence_web_port_tests.html", "classtest__cloud__humanconfidence__web__port_1_1_cloud_human_confidence_web_port_tests" ]
     ] ],
+    [ "test_cloud_mixed_paid_key_note", "namespacetest__cloud__mixed__paid__key__note.html", [
+      [ "StandInHandler", "classtest__cloud__mixed__paid__key__note_1_1_stand_in_handler.html", "classtest__cloud__mixed__paid__key__note_1_1_stand_in_handler" ],
+      [ "MixedConsolePaidKeyNoteTests", "classtest__cloud__mixed__paid__key__note_1_1_mixed_console_paid_key_note_tests.html", "classtest__cloud__mixed__paid__key__note_1_1_mixed_console_paid_key_note_tests" ]
+    ] ],
     [ "test_cloud_mixed_web_offline", "namespacetest__cloud__mixed__web__offline.html", [
       [ "StubResponse", "classtest__cloud__mixed__web__offline_1_1_stub_response.html", "classtest__cloud__mixed__web__offline_1_1_stub_response" ],
       [ "StubCloud", "classtest__cloud__mixed__web__offline_1_1_stub_cloud.html", "classtest__cloud__mixed__web__offline_1_1_stub_cloud" ]

@@ -35,7 +35,8 @@ var searchData=
   ['reuse_32',['reuse',['../../pipeline-java/classfiftyone_1_1pipeline_1_1core_1_1data_1_1_element_data_base.html#ac0b5bae597f5e29f2184b8af8fbb7839',1,'fiftyone::pipeline::core::data::ElementDataBase']]],
   ['rule_33',['RULE',['../classfiftyone_1_1geolocation_1_1examples_1_1_find_out_more.html#a2fe6384ef73f43f25a4f4b28de25334a',1,'fiftyone::geolocation::examples::FindOutMore']]],
   ['run_34',['run',['../../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main_1_1_example.html#a217e39e9e5134a2fbacf4e1836601809',1,'pipeline::developerexamples::usagesharing::Main::Example']]],
-  ['runservlet_35',['runServlet',['../classfiftyone_1_1geolocation_1_1web_1_1examples_1_1shared_1_1_embed_tomcat.html#a62dd5dfd43f6e1647b5430b31c6f9978',1,'fiftyone::geolocation::web::examples::shared::EmbedTomcat']]],
-  ['runslast_36',['RunsLast',['../../pipeline-java/interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_runs_last.html',1,'fiftyone::pipeline::core::flowelements']]],
-  ['runwebapp_37',['runWebApp',['../classfiftyone_1_1geolocation_1_1web_1_1examples_1_1shared_1_1_embed_tomcat.html#aa20e50a6d4c4259bf1399ed5dd1d5084',1,'fiftyone::geolocation::web::examples::shared::EmbedTomcat']]]
+  ['runpage_35',['runPage',['../classfiftyone_1_1geolocation_1_1web_1_1examples_1_1shared_1_1_embed_tomcat.html#a1bbec7691755db0e4837774c78d59c2e',1,'fiftyone::geolocation::web::examples::shared::EmbedTomcat']]],
+  ['runservlet_36',['runServlet',['../classfiftyone_1_1geolocation_1_1web_1_1examples_1_1shared_1_1_embed_tomcat.html#a62dd5dfd43f6e1647b5430b31c6f9978',1,'fiftyone::geolocation::web::examples::shared::EmbedTomcat']]],
+  ['runslast_37',['RunsLast',['../../pipeline-java/interfacefiftyone_1_1pipeline_1_1core_1_1flowelements_1_1_runs_last.html',1,'fiftyone::pipeline::core::flowelements']]],
+  ['runwebapp_38',['runWebApp',['../classfiftyone_1_1geolocation_1_1web_1_1examples_1_1shared_1_1_embed_tomcat.html#aa20e50a6d4c4259bf1399ed5dd1d5084',1,'fiftyone.geolocation.web.examples.shared.EmbedTomcat.runWebApp(String pathname, String workingDir, int port)'],['../classfiftyone_1_1geolocation_1_1web_1_1examples_1_1shared_1_1_embed_tomcat.html#ac3c43161ff5e4003ecac404ccffd4b07',1,'fiftyone.geolocation.web.examples.shared.EmbedTomcat.runWebApp(String pathname, String workingDir, int port, Consumer&lt; PrintStream &gt; started)']]]
 ];

@@ -81,6 +81,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ipi-cloud-meta
 <div class="c-code__line">    <a class="code hl_function" href="dd-cloud-metadata_8rs.html#a446a2ecf4f4635b9cbc040f4420f3e6f">output_properties</a>(&amp;<a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>);</div>
 <div class="c-code__line">    <a class="code hl_function" href="dd-cloud-metadata_8rs.html#a20af5480e6095189cb19da6aebd1f7e2">output_evidence_keys</a>(&amp;<a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>);</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__comment">// The properties listed are those the Resource Key grants. Of the</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// properties the examples show, a free key grants only Country.</span></div>
+<div class="c-code__line">    let <a class="code hl_variable" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5">available</a> = examples_shared::element_properties(&amp;<a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>, IP_DATA_KEY.name());</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> let <a class="code hl_function" href="data__file__check_8rs.html#af237e159d58cb9c57a1bd88cfd455988">Some</a>(message) = <a class="code hl_variable" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5">available</a>.as_deref().and_then(<a class="code hl_function" href="dd-cloud-configurator_8rs.html#a47026e4572b991dadb670be23bf4f655">paid_property_message</a>) {</div>
+<div class="c-code__line">        println!();</div>
+<div class="c-code__line">        println!(<span class="c-code__stringliteral">&quot;{message}&quot;</span>);</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">    Ok(())</div>
 <div class="c-code__line">}</div>
 </div><!-- fragment --> </div></div><!-- primary -->

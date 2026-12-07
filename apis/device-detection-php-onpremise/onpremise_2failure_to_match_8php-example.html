@@ -143,8 +143,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2fai
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__comment">// First we check if the property we&#39;re looking for has a meaningful result</span></div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        echo <span class="c-code__stringliteral">&quot;Does User-Agent &#39;&lt;b&gt;&quot;</span> . $userAgent . <span class="c-code__stringliteral">&quot;&lt;/b&gt;&#39; represent a mobile device?:&quot;</span>;</div>
-<div class="c-code__line">        echo <span class="c-code__stringliteral">&quot;&lt;/br&gt;\n&quot;</span>;</div>
+<div class="c-code__line">        echo <span class="c-code__stringliteral">&quot;Does User-Agent &#39;&quot;</span> . ExampleUtils::bold($userAgent) . <span class="c-code__stringliteral">&quot;&#39; represent a mobile device?:&quot;</span>;</div>
+<div class="c-code__line">        echo ExampleUtils::lineBreak();</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__keywordflow">if</span> ($result-&gt;device-&gt;ismobile-&gt;hasValue) {</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> ($result-&gt;device-&gt;ismobile-&gt;value) {</div>
@@ -154,24 +154,24 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2fai
 <div class="c-code__line">            }</div>
 <div class="c-code__line">        } <span class="c-code__keywordflow">else</span> {</div>
 <div class="c-code__line">            echo <span class="c-code__stringliteral">&quot;We don&#39;t know for sure. The reason given is:&quot;</span>;</div>
-<div class="c-code__line">            echo <span class="c-code__stringliteral">&quot;&lt;/br&gt;\n&quot;</span>;</div>
+<div class="c-code__line">            echo ExampleUtils::lineBreak();</div>
 <div class="c-code__line">            <span class="c-code__comment">// If it doesn&#39;t have a meaningful result, we echo out the reason why</span></div>
 <div class="c-code__line">            <span class="c-code__comment">// it wasn&#39;t meaningful</span></div>
 <div class="c-code__line">            echo $result-&gt;device-&gt;ismobile-&gt;noValueMessage;</div>
-<div class="c-code__line">            echo <span class="c-code__stringliteral">&quot;&lt;/br&gt;\n&quot;</span>;</div>
+<div class="c-code__line">            echo ExampleUtils::lineBreak();</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__comment">// HardwareVendor is only in the Enterprise data file. The value is</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// read only when the data file in use has the property.</span></div>
-<div class="c-code__line">        echo <span class="c-code__stringliteral">&quot;&lt;/br&gt;\n&quot;</span>;</div>
+<div class="c-code__line">        echo ExampleUtils::lineBreak();</div>
 <div class="c-code__line">        echo <span class="c-code__stringliteral">&#39;Hardware Vendor: &#39;</span> . ExampleUtils::getEnterpriseValue(</div>
 <div class="c-code__line">            $pipeline-&gt;getElement(<span class="c-code__stringliteral">&#39;device&#39;</span>),</div>
 <div class="c-code__line">            $result-&gt;device,</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&#39;hardwarevendor&#39;</span></div>
 <div class="c-code__line">        );</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        echo <span class="c-code__stringliteral">&quot;&lt;/br&gt;\n&quot;</span>;</div>
-<div class="c-code__line">        echo <span class="c-code__stringliteral">&quot;&lt;/br&gt;\n&quot;</span>;</div>
+<div class="c-code__line">        echo ExampleUtils::lineBreak();</div>
+<div class="c-code__line">        echo ExampleUtils::lineBreak();</div>
 <div class="c-code__line">    } <span class="c-code__keywordflow">finally</span> {</div>
 <div class="c-code__line">        $flowData-&gt;close();</div>
 <div class="c-code__line">    }</div>
@@ -193,7 +193,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2fai
 <div class="c-code__line">            __FILE__,</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&#39;enterprise-data-file&#39;</span></div>
 <div class="c-code__line">        ));</div>
-<div class="c-code__line">        echo <span class="c-code__stringliteral">&quot;&lt;/br&gt;\n&quot;</span>;</div>
+<div class="c-code__line">        echo ExampleUtils::lineBreak();</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">} <span class="c-code__keywordflow">finally</span> {</div>
 <div class="c-code__line">    $pipeline-&gt;close();</div>

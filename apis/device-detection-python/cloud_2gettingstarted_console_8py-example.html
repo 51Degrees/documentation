@@ -118,6 +118,10 @@ You can create a Resource Key at
 <div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespaceRef" href="../pipeline-python/namespacefiftyone__pipeline__core_1_1pipelinebuilder.html">fiftyone_pipeline_core.pipelinebuilder</a> <span class="c-code__keyword">import</span> PipelineBuilder</div>
 <div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__devicedetection__examples_1_1example__utils.html">fiftyone_devicedetection_examples.example_utils</a> <span class="c-code__keyword">import</span> ExampleUtils</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># Where to ask about a paid resource key, for the properties a free key</span></div>
+<div class="c-code__line"><span class="c-code__comment"># does not return.</span></div>
+<div class="c-code__line">CONTACT_US = <span class="c-code__stringliteral">&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-cloud-gettingstarted_console.py&amp;utm_term=paid-resource-key&quot;</span></div>
+<div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment"># Where to go next, printed when the example ends.</span></div>
 <div class="c-code__line">FIND_OUT_MORE = [</div>
 <div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Device detection&quot;</span>,</div>
@@ -140,9 +144,15 @@ You can create a Resource Key at
 <div class="c-code__line">        <span class="c-code__comment"># Create the pipeline using the service provider and the configured options.</span></div>
 <div class="c-code__line">        pipeline = PipelineBuilder().add_logger(logger).build_from_configuration(config)</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        <span class="c-code__comment"># carry out some sample detections</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># carry out some sample detections, noting the properties that the</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># resource key cannot return</span></div>
+<div class="c-code__line">        missing = []</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">for</span> values <span class="c-code__keywordflow">in</span> self.EvidenceValues:</div>
-<div class="c-code__line">            self.analyseEvidence(values, pipeline, output)</div>
+<div class="c-code__line">            missing += self.analyseEvidence(values, pipeline, output)</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        <span class="c-code__comment"># Say once what to do about them.</span></div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> missing:</div>
+<div class="c-code__line">            output(ExampleUtils.get_paid_key_note(missing, CONTACT_US))</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        ExampleUtils.print_find_out_more(FIND_OUT_MORE, output)</div>
 <div class="c-code__line"> </div>
@@ -185,25 +195,31 @@ You can create a Resource Key at
 <div class="c-code__line">        <span class="c-code__comment"># device properties. See the property dictionary at</span></div>
 <div class="c-code__line">        <span class="c-code__comment"># https://51degrees.com/developers/property-dictionary?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-cloud-gettingstarted_console.py&amp;utm_term=analyseevidence</span></div>
 <div class="c-code__line">        <span class="c-code__comment"># for details of all available properties.</span></div>
-<div class="c-code__line">        self.outputValue(<span class="c-code__stringliteral">&quot;Mobile Device&quot;</span>, device.ismobile, message)</div>
-<div class="c-code__line">        self.outputValue(<span class="c-code__stringliteral">&quot;Platform Name&quot;</span>, device.platformname, message)</div>
-<div class="c-code__line">        self.outputValue(<span class="c-code__stringliteral">&quot;Platform Version&quot;</span>, device.platformversion, message)</div>
-<div class="c-code__line">        self.outputValue(<span class="c-code__stringliteral">&quot;Browser Name&quot;</span>, device.browsername, message)</div>
-<div class="c-code__line">        self.outputValue(<span class="c-code__stringliteral">&quot;Browser Version&quot;</span>, device.browserversion, message)</div>
+<div class="c-code__line">        <span class="c-code__comment"># Read every property through the helper, which says why a value is</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># missing rather than stopping the example. Whether a property needs</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># a paid resource key is not decided here. The key is asked for each</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># one, and any it cannot return is named in a note at the end, so</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># the example stays right whatever the key includes.</span></div>
+<div class="c-code__line">        missing = []</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">for</span> label, property_name <span class="c-code__keywordflow">in</span> self.DisplayProperties:</div>
+<div class="c-code__line">            message.append(f<span class="c-code__stringliteral">&quot;\t{label}: &quot;</span></div>
+<div class="c-code__line">                f<span class="c-code__stringliteral">&quot;{ExampleUtils.get_human_readable(device, property_name)}\n&quot;</span>)</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">if</span> ExampleUtils.needs_paid_key(device, property_name):</div>
+<div class="c-code__line">                missing.append(label)</div>
 <div class="c-code__line">        output(<span class="c-code__stringliteral">&quot;&quot;</span>.join(message))</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> missing</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__keyword">def </span>outputValue(self, name, value, message):</div>
-<div class="c-code__line">        <span class="c-code__comment"># Individual result values have a wrapper called</span></div>
-<div class="c-code__line">        <span class="c-code__comment"># `AspectPropertyValue`. This functions similarly to</span></div>
-<div class="c-code__line">        <span class="c-code__comment"># a null-able type.</span></div>
-<div class="c-code__line">        <span class="c-code__comment"># If the value has not been set then trying to access the</span></div>
-<div class="c-code__line">        <span class="c-code__comment"># `value` method will throw an exception.</span></div>
-<div class="c-code__line">        <span class="c-code__comment"># `AspectPropertyValue` also includes the `no_value_message`</span></div>
-<div class="c-code__line">        <span class="c-code__comment"># method, which describes why the value has not been set.</span></div>
-<div class="c-code__line">        message.append(</div>
-<div class="c-code__line">            f<span class="c-code__stringliteral">&quot;\t{name}: {value.value()}\n&quot;</span> <span class="c-code__keywordflow">if</span> value.has_value()</div>
-<div class="c-code__line">            <span class="c-code__keywordflow">else</span> f<span class="c-code__stringliteral">&quot;\t{name}: {value.no_value_message()}\n&quot;</span>)</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__comment"># The properties this example shows, as the label to print and the</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># property name to read.</span></div>
+<div class="c-code__line">    DisplayProperties = [</div>
+<div class="c-code__line">        (<span class="c-code__stringliteral">&quot;Mobile Device&quot;</span>, <span class="c-code__stringliteral">&quot;ismobile&quot;</span>),</div>
+<div class="c-code__line">        (<span class="c-code__stringliteral">&quot;Platform Name&quot;</span>, <span class="c-code__stringliteral">&quot;platformname&quot;</span>),</div>
+<div class="c-code__line">        (<span class="c-code__stringliteral">&quot;Platform Version&quot;</span>, <span class="c-code__stringliteral">&quot;platformversion&quot;</span>),</div>
+<div class="c-code__line">        (<span class="c-code__stringliteral">&quot;Browser Name&quot;</span>, <span class="c-code__stringliteral">&quot;browsername&quot;</span>),</div>
+<div class="c-code__line">        (<span class="c-code__stringliteral">&quot;Browser Version&quot;</span>, <span class="c-code__stringliteral">&quot;browserversion&quot;</span>),</div>
+<div class="c-code__line">        (<span class="c-code__stringliteral">&quot;Hardware Vendor&quot;</span>, <span class="c-code__stringliteral">&quot;hardwarevendor&quot;</span>),</div>
+<div class="c-code__line">        (<span class="c-code__stringliteral">&quot;Hardware Name&quot;</span>, <span class="c-code__stringliteral">&quot;hardwarename&quot;</span>)]</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment"># This collection contains the various input values that will </span></div>
 <div class="c-code__line">    <span class="c-code__comment"># be passed to the device detection algorithm.</span></div>
@@ -262,7 +278,7 @@ You can create a Resource Key at
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;service is accessed using a &#39;ResourceKey&#39;. For more information &quot;</span> +</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;see &quot;</span> +</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;https://51degrees.com/documentation/_services__cloud__resource_keys.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-cloud-gettingstarted_console.py&amp;utm_term=resource-key-required. &quot;</span> +</div>
-<div class="c-code__line">            <span class="c-code__stringliteral">&quot;A resource key with the properties required by this example can be &quot;</span> +</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;A resource key with the free properties this example uses can be &quot;</span> +</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;created for free at https://51degrees.com/configure/1QWJwHxl?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_devicedetection_examples-src-fiftyone_devicedetection_examples-cloud-gettingstarted_console.py&amp;utm_term=resource-key-required. &quot;</span> +</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;Once complete, populate the config file or environment variable &quot;</span> +</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;mentioned at the start of this message with the key.&quot;</span>)</div>

@@ -78,11 +78,17 @@ Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a60257e7d7dcc0764faab7786e04f14ad"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Default options for a resource key: the sample origin and the cloud endpoint from the environment, or the public cloud when unset.  <br /></td></tr>
 <tr class="c-table__row memitem:ac7e55d94d4b0d30224a9605be73e557f" id="r_ac7e55d94d4b0d30224a9605be73e557f"><td class="c-table__cell">pub&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#ac7e55d94d4b0d30224a9605be73e557f">run</a> (options:ExampleOptions) -&gt; Result&lt;()&gt;</td></tr>
 <tr class="c-table__row memdesc:ac7e55d94d4b0d30224a9605be73e557f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Run the cloud configurator example.  <br /></td></tr>
+<tr class="c-table__row memitem:a47026e4572b991dadb670be23bf4f655" id="r_a47026e4572b991dadb670be23bf4f655"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a47026e4572b991dadb670be23bf4f655">paid_property_message</a> (available:&amp;[<a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>]) -&gt; Option&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td></tr>
+<tr class="c-table__row memdesc:a47026e4572b991dadb670be23bf4f655"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The message naming the shown properties that need a paid Resource Key and that <code><a class="el" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5" title="The properties the data file carries.">available</a></code>, the properties the Resource Key returns, does not hold, with where to create a new key and where to ask about a paid one.  <br /></td></tr>
 <tr class="c-table__row memitem:ac5d03ec7e9a5119464b781041a8afc13" id="r_ac5d03ec7e9a5119464b781041a8afc13"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#ac5d03ec7e9a5119464b781041a8afc13">build_pipeline</a> (options:&amp;ExampleOptions) -&gt; Result&lt; Arc&lt; Pipeline &gt; &gt;</td></tr>
 <tr class="c-table__row memdesc:ac5d03ec7e9a5119464b781041a8afc13"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Assemble the cloud pipeline from the resource-key configuration.  <br /></td></tr>
 <tr class="c-table__row memitem:a685047298dbf9911e9f06a366e9b1bb4" id="r_a685047298dbf9911e9f06a366e9b1bb4"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a685047298dbf9911e9f06a366e9b1bb4">main</a> () -&gt; Result&lt;()&gt;</td></tr>
 <tr class="c-table__row memdesc:a685047298dbf9911e9f06a366e9b1bb4"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Read the resource key from the command line or the environment, then run.  <br /></td></tr>
 <tr class="c-table__row memitem:a556fd3e0f631a596a8a4a6e9e43823c9" id="r_a556fd3e0f631a596a8a4a6e9e43823c9"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a556fd3e0f631a596a8a4a6e9e43823c9">pipeline_builds_offline_with_injected_state</a> ()</td></tr>
+<tr class="c-table__row memitem:aa53584823ea3c3cc3ff5d1663cbb4beb" id="r_aa53584823ea3c3cc3ff5d1663cbb4beb"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#aa53584823ea3c3cc3ff5d1663cbb4beb">a_free_key_is_told_to_create_a_new_key_and_where_to_ask_about_a_paid_one</a> ()</td></tr>
+<tr class="c-table__row memdesc:aa53584823ea3c3cc3ff5d1663cbb4beb"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A free key, which does not return HardwareVendor, is told to create a new Resource Key that includes it and where to ask about a paid one, because a Resource Key's properties cannot be changed once it is created.  <br /></td></tr>
+<tr class="c-table__row memitem:acd574d5bd7969c29fdc9986008ef84bb" id="r_acd574d5bd7969c29fdc9986008ef84bb"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#acd574d5bd7969c29fdc9986008ef84bb">a_missing_free_property_is_not_flagged</a> ()</td></tr>
+<tr class="c-table__row memdesc:acd574d5bd7969c29fdc9986008ef84bb"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A missing free property gives no message.  <br /></td></tr>
 <tr class="c-table__row memitem:acf46d6bd4ac71a8cdcd9312b8f995321" id="r_acf46d6bd4ac71a8cdcd9312b8f995321"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#acf46d6bd4ac71a8cdcd9312b8f995321">runs_against_the_cloud</a> ()</td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-var-members" class="g-docs__section-heading"><a id="var-members" name="var-members"></a>
@@ -90,6 +96,12 @@ Variables</h2></td></tr>
 <tr class="c-table__row memitem:ad25b7f6d0c89d56f4024e2b559cf89cc" id="r_ad25b7f6d0c89d56f4024e2b559cf89cc"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#ad25b7f6d0c89d56f4024e2b559cf89cc">FIND_OUT_MORE</a></td></tr>
 <tr class="c-table__row memdesc:ad25b7f6d0c89d56f4024e2b559cf89cc"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The links the example's output ends with.  <br /></td></tr>
 <tr class="c-table__row memitem:af99483e1224efe9ddfe4c99d7caa54ac" id="r_af99483e1224efe9ddfe4c99d7caa54ac"><td class="c-table__cell">const&#160;&amp;&#160;</td><td class="c-table__cell"><a class="el" href="#af99483e1224efe9ddfe4c99d7caa54ac">str</a></td></tr>
+<tr class="c-table__row memitem:a65560ade98913e76a1868a9845e47e52" id="r_a65560ade98913e76a1868a9845e47e52"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a65560ade98913e76a1868a9845e47e52">CONTACT_US_URL</a></td></tr>
+<tr class="c-table__row memdesc:a65560ade98913e76a1868a9845e47e52"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Where to ask about the paid License Key a paid Resource Key needs.  <br /></td></tr>
+<tr class="c-table__row memitem:a521782d4f1927525e7f39e852e46621e" id="r_a521782d4f1927525e7f39e852e46621e"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a521782d4f1927525e7f39e852e46621e">HardwareVendor</a></td></tr>
+<tr class="c-table__row memitem:ab2c68ff81e55bb3a98d3036f84e3ba2b" id="r_ab2c68ff81e55bb3a98d3036f84e3ba2b"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#ab2c68ff81e55bb3a98d3036f84e3ba2b">FREE_PROPERTIES</a></td></tr>
+<tr class="c-table__row memdesc:ab2c68ff81e55bb3a98d3036f84e3ba2b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The properties a free Resource Key returns.  <br /></td></tr>
+<tr class="c-table__row memitem:a985e3e63c7ba01fe333a33219c5b649b" id="r_a985e3e63c7ba01fe333a33219c5b649b"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a985e3e63c7ba01fe333a33219c5b649b">DeviceType</a></td></tr>
 <tr class="c-table__row memitem:a3ef02078499db762f12f9b576a0f965c" id="r_a3ef02078499db762f12f9b576a0f965c"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a3ef02078499db762f12f9b576a0f965c">CLOUD_REQUEST_ORIGIN</a></td></tr>
 <tr class="c-table__row memdesc:a3ef02078499db762f12f9b576a0f965c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The cloud request origin the configured key is locked to.  <br /></td></tr>
 <tr class="c-table__row memitem:a4c3d53cc817ab7f6a8e320b5f0e602a4" id="r_a4c3d53cc817ab7f6a8e320b5f0e602a4"><td class="c-table__cell">pub&#160;</td><td class="c-table__cell"><a class="el" href="#a4c3d53cc817ab7f6a8e320b5f0e602a4">resource_key</a></td></tr>
@@ -101,6 +113,54 @@ Variables</h2></td></tr>
 <tr class="c-table__row memitem:ab60c545115f42f88c00b55f384f5ffc0" id="r_ab60c545115f42f88c00b55f384f5ffc0"><td class="c-table__cell">mod&#160;</td><td class="c-table__cell"><a class="el" href="#ab60c545115f42f88c00b55f384f5ffc0">tests</a></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Function Documentation</h2>
+<a id="aa53584823ea3c3cc3ff5d1663cbb4beb" name="aa53584823ea3c3cc3ff5d1663cbb4beb"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aa53584823ea3c3cc3ff5d1663cbb4beb">&#9670;&#160;</a></span>a_free_key_is_told_to_create_a_new_key_and_where_to_ask_about_a_paid_one()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn a_free_key_is_told_to_create_a_new_key_and_where_to_ask_about_a_paid_one </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>A free key, which does not return HardwareVendor, is told to create a new Resource Key that includes it and where to ask about a paid one, because a Resource Key's properties cannot be changed once it is created. </p>
+<p>A key that returns it gets no message. </p>
+
+</div>
+</div>
+<a id="acd574d5bd7969c29fdc9986008ef84bb" name="acd574d5bd7969c29fdc9986008ef84bb"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#acd574d5bd7969c29fdc9986008ef84bb">&#9670;&#160;</a></span>a_missing_free_property_is_not_flagged()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn a_missing_free_property_is_not_flagged </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>A missing free property gives no message. </p>
+<p>Here the key returns the paid HardwareVendor but not the free IsMobile, which needs no paid key. </p>
+
+</div>
+</div>
 <a id="ac5d03ec7e9a5119464b781041a8afc13" name="ac5d03ec7e9a5119464b781041a8afc13"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#ac5d03ec7e9a5119464b781041a8afc13">&#9670;&#160;</a></span>build_pipeline()</h2>
 
@@ -121,7 +181,7 @@ Variables</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Assemble the cloud pipeline from the resource-key configuration. </p>
-<p>The pipeline is built by hand (rather than through the convenience builder) so every piece of the resource-key configuration is explicit: the resource key and endpoint on the request engine, the cloud request origin, and the device engine that turns the response into a result. The convenience <code>DeviceDetectionPipelineBuilder::cloud</code> does the same wiring but does not expose the origin, which this example specifically illustrates. </p>
+<p>The pipeline is built by hand (rather than through the convenience builder) so every piece of the resource-key configuration is explicit: the resource key and endpoint on the request engine, the cloud request origin, and the device engine that turns the response into a result. The convenience <code>DeviceDetectionPipelineBuilder::cloud</code> does this wiring. It does not expose the origin, though, and the origin is what this example is about. </p>
 
 </div>
 </div>
@@ -145,6 +205,30 @@ Variables</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Read the resource key from the command line or the environment, then run. </p>
+
+</div>
+</div>
+<a id="a47026e4572b991dadb670be23bf4f655" name="a47026e4572b991dadb670be23bf4f655"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a47026e4572b991dadb670be23bf4f655">&#9670;&#160;</a></span>paid_property_message()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn paid_property_message </td>
+          <td>(</td>
+          <td class="c-table__cell">available:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>[String]</td><td>)</td>
+          <td> -&gt; Option&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The message naming the shown properties that need a paid Resource Key and that <code><a class="el" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5" title="The properties the data file carries.">available</a></code>, the properties the Resource Key returns, does not hold, with where to create a new key and where to ask about a paid one. </p>
+<p><code>None</code> when the key returns them all. </p>
 
 </div>
 </div>
@@ -189,7 +273,7 @@ Variables</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Run the cloud configurator example. </p>
-<p>Builds the cloud pipeline by hand so the full resource-key configuration is visible (the resource key, the cloud endpoint, and the cloud request origin), then runs a single User-Agent Client Hints detection through it and prints <code>IsMobile</code>. </p>
+<p>Builds the cloud pipeline by hand so the full resource-key configuration is visible (the resource key, the cloud endpoint, and the cloud request origin), then runs a single User-Agent Client Hints detection through it and prints <code>IsMobile</code> and <code><a class="el" href="#a521782d4f1927525e7f39e852e46621e">HardwareVendor</a></code>. Finishes by naming the properties the Resource Key does not return, with where to ask about a paid key. </p>
 
 </div>
 </div>
@@ -280,6 +364,44 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="a65560ade98913e76a1868a9845e47e52" name="a65560ade98913e76a1868a9845e47e52"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a65560ade98913e76a1868a9845e47e52">&#9670;&#160;</a></span>CONTACT_US_URL</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const CONTACT_US_URL</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Where to ask about the paid License Key a paid Resource Key needs. </p>
+
+</div>
+</div>
+<a id="a985e3e63c7ba01fe333a33219c5b649b" name="a985e3e63c7ba01fe333a33219c5b649b"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a985e3e63c7ba01fe333a33219c5b649b">&#9670;&#160;</a></span>DeviceType</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const DeviceType</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
 <a id="ae83ce8e91df378a7e5b2f394db2631ad" name="ae83ce8e91df378a7e5b2f394db2631ad"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#ae83ce8e91df378a7e5b2f394db2631ad">&#9670;&#160;</a></span>endpoint</h2>
 
@@ -317,6 +439,45 @@ Variables</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The links the example's output ends with. </p>
+
+</div>
+</div>
+<a id="ab2c68ff81e55bb3a98d3036f84e3ba2b" name="ab2c68ff81e55bb3a98d3036f84e3ba2b"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ab2c68ff81e55bb3a98d3036f84e3ba2b">&#9670;&#160;</a></span>FREE_PROPERTIES</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const FREE_PROPERTIES</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The properties a free Resource Key returns. </p>
+<p>A shown property that is not one of these needs a paid Resource Key, so a missing free property is not flagged. </p>
+
+</div>
+</div>
+<a id="a521782d4f1927525e7f39e852e46621e" name="a521782d4f1927525e7f39e852e46621e"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a521782d4f1927525e7f39e852e46621e">&#9670;&#160;</a></span>HardwareVendor</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const HardwareVendor</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
 
 </div>
 </div>

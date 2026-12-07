@@ -85,6 +85,12 @@ static&#160;void&#160;</td><td class="c-table__cell"><b>cantFindDataFile</b> (St
 <tr class="c-table__row memdesc:a84ae03aae1262a2f0e22f9a52440ab48"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Writes, after an example has shown properties that the data file in use does not have, where to ask for a copy of the Enterprise data file.  <br /></td></tr>
 <tr class="c-table__row memitem:aa821d523411674ea63e6ef6603c81344" id="r_aa821d523411674ea63e6ef6603c81344"><td class="c-table__cell">static&#160;void&#160;</td><td class="c-table__cell"><a class="el" href="#aa821d523411674ea63e6ef6603c81344">writeEnterpriseOffer</a> (PrintWriter output, String contactUs)</td></tr>
 <tr class="c-table__row memdesc:aa821d523411674ea63e6ef6603c81344"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Writes, after an example that shows no properties has run on the free Lite data file, what the Enterprise data file adds and where to ask for a copy.  <br /></td></tr>
+<tr class="c-table__row memitem:a060e6071874e00d24cd98eaa671a77c6" id="r_a060e6071874e00d24cd98eaa671a77c6"><td class="c-table__cell">static&#160;List&lt;&#160;String&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#a060e6071874e00d24cd98eaa671a77c6">missingProperties</a> (boolean loaded, Iterable&lt;? extends <a class="elRef" href="../pipeline-java/interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_property_meta_data.html">ElementPropertyMetaData</a> &gt; properties, String... names)</td></tr>
+<tr class="c-table__row memdesc:a060e6071874e00d24cd98eaa671a77c6"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The properties named that a cloud engine does not have, because the resource key in use does not include them.  <br /></td></tr>
+<tr class="c-table__row memitem:acea77508ab0a27a68a7ba9f213c99004" id="r_acea77508ab0a27a68a7ba9f213c99004"><td class="c-table__cell">static&#160;void&#160;</td><td class="c-table__cell"><a class="el" href="#acea77508ab0a27a68a7ba9f213c99004">writePaidKeyNote</a> (PrintWriter output, List&lt; String &gt; missing, String configure, String contactUs)</td></tr>
+<tr class="c-table__row memdesc:acea77508ab0a27a68a7ba9f213c99004"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Writes, after a cloud example has asked for properties that the Resource Key in use does not include, which they are and that they need a paid Resource Key.  <br /></td></tr>
+<tr class="c-table__row memitem:aa421b89274b95ff8c6616ebbd858fb06" id="r_aa421b89274b95ff8c6616ebbd858fb06"><td class="c-table__cell">static&#160;String&#160;</td><td class="c-table__cell"><a class="el" href="#aa421b89274b95ff8c6616ebbd858fb06">paidKeyNote</a> (List&lt; String &gt; missing, String configure, String contactUs)</td></tr>
+<tr class="c-table__row memdesc:aa421b89274b95ff8c6616ebbd858fb06"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The note <code><a class="el" href="#acea77508ab0a27a68a7ba9f213c99004">writePaidKeyNote</a></code> writes, such as "HardwareVendor is not in the Resource Key in use.  <br /></td></tr>
 <tr class="c-table__row memitem:a6f90817f1cea8b373af2d4bdee60c37b" id="r_a6f90817f1cea8b373af2d4bdee60c37b"><td class="c-table__cell">static&#160;File&#160;</td><td class="c-table__cell"><a class="el" href="#a6f90817f1cea8b373af2d4bdee60c37b">getEvidenceFile</a> (String evidenceFilename)  throws Exception </td></tr>
 <tr class="c-table__row memdesc:a6f90817f1cea8b373af2d4bdee60c37b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Tries to find the passed file, or if null a default file.  <br /></td></tr>
 <tr class="c-table__row memitem:a65d7d50ebba10898845671bd5a22299d" id="r_a65d7d50ebba10898845671bd5a22299d"><td class="c-table__cell">static&#160;String&#160;</td><td class="c-table__cell"><a class="el" href="#a65d7d50ebba10898845671bd5a22299d">getDataFileLocation</a> (String dataFilename)  throws Exception </td></tr>
@@ -106,6 +112,11 @@ static&#160;final&#160;String&#160;</td><td class="c-table__cell"><b>ENTERPRISE_
 <tr class="c-table__row memdesc:afd6c4a6d5de4d17a83f82e10a63e9815"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Where the free Lite data file is in the data repository.  <br /></td></tr>
 <tr class="c-table__row memitem:ad35990064745b0e6705d470528f75a3b" id="r_ad35990064745b0e6705d470528f75a3b"><td class="c-table__cell">static&#160;final&#160;String&#160;</td><td class="c-table__cell"><a class="el" href="#ad35990064745b0e6705d470528f75a3b">EVIDENCE_FILE_PATH</a></td></tr>
 <tr class="c-table__row memdesc:ad35990064745b0e6705d470528f75a3b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Where the evidence the examples process is in the data repository.  <br /></td></tr>
+<tr class="c-table__row memitem:a7e55b4c866ee0f007fe52ce0de97fcbf" id="r_a7e55b4c866ee0f007fe52ce0de97fcbf"><td class="c-table__cell"><a id="a7e55b4c866ee0f007fe52ce0de97fcbf" name="a7e55b4c866ee0f007fe52ce0de97fcbf"></a>
+static&#160;final&#160;String&#160;</td><td class="c-table__cell"><b>NEEDS_PAID_KEY</b> = &quot;needs a paid Resource Key&quot;</td></tr>
+<tr class="c-table__row memdesc:a7e55b4c866ee0f007fe52ce0de97fcbf"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Shown in place of a value for a property that the resource key in use does not include, because only a paid resource key has it. <br /></td></tr>
+<tr class="c-table__row memitem:a8031a21d880f8af77b044ce06a302e2f" id="r_a8031a21d880f8af77b044ce06a302e2f"><td class="c-table__cell">static&#160;final&#160;String[]&#160;</td><td class="c-table__cell"><a class="el" href="#a8031a21d880f8af77b044ce06a302e2f">PAID_PROPERTIES</a></td></tr>
+<tr class="c-table__row memdesc:a8031a21d880f8af77b044ce06a302e2f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Properties the cloud examples ask for that only a paid resource key has.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
 <a id="ae1217e7570b29521e87ec348ff410d85" name="ae1217e7570b29521e87ec348ff410d85"></a>
@@ -358,6 +369,104 @@ static&#160;final&#160;String&#160;</td><td class="c-table__cell"><b>ENTERPRISE_
 
 </div>
 </div>
+<a id="a060e6071874e00d24cd98eaa671a77c6" name="a060e6071874e00d24cd98eaa671a77c6"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a060e6071874e00d24cd98eaa671a77c6">&#9670;&#160;</a></span>missingProperties()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">List&lt; String &gt; fiftyone.devicedetection.examples.shared.DataFileHelper.missingProperties </td>
+          <td>(</td>
+          <td class="c-table__cell">boolean</td>          <td class="c-table__cell"><span class="paramname"><em>loaded</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">Iterable&lt;? extends <a class="elRef" href="../pipeline-java/interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_element_property_meta_data.html">ElementPropertyMetaData</a> &gt;</td>          <td class="c-table__cell"><span class="paramname"><em>properties</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">String...</td>          <td class="c-table__cell"><span class="paramname"><em>names</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The properties named that a cloud engine does not have, because the resource key in use does not include them. </p>
+<p>When the engine has not loaded the key's list of properties, such as after a request for the list failed, which properties the key has is not known, so none is given as missing and the example says nothing about paid properties. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">loaded</td><td>whether the engine has loaded the key's list of properties, from its hasLoadedProperties() </td></tr>
+    <tr><td class="paramname">properties</td><td>the engine's properties, from its getProperties() </td></tr>
+    <tr><td class="paramname">names</td><td>the properties to look for </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the names the engine does not have, in the order given, or none when the list is not loaded </dd></dl>
+
+</div>
+</div>
+<a id="aa421b89274b95ff8c6616ebbd858fb06" name="aa421b89274b95ff8c6616ebbd858fb06"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aa421b89274b95ff8c6616ebbd858fb06">&#9670;&#160;</a></span>paidKeyNote()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">String fiftyone.devicedetection.examples.shared.DataFileHelper.paidKeyNote </td>
+          <td>(</td>
+          <td class="c-table__cell">List&lt; String &gt;</td>          <td class="c-table__cell"><span class="paramname"><em>missing</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>configure</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>contactUs</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The note <code><a class="el" href="#acea77508ab0a27a68a7ba9f213c99004">writePaidKeyNote</a></code> writes, such as "HardwareVendor is not in the Resource Key in use. </p>
+<p>It needs a paid Resource Key: create one that includes it at ..., or contact us about which key you need at ...". </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">missing</td><td>the properties the key does not include, at least one </td></tr>
+    <tr><td class="paramname">configure</td><td>the link to the configuration page </td></tr>
+    <tr><td class="paramname">contactUs</td><td>the link to the contact page </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the note </dd></dl>
+
+</div>
+</div>
 <a id="a56caa681a788021dfb16fbd88bf88fa5" name="a56caa681a788021dfb16fbd88bf88fa5"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a56caa681a788021dfb16fbd88bf88fa5">&#9670;&#160;</a></span>useDataFile()</h2>
 
@@ -496,6 +605,60 @@ static&#160;final&#160;String&#160;</td><td class="c-table__cell"><b>ENTERPRISE_
 
 </div>
 </div>
+<a id="acea77508ab0a27a68a7ba9f213c99004" name="acea77508ab0a27a68a7ba9f213c99004"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#acea77508ab0a27a68a7ba9f213c99004">&#9670;&#160;</a></span>writePaidKeyNote()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">void fiftyone.devicedetection.examples.shared.DataFileHelper.writePaidKeyNote </td>
+          <td>(</td>
+          <td class="c-table__cell">PrintWriter</td>          <td class="c-table__cell"><span class="paramname"><em>output</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">List&lt; String &gt;</td>          <td class="c-table__cell"><span class="paramname"><em>missing</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>configure</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>contactUs</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Writes, after a cloud example has asked for properties that the Resource Key in use does not include, which they are and that they need a paid Resource Key. </p>
+<p>The properties of a Resource Key are chosen when it is created and cannot be changed, so it says where to create one that includes them, and where to ask which key is needed. Writes nothing when no property is missing. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">output</td><td>where to write </td></tr>
+    <tr><td class="paramname">missing</td><td>the properties the key does not include, as <code><a class="el" href="#a060e6071874e00d24cd98eaa671a77c6">missingProperties</a></code> gives them </td></tr>
+    <tr><td class="paramname">configure</td><td>the link to the configuration page, tagged with the example's file </td></tr>
+    <tr><td class="paramname">contactUs</td><td>the link to the contact page, tagged with the example's file so an enquiry can be traced to it </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="g-docs__section-heading">Member Data Documentation</h2>
 <a id="ad35990064745b0e6705d470528f75a3b" name="ad35990064745b0e6705d470528f75a3b"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#ad35990064745b0e6705d470528f75a3b">&#9670;&#160;</a></span>EVIDENCE_FILE_PATH</h2>
@@ -584,6 +747,39 @@ static&#160;final&#160;String&#160;</td><td class="c-table__cell"><b>ENTERPRISE_
 
 <p>Shown in place of a value for a property that the data file in use does not have. </p>
 <p>Every property the examples ask for is in the Enterprise data file. </p>
+
+</div>
+</div>
+<a id="a8031a21d880f8af77b044ce06a302e2f" name="a8031a21d880f8af77b044ce06a302e2f"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a8031a21d880f8af77b044ce06a302e2f">&#9670;&#160;</a></span>PAID_PROPERTIES</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">final String [] fiftyone.devicedetection.examples.shared.DataFileHelper.PAID_PROPERTIES</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">                                           = {</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&quot;PlatformName&quot;</span>, <span class="c-code__stringliteral">&quot;PlatformVersion&quot;</span>, <span class="c-code__stringliteral">&quot;BrowserName&quot;</span>,</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&quot;BrowserVersion&quot;</span>, <span class="c-code__stringliteral">&quot;HardwareVendor&quot;</span>, <span class="c-code__stringliteral">&quot;HardwareName&quot;</span></div>
+<div class="c-code__line">}</div>
+</div><!-- fragment -->
+<p>Properties the cloud examples ask for that only a paid resource key has. </p>
+<p>A free key has IsMobile and DeviceType, and none of these. </p>
 
 </div>
 </div>

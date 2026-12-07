@@ -53,6 +53,7 @@ var annotated =
             [ "NativeModelCloudTest", "classfiftyone_1_1devicedetection_1_1examples_1_1console_1_1_native_model_cloud_test.html", "classfiftyone_1_1devicedetection_1_1examples_1_1console_1_1_native_model_cloud_test" ],
             [ "OfflineProcessing", "classfiftyone_1_1devicedetection_1_1examples_1_1console_1_1_offline_processing.html", "classfiftyone_1_1devicedetection_1_1examples_1_1console_1_1_offline_processing" ],
             [ "OfflineProcessingTest", "classfiftyone_1_1devicedetection_1_1examples_1_1console_1_1_offline_processing_test.html", null ],
+            [ "PaidPropertiesStandInTest", "classfiftyone_1_1devicedetection_1_1examples_1_1console_1_1_paid_properties_stand_in_test.html", null ],
             [ "PerformanceBenchmark", "classfiftyone_1_1devicedetection_1_1examples_1_1console_1_1_performance_benchmark.html", "classfiftyone_1_1devicedetection_1_1examples_1_1console_1_1_performance_benchmark" ],
             [ "PerformanceBenchmarkTest", "classfiftyone_1_1devicedetection_1_1examples_1_1console_1_1_performance_benchmark_test.html", null ],
             [ "ProgrammaticUpdateTest", "classfiftyone_1_1devicedetection_1_1examples_1_1console_1_1_programmatic_update_test.html", null ],

@@ -106,6 +106,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_get_
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.examples.shared.FindOutMore;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.IPIntelligenceCloudPipelineBuilder;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.IPIntelligencePipelineBuilder;</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.cloud.flowelements.IPIntelligenceCloudEngine;</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.examples.shared.DataFileHelper;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.examples.shared.KeyHelper;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.shared.IPIntelligenceData;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.ipintelligence.shared.testhelpers.KeyUtils;</div>
@@ -128,6 +130,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_get_
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;console-src-main-java-fiftyone-ipintelligence-examples-console-getallpropertiescloud.java&quot;</span>;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> Logger logger = LoggerFactory.getLogger(GetAllPropertiesCloud.class);</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">    <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> String CONTACT_US =</div>
+<div class="c-code__line">            FindOutMore.link(<span class="c-code__stringliteral">&quot;contact-us&quot;</span>, EXAMPLE_TAG, <span class="c-code__stringliteral">&quot;paid-properties&quot;</span>);</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">    <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> String CONFIGURE =</div>
+<div class="c-code__line">            FindOutMore.link(<span class="c-code__stringliteral">&quot;configure&quot;</span>, EXAMPLE_TAG, <span class="c-code__stringliteral">&quot;create-key&quot;</span>);</div>
 <div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> String <a id="a0" name="a0"></a><a class="code hl_variable" href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_get_all_properties_cloud.html#af786632a31711f15184954da45274083">SOME_IP_ADDRESS</a> = <span class="c-code__stringliteral">&quot;8.8.8.8&quot;</span>;</div>
 <div class="c-code__line"> </div>
@@ -172,6 +180,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_get_
 <div class="c-code__line">        <span class="c-code__keywordflow">try</span> {</div>
 <div class="c-code__line">            <span class="c-code__comment">// Output details for the IP address</span></div>
 <div class="c-code__line">            analyzeEvidence(<a class="code hl_variable" href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_get_all_properties_cloud.html#af786632a31711f15184954da45274083">SOME_IP_ADDRESS</a>, pipeline, outputStream);</div>
+<div class="c-code__line">            <span class="c-code__comment">// The properties in PAID_PROPERTIES need a paid Resource Key, so</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// a free key&#39;s values do not have them. A free key has Country.</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// When the key&#39;s list of properties could not be loaded,</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// nothing is said about them.</span></div>
+<div class="c-code__line">            IPIntelligenceCloudEngine engine =</div>
+<div class="c-code__line">                    pipeline.getElement(IPIntelligenceCloudEngine.class);</div>
+<div class="c-code__line">            DataFileHelper.writePaidKeyNote(<span class="c-code__keyword">new</span> PrintWriter(outputStream),</div>
+<div class="c-code__line">                    DataFileHelper.missingProperties(</div>
+<div class="c-code__line">                            engine.hasLoadedProperties(),</div>
+<div class="c-code__line">                            engine.getProperties(),</div>
+<div class="c-code__line">                            DataFileHelper.PAID_PROPERTIES),</div>
+<div class="c-code__line">                    CONFIGURE, CONTACT_US);</div>
 <div class="c-code__line">            logger.info(<span class="c-code__stringliteral">&quot;All done&quot;</span>);</div>
 <div class="c-code__line">        } <span class="c-code__keywordflow">finally</span> {</div>
 <div class="c-code__line">            pipeline.close();</div>
@@ -250,8 +270,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_2_get_
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
-<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_get_all_properties_cloud_html_a0a384495c86f27e3706915ec07e476b1"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_get_all_properties_cloud.html#a0a384495c86f27e3706915ec07e476b1">fiftyone.ipintelligence.examples.console.GetAllPropertiesCloud.run</a></div><div class="ttdeci">static void run(String resourceKey, String endPoint, OutputStream outputStream)</div><div class="ttdoc">Run the example.</div><div class="ttdef"><b>Definition</b> GetAllPropertiesCloud.java:121</div></div>
-<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_get_all_properties_cloud_html_af786632a31711f15184954da45274083"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_get_all_properties_cloud.html#af786632a31711f15184954da45274083">fiftyone.ipintelligence.examples.console.GetAllPropertiesCloud.SOME_IP_ADDRESS</a></div><div class="ttdeci">static final String SOME_IP_ADDRESS</div><div class="ttdoc">The IP address that the example will look up the properties for.</div><div class="ttdef"><b>Definition</b> GetAllPropertiesCloud.java:91</div></div>
+<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_get_all_properties_cloud_html_a0a384495c86f27e3706915ec07e476b1"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_get_all_properties_cloud.html#a0a384495c86f27e3706915ec07e476b1">fiftyone.ipintelligence.examples.console.GetAllPropertiesCloud.run</a></div><div class="ttdeci">static void run(String resourceKey, String endPoint, OutputStream outputStream)</div><div class="ttdoc">Run the example.</div><div class="ttdef"><b>Definition</b> GetAllPropertiesCloud.java:137</div></div>
+<div class="ttc" id="aclassfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_get_all_properties_cloud_html_af786632a31711f15184954da45274083"><div class="ttname"><a href="classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1_get_all_properties_cloud.html#af786632a31711f15184954da45274083">fiftyone.ipintelligence.examples.console.GetAllPropertiesCloud.SOME_IP_ADDRESS</a></div><div class="ttdeci">static final String SOME_IP_ADDRESS</div><div class="ttdoc">The IP address that the example will look up the properties for.</div><div class="ttdef"><b>Definition</b> GetAllPropertiesCloud.java:107</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->
 <!-- start footer part -->

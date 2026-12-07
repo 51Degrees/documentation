@@ -41,8 +41,8 @@ var NAVTREEINDEX =
 [
 "/documentation/4.6/index.html",
 "classfiftyone_1_1ipintelligence_1_1engine_1_1onpremise_1_1interop_1_1swig_1_1_property_meta_data_swig.html#a73027271f45dcea164226697f74a3d56",
-"classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1areas_1_1_result.html#a46bdff10a512cf754899060991511b57",
-"enumfiftyone_1_1ipintelligence_1_1engine_1_1onpremise_1_1_enums_1_1_match_methods.html#a41afac96be90a39810fce7aff3027c41"
+"classfiftyone_1_1ipintelligence_1_1examples_1_1console_1_1areas_1_1_result.html#a4695ca620c5956acd69547b9f21d490b",
+"console_2_metrics_on_prem_8java-example.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

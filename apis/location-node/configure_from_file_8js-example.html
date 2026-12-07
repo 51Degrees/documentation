@@ -165,6 +165,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('configure_from
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> PipelineBuilder = require(<span class="c-code__stringliteral">&#39;fiftyone.pipeline.core&#39;</span>).PipelineBuilder;</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// The helpers the location examples share.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> ExampleUtils = require(<span class="c-code__stringliteral">&#39;./exampleUtils&#39;</span>);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// The properties shown that only a paid Resource Key returns.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> PAID_PROPERTIES = [<span class="c-code__stringliteral">&#39;Road&#39;</span>];</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Where to ask for a paid Resource Key, tagged with this example.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> CONTACT_US = <span class="c-code__stringliteral">&#39;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=examples-configurefromfile.js&amp;utm_term=paid-properties&#39;</span>;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Where to create a new Resource Key that includes the paid properties,</span></div>
+<div class="c-code__line"><span class="c-code__comment">// because a Resource Key&#39;s properties cannot be changed after it is created.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> CONFIGURE_US = <span class="c-code__stringliteral">&#39;https://51degrees.com/configure/?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=examples-configurefromfile.js&amp;utm_term=paid-resource-key&#39;</span>;</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// Where to go next, printed at every end of the example.</span></div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> FIND_OUT_MORE = [</div>
 <div class="c-code__line">  <span class="c-code__stringliteral">&#39;&#39;</span>,</div>
@@ -243,9 +256,23 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('configure_from
 <div class="c-code__line">      <span class="c-code__comment">// Echo out why the value isn&#39;t meaningful</span></div>
 <div class="c-code__line">      console.log(country.noValueMessage);</div>
 <div class="c-code__line">    }</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__comment">// Road needs a paid Resource Key.</span></div>
+<div class="c-code__line">    console.log(`Which road is the location [${latitude},${longitude}] ` +</div>
+<div class="c-code__line">      `on? ${ExampleUtils.describeValue(flowData.location, <span class="c-code__stringliteral">&#39;road&#39;</span>)}`);</div>
 <div class="c-code__line">  };</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">  getCountry(<span class="c-code__stringliteral">&#39;51.458048&#39;</span>, <span class="c-code__stringliteral">&#39;-0.9822207999999999&#39;</span>).then(() =&gt; console.log(FIND_OUT_MORE));</div>
+<div class="c-code__line">  getCountry(<span class="c-code__stringliteral">&#39;51.458048&#39;</span>, <span class="c-code__stringliteral">&#39;-0.9822207999999999&#39;</span>).then(() =&gt; {</div>
+<div class="c-code__line">    <span class="c-code__comment">// Say whether the Resource Key in use leaves out the paid properties</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// shown, and how to get them.</span></div>
+<div class="c-code__line">    <span class="c-code__keyword">const</span> missing = ExampleUtils.getMissingPaidProperties(</div>
+<div class="c-code__line">      pipeline, <span class="c-code__stringliteral">&#39;location&#39;</span>, PAID_PROPERTIES);</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (missing.length &gt; 0) {</div>
+<div class="c-code__line">      console.log(</div>
+<div class="c-code__line">        ExampleUtils.getPaidKeyNote(missing, CONFIGURE_US, CONTACT_US));</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    console.log(FIND_OUT_MORE);</div>
+<div class="c-code__line">  });</div>
 <div class="c-code__line">} <span class="c-code__keywordflow">else</span> {</div>
 <div class="c-code__line">  console.log(FIND_OUT_MORE);</div>
 <div class="c-code__line">}</div>

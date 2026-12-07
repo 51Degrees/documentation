@@ -71,8 +71,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classfiftyone_
 Static Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a326e6ca64229ad33f043df4676b08449" id="r_a326e6ca64229ad33f043df4676b08449"><td class="c-table__cell">static&lt;&#160;T&#160;&gt;&#160;<a class="elRef" href="../pipeline-java/interfacefiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_property_value.html">AspectPropertyValue</a>&lt;&#160;T&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#a326e6ca64229ad33f043df4676b08449">tryGet</a> (Supplier&lt; <a class="elRef" href="../pipeline-java/interfacefiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_property_value.html">AspectPropertyValue</a>&lt; T &gt; &gt; supplier)</td></tr>
 <tr class="c-table__row memdesc:a326e6ca64229ad33f043df4676b08449"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Try to carry out a 'get' on a property getter, and catch a <code><a class="elRef" href="../pipeline-java/classfiftyone_1_1pipeline_1_1engines_1_1exceptions_1_1_property_missing_exception.html">PropertyMissingException</a></code> to avoid the example breaking if the resource key, or data file are not configured correctly by the user.  <br /></td></tr>
+<tr class="c-table__row memitem:aed09e5dcd5ccc618a7fe98c21f5b85a1" id="r_aed09e5dcd5ccc618a7fe98c21f5b85a1"><td class="c-table__cell">static&lt;&#160;T&#160;&gt;&#160;String&#160;</td><td class="c-table__cell"><a class="el" href="#aed09e5dcd5ccc618a7fe98c21f5b85a1">asStringOrUnknown</a> (Supplier&lt; <a class="elRef" href="../pipeline-java/interfacefiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_property_value.html">AspectPropertyValue</a>&lt; T &gt; &gt; supplier)</td></tr>
+<tr class="c-table__row memdesc:aed09e5dcd5ccc618a7fe98c21f5b85a1"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The value of a property as text, for when the resource key's list of properties could not be loaded.  <br /></td></tr>
 <tr class="c-table__row memitem:aee056c3b386f8e8dfc2225bff6b44c38" id="r_aee056c3b386f8e8dfc2225bff6b44c38"><td class="c-table__cell">static&lt;&#160;T&#160;&gt;&#160;String&#160;</td><td class="c-table__cell"><a class="el" href="#aee056c3b386f8e8dfc2225bff6b44c38">asString</a> (<a class="elRef" href="../pipeline-java/interfacefiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_property_value.html">AspectPropertyValue</a>&lt; T &gt; value)</td></tr>
 <tr class="c-table__row memdesc:aee056c3b386f8e8dfc2225bff6b44c38"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Helper to get the value of a property as a string.  <br /></td></tr>
+</table><table class="c-table c-table--directory">
+<tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-static-attribs" class="g-docs__section-heading"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="c-table__row memitem:a4a160cce5502142869b5f2cca2b40023" id="r_a4a160cce5502142869b5f2cca2b40023"><td class="c-table__cell">static&#160;final&#160;String&#160;</td><td class="c-table__cell"><a class="el" href="#a4a160cce5502142869b5f2cca2b40023">LIST_NOT_LOADED</a></td></tr>
+<tr class="c-table__row memdesc:a4a160cce5502142869b5f2cca2b40023"><td class="c-table__cell">&#160;</td><td class="c-table__cell">What <code><a class="el" href="#aed09e5dcd5ccc618a7fe98c21f5b85a1">asStringOrUnknown</a></code> gives for a property when the resource key's list of properties could not be loaded.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
 <a id="aee056c3b386f8e8dfc2225bff6b44c38" name="aee056c3b386f8e8dfc2225bff6b44c38"></a>
@@ -114,6 +121,46 @@ Static Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="aed09e5dcd5ccc618a7fe98c21f5b85a1" name="aed09e5dcd5ccc618a7fe98c21f5b85a1"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aed09e5dcd5ccc618a7fe98c21f5b85a1">&#9670;&#160;</a></span>asStringOrUnknown()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">static&lt; T &gt; String fiftyone.devicedetection.examples.shared.PropertyHelper.asStringOrUnknown </td>
+          <td>(</td>
+          <td class="c-table__cell">Supplier&lt; <a class="elRef" href="../pipeline-java/interfacefiftyone_1_1pipeline_1_1engines_1_1data_1_1_aspect_property_value.html">AspectPropertyValue</a>&lt; T &gt; &gt;</td>          <td class="c-table__cell"><span class="paramname"><em>supplier</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The value of a property as text, for when the resource key's list of properties could not be loaded. </p>
+<p>Which properties the key has is then not known, so a missing property is given as unknown, with no word about paid properties.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">supplier</td><td>to use e.g. DeviceData::getDeviceType() </td></tr>
+    <tr><td class="paramname">&lt;T&gt;</td><td>the type </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value, or why it is unknown </dd></dl>
+
+</div>
+</div>
 <a id="a326e6ca64229ad33f043df4676b08449" name="a326e6ca64229ad33f043df4676b08449"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a326e6ca64229ad33f043df4676b08449">&#9670;&#160;</a></span>tryGet()</h2>
 
@@ -149,6 +196,37 @@ Static Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">value </dd></dl>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="g-docs__section-heading">Member Data Documentation</h2>
+<a id="a4a160cce5502142869b5f2cca2b40023" name="a4a160cce5502142869b5f2cca2b40023"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a4a160cce5502142869b5f2cca2b40023">&#9670;&#160;</a></span>LIST_NOT_LOADED</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">final String fiftyone.devicedetection.examples.shared.PropertyHelper.LIST_NOT_LOADED</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">                                   = <span class="c-code__stringliteral">&quot;Unknown. The resource &quot;</span> +</div>
+<div class="c-code__line"><span class="c-code__stringliteral">&quot;key&#39;s list of properties could not be loaded.&quot;</span></div>
+</div><!-- fragment -->
+<p>What <code><a class="el" href="#aed09e5dcd5ccc618a7fe98c21f5b85a1">asStringOrUnknown</a></code> gives for a property when the resource key's list of properties could not be loaded. </p>
 
 </div>
 </div>

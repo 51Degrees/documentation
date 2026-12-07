@@ -1,5 +1,12 @@
 var NAVTREEINDEX2 =
 {
+"classfiftyone__devicedetection__onpremise_1_1_device_detection_hash_engine_module_1_1_value_meta_data_swig.html#ae66eaaa80c0bdfba6171b32495d7226f":[2,3,3,17,0],
+"classfiftyone__devicedetection__onpremise_1_1_device_detection_hash_engine_module_1_1_vector_string_swig.html":[2,3,3,3],
+"classfiftyone__devicedetection__onpremise_1_1_device_detection_hash_engine_module_1_1_vector_string_swig.html#a04a308fdc0e3dbc3d0bd824ec1366aac":[2,3,3,3,24],
+"classfiftyone__devicedetection__onpremise_1_1_device_detection_hash_engine_module_1_1_vector_string_swig.html#a072200cecec5d27efa0cef0f374eaba8":[2,3,3,3,0],
+"classfiftyone__devicedetection__onpremise_1_1_device_detection_hash_engine_module_1_1_vector_string_swig.html#a10cc7447fd640b384cf9fd2297869c07":[2,3,3,3,11],
+"classfiftyone__devicedetection__onpremise_1_1_device_detection_hash_engine_module_1_1_vector_string_swig.html#a2167c7ab5e6b3429a3eab18c6dca7889":[2,3,3,3,10],
+"classfiftyone__devicedetection__onpremise_1_1_device_detection_hash_engine_module_1_1_vector_string_swig.html#a2307cb810723fa3b6ae552a68b6f1d1a":[2,3,3,3,30],
 "classfiftyone__devicedetection__onpremise_1_1_device_detection_hash_engine_module_1_1_vector_string_swig.html#a2719027ff877a729d33185f4dcc8376c":[2,3,3,3,28],
 "classfiftyone__devicedetection__onpremise_1_1_device_detection_hash_engine_module_1_1_vector_string_swig.html#a2a1aba6fa7d9d66933f2ec2e6e9333b8":[2,3,3,3,4],
 "classfiftyone__devicedetection__onpremise_1_1_device_detection_hash_engine_module_1_1_vector_string_swig.html#a2c914a3feb07590111f02eeb44f52cd0":[2,3,3,3,14],
@@ -242,12 +249,5 @@ var NAVTREEINDEX2 =
 "classtests_1_1test__cloud__lookups__without__hardware_1_1_lookups_without_hardware_tests.html#a6be308a4509f3b3b24f0f3e3bec3bbb0":[2,6,6,2,8],
 "classtests_1_1test__cloud__lookups__without__hardware_1_1_lookups_without_hardware_tests.html#aadfbbf3b9075f4e794ae988afb30ff2e":[2,6,6,2,6],
 "classtests_1_1test__cloud__lookups__without__hardware_1_1_lookups_without_hardware_tests.html#af81862b5cac0bbf6cb8397594965a8f7":[2,6,6,2,2],
-"classtests_1_1test__cloud__lookups__without__hardware_1_1_recorder.html":[2,6,6,1],
-"classtests_1_1test__cloud__lookups__without__hardware_1_1_recorder.html#a29c54eea227d0ec4f80157bc378118ed":[2,6,6,1,0],
-"classtests_1_1test__cloud__lookups__without__hardware_1_1_recorder.html#a30a27e8d0b11f242723848e0efc7f5fb":[2,6,6,1,1],
-"classtests_1_1test__cloud__lookups__without__hardware_1_1_recorder.html#abda05451c37271e7e6736c3efdb4542a":[2,6,6,1,2],
-"classtests_1_1test__cloud__lookups__without__hardware_1_1_stand_in_handler.html":[2,6,6,0],
-"classtests_1_1test__cloud__lookups__without__hardware_1_1_stand_in_handler.html#a3a44aaa3db1d295dd2cefe0dc238f419":[2,6,6,0,2],
-"classtests_1_1test__cloud__lookups__without__hardware_1_1_stand_in_handler.html#a3f1d514e2bc34ea69d7c50f91a5c18af":[2,6,6,0,0],
-"classtests_1_1test__cloud__lookups__without__hardware_1_1_stand_in_handler.html#ab21b4e9530782e621a2781de3b1d8455":[2,6,6,0,3]
+"classtests_1_1test__cloud__lookups__without__hardware_1_1_recorder.html":[2,6,6,1]
 };

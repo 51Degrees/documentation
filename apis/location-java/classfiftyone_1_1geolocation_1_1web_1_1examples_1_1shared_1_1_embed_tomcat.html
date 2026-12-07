@@ -129,8 +129,16 @@ Static Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a650c91e7c6805494913f42e702e296f9" id="r_a650c91e7c6805494913f42e702e296f9"><td class="c-table__cell"><a id="a650c91e7c6805494913f42e702e296f9" name="a650c91e7c6805494913f42e702e296f9"></a>
 static&#160;void&#160;</td><td class="c-table__cell"><b>stopTomcat</b> ()</td></tr>
 <tr class="c-table__row memdesc:a650c91e7c6805494913f42e702e296f9"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Utility to shut Tomcat down. <br /></td></tr>
+<tr class="c-table__row memitem:a0ac6ff110961ea47977746569a97b613" id="r_a0ac6ff110961ea47977746569a97b613"><td class="c-table__cell">static&#160;File&#160;</td><td class="c-table__cell"><a class="el" href="#a0ac6ff110961ea47977746569a97b613">findRoot</a> (File start, String path)</td></tr>
+<tr class="c-table__row memdesc:a0ac6ff110961ea47977746569a97b613"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The folder that holds the path given, being the folder Java runs in or the nearest folder above it that has the path below it.  <br /></td></tr>
 <tr class="c-table__row memitem:aa20e50a6d4c4259bf1399ed5dd1d5084" id="r_aa20e50a6d4c4259bf1399ed5dd1d5084"><td class="c-table__cell">static&#160;void&#160;</td><td class="c-table__cell"><a class="el" href="#aa20e50a6d4c4259bf1399ed5dd1d5084">runWebApp</a> (String pathname, String workingDir, int port)  throws LifecycleException </td></tr>
 <tr class="c-table__row memdesc:aa20e50a6d4c4259bf1399ed5dd1d5084"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Utility to run a webapp in Tomcat at the server root address, wait and then shut down.  <br /></td></tr>
+<tr class="c-table__row memitem:ac3c43161ff5e4003ecac404ccffd4b07" id="r_ac3c43161ff5e4003ecac404ccffd4b07"><td class="c-table__cell">static&#160;void&#160;</td><td class="c-table__cell"><a class="el" href="#ac3c43161ff5e4003ecac404ccffd4b07">runWebApp</a> (String pathname, String workingDir, int port, Consumer&lt; PrintStream &gt; started)  throws LifecycleException </td></tr>
+<tr class="c-table__row memdesc:ac3c43161ff5e4003ecac404ccffd4b07"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Utility to run a webapp in Tomcat at the server root address, wait and then shut down.  <br /></td></tr>
+<tr class="c-table__row memitem:a8492c2f64ceb7df2d68881a55ae85bdb" id="r_a8492c2f64ceb7df2d68881a55ae85bdb"><td class="c-table__cell">static&#160;Tomcat&#160;</td><td class="c-table__cell"><a class="el" href="#a8492c2f64ceb7df2d68881a55ae85bdb">startPage</a> (String html, String workingDir, int port)  throws LifecycleException </td></tr>
+<tr class="c-table__row memdesc:a8492c2f64ceb7df2d68881a55ae85bdb"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Starts Tomcat with one page, served at every address, such as the page that says how to get a resource key.  <br /></td></tr>
+<tr class="c-table__row memitem:a1bbec7691755db0e4837774c78d59c2e" id="r_a1bbec7691755db0e4837774c78d59c2e"><td class="c-table__cell">static&#160;void&#160;</td><td class="c-table__cell"><a class="el" href="#a1bbec7691755db0e4837774c78d59c2e">runPage</a> (String html, String workingDir, int port, Consumer&lt; PrintStream &gt; started)  throws LifecycleException </td></tr>
+<tr class="c-table__row memdesc:a1bbec7691755db0e4837774c78d59c2e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Runs Tomcat with one page, as <code><a class="el" href="#a8492c2f64ceb7df2d68881a55ae85bdb">startPage</a></code> does, waits and then shuts down.  <br /></td></tr>
 <tr class="c-table__row memitem:a62dd5dfd43f6e1647b5430b31c6f9978" id="r_a62dd5dfd43f6e1647b5430b31c6f9978"><td class="c-table__cell">static&#160;void&#160;</td><td class="c-table__cell"><a class="el" href="#a62dd5dfd43f6e1647b5430b31c6f9978">runServlet</a> (HttpServlet servlet, String workingDir, String urlPattern, int port)  throws LifecycleException </td></tr>
 <tr class="c-table__row memdesc:a62dd5dfd43f6e1647b5430b31c6f9978"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Utility to run a servlet in Tomcat - wait and then shut down.  <br /></td></tr>
 </table><table class="c-table c-table--directory">
@@ -166,6 +174,109 @@ static&#160;Tomcat&#160;</td><td class="c-table__cell"><b>tomcat</b></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
+<a id="a0ac6ff110961ea47977746569a97b613" name="a0ac6ff110961ea47977746569a97b613"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a0ac6ff110961ea47977746569a97b613">&#9670;&#160;</a></span>findRoot()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">File fiftyone.geolocation.web.examples.shared.EmbedTomcat.findRoot </td>
+          <td>(</td>
+          <td class="c-table__cell">File</td>          <td class="c-table__cell"><span class="paramname"><em>start</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>path</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The folder that holds the path given, being the folder Java runs in or the nearest folder above it that has the path below it. </p>
+<p>The examples run from the repository root, and also from location/ or from the example's own folder. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">start</td><td>the folder to start from </td></tr>
+    <tr><td class="paramname">path</td><td>a path from the repository root, such as "location/geo-location.web.examples/geo-location.web.examples.mvc/src/main/webapp" </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the folder that holds the path, or null when no folder does </dd></dl>
+
+</div>
+</div>
+<a id="a1bbec7691755db0e4837774c78d59c2e" name="a1bbec7691755db0e4837774c78d59c2e"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a1bbec7691755db0e4837774c78d59c2e">&#9670;&#160;</a></span>runPage()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">void fiftyone.geolocation.web.examples.shared.EmbedTomcat.runPage </td>
+          <td>(</td>
+          <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>html</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>workingDir</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">int</td>          <td class="c-table__cell"><span class="paramname"><em>port</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">Consumer&lt; PrintStream &gt;</td>          <td class="c-table__cell"><span class="paramname"><em>started</em></span>&#160;) throws LifecycleException</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Runs Tomcat with one page, as <code><a class="el" href="#a8492c2f64ceb7df2d68881a55ae85bdb">startPage</a></code> does, waits and then shuts down. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">html</td><td>the page </td></tr>
+    <tr><td class="paramname">workingDir</td><td>where Tomcat should put its temp files etc </td></tr>
+    <tr><td class="paramname">port</td><td>the port to listen on </td></tr>
+    <tr><td class="paramname">started</td><td>writes what follows the address to browse to </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">LifecycleException</td><td>if Tomcat could not start or stop </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a62dd5dfd43f6e1647b5430b31c6f9978" name="a62dd5dfd43f6e1647b5430b31c6f9978"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a62dd5dfd43f6e1647b5430b31c6f9978">&#9670;&#160;</a></span>runServlet()</h2>
 
@@ -227,7 +338,7 @@ static&#160;Tomcat&#160;</td><td class="c-table__cell"><b>tomcat</b></td></tr>
 </div>
 </div>
 <a id="aa20e50a6d4c4259bf1399ed5dd1d5084" name="aa20e50a6d4c4259bf1399ed5dd1d5084"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aa20e50a6d4c4259bf1399ed5dd1d5084">&#9670;&#160;</a></span>runWebApp()</h2>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aa20e50a6d4c4259bf1399ed5dd1d5084">&#9670;&#160;</a></span>runWebApp() <span class="c-member__count">[1/2]</span></h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -265,8 +376,8 @@ static&#160;Tomcat&#160;</td><td class="c-table__cell"><b>tomcat</b></td></tr>
 <p>Utility to run a webapp in Tomcat at the server root address, wait and then shut down. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">pathname</td><td>path to the webapp folder from project root </td></tr>
-    <tr><td class="paramname">workingDir</td><td>where Tomcat should put its temp files etc </td></tr>
+    <tr><td class="paramname">pathname</td><td>path to the webapp folder from the repository root </td></tr>
+    <tr><td class="paramname">workingDir</td><td>where Tomcat should put its temp files etc, from the repository root </td></tr>
     <tr><td class="paramname">port</td><td>the port to listen on </td></tr>
   </table>
   </dd>
@@ -274,6 +385,121 @@ static&#160;Tomcat&#160;</td><td class="c-table__cell"><b>tomcat</b></td></tr>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">LifecycleException</td><td>if Tomcat could not start or stop </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac3c43161ff5e4003ecac404ccffd4b07" name="ac3c43161ff5e4003ecac404ccffd4b07"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ac3c43161ff5e4003ecac404ccffd4b07">&#9670;&#160;</a></span>runWebApp() <span class="c-member__count">[2/2]</span></h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">void fiftyone.geolocation.web.examples.shared.EmbedTomcat.runWebApp </td>
+          <td>(</td>
+          <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>pathname</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>workingDir</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">int</td>          <td class="c-table__cell"><span class="paramname"><em>port</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">Consumer&lt; PrintStream &gt;</td>          <td class="c-table__cell"><span class="paramname"><em>started</em></span>&#160;) throws LifecycleException</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Utility to run a webapp in Tomcat at the server root address, wait and then shut down. </p>
+<p>The webapp folder is found from the folder Java runs in, as <code><a class="el" href="#a0ac6ff110961ea47977746569a97b613">findRoot</a></code> does. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pathname</td><td>path to the webapp folder from the repository root </td></tr>
+    <tr><td class="paramname">workingDir</td><td>where Tomcat should put its temp files etc, from the repository root </td></tr>
+    <tr><td class="paramname">port</td><td>the port to listen on </td></tr>
+    <tr><td class="paramname">started</td><td>writes what follows the address to browse to, such as the Find out more section </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">LifecycleException</td><td>if Tomcat could not start or stop </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a8492c2f64ceb7df2d68881a55ae85bdb" name="a8492c2f64ceb7df2d68881a55ae85bdb"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a8492c2f64ceb7df2d68881a55ae85bdb">&#9670;&#160;</a></span>startPage()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">Tomcat fiftyone.geolocation.web.examples.shared.EmbedTomcat.startPage </td>
+          <td>(</td>
+          <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>html</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>workingDir</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">int</td>          <td class="c-table__cell"><span class="paramname"><em>port</em></span>&#160;) throws LifecycleException</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Starts Tomcat with one page, served at every address, such as the page that says how to get a resource key. </p>
+<p>The caller stops it. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">html</td><td>the page </td></tr>
+    <tr><td class="paramname">workingDir</td><td>where Tomcat should put its temp files etc </td></tr>
+    <tr><td class="paramname">port</td><td>the port to listen on, or 0 for any free port </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the running server </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">LifecycleException</td><td>if Tomcat could not start </td></tr>
   </table>
   </dd>
 </dl>

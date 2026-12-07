@@ -70,6 +70,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('getting_starte
 <p>This example is available in full on <a href="https://github.com/51Degrees/51degrees-go/tree/main/examples/ip-intelligence/getting_started_cloud">GitHub</a>.</p>
 <h2>Resource Key</h2>
 <p>The cloud service needs a Resource Key that includes IP Intelligence properties. Create one for free with the <a href="https://51degrees.com/configure/?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-go&amp;utm_content=examples-ip-intelligence-getting_started_cloud-main.go&amp;utm_term=resource-key">configuration page</a>, then put it in the <code>_51DEGREES_RESOURCE_KEY</code> environment variable, or give it as the example's first argument. Run with no Resource Key, the example says where to create one and which variable to put it in, and ends without an error.</p>
+<p>Most of these properties need a paid Resource Key. Because a Resource Key's properties are fixed when it is created, when the Resource Key does not include one of them the example gives the link to create a new Resource Key that includes it. Several of these properties are only in the Pro and Bespoke Resource Keys, so the example also gives the link to contact us.</p>
 <h2>Running the example</h2>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">cd examples/ip-intelligence</div>
 <div class="c-code__line">go run ./getting_started_cloud</div>
@@ -100,6 +101,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('getting_starte
 <div class="c-code__line"> </div>
 <div class="c-code__line">import (</div>
 <div class="c-code__line">    &quot;fmt&quot;</div>
+<div class="c-code__line">    &quot;io&quot;</div>
 <div class="c-code__line">    &quot;log&quot;</div>
 <div class="c-code__line">    &quot;os&quot;</div>
 <div class="c-code__line">    &quot;strings&quot;</div>
@@ -116,6 +118,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('getting_starte
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// configuratorURL is where a Resource Key can be created for free.</span></div>
 <div class="c-code__line">const configuratorURL = &quot;https:<span class="c-code__comment">//51degrees.com/configure/?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-go&amp;utm_content=examples-ip-intelligence-getting_started_cloud-main.go&amp;utm_term=resource-key-required&quot;</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// contactUs is where to ask about a paid Resource Key, which includes more</span></div>
+<div class="c-code__line"><span class="c-code__comment">// properties.</span></div>
+<div class="c-code__line">const contactUs = &quot;https:<span class="c-code__comment">//51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-go&amp;utm_content=examples-ip-intelligence-getting_started_cloud-main.go&amp;utm_term=paid-resource-key&quot;</span></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// findOutMore is printed when the example finishes.</span></div>
 <div class="c-code__line">const findOutMore = `</div>
@@ -156,22 +162,38 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('getting_starte
 <div class="c-code__line">    &quot;TimeZoneOffset&quot;,</div>
 <div class="c-code__line">}</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// freeProperties are the Properties a free Resource Key includes, so a missing</span></div>
+<div class="c-code__line"><span class="c-code__comment">// one of these does not mean a paid Resource Key is needed. The rest need a</span></div>
+<div class="c-code__line"><span class="c-code__comment">// paid Resource Key, and several of them are only in the Pro and Bespoke</span></div>
+<div class="c-code__line"><span class="c-code__comment">// Resource Keys.</span></div>
+<div class="c-code__line">var freeProperties = map[string]bool{</div>
+<div class="c-code__line">    &quot;Country&quot;: true,</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">func main() {</div>
 <div class="c-code__line">    resourceKey := os.Getenv(resourceKeyVariable)</div>
 <div class="c-code__line">    if len(os.Args) &gt; 1 {</div>
 <div class="c-code__line">        resourceKey = os.Args[1]</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line">    if resourceKey == &quot;&quot; {</div>
+<div class="c-code__line">    if err := run(resourceKey, os.Stdout); err != nil {</div>
+<div class="c-code__line">        log.Fatal(err)</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// run looks up each address with resourceKey and writes its Properties to</span></div>
+<div class="c-code__line"><span class="c-code__comment">// out.</span></div>
+<div class="c-code__line">func run(resourceKey <span class="c-code__keywordtype">string</span>, out io.Writer) error {</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> resourceKey == <span class="c-code__stringliteral">&quot;&quot;</span> {</div>
 <div class="c-code__line">        <span class="c-code__comment">// With no Resource Key there is nothing to look up, so the example</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// says how to get one and ends cleanly, which lets it run with no</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// settings.</span></div>
-<div class="c-code__line">        fmt.Printf(&quot;No Resource Key was given, so the example does not use &quot;+</div>
-<div class="c-code__line">            &quot;the cloud service. Create one that includes IP Intelligence &quot;+</div>
-<div class="c-code__line">            &quot;properties for free at %s, then put it in the %s environment &quot;+</div>
-<div class="c-code__line">            &quot;variable or give it as the first argument.\n&quot;,</div>
+<div class="c-code__line">        fmt.Fprintf(out, <span class="c-code__stringliteral">&quot;No Resource Key was given, so the example does not use &quot;</span>+</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;the cloud service. Create one that includes IP Intelligence &quot;</span>+</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;properties for free at %s, then put it in the %s environment &quot;</span>+</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;variable or give it as the first argument.\n&quot;</span>,</div>
 <div class="c-code__line">            configuratorURL, resourceKeyVariable)</div>
-<div class="c-code__line">        fmt.Print(findOutMore)</div>
-<div class="c-code__line">        return</div>
+<div class="c-code__line">        fmt.Fprint(out, findOutMore)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> nil</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment">// The Cloud Request Engine sends the evidence to the cloud service, and</span></div>
@@ -180,63 +202,81 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('getting_starte
 <div class="c-code__line">        SetResourceKey(resourceKey).</div>
 <div class="c-code__line">        Build()</div>
 <div class="c-code__line">    if err != nil {</div>
-<div class="c-code__line">        log.Fatalf(&quot;Failed to create the cloud request engine: %v&quot;, err)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> fmt.Errorf(<span class="c-code__stringliteral">&quot;failed to create the cloud request engine: %w&quot;</span>, err)</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">    pipeline, err := core.NewPipelineBuilder().</div>
 <div class="c-code__line">        AddFlowElement(requestEngine).</div>
 <div class="c-code__line">        AddFlowElement(ipi_cloud.New(nil)).</div>
 <div class="c-code__line">        Build()</div>
 <div class="c-code__line">    if err != nil {</div>
-<div class="c-code__line">        log.Fatalf(&quot;Failed to create the pipeline: %v&quot;, err)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> fmt.Errorf(<span class="c-code__stringliteral">&quot;failed to create the pipeline: %w&quot;</span>, err)</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">    defer pipeline.Close()</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    for _, ip := range ipAddresses {</div>
+<div class="c-code__line">    <span class="c-code__comment">// needsPaid is set when the Resource Key does not include a property</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// that needs a paid one, so the example says where to ask about one.</span></div>
+<div class="c-code__line">    needsPaid := <span class="c-code__keyword">false</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">for</span> _, ip := range ipAddresses {</div>
 <div class="c-code__line">        <span class="c-code__comment">// The cloud service looks up the address in the query.client-ip</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// evidence.</span></div>
 <div class="c-code__line">        fd := pipeline.CreateFlowData()</div>
-<div class="c-code__line">        fd.AddEvidence(&quot;query.client-ip&quot;, ip)</div>
-<div class="c-code__line">        if err := fd.Process(); err != nil {</div>
-<div class="c-code__line">            log.Fatalf(<span class="c-code__stringliteral">&quot;Failed to process %s: %v&quot;</span>, ip, err)</div>
+<div class="c-code__line">        fd.AddEvidence(<span class="c-code__stringliteral">&quot;query.client-ip&quot;</span>, ip)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> err := fd.Process(); err != nil {</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span> fmt.Errorf(<span class="c-code__stringliteral">&quot;failed to process %s: %w&quot;</span>, ip, err)</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">        data, err := core.Get[*ipi_cloud.Data](fd)</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">if</span> err != nil {</div>
-<div class="c-code__line">            log.Fatalf(<span class="c-code__stringliteral">&quot;No IP Intelligence results for %s: %v&quot;</span>, ip, err)</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span> fmt.Errorf(<span class="c-code__stringliteral">&quot;no IP Intelligence results for %s: %w&quot;</span>, ip, err)</div>
 <div class="c-code__line">        }</div>
-<div class="c-code__line">        fmt.Printf(<span class="c-code__stringliteral">&quot;Results for %s:\n&quot;</span>, ip)</div>
+<div class="c-code__line">        fmt.Fprintf(out, <span class="c-code__stringliteral">&quot;Results for %s:\n&quot;</span>, ip)</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">for</span> _, name := range properties {</div>
-<div class="c-code__line">            fmt.Printf(<span class="c-code__stringliteral">&quot;\t%s: %s\n&quot;</span>, name, valueText(data, strings.ToLower(name)))</div>
+<div class="c-code__line">            text, included := valueText(data, strings.ToLower(name))</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">if</span> !included &amp;&amp; !freeProperties[name] {</div>
+<div class="c-code__line">                needsPaid = <span class="c-code__keyword">true</span></div>
+<div class="c-code__line">            }</div>
+<div class="c-code__line">            fmt.Fprintf(out, <span class="c-code__stringliteral">&quot;\t%s: %s\n&quot;</span>, name, text)</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line">    fmt.Print(findOutMore)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> needsPaid {</div>
+<div class="c-code__line">        fmt.Fprintf(out, <span class="c-code__stringliteral">&quot;\nSome of these properties are not in your Resource &quot;</span>+</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;Key, and a Resource Key&#39;s properties cannot be changed after it &quot;</span>+</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;is created. Create a new Resource Key that includes the ones you &quot;</span>+</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;need at %s\n&quot;</span>+</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;Several of them are only in the Pro and Bespoke Resource Keys, so &quot;</span>+</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;contact us about one at %s\n&quot;</span>,</div>
+<div class="c-code__line">            configuratorURL, contactUs)</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    fmt.Fprint(out, findOutMore)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> nil</div>
 <div class="c-code__line">}</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__comment">// valueText gives a Property&#39;s value as text, or the reason it has none. A</span></div>
-<div class="c-code__line"><span class="c-code__comment">// weighted Property gives each value with its weighting.</span></div>
-<div class="c-code__line">func valueText(data *ipi_cloud.Data, name <span class="c-code__keywordtype">string</span>) <span class="c-code__keywordtype">string</span> {</div>
+<div class="c-code__line"><span class="c-code__comment">// valueText gives a Property&#39;s value as text, or the reason it has none, and</span></div>
+<div class="c-code__line"><span class="c-code__comment">// whether the Property is in the results. A weighted Property gives each</span></div>
+<div class="c-code__line"><span class="c-code__comment">// value with its weighting.</span></div>
+<div class="c-code__line">func valueText(data *ipi_cloud.Data, name <span class="c-code__keywordtype">string</span>) (string, bool) {</div>
 <div class="c-code__line">    value, err := data.Get(name)</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">if</span> err != nil {</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;This property is not in the results, so the Resource Key may not include it.&quot;</span></div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;This property is not in the results, so the Resource Key may not include it.&quot;</span>, <span class="c-code__keyword">false</span></div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">switch</span> v := value.(type) {</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">case</span> engines.AspectPropertyValue[[]core.WeightedValue[string]]:</div>
 <div class="c-code__line">        values, err := v.Value()</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">if</span> err != nil {</div>
-<div class="c-code__line">            <span class="c-code__keywordflow">return</span> v.NoValueMessage()</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span> v.NoValueMessage(), <span class="c-code__keyword">true</span></div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">        parts := make([]<span class="c-code__keywordtype">string</span>, 0, len(values))</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">for</span> _, w := range values {</div>
 <div class="c-code__line">            parts = append(parts, fmt.Sprintf(<span class="c-code__stringliteral">&quot;%s (%.2f)&quot;</span>, w.Value(), w.Weighting()))</div>
 <div class="c-code__line">        }</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">return</span> strings.Join(parts, <span class="c-code__stringliteral">&quot;, &quot;</span>)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> strings.Join(parts, <span class="c-code__stringliteral">&quot;, &quot;</span>), <span class="c-code__keyword">true</span></div>
 <div class="c-code__line">    <span class="c-code__keywordflow">case</span> engines.AspectPropertyValue[string]:</div>
 <div class="c-code__line">        text, err := v.Value()</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">if</span> err != nil {</div>
-<div class="c-code__line">            <span class="c-code__keywordflow">return</span> v.NoValueMessage()</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span> v.NoValueMessage(), <span class="c-code__keyword">true</span></div>
 <div class="c-code__line">        }</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">return</span> text</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> text, <span class="c-code__keyword">true</span></div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">return</span> fmt.Sprint(value)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> fmt.Sprint(value), <span class="c-code__keyword">true</span></div>
 <div class="c-code__line">}</div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->

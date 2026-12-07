@@ -80,6 +80,18 @@ Static Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a6b214276aa6de1ac0a66cc0546e452c8"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The "Find out more" section for the end of a web page.  <br /></td></tr>
 <tr class="c-table__row memitem:a211983ae535f95f2f78d37b2e89ba23e" id="r_a211983ae535f95f2f78d37b2e89ba23e"><td class="c-table__cell">static&#160;</td><td class="c-table__cell"><a class="el" href="#a211983ae535f95f2f78d37b2e89ba23e">printFindOutMore</a> ($exampleFile)</td></tr>
 <tr class="c-table__row memdesc:a211983ae535f95f2f78d37b2e89ba23e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Writes the "Find out more" section, as text from the command line and as HTML from a web server.  <br /></td></tr>
+<tr class="c-table__row memitem:a84077ae5218d2acfa0f0a2d238aae799" id="r_a84077ae5218d2acfa0f0a2d238aae799"><td class="c-table__cell">static&#160;</td><td class="c-table__cell"><a class="el" href="#a84077ae5218d2acfa0f0a2d238aae799">withoutKey</a> ($text, $key)</td></tr>
+<tr class="c-table__row memdesc:a84077ae5218d2acfa0f0a2d238aae799"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The text with the resource key replaced by KEY_HIDDEN.  <br /></td></tr>
+<tr class="c-table__row memitem:ad9f006d6b7d180ad4cf8181f9e0b1bc1" id="r_ad9f006d6b7d180ad4cf8181f9e0b1bc1"><td class="c-table__cell">static&#160;</td><td class="c-table__cell"><a class="el" href="#ad9f006d6b7d180ad4cf8181f9e0b1bc1">hideKeyInErrors</a> ($key, $exampleFile)</td></tr>
+<tr class="c-table__row memdesc:ad9f006d6b7d180ad4cf8181f9e0b1bc1"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Makes an error that ends the example, such as the cloud service being out of reach, say what went wrong without the resource key.  <br /></td></tr>
+<tr class="c-table__row memitem:a0ef34bb2336e10854521d16b4926a94a" id="r_a0ef34bb2336e10854521d16b4926a94a"><td class="c-table__cell">static&#160;</td><td class="c-table__cell"><a class="el" href="#a0ef34bb2336e10854521d16b4926a94a">getMissingProperties</a> ($pipeline, $names)</td></tr>
+<tr class="c-table__row memdesc:a0ef34bb2336e10854521d16b4926a94a"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The properties among those named that need a paid resource key and that the key in use does not return.  <br /></td></tr>
+<tr class="c-table__row memitem:adcab9e6d906ec50a0fd738fb9ea7c7f6" id="r_adcab9e6d906ec50a0fd738fb9ea7c7f6"><td class="c-table__cell">static&#160;</td><td class="c-table__cell"><a class="el" href="#adcab9e6d906ec50a0fd738fb9ea7c7f6">getPaidValue</a> ($pipeline, $location, $name)</td></tr>
+<tr class="c-table__row memdesc:adcab9e6d906ec50a0fd738fb9ea7c7f6"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Format a property that only a paid resource key returns for display, or say that it needs one when the key in use does not return it.  <br /></td></tr>
+<tr class="c-table__row memitem:ae9d0a3662e5f7c162083228cef00b2f7" id="r_ae9d0a3662e5f7c162083228cef00b2f7"><td class="c-table__cell">static&#160;</td><td class="c-table__cell"><a class="el" href="#ae9d0a3662e5f7c162083228cef00b2f7">getPaidPropertiesMessage</a> ($missing, $exampleFile)</td></tr>
+<tr class="c-table__row memdesc:ae9d0a3662e5f7c162083228cef00b2f7"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The message an example gives once when the resource key does not return properties that need a paid one.  <br /></td></tr>
+<tr class="c-table__row memitem:acac3cef96f53ea53167c045bb07097e6" id="r_acac3cef96f53ea53167c045bb07097e6"><td class="c-table__cell">static&#160;</td><td class="c-table__cell"><a class="el" href="#acac3cef96f53ea53167c045bb07097e6">printPaidPropertiesMessage</a> ($missing, $exampleFile)</td></tr>
+<tr class="c-table__row memdesc:acac3cef96f53ea53167c045bb07097e6"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Writes the message for the properties the resource key does not return, as a line of text from the command line and as a paragraph whose links can be followed from a web server.  <br /></td></tr>
 <tr class="c-table__row memitem:aad26606d23412e25053485b69b3eb583" id="r_aad26606d23412e25053485b69b3eb583"><td class="c-table__cell">static&#160;</td><td class="c-table__cell"><a class="el" href="#aad26606d23412e25053485b69b3eb583">lineBreak</a> ()</td></tr>
 <tr class="c-table__row memdesc:aad26606d23412e25053485b69b3eb583"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A line break, being a new line from the command line and an HTML line break from a web server, so that an example reads well run either way.  <br /></td></tr>
 </table><table class="c-table c-table--directory">
@@ -89,6 +101,14 @@ Data Fields</h2></td></tr>
 const&#160;</td><td class="c-table__cell"><b>RESOURCE_KEY_VARIABLE</b> = '_51DEGREES_RESOURCE_KEY'</td></tr>
 <tr class="c-table__row memitem:a41dc95341f8ef3cc039d7c2345d1a4fb" id="r_a41dc95341f8ef3cc039d7c2345d1a4fb"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a41dc95341f8ef3cc039d7c2345d1a4fb">RESOURCE_KEY_ENV_VAR</a> = 'resource_key'</td></tr>
 <tr class="c-table__row memdesc:a41dc95341f8ef3cc039d7c2345d1a4fb"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The environment variable read for the resource key when RESOURCE_KEY_VARIABLE is not set or is empty.  <br /></td></tr>
+<tr class="c-table__row memitem:a10ee140dc0ab37a75de59dabcb22f46c" id="r_a10ee140dc0ab37a75de59dabcb22f46c"><td class="c-table__cell"><a id="a10ee140dc0ab37a75de59dabcb22f46c" name="a10ee140dc0ab37a75de59dabcb22f46c"></a>
+const&#160;</td><td class="c-table__cell"><b>NEEDS_PAID_KEY</b> = 'needs a paid Resource Key'</td></tr>
+<tr class="c-table__row memitem:a0f86767ffe2e6b9232c5f1a7c7b4d476" id="r_a0f86767ffe2e6b9232c5f1a7c7b4d476"><td class="c-table__cell"><a id="a0f86767ffe2e6b9232c5f1a7c7b4d476" name="a0f86767ffe2e6b9232c5f1a7c7b4d476"></a>
+const&#160;</td><td class="c-table__cell"><b>PAID_PROPERTY</b> = 'Road'</td></tr>
+<tr class="c-table__row memitem:a132a8ea0da4eca3262e7693b7bd6ddcc" id="r_a132a8ea0da4eca3262e7693b7bd6ddcc"><td class="c-table__cell"><a id="a132a8ea0da4eca3262e7693b7bd6ddcc" name="a132a8ea0da4eca3262e7693b7bd6ddcc"></a>
+const&#160;</td><td class="c-table__cell"><b>FREE_PROPERTIES</b> = ['country', 'javascript']</td></tr>
+<tr class="c-table__row memitem:ab9b495b7be2813c11318da4f6c9f8c6b" id="r_ab9b495b7be2813c11318da4f6c9f8c6b"><td class="c-table__cell"><a id="ab9b495b7be2813c11318da4f6c9f8c6b" name="ab9b495b7be2813c11318da4f6c9f8c6b"></a>
+const&#160;</td><td class="c-table__cell"><b>KEY_HIDDEN</b> = '(the resource key that is set)'</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
 <a id="aeee6f8b7c437ad8c6c257774582f7edc" name="aeee6f8b7c437ad8c6c257774582f7edc"></a>
@@ -167,6 +187,144 @@ const&#160;</td><td class="c-table__cell"><b>RESOURCE_KEY_VARIABLE</b> = '_51DEG
 
 </div>
 </div>
+<a id="a0ef34bb2336e10854521d16b4926a94a" name="a0ef34bb2336e10854521d16b4926a94a"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a0ef34bb2336e10854521d16b4926a94a">&#9670;&#160;</a></span>getMissingProperties()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\geolocation\examples\cloud\classes\Constants::getMissingProperties </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>$pipeline</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>$names</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The properties among those named that need a paid resource key and that the key in use does not return. </p>
+<p>The location engine's properties are the ones the cloud service lists for the key. The FREE_PROPERTIES are held back, so a missing free property is not treated as needing a paid key.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">Pipeline</td><td class="paramname">$pipeline</td><td></td></tr>
+    <tr><td class="paramtype">string[]</td><td class="paramname">$names</td><td>The property names, in any case </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">string[] The names the key does not return, as given </dd></dl>
+
+</div>
+</div>
+<a id="ae9d0a3662e5f7c162083228cef00b2f7" name="ae9d0a3662e5f7c162083228cef00b2f7"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ae9d0a3662e5f7c162083228cef00b2f7">&#9670;&#160;</a></span>getPaidPropertiesMessage()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\geolocation\examples\cloud\classes\Constants::getPaidPropertiesMessage </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>$missing</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>$exampleFile</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The message an example gives once when the resource key does not return properties that need a paid one. </p>
+<p>A resource key's properties cannot be changed after it is created, so the message says to create a new one that includes them, and gives the link to contact us, because the address properties are only in the Pro and Bespoke resource keys.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">string[]</td><td class="paramname">$missing</td><td>The properties the key does not return </td></tr>
+    <tr><td class="paramtype">string</td><td class="paramname">$exampleFile</td><td>The example's file, <b>FILE</b> </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">string </dd></dl>
+
+</div>
+</div>
+<a id="adcab9e6d906ec50a0fd738fb9ea7c7f6" name="adcab9e6d906ec50a0fd738fb9ea7c7f6"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#adcab9e6d906ec50a0fd738fb9ea7c7f6">&#9670;&#160;</a></span>getPaidValue()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\geolocation\examples\cloud\classes\Constants::getPaidValue </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>$pipeline</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>$location</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>$name</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Format a property that only a paid resource key returns for display, or say that it needs one when the key in use does not return it. </p>
+<p>The value is only read when the key returns the property.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">Pipeline</td><td class="paramname">$pipeline</td><td></td></tr>
+    <tr><td class="paramtype">mixed</td><td class="paramname">$location</td><td>The location results </td></tr>
+    <tr><td class="paramtype">string</td><td class="paramname">$name</td><td>The property name </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">string </dd></dl>
+
+</div>
+</div>
 <a id="a37d79363461fe36351a42cababf212e7" name="a37d79363461fe36351a42cababf212e7"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a37d79363461fe36351a42cababf212e7">&#9670;&#160;</a></span>getTaggedLink()</h2>
 
@@ -213,6 +371,49 @@ const&#160;</td><td class="c-table__cell"><b>RESOURCE_KEY_VARIABLE</b> = '_51DEG
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">string </dd></dl>
+
+</div>
+</div>
+<a id="ad9f006d6b7d180ad4cf8181f9e0b1bc1" name="ad9f006d6b7d180ad4cf8181f9e0b1bc1"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ad9f006d6b7d180ad4cf8181f9e0b1bc1">&#9670;&#160;</a></span>hideKeyInErrors()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\geolocation\examples\cloud\classes\Constants::hideKeyInErrors </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>$key</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>$exampleFile</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Makes an error that ends the example, such as the cloud service being out of reach, say what went wrong without the resource key. </p>
+<p>From the command line the message goes to standard error, followed by the "Find out more" section, and the example ends with status 1. From a web server the message goes to the server's log, and the page says only that the example stopped.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">string</td><td class="paramname">$key</td><td>The resource key in use </td></tr>
+    <tr><td class="paramtype">string</td><td class="paramname">$exampleFile</td><td>The example's file, <b>FILE</b> </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -282,6 +483,92 @@ const&#160;</td><td class="c-table__cell"><b>RESOURCE_KEY_VARIABLE</b> = '_51DEG
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="acac3cef96f53ea53167c045bb07097e6" name="acac3cef96f53ea53167c045bb07097e6"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#acac3cef96f53ea53167c045bb07097e6">&#9670;&#160;</a></span>printPaidPropertiesMessage()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\geolocation\examples\cloud\classes\Constants::printPaidPropertiesMessage </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>$missing</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>$exampleFile</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Writes the message for the properties the resource key does not return, as a line of text from the command line and as a paragraph whose links can be followed from a web server. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">string[]</td><td class="paramname">$missing</td><td>The properties the key does not return </td></tr>
+    <tr><td class="paramtype">string</td><td class="paramname">$exampleFile</td><td>The example's file, <b>FILE</b> </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a84077ae5218d2acfa0f0a2d238aae799" name="a84077ae5218d2acfa0f0a2d238aae799"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a84077ae5218d2acfa0f0a2d238aae799">&#9670;&#160;</a></span>withoutKey()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone\pipeline\geolocation\examples\cloud\classes\Constants::withoutKey </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>$text</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>$key</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The text with the resource key replaced by KEY_HIDDEN. </p>
+<p>The cloud service's errors carry the address of the request, which holds the key.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">string</td><td class="paramname">$text</td><td></td></tr>
+    <tr><td class="paramtype">string</td><td class="paramname">$key</td><td>The resource key in use </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">string </dd></dl>
 
 </div>
 </div>

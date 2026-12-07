@@ -309,14 +309,27 @@ The Enterprise data file has every property.
 <div class="c-code__line">    <span class="c-code__comment"># This file contains the 20,000 most commonly seen combinations of header values </span></div>
 <div class="c-code__line">    <span class="c-code__comment"># that are relevant to device detection. For example, User-Agent and UA-CH headers.</span></div>
 <div class="c-code__line">    evidence_file = argv[1] <span class="c-code__keywordflow">if</span> len(argv) &gt; 1 <span class="c-code__keywordflow">else</span> ExampleUtils.find_file(EVIDENCE_FILE_NAME)</div>
-<div class="c-code__line">    <span class="c-code__comment"># Finally, get the location for the output file. Use the same location as the</span></div>
-<div class="c-code__line">    <span class="c-code__comment"># evidence if a path is not supplied on the command line.</span></div>
-<div class="c-code__line">    output_file = argv[2] <span class="c-code__keywordflow">if</span> len(argv) &gt; 2 <span class="c-code__keywordflow">else</span> Path.joinpath(Path(evidence_file).absolute().parent, <span class="c-code__stringliteral">&quot;offline-processing-output.yml&quot;</span>)</div>
 <div class="c-code__line">   </div>
 <div class="c-code__line">    <span class="c-code__comment"># Configure a logger to output to the console.</span></div>
 <div class="c-code__line">    logger = Logger(min_level=<span class="c-code__stringliteral">&quot;info&quot;</span>)</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (data_file != <span class="c-code__keywordtype">None</span>):</div>
+<div class="c-code__line">    <span class="c-code__comment"># A missing file is printed plainly, as the performance example does,</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># rather than logged, as the logger escapes the backslashes of a</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># Windows path.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> data_file <span class="c-code__keywordflow">is</span> <span class="c-code__keywordtype">None</span>:</div>
+<div class="c-code__line">        print(<span class="c-code__stringliteral">&quot;Failed to find a device detection data file. Make sure the &quot;</span></div>
+<div class="c-code__line">              <span class="c-code__stringliteral">&quot;data submodule is there, by running &quot;</span></div>
+<div class="c-code__line">              <span class="c-code__stringliteral">&quot;`git submodule update --init --recursive`, and run this &quot;</span></div>
+<div class="c-code__line">              <span class="c-code__stringliteral">&quot;example again to download the file.&quot;</span>)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> evidence_file <span class="c-code__keywordflow">is</span> <span class="c-code__keywordtype">None</span>:</div>
+<div class="c-code__line">        <span class="c-code__comment"># The file could not be found or downloaded, so say where it goes.</span></div>
+<div class="c-code__line">        print(ExampleUtils.get_missing_evidence_file_message(</div>
+<div class="c-code__line">            EVIDENCE_FILE_NAME, <span class="c-code__stringliteral">&quot;as the second argument&quot;</span>))</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> data_file <span class="c-code__keywordflow">is</span> <span class="c-code__keywordflow">not</span> <span class="c-code__keywordtype">None</span> <span class="c-code__keywordflow">and</span> evidence_file <span class="c-code__keywordflow">is</span> <span class="c-code__keywordflow">not</span> <span class="c-code__keywordtype">None</span>:</div>
+<div class="c-code__line">        <span class="c-code__comment"># Finally, get the location for the output file. Use the same</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># location as the evidence if a path is not supplied on the command</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># line.</span></div>
+<div class="c-code__line">        output_file = argv[2] <span class="c-code__keywordflow">if</span> len(argv) &gt; 2 <span class="c-code__keywordflow">else</span> Path.joinpath(Path(evidence_file).absolute().parent, <span class="c-code__stringliteral">&quot;offline-processing-output.yml&quot;</span>)</div>
 <div class="c-code__line">        <span class="c-code__keyword">with</span> open(output_file, <span class="c-code__stringliteral">&quot;w&quot;</span>) <span class="c-code__keyword">as</span> output:</div>
 <div class="c-code__line">            <span class="c-code__keyword">with</span> open(evidence_file, <span class="c-code__stringliteral">&quot;r&quot;</span>) <span class="c-code__keyword">as</span> input:</div>
 <div class="c-code__line">                needs_enterprise = OfflineProcessing().run(</div>
@@ -324,12 +337,6 @@ The Enterprise data file has every property.
 <div class="c-code__line">        print(f<span class="c-code__stringliteral">&quot;Processing complete. See results in: &#39;{output_file}&#39;&quot;</span>)</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">if</span> needs_enterprise:</div>
 <div class="c-code__line">            print(ExampleUtils.get_enterprise_note(CONTACT_US))</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">else</span>:</div>
-<div class="c-code__line">        logger.log(<span class="c-code__stringliteral">&quot;error&quot;</span>,</div>
-<div class="c-code__line">            <span class="c-code__stringliteral">&quot;Failed to find a device detection data file. Make sure the &quot;</span> +</div>
-<div class="c-code__line">            <span class="c-code__stringliteral">&quot;data submodule is there, by running &quot;</span> +</div>
-<div class="c-code__line">            <span class="c-code__stringliteral">&quot;`git submodule update --init --recursive`, and run this &quot;</span> +</div>
-<div class="c-code__line">            <span class="c-code__stringliteral">&quot;example again to download the file.&quot;</span>)</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment"># The results are in the output file, so the links are printed to the</span></div>
 <div class="c-code__line">    <span class="c-code__comment"># console.</span></div>

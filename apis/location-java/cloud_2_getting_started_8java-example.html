@@ -168,10 +168,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2_gettin
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.pipeline.cloudrequestengine.data.CloudRequestData;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.pipeline.core.data.FlowData;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.pipeline.core.flowelements.Pipeline;</div>
-<div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.pipeline.engines.data.AspectPropertyValue;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> org.slf4j.ILoggerFactory;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> org.slf4j.LoggerFactory;</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> java.io.PrintStream;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> <span class="c-code__keyword">static</span> fiftyone.geolocation.core.Constants.EVIDENCE_GEO_LAT_PARAM_KEY;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> <span class="c-code__keyword">static</span> fiftyone.geolocation.core.Constants.EVIDENCE_GEO_LON_PARAM_KEY;</div>
@@ -181,6 +181,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2_gettin
 <div class="c-code__line">    }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> ILoggerFactory loggerFactory = LoggerFactory.getILoggerFactory();</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">    <span class="c-code__keyword">static</span> <span class="c-code__keyword">final</span> String EXAMPLE_TAG =</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&quot;geo-location.shell.examples-gettingstarted.java&quot;</span>;</div>
 <div class="c-code__line"></div>
 <div class="c-code__line">    <span class="c-code__keyword">public</span> <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> <a id="a1" name="a1"></a><a class="code hl_function" href="classfiftyone_1_1geolocation_1_1examples_1_1cloud_1_1_getting_started.html#abcde58fe679a16fe256aab8acdff733f">main</a>(String[] args) <span class="c-code__keywordflow">throws</span> Exception {</div>
 <div class="c-code__line">        <span class="c-code__comment">// Obtain a resource key for free at https://51degrees.com/configure?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-java&amp;utm_content=geo-location.shell.examples-src-main-java-fiftyone-geolocation-examples-cloud-gettingstarted.java&amp;utm_term=main</span></div>
@@ -208,13 +211,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2_gettin
 <div class="c-code__line">                    .addEvidence(EVIDENCE_GEO_LON_PARAM_KEY, <span class="c-code__stringliteral">&quot;-0.9822207999999999&quot;</span>)</div>
 <div class="c-code__line">                    .process();</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">                AspectPropertyValue&lt;String&gt; country = flowData.get(GeoData.class).getCountry();</div>
-<div class="c-code__line"> </div>
 <div class="c-code__line">                System.out.println(flowData.get(CloudRequestData.class).getJsonResponse());</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">                System.out.println(<span class="c-code__stringliteral">&quot;Country: &quot;</span> + country.toString());</div>
-<div class="c-code__line"> </div>
-<div class="c-code__line">                System.out.println(flowData.get(GeoData.class).getRegion());</div>
+<div class="c-code__line">                writeValues(System.out, flowData.get(GeoData.class));</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line">        }</div>
 <div class="c-code__line">        FindOutMore.write(</div>
@@ -222,8 +221,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2_gettin
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;https://51degrees.com/documentation/_reverse_geocoding__examples__getting_started_51_degrees_cloud.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-java&amp;utm_content=geo-location.shell.examples-gettingstarted.java&amp;utm_term=find-out-more&quot;</span>,</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;https://51degrees.com/location?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-java&amp;utm_content=geo-location.shell.examples-gettingstarted.java&amp;utm_term=find-out-more&quot;</span>);</div>
 <div class="c-code__line">    }</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">    <span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> writeValues(PrintStream output, GeoData geo) {</div>
+<div class="c-code__line">        output.println(<span class="c-code__stringliteral">&quot;Country: &quot;</span> +</div>
+<div class="c-code__line">            FindOutMore.valueOrNotInKey(geo::getCountry, EXAMPLE_TAG));</div>
+<div class="c-code__line">        output.println(<span class="c-code__stringliteral">&quot;Region: &quot;</span> +</div>
+<div class="c-code__line">            FindOutMore.valueOrPaid(geo::getRegion, <span class="c-code__stringliteral">&quot;Region&quot;</span>, EXAMPLE_TAG));</div>
+<div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
-<div class="ttc" id="aclassfiftyone_1_1geolocation_1_1examples_1_1cloud_1_1_getting_started_html_abcde58fe679a16fe256aab8acdff733f"><div class="ttname"><a href="classfiftyone_1_1geolocation_1_1examples_1_1cloud_1_1_getting_started.html#abcde58fe679a16fe256aab8acdff733f">fiftyone.geolocation.examples.cloud.GettingStarted.main</a></div><div class="ttdeci">static void main(String[] args)</div><div class="ttdoc">Run the example.</div><div class="ttdef"><b>Definition</b> GettingStarted.java:92</div></div>
+<div class="ttc" id="aclassfiftyone_1_1geolocation_1_1examples_1_1cloud_1_1_getting_started_html_abcde58fe679a16fe256aab8acdff733f"><div class="ttname"><a href="classfiftyone_1_1geolocation_1_1examples_1_1cloud_1_1_getting_started.html#abcde58fe679a16fe256aab8acdff733f">fiftyone.geolocation.examples.cloud.GettingStarted.main</a></div><div class="ttdeci">static void main(String[] args)</div><div class="ttdoc">Run the example.</div><div class="ttdef"><b>Definition</b> GettingStarted.java:98</div></div>
 <div class="ttc" id="aclassfiftyone_1_1geolocation_1_1examples_1_1cloud_1_1_getting_started_html_ae334b8965d2877ac439c084f253cd296"><div class="ttname"><a href="classfiftyone_1_1geolocation_1_1examples_1_1cloud_1_1_getting_started.html#ae334b8965d2877ac439c084f253cd296">fiftyone.geolocation.examples.cloud.GettingStarted.GettingStarted</a></div><div class="ttdeci">GettingStarted()</div><div class="ttdoc">Create a new instance.</div><div class="ttdef"><b>Definition</b> GettingStarted.java:81</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->

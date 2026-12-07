@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ipi-onprem-sus
 <div class="c-code__line">    <span class="c-code__comment">// the typed location and network set.</span></div>
 <div class="c-code__line">    let <a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>: Arc&lt;Pipeline&gt; = IpIntelligencePipelineBuilder::on_premise(&amp;options.data_file)</div>
 <div class="c-code__line">        .performance_profile(PerformanceProfile::LowMemory)</div>
-<div class="c-code__line">        .properties(<a class="code hl_variable" href="ipi-onprem-suspicious_8rs.html#a1890ba08c56ee0fdf82b489df7463d96">SUSPICIOUS_PROPERTIES</a>.iter().chain(<a class="code hl_variable" href="ipi-onprem-suspicious_8rs.html#a4cd105e3e5494a90c5f074f8041a4963">FREE_PROPERTIES</a>).copied())</div>
+<div class="c-code__line">        .properties(<a class="code hl_variable" href="ipi-onprem-suspicious_8rs.html#a1890ba08c56ee0fdf82b489df7463d96">SUSPICIOUS_PROPERTIES</a>.iter().chain(<a class="code hl_variable" href="dd-cloud-configurator_8rs.html#ab2c68ff81e55bb3a98d3036f84e3ba2b">FREE_PROPERTIES</a>).copied())</div>
 <div class="c-code__line">        <span class="c-code__comment">// Automatic updates and the file-system watcher are left off so the</span></div>
 <div class="c-code__line">        <span class="c-code__comment">// example is self-contained and does not reach out to the network.</span></div>
 <div class="c-code__line">        .auto_update(<span class="c-code__keyword">false</span>)</div>
@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ipi-onprem-sus
 <div class="c-code__line">    writeln!(out)?;</div>
 <div class="c-code__line">    ip_intelligence_examples::write_data_file_warnings(&amp;options.data_file, out)?;</div>
 <div class="c-code__line">    let missing = examples_shared::missing_properties(<a class="code hl_variable" href="ipi-onprem-suspicious_8rs.html#a1890ba08c56ee0fdf82b489df7463d96">SUSPICIOUS_PROPERTIES</a>, &amp;<a class="code hl_variable" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5">available</a>);</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">if</span> let <a class="code hl_function" href="data__file__check_8rs.html#af237e159d58cb9c57a1bd88cfd455988">Some</a>(message) = examples_shared::enterprise_data_file_message(&amp;missing, <a class="code hl_variable" href="dd-onprem-getting-started_8rs.html#a65560ade98913e76a1868a9845e47e52">CONTACT_US_URL</a>) {</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> let <a class="code hl_function" href="data__file__check_8rs.html#af237e159d58cb9c57a1bd88cfd455988">Some</a>(message) = examples_shared::enterprise_data_file_message(&amp;missing, <a class="code hl_variable" href="dd-cloud-configurator_8rs.html#a65560ade98913e76a1868a9845e47e52">CONTACT_US_URL</a>) {</div>
 <div class="c-code__line">        writeln!(out)?;</div>
 <div class="c-code__line">        writeln!(out, <span class="c-code__stringliteral">&quot;{message}&quot;</span>)?;</div>
 <div class="c-code__line">    }</div>

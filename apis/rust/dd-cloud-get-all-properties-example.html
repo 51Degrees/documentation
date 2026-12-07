@@ -108,7 +108,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dd-cloud-get-a
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;(no properties were returned; check that the resource key grants \</span></div>
 <div class="c-code__line"><span class="c-code__stringliteral">             device-detection properties)&quot;</span></div>
 <div class="c-code__line">        );</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">return</span> Ok(());</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keywordflow">for</span> name in names {</div>
@@ -116,6 +115,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dd-cloud-get-a
 <div class="c-code__line">        <span class="c-code__comment">// returns the no-value marker for an absent or no-value property.</span></div>
 <div class="c-code__line">        let <a class="code hl_variable" href="ip-intelligence-examples_2src_2web__support_2mod_8rs.html#a451961dd347700d7bb5d36beec33eb80">value</a> = examples_shared::get_property_as_string(device, &amp;name);</div>
 <div class="c-code__line">        println!(<span class="c-code__stringliteral">&quot;{name} = {}&quot;</span>, <a class="code hl_function" href="dd-cloud-get-all-properties_8rs.html#af78e53330168739c6a9500f6fe358fb3">truncate</a>(&amp;<a class="code hl_variable" href="ip-intelligence-examples_2src_2web__support_2mod_8rs.html#a451961dd347700d7bb5d36beec33eb80">value</a>));</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__comment">// The properties the cloud engine can return are those the Resource Key</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// grants. A free key does not grant the hardware properties.</span></div>
+<div class="c-code__line">    let <a class="code hl_variable" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5">available</a> = examples_shared::element_properties(&amp;<a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>, DEVICE_DATA_KEY.name());</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> let <a class="code hl_function" href="data__file__check_8rs.html#af237e159d58cb9c57a1bd88cfd455988">Some</a>(message) = <a class="code hl_variable" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5">available</a>.as_deref().and_then(<a class="code hl_function" href="dd-cloud-configurator_8rs.html#a47026e4572b991dadb670be23bf4f655">paid_property_message</a>) {</div>
+<div class="c-code__line">        println!(<span class="c-code__stringliteral">&quot;{message}&quot;</span>);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    Ok(())</div>

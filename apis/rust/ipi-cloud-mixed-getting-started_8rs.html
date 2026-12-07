@@ -78,6 +78,8 @@ Classes</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="c-table__row memitem:a74adc0a910d415b399a8368bd5bba891" id="r_a74adc0a910d415b399a8368bd5bba891"><td class="c-table__cell">pub&#160;struct&#160;<a class="el" href="struct_options.html">Options</a>&#160;</td><td class="c-table__cell"><a class="el" href="#a74adc0a910d415b399a8368bd5bba891">run</a> (options:&amp;Options, out:&amp;<a class="el" href="star__sign_8rs.html#a4dfb142d47a422e580aa3795ccce5db6">mut</a> dyn Write) -&gt; anyhow::Result&lt;()&gt;</td></tr>
 <tr class="c-table__row memdesc:a74adc0a910d415b399a8368bd5bba891"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Run the mixed example against the supplied options, writing all output to <code>out</code>.  <br /></td></tr>
+<tr class="c-table__row memitem:adc3e984f9a1541be2406d8caad7df2b9" id="r_adc3e984f9a1541be2406d8caad7df2b9"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#adc3e984f9a1541be2406d8caad7df2b9">paid_property_message</a> (device:Option&lt;&amp;[<a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>]&gt;, ip:Option&lt;&amp;[<a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>]&gt;) -&gt; Option&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td></tr>
+<tr class="c-table__row memdesc:adc3e984f9a1541be2406d8caad7df2b9"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The message naming the shown properties that need a paid Resource Key and that the Resource Key does not return, with where to create a new key and where to ask about a paid one. <code>device</code> and <code><a class="el" href="ipi-cloud-metadata_8rs.html#a2471e68871ec580a162997ded52956ad">ip</a></code> are the properties the key returns for each engine, <code>None</code> for an engine that has not read them. When a shown IP Intelligence property is missing the message also names the ones that are only in the Pro and Bespoke Resource Keys. <code>None</code> when nothing is missing.  <br /></td></tr>
 <tr class="c-table__row memitem:aaeacebc182f702bfff3cf85bb7748f2c" id="r_aaeacebc182f702bfff3cf85bb7748f2c"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#aaeacebc182f702bfff3cf85bb7748f2c">analyse_sample</a> (pipeline:&amp;Arc&lt; Pipeline &gt;, sample:&amp;Sample, out:&amp;<a class="el" href="star__sign_8rs.html#a4dfb142d47a422e580aa3795ccce5db6">mut</a> dyn Write,) -&gt; anyhow::Result&lt;()&gt;</td></tr>
 <tr class="c-table__row memdesc:aaeacebc182f702bfff3cf85bb7748f2c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Process one sample through the pipeline and print both the device and the IP intelligence results.  <br /></td></tr>
 <tr class="c-table__row memitem:a51cb5668d6bf8c69cecce0f01680f00b" id="r_a51cb5668d6bf8c69cecce0f01680f00b"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a51cb5668d6bf8c69cecce0f01680f00b">output_device_bool</a> (name:&amp;str, property:&amp;AspectPropertyValue&lt; <a class="el" href="data__paths_8rs.html#ace367d07d2cbc650fd186739e5511adb">bool</a> &gt;, out:&amp;<a class="el" href="star__sign_8rs.html#a4dfb142d47a422e580aa3795ccce5db6">mut</a> dyn Write,) -&gt; anyhow::Result&lt;()&gt;</td></tr>
@@ -88,14 +90,36 @@ Functions</h2></td></tr>
 <tr class="c-table__row memdesc:abbeffe2c8e2344a0f034af9ca6a7bce8"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Print a plain IP-intelligence string property, or its no-value message.  <br /></td></tr>
 <tr class="c-table__row memitem:a10397c317f477c2d5f6629f1d23f9b28" id="r_a10397c317f477c2d5f6629f1d23f9b28"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a10397c317f477c2d5f6629f1d23f9b28">main</a> () -&gt; anyhow::Result&lt;()&gt;</td></tr>
 <tr class="c-table__row memdesc:a10397c317f477c2d5f6629f1d23f9b28"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Resolve the resource key from the first command-line argument or the shared environment resolver and run the example. Without a key the example prints how to obtain one and exits successfully, so it is safe to run offline.  <br /></td></tr>
+<tr class="c-table__row memitem:a5c47bb03b43d809e06473246b08a9016" id="r_a5c47bb03b43d809e06473246b08a9016"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a5c47bb03b43d809e06473246b08a9016">a_free_key_is_told_to_create_a_new_key_and_notes_pro_and_bespoke</a> ()</td></tr>
+<tr class="c-table__row memdesc:a5c47bb03b43d809e06473246b08a9016"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A free key, which returns IsMobile and Country but none of the other shown properties, gets the line that names them, tells the reader to create a new Resource Key that includes the ones needed, because a Resource Key's properties cannot be changed once it is created, and says.  <br /></td></tr>
+<tr class="c-table__row memitem:a240b2ee6e271d4b609a1846c983f4239" id="r_a240b2ee6e271d4b609a1846c983f4239"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a240b2ee6e271d4b609a1846c983f4239">a_key_without_the_paid_ip_properties_is_told_so</a> ()</td></tr>
+<tr class="c-table__row memdesc:a240b2ee6e271d4b609a1846c983f4239"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A key that returns every shown device property but not the shown IP Intelligence properties beyond Country still gets the line, so those properties are not left out.  <br /></td></tr>
+<tr class="c-table__row memitem:a38aa38e8a71bfc4c59ca0ef506677c48" id="r_a38aa38e8a71bfc4c59ca0ef506677c48"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a38aa38e8a71bfc4c59ca0ef506677c48">a_key_without_the_paid_device_properties_gets_the_paid_key_line</a> ()</td></tr>
+<tr class="c-table__row memdesc:a38aa38e8a71bfc4c59ca0ef506677c48"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A key that returns every shown IP Intelligence property but not the paid device properties gets the device line, which does not mention Pro or Bespoke, because those device properties are in every paid Resource Key.  <br /></td></tr>
 <tr class="c-table__row memitem:acf46d6bd4ac71a8cdcd9312b8f995321" id="r_acf46d6bd4ac71a8cdcd9312b8f995321"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#acf46d6bd4ac71a8cdcd9312b8f995321">runs_against_the_cloud</a> ()</td></tr>
-<tr class="c-table__row memdesc:acf46d6bd4ac71a8cdcd9312b8f995321"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The example runs end to end when a resource key is available. It is ignored by default so a plain <code>cargo test</code> stays green offline; supply a key that grants both products and run with <code>--ignored</code> to exercise the live cloud path.  <br /></td></tr>
+<tr class="c-table__row memdesc:acf46d6bd4ac71a8cdcd9312b8f995321"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The example runs end to end when a resource key is available.  <br /></td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-var-members" class="g-docs__section-heading"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="c-table__row memitem:ad25b7f6d0c89d56f4024e2b559cf89cc" id="r_ad25b7f6d0c89d56f4024e2b559cf89cc"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#ad25b7f6d0c89d56f4024e2b559cf89cc">FIND_OUT_MORE</a></td></tr>
 <tr class="c-table__row memdesc:ad25b7f6d0c89d56f4024e2b559cf89cc"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The links the example's output ends with.  <br /></td></tr>
 <tr class="c-table__row memitem:a59c09f4d2e77fa42c030902215658830" id="r_a59c09f4d2e77fa42c030902215658830"><td class="c-table__cell">const&#160;&amp;&#160;</td><td class="c-table__cell"><a class="el" href="#a59c09f4d2e77fa42c030902215658830">str</a></td></tr>
+<tr class="c-table__row memitem:a65560ade98913e76a1868a9845e47e52" id="r_a65560ade98913e76a1868a9845e47e52"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a65560ade98913e76a1868a9845e47e52">CONTACT_US_URL</a></td></tr>
+<tr class="c-table__row memdesc:a65560ade98913e76a1868a9845e47e52"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Where to ask about the paid License Key a paid Resource Key needs.  <br /></td></tr>
+<tr class="c-table__row memitem:a1eff9c9191a942ef7135497ddc2a0d30" id="r_a1eff9c9191a942ef7135497ddc2a0d30"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a1eff9c9191a942ef7135497ddc2a0d30">PlatformName</a></td></tr>
+<tr class="c-table__row memitem:a46db8b106f9d9654fce8a40a52311e10" id="r_a46db8b106f9d9654fce8a40a52311e10"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a46db8b106f9d9654fce8a40a52311e10">BrowserName</a></td></tr>
+<tr class="c-table__row memitem:a521782d4f1927525e7f39e852e46621e" id="r_a521782d4f1927525e7f39e852e46621e"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a521782d4f1927525e7f39e852e46621e">HardwareVendor</a></td></tr>
+<tr class="c-table__row memitem:ab2c68ff81e55bb3a98d3036f84e3ba2b" id="r_ab2c68ff81e55bb3a98d3036f84e3ba2b"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#ab2c68ff81e55bb3a98d3036f84e3ba2b">FREE_PROPERTIES</a></td></tr>
+<tr class="c-table__row memdesc:ab2c68ff81e55bb3a98d3036f84e3ba2b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The properties a free Resource Key returns.  <br /></td></tr>
+<tr class="c-table__row memitem:a985e3e63c7ba01fe333a33219c5b649b" id="r_a985e3e63c7ba01fe333a33219c5b649b"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a985e3e63c7ba01fe333a33219c5b649b">DeviceType</a></td></tr>
+<tr class="c-table__row memitem:a1d6675683b6aae4b8f48ab1b7a2a6d5b" id="r_a1d6675683b6aae4b8f48ab1b7a2a6d5b"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a1d6675683b6aae4b8f48ab1b7a2a6d5b">SHOWN_IP_PROPERTIES</a></td></tr>
+<tr class="c-table__row memdesc:a1d6675683b6aae4b8f48ab1b7a2a6d5b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The IP Intelligence properties the example shows for each sample.  <br /></td></tr>
+<tr class="c-table__row memitem:af4284b9198fb548eca82ef441215def3" id="r_af4284b9198fb548eca82ef441215def3"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#af4284b9198fb548eca82ef441215def3">CountryCode</a></td></tr>
+<tr class="c-table__row memitem:a81efc5e1d9e1a380d67bc4649173dd25" id="r_a81efc5e1d9e1a380d67bc4649173dd25"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a81efc5e1d9e1a380d67bc4649173dd25">RegisteredCountry</a></td></tr>
+<tr class="c-table__row memitem:ad2022a0016694abdaef60b9ea57958a0" id="r_ad2022a0016694abdaef60b9ea57958a0"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#ad2022a0016694abdaef60b9ea57958a0">RegisteredName</a></td></tr>
+<tr class="c-table__row memitem:a8be72ade9fcbe60fa3f3e68fb31b06cb" id="r_a8be72ade9fcbe60fa3f3e68fb31b06cb"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a8be72ade9fcbe60fa3f3e68fb31b06cb">RegisteredOwner</a></td></tr>
+<tr class="c-table__row memitem:af6a4cddea087f7949ac6bd84336ce98c" id="r_af6a4cddea087f7949ac6bd84336ce98c"><td class="c-table__cell">const&#160;const&#160;</td><td class="c-table__cell"><a class="el" href="#af6a4cddea087f7949ac6bd84336ce98c">FREE_IP_PROPERTIES</a></td></tr>
+<tr class="c-table__row memdesc:af6a4cddea087f7949ac6bd84336ce98c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The shown IP Intelligence property a free Resource Key returns.  <br /></td></tr>
 <tr class="c-table__row memitem:ac6db998a02e3e087b6ab3d74a879d9e4" id="r_ac6db998a02e3e087b6ab3d74a879d9e4"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#ac6db998a02e3e087b6ab3d74a879d9e4">USER_AGENT_EVIDENCE_KEY</a></td></tr>
 <tr class="c-table__row memdesc:ac6db998a02e3e087b6ab3d74a879d9e4"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The evidence key under which the User-Agent is supplied.  <br /></td></tr>
 <tr class="c-table__row memitem:ace022a29563ed7cbd82d7bfe115d7108" id="r_ace022a29563ed7cbd82d7bfe115d7108"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#ace022a29563ed7cbd82d7bfe115d7108">CLIENT_IP_EVIDENCE_KEY</a></td></tr>
@@ -109,6 +133,77 @@ Variables</h2></td></tr>
 <tr class="c-table__row memitem:ab60c545115f42f88c00b55f384f5ffc0" id="r_ab60c545115f42f88c00b55f384f5ffc0"><td class="c-table__cell">mod&#160;</td><td class="c-table__cell"><a class="el" href="#ab60c545115f42f88c00b55f384f5ffc0">tests</a></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Function Documentation</h2>
+<a id="a5c47bb03b43d809e06473246b08a9016" name="a5c47bb03b43d809e06473246b08a9016"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a5c47bb03b43d809e06473246b08a9016">&#9670;&#160;</a></span>a_free_key_is_told_to_create_a_new_key_and_notes_pro_and_bespoke()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn a_free_key_is_told_to_create_a_new_key_and_notes_pro_and_bespoke </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>A free key, which returns IsMobile and Country but none of the other shown properties, gets the line that names them, tells the reader to create a new Resource Key that includes the ones needed, because a Resource Key's properties cannot be changed once it is created, and says. </p>
+<p>the missing IP Intelligence properties are only in the Pro and Bespoke Resource Keys. </p>
+
+</div>
+</div>
+<a id="a38aa38e8a71bfc4c59ca0ef506677c48" name="a38aa38e8a71bfc4c59ca0ef506677c48"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a38aa38e8a71bfc4c59ca0ef506677c48">&#9670;&#160;</a></span>a_key_without_the_paid_device_properties_gets_the_paid_key_line()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn a_key_without_the_paid_device_properties_gets_the_paid_key_line </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>A key that returns every shown IP Intelligence property but not the paid device properties gets the device line, which does not mention Pro or Bespoke, because those device properties are in every paid Resource Key. </p>
+<p>A key that returns every shown property gets no message. </p>
+
+</div>
+</div>
+<a id="a240b2ee6e271d4b609a1846c983f4239" name="a240b2ee6e271d4b609a1846c983f4239"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a240b2ee6e271d4b609a1846c983f4239">&#9670;&#160;</a></span>a_key_without_the_paid_ip_properties_is_told_so()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn a_key_without_the_paid_ip_properties_is_told_so </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>A key that returns every shown device property but not the shown IP Intelligence properties beyond Country still gets the line, so those properties are not left out. </p>
+
+</div>
+</div>
 <a id="aaeacebc182f702bfff3cf85bb7748f2c" name="aaeacebc182f702bfff3cf85bb7748f2c"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#aaeacebc182f702bfff3cf85bb7748f2c">&#9670;&#160;</a></span>analyse_sample()</h2>
 
@@ -260,6 +355,33 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="adc3e984f9a1541be2406d8caad7df2b9" name="adc3e984f9a1541be2406d8caad7df2b9"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#adc3e984f9a1541be2406d8caad7df2b9">&#9670;&#160;</a></span>paid_property_message()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn paid_property_message </td>
+          <td>(</td>
+          <td class="c-table__cell">device:Option&lt;&amp;[<a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>]&gt;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">ip:Option&lt;&amp;[<a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>]&gt;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>&#160;) -&gt; Option&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The message naming the shown properties that need a paid Resource Key and that the Resource Key does not return, with where to create a new key and where to ask about a paid one. <code>device</code> and <code><a class="el" href="ipi-cloud-metadata_8rs.html#a2471e68871ec580a162997ded52956ad">ip</a></code> are the properties the key returns for each engine, <code>None</code> for an engine that has not read them. When a shown IP Intelligence property is missing the message also names the ones that are only in the Pro and Bespoke Resource Keys. <code>None</code> when nothing is missing. </p>
+
+</div>
+</div>
 <a id="a74adc0a910d415b399a8368bd5bba891" name="a74adc0a910d415b399a8368bd5bba891"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a74adc0a910d415b399a8368bd5bba891">&#9670;&#160;</a></span>run()</h2>
 
@@ -284,7 +406,7 @@ Variables</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Run the mixed example against the supplied options, writing all output to <code>out</code>. </p>
-<p>One cloud request engine is created from the resource key. A Device Detection cloud engine and an IP Intelligence cloud engine are then both built to read from that one request engine, and all three elements are added to a single pipeline. Each sample User-Agent and client IP is processed together, so the single cloud call behind the pipeline returns both products at once. This is a console example, so it does not add the ShareUsageElement. A production deployment, and every web example, should enable usage sharing so the data behind these results keeps improving. </p>
+<p>One cloud request engine is created from the resource key. A Device Detection cloud engine and an IP Intelligence cloud engine are then both built to read from that one request engine, and all three elements are added to a single pipeline. Each sample User-Agent and client IP is processed together, so the single cloud call behind the pipeline returns both products at once. This is a console example, so it does not add the ShareUsageElement. A production deployment, and every web example, should enable usage sharing so the data behind these results keeps improving. Finishes by naming the properties the Resource Key does not return, with where to ask about a paid key. </p>
 
 </div>
 </div>
@@ -307,11 +429,30 @@ Variables</h2></td></tr>
       </div>
 </div><div class="c-member__body">
 
-<p>The example runs end to end when a resource key is available. It is ignored by default so a plain <code>cargo test</code> stays green offline; supply a key that grants both products and run with <code>--ignored</code> to exercise the live cloud path. </p>
+<p>The example runs end to end when a resource key is available. </p>
+<p>It is ignored by default so a plain <code>cargo test</code> stays green offline; supply a key that grants both products and run with <code>--ignored</code> to exercise the live cloud path. </p>
 
 </div>
 </div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="g-docs__section-heading">Variable Documentation</h2>
+<a id="a46db8b106f9d9654fce8a40a52311e10" name="a46db8b106f9d9654fce8a40a52311e10"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a46db8b106f9d9654fce8a40a52311e10">&#9670;&#160;</a></span>BrowserName</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const BrowserName</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
 <a id="ace022a29563ed7cbd82d7bfe115d7108" name="ace022a29563ed7cbd82d7bfe115d7108"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#ace022a29563ed7cbd82d7bfe115d7108">&#9670;&#160;</a></span>CLIENT_IP_EVIDENCE_KEY</h2>
 
@@ -330,6 +471,62 @@ Variables</h2></td></tr>
 
 <p>The evidence key under which the client IP is supplied. </p>
 <p>This is the query-prefixed 51Degrees client-IP key the cloud IP Intelligence engine expects (confirmed from the ip-intelligence-cloud engine's live test). </p>
+
+</div>
+</div>
+<a id="a65560ade98913e76a1868a9845e47e52" name="a65560ade98913e76a1868a9845e47e52"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a65560ade98913e76a1868a9845e47e52">&#9670;&#160;</a></span>CONTACT_US_URL</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const CONTACT_US_URL</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Where to ask about the paid License Key a paid Resource Key needs. </p>
+
+</div>
+</div>
+<a id="af4284b9198fb548eca82ef441215def3" name="af4284b9198fb548eca82ef441215def3"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#af4284b9198fb548eca82ef441215def3">&#9670;&#160;</a></span>CountryCode</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const CountryCode</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
+<a id="a985e3e63c7ba01fe333a33219c5b649b" name="a985e3e63c7ba01fe333a33219c5b649b"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a985e3e63c7ba01fe333a33219c5b649b">&#9670;&#160;</a></span>DeviceType</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const DeviceType</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
 
 </div>
 </div>
@@ -373,6 +570,138 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="af6a4cddea087f7949ac6bd84336ce98c" name="af6a4cddea087f7949ac6bd84336ce98c"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#af6a4cddea087f7949ac6bd84336ce98c">&#9670;&#160;</a></span>FREE_IP_PROPERTIES</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const const FREE_IP_PROPERTIES</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The shown IP Intelligence property a free Resource Key returns. </p>
+<p>The others need a paid Resource Key, and are only in the Pro and Bespoke Resource Keys. </p>
+
+</div>
+</div>
+<a id="ab2c68ff81e55bb3a98d3036f84e3ba2b" name="ab2c68ff81e55bb3a98d3036f84e3ba2b"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ab2c68ff81e55bb3a98d3036f84e3ba2b">&#9670;&#160;</a></span>FREE_PROPERTIES</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const FREE_PROPERTIES</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The properties a free Resource Key returns. </p>
+<p>A shown property that is not one of these needs a paid Resource Key, so a missing free property is not flagged. </p>
+
+</div>
+</div>
+<a id="a521782d4f1927525e7f39e852e46621e" name="a521782d4f1927525e7f39e852e46621e"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a521782d4f1927525e7f39e852e46621e">&#9670;&#160;</a></span>HardwareVendor</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const HardwareVendor</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
+<a id="a1eff9c9191a942ef7135497ddc2a0d30" name="a1eff9c9191a942ef7135497ddc2a0d30"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a1eff9c9191a942ef7135497ddc2a0d30">&#9670;&#160;</a></span>PlatformName</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const PlatformName</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
+<a id="a81efc5e1d9e1a380d67bc4649173dd25" name="a81efc5e1d9e1a380d67bc4649173dd25"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a81efc5e1d9e1a380d67bc4649173dd25">&#9670;&#160;</a></span>RegisteredCountry</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const RegisteredCountry</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
+<a id="ad2022a0016694abdaef60b9ea57958a0" name="ad2022a0016694abdaef60b9ea57958a0"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ad2022a0016694abdaef60b9ea57958a0">&#9670;&#160;</a></span>RegisteredName</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const RegisteredName</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
+<a id="a8be72ade9fcbe60fa3f3e68fb31b06cb" name="a8be72ade9fcbe60fa3f3e68fb31b06cb"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a8be72ade9fcbe60fa3f3e68fb31b06cb">&#9670;&#160;</a></span>RegisteredOwner</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const RegisteredOwner</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
 <a id="a4c3d53cc817ab7f6a8e320b5f0e602a4" name="a4c3d53cc817ab7f6a8e320b5f0e602a4"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a4c3d53cc817ab7f6a8e320b5f0e602a4">&#9670;&#160;</a></span>resource_key</h2>
 
@@ -410,6 +739,26 @@ Variables</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The five device-and-IP pairings this example processes: a UK desktop, a Chinese iPhone, a Chilean desktop, an iPad on an IPv6 address and a US Android device. </p>
+
+</div>
+</div>
+<a id="a1d6675683b6aae4b8f48ab1b7a2a6d5b" name="a1d6675683b6aae4b8f48ab1b7a2a6d5b"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a1d6675683b6aae4b8f48ab1b7a2a6d5b">&#9670;&#160;</a></span>SHOWN_IP_PROPERTIES</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const SHOWN_IP_PROPERTIES</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The IP Intelligence properties the example shows for each sample. </p>
 
 </div>
 </div>

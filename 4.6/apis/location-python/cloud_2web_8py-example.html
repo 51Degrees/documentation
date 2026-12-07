@@ -103,6 +103,20 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2web_8py
 <div class="c-code__line"><span class="c-code__comment"># Alternatively, add a _51DEGREES_RESOURCE_KEY environment variable.</span></div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> html</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> os</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> sys</div>
+<div class="c-code__line"><span class="c-code__keyword">from</span> pathlib <span class="c-code__keyword">import</span> Path</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keywordflow">try</span>:</div>
+<div class="c-code__line">    <span class="c-code__comment"># Imported as part of a package, as Flask does.</span></div>
+<div class="c-code__line">    <span class="c-code__keyword">from</span> .example_utils <span class="c-code__keyword">import</span> get_paid_key_note_html, needs_paid_key</div>
+<div class="c-code__line"><span class="c-code__keywordflow">except</span> ImportError:</div>
+<div class="c-code__line">    <span class="c-code__comment"># Run as a script, so the helper is read from the folder beside it.</span></div>
+<div class="c-code__line">    sys.path.insert(0, str(Path(__file__).resolve().parent))</div>
+<div class="c-code__line">    <span class="c-code__keyword">from</span> example_utils <span class="c-code__keyword">import</span> get_paid_key_note_html, needs_paid_key  <span class="c-code__comment"># pylint: disable=import-error</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># Where to ask about a paid resource key, for the properties a free key</span></div>
+<div class="c-code__line"><span class="c-code__comment"># does not return.</span></div>
+<div class="c-code__line">CONTACT_US = <span class="c-code__stringliteral">&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=examples-cloud-web.py&amp;utm_term=paid-resource-key&quot;</span></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment"># Where to go next, shown at the end of the page, and printed when there is</span></div>
 <div class="c-code__line"><span class="c-code__comment"># no resource key.</span></div>
@@ -125,6 +139,25 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2web_8py
 <div class="c-code__line">    print(<span class="c-code__stringliteral">&quot;Find out more:&quot;</span>)</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">for</span> label, url <span class="c-code__keywordflow">in</span> FIND_OUT_MORE:</div>
 <div class="c-code__line">        print(f<span class="c-code__stringliteral">&quot;\t{label}: {url}&quot;</span>)</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># The properties the page shows, as the label on the page and the property</span></div>
+<div class="c-code__line"><span class="c-code__comment"># name. The country is free and the road needs a paid resource key, but</span></div>
+<div class="c-code__line"><span class="c-code__comment"># which the key returns is not decided here. The key is asked for each one,</span></div>
+<div class="c-code__line"><span class="c-code__comment"># and any it cannot return is named in the note.</span></div>
+<div class="c-code__line">DISPLAY_PROPERTIES = [(<span class="c-code__stringliteral">&quot;Country&quot;</span>, <span class="c-code__stringliteral">&quot;country&quot;</span>), (<span class="c-code__stringliteral">&quot;Road&quot;</span>, <span class="c-code__stringliteral">&quot;road&quot;</span>)]</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>paid_key_note_html(location):</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;A paragraph saying what to do about the properties the resource key in</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    use cannot return, with the contact link as a link, or nothing when the</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    key returns them all.&quot;&quot;&quot;</span></div>
+<div class="c-code__line">    missing = [label <span class="c-code__keywordflow">for</span> label, name <span class="c-code__keywordflow">in</span> DISPLAY_PROPERTIES</div>
+<div class="c-code__line">               <span class="c-code__keywordflow">if</span> needs_paid_key(location, name)]</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> <span class="c-code__keywordflow">not</span> missing:</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> (<span class="c-code__stringliteral">&quot;&lt;p id=paid-key-note&gt;&quot;</span> +</div>
+<div class="c-code__line">            get_paid_key_note_html(missing, CONTACT_US) + <span class="c-code__stringliteral">&quot;&lt;/p&gt;&quot;</span>)</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">def </span>find_out_more_html():</div>
@@ -151,7 +184,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2web_8py
 <div class="c-code__line"><span class="c-code__stringliteral">    https://51degrees.com/configure?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=examples-cloud-web.py&amp;utm_term=resource-key-required and set the</span></div>
 <div class="c-code__line"><span class="c-code__stringliteral">    _51DEGREES_RESOURCE_KEY environment variable to it, or paste it into the</span></div>
 <div class="c-code__line"><span class="c-code__stringliteral">    code in place of !!YOUR_RESOURCE_KEY!!.</span></div>
-<div class="c-code__line"><span class="c-code__stringliteral">    To get a resource key with the properties used in this example go to https://51degrees.com/configure/GCrtGh1L?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=examples-cloud-web.py&amp;utm_term=resource-key-required</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    To get a resource key set up for this example go to https://51degrees.com/configure/GCrtGh1L?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=examples-cloud-web.py&amp;utm_term=resource-key-required</span></div>
 <div class="c-code__line"><span class="c-code__stringliteral">    &quot;&quot;&quot;</span>)</div>
 <div class="c-code__line">    print_find_out_more()</div>
 <div class="c-code__line"><span class="c-code__keywordflow">else</span>:</div>
@@ -214,6 +247,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2web_8py
 <div class="c-code__line">            <span class="c-code__comment"># The JavaScript created by the pipeline</span></div>
 <div class="c-code__line">            javascript = flowData.javascriptbuilder.javascript</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">            <span class="c-code__comment"># What to do when the resource key cannot return the country.</span></div>
+<div class="c-code__line">            paid_key_note = paid_key_note_html(flowData.location)</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__comment"># Generate the HTML</span></div>
 <div class="c-code__line">        output = <span class="c-code__stringliteral">&quot;&quot;</span></div>
 <div class="c-code__line"> </div>
@@ -250,6 +286,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2web_8py
 <div class="c-code__line"><span class="c-code__stringliteral"></span> </div>
 <div class="c-code__line"><span class="c-code__stringliteral"></span> </div>
 <div class="c-code__line"><span class="c-code__stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        output += paid_key_note</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__comment"># Where to go next.</span></div>
 <div class="c-code__line">        output += find_out_more_html()</div>

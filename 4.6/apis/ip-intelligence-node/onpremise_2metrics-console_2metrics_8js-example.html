@@ -331,7 +331,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2met
 <div class="c-code__line">  <span class="c-code__keyword">const</span> keyValues = KEY_PROPERTIES.map(<span class="c-code__keyword">function</span> (propertyName) {</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">return</span> getKeyValue(ip, propertyName);</div>
 <div class="c-code__line">  });</div>
-<div class="c-code__line">  <span class="c-code__keyword">const</span> key = keyValues.join(<span class="c-code__charliteral">&#39; &#39;</span>);</div>
+<div class="c-code__line">  <span class="c-code__keyword">const</span> key = keyValues.join(<span class="c-code__stringliteral">&#39;\u0000&#39;</span>);</div>
 <div class="c-code__line">  let metric = groups.get(key);</div>
 <div class="c-code__line">  <span class="c-code__keywordflow">if</span> (metric === undefined) {</div>
 <div class="c-code__line">    metric = {</div>
@@ -367,7 +367,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('onpremise_2met
 <div class="c-code__line">  output.write(OUTPUT_FIELDS.join(<span class="c-code__charliteral">&#39;,&#39;</span>) + <span class="c-code__charliteral">&#39;\n&#39;</span>);</div>
 <div class="c-code__line">  <span class="c-code__keyword">const</span> metrics = Array.from(groups.values());</div>
 <div class="c-code__line">  metrics.sort(<span class="c-code__keyword">function</span> (a, b) {</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">return</span> a.keyValues.join(<span class="c-code__charliteral">&#39; &#39;</span>) &lt; b.keyValues.join(<span class="c-code__charliteral">&#39; &#39;</span>) ? -1 : 1;</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> a.keyValues.join(<span class="c-code__stringliteral">&#39;\u0000&#39;</span>) &lt; b.keyValues.join(<span class="c-code__stringliteral">&#39;\u0000&#39;</span>) ? -1 : 1;</div>
 <div class="c-code__line">  });</div>
 <div class="c-code__line">  <span class="c-code__keywordflow">for</span> (<span class="c-code__keyword">const</span> metric of metrics) {</div>
 <div class="c-code__line">    <span class="c-code__keyword">const</span> averageAreaKm = metric.areaCount &gt; 0</div>

@@ -27,5 +27,6 @@ var annotated_dup =
     [ "StandInAnswers", "struct_stand_in_answers.html", "struct_stand_in_answers" ],
     [ "StarSignBoundary", "struct_star_sign_boundary.html", "struct_star_sign_boundary" ],
     [ "StarSignData", "struct_star_sign_data.html", "struct_star_sign_data" ],
+    [ "StubCloudElement", "struct_stub_cloud_element.html", "struct_stub_cloud_element" ],
     [ "SuspiciousInputs", "struct_suspicious_inputs.html", "struct_suspicious_inputs" ]
 ];

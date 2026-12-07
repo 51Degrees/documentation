@@ -101,8 +101,8 @@ and connection properties. <a href="https://51degrees.com/contact-us">Contact us
 <div class="c-code__line">    Ipi_onpremise.WithAutoUpdate(<span class="c-code__keyword">false</span>),</div>
 <div class="c-code__line">    <span class="c-code__comment">// File System Watcher is by default enabled</span></div>
 <div class="c-code__line">    ipi_onpremise.WithFileWatch(<span class="c-code__keyword">true</span>),</div>
-<div class="c-code__line">    <span class="c-code__comment">// Optional properties configuration</span></div>
-<div class="c-code__line">    ipi_onpremise.WithProperties(common.NetworkProperties),</div>
+<div class="c-code__line">    <span class="c-code__comment">// Every property the data file has, which an empty list asks for</span></div>
+<div class="c-code__line">    ipi_onpremise.WithProperties([]<span class="c-code__keywordtype">string</span>{}),</div>
 <div class="c-code__line">)</div>
 </div><!-- fragment --><p> <br  />
  <b>WithConfigIpi</b> allows to configure the Ipi matching algorithm.</p>
@@ -117,8 +117,8 @@ and connection properties. <a href="https://51degrees.com/contact-us">Contact us
  <b>WithFileWatch</b> enables or disables file watching in case 3rd party updates the data file</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">ipi_onpremise.WithFileWatch(<span class="c-code__keyword">true</span>),</div>
 </div><!-- fragment --><p> <br  />
- <b>WithProperties</b> (Optional) Configures the list of properties to be returned. If not configured - all properties will be returned.</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line">ipi_onpremise.WithProperties(common.NetworkProperties),</div>
+ <b>WithProperties</b> (Optional) Configures the list of properties to be returned. An empty list, as here, returns every property the data file has, so the engine is made whatever free data file the example is given. The network properties the example reports are listed afterwards as needing the Enterprise data file when the file has no values for them.</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">ipi_onpremise.WithProperties([]<span class="c-code__keywordtype">string</span>{}),</div>
 </div><!-- fragment --><p> <br  />
  </p><h3>Expected output:</h3>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">2025/06/23 11:46:08 Reloaded <span class="c-code__charliteral">&#39;2&#39;</span> times.</div>
@@ -391,10 +391,18 @@ and connection properties. <a href="https://51degrees.com/contact-us">Contact us
 <div class="c-code__line">                ipi_onpremise.WithTempDataCopy(false),</div>
 <div class="c-code__line">                <span class="c-code__comment">// File System Watcher is by default enabled</span></div>
 <div class="c-code__line">                ipi_onpremise.WithFileWatch(true),</div>
-<div class="c-code__line">                <span class="c-code__comment">// Defined list of properties</span></div>
-<div class="c-code__line">                ipi_onpremise.WithProperties(common.NetworkProperties),</div>
+<div class="c-code__line">                <span class="c-code__comment">// Every property the data file has, which is what an empty</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// list asks for. The C library will not make an engine for a</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// data file that has none of the properties a list names, so</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// an empty list lets the engine be made from whichever free</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// data file the example is given. The Lite file has no</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// values for the network properties this example reports,</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// and the ASN file has values only for Asn and AsnName.</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// Which of the network properties need the Enterprise data</span></div>
+<div class="c-code__line">                <span class="c-code__comment">// file is shown after the run.</span></div>
+<div class="c-code__line">                ipi_onpremise.WithProperties([]string{}),</div>
 <div class="c-code__line">            )</div>
-<div class="c-code__line">            if err != nil {</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">if</span> err != nil {</div>
 <div class="c-code__line">                log.Fatalf(<span class="c-code__stringliteral">&quot;Failed to create engine: %v&quot;</span>, err)</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line">            <span class="c-code__comment">// Stopping the engine frees its data set. Deferring the call</span></div>

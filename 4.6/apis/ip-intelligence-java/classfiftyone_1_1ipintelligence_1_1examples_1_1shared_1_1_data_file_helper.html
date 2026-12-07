@@ -94,6 +94,12 @@ Static Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a2dd96f55b66e55f829509994c79a86ec"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Writes, after an example has shown properties that the data file in use does not have, where to ask for a copy of the Enterprise data file.  <br /></td></tr>
 <tr class="c-table__row memitem:a2a7b5742ae2a859637dc5ed7b1821a61" id="r_a2a7b5742ae2a859637dc5ed7b1821a61"><td class="c-table__cell">static&#160;void&#160;</td><td class="c-table__cell"><a class="el" href="#a2a7b5742ae2a859637dc5ed7b1821a61">writeEnterpriseOffer</a> (PrintWriter output, String contactUs)</td></tr>
 <tr class="c-table__row memdesc:a2a7b5742ae2a859637dc5ed7b1821a61"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Writes, after an example that shows no location properties has run on a free data file, what the Enterprise data file adds and where to ask for a copy.  <br /></td></tr>
+<tr class="c-table__row memitem:aa79488a9657c2ddd90b390174606d474" id="r_aa79488a9657c2ddd90b390174606d474"><td class="c-table__cell">static&#160;List&lt;&#160;String&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#aa79488a9657c2ddd90b390174606d474">missingProperties</a> (boolean loaded, Iterable&lt;? extends ElementPropertyMetaData &gt; properties, String... names)</td></tr>
+<tr class="c-table__row memdesc:aa79488a9657c2ddd90b390174606d474"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The properties named that a cloud engine does not have, because the resource key in use does not include them.  <br /></td></tr>
+<tr class="c-table__row memitem:ad732a06fd727eba37f154dfdef789a80" id="r_ad732a06fd727eba37f154dfdef789a80"><td class="c-table__cell">static&#160;void&#160;</td><td class="c-table__cell"><a class="el" href="#ad732a06fd727eba37f154dfdef789a80">writePaidKeyNote</a> (PrintWriter output, List&lt; String &gt; missing, String configure, String contactUs)</td></tr>
+<tr class="c-table__row memdesc:ad732a06fd727eba37f154dfdef789a80"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Writes, after a cloud example has asked for properties that the Resource Key in use does not include, which they are and that they need a paid Resource Key, or a Pro or Bespoke one for those in <code><a class="el" href="#a5d80cd777d1485d138249e71014620be">PRO_OR_BESPOKE_PROPERTIES</a></code>.  <br /></td></tr>
+<tr class="c-table__row memitem:aea1db45c3acb1e0ca71f52f1e7b90b9c" id="r_aea1db45c3acb1e0ca71f52f1e7b90b9c"><td class="c-table__cell">static&#160;String&#160;</td><td class="c-table__cell"><a class="el" href="#aea1db45c3acb1e0ca71f52f1e7b90b9c">paidKeyNote</a> (List&lt; String &gt; missing, String configure, String contactUs)</td></tr>
+<tr class="c-table__row memdesc:aea1db45c3acb1e0ca71f52f1e7b90b9c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The note <code><a class="el" href="#ad732a06fd727eba37f154dfdef789a80">writePaidKeyNote</a></code> writes, such as "Town is not in the Resource Key in use.  <br /></td></tr>
 <tr class="c-table__row memitem:ab6916d5df5f4286d2b6ac78204770b12" id="r_ab6916d5df5f4286d2b6ac78204770b12"><td class="c-table__cell">static&#160;Constants.PerformanceProfiles&#160;</td><td class="c-table__cell"><a class="el" href="#ab6916d5df5f4286d2b6ac78204770b12">findPerformanceProfile</a> (String name, PrintWriter output)</td></tr>
 <tr class="c-table__row memdesc:ab6916d5df5f4286d2b6ac78204770b12"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Finds the performance profile an example is given by name, ignoring case.  <br /></td></tr>
 <tr class="c-table__row memitem:a5a67e0d132cbe77ac23dc117ac2ab155" id="r_a5a67e0d132cbe77ac23dc117ac2ab155"><td class="c-table__cell"><a id="a5a67e0d132cbe77ac23dc117ac2ab155" name="a5a67e0d132cbe77ac23dc117ac2ab155"></a>
@@ -119,6 +125,10 @@ Static Public Attributes</h2></td></tr>
 <tr class="c-table__row memdesc:a279d850b285205908405d1309f2968af"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Folder and name of the free ASN IP Intelligence data file, which the same script downloads.  <br /></td></tr>
 <tr class="c-table__row memitem:acb50e9438b4bd0433e35ba42f86b62c1" id="r_acb50e9438b4bd0433e35ba42f86b62c1"><td class="c-table__cell">static&#160;final&#160;String&#160;</td><td class="c-table__cell"><a class="el" href="#acb50e9438b4bd0433e35ba42f86b62c1">IPI_PATH_VARIABLE</a> = &quot;_51DEGREES_IPI_PATH&quot;</td></tr>
 <tr class="c-table__row memdesc:acb50e9438b4bd0433e35ba42f86b62c1"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Aligned name of the environment variable or system property which may hold an explicit path to the IP Intelligence data file.  <br /></td></tr>
+<tr class="c-table__row memitem:a909d0877d0a94421669e4edc95e12dae" id="r_a909d0877d0a94421669e4edc95e12dae"><td class="c-table__cell">static&#160;final&#160;String[]&#160;</td><td class="c-table__cell"><a class="el" href="#a909d0877d0a94421669e4edc95e12dae">PAID_PROPERTIES</a></td></tr>
+<tr class="c-table__row memdesc:a909d0877d0a94421669e4edc95e12dae"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Location properties that only the Enterprise data file or a paid Resource Key has, which the cloud examples look for.  <br /></td></tr>
+<tr class="c-table__row memitem:a5d80cd777d1485d138249e71014620be" id="r_a5d80cd777d1485d138249e71014620be"><td class="c-table__cell">static&#160;final&#160;String[]&#160;</td><td class="c-table__cell"><a class="el" href="#a5d80cd777d1485d138249e71014620be">PRO_OR_BESPOKE_PROPERTIES</a></td></tr>
+<tr class="c-table__row memdesc:a5d80cd777d1485d138249e71014620be"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Location and network properties that only a Pro or Bespoke Resource Key has.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
 <a id="aa68e7e5b628b94c7234b9e42294abc16" name="aa68e7e5b628b94c7234b9e42294abc16"></a>
@@ -658,6 +668,104 @@ Static Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="aa79488a9657c2ddd90b390174606d474" name="aa79488a9657c2ddd90b390174606d474"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aa79488a9657c2ddd90b390174606d474">&#9670;&#160;</a></span>missingProperties()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">List&lt; String &gt; fiftyone.ipintelligence.examples.shared.DataFileHelper.missingProperties </td>
+          <td>(</td>
+          <td class="c-table__cell">boolean</td>          <td class="c-table__cell"><span class="paramname"><em>loaded</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">Iterable&lt;? extends ElementPropertyMetaData &gt;</td>          <td class="c-table__cell"><span class="paramname"><em>properties</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">String...</td>          <td class="c-table__cell"><span class="paramname"><em>names</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The properties named that a cloud engine does not have, because the resource key in use does not include them. </p>
+<p>When the engine has not loaded the key's list of properties, such as after a request for the list failed, which properties the key has is not known, so none is given as missing and the example says nothing about paid properties. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">loaded</td><td>whether the engine has loaded the key's list of properties, from its hasLoadedProperties() </td></tr>
+    <tr><td class="paramname">properties</td><td>the engine's properties, from its getProperties() </td></tr>
+    <tr><td class="paramname">names</td><td>the properties to look for </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the names the engine does not have, in the order given, or none when the list is not loaded </dd></dl>
+
+</div>
+</div>
+<a id="aea1db45c3acb1e0ca71f52f1e7b90b9c" name="aea1db45c3acb1e0ca71f52f1e7b90b9c"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aea1db45c3acb1e0ca71f52f1e7b90b9c">&#9670;&#160;</a></span>paidKeyNote()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">String fiftyone.ipintelligence.examples.shared.DataFileHelper.paidKeyNote </td>
+          <td>(</td>
+          <td class="c-table__cell">List&lt; String &gt;</td>          <td class="c-table__cell"><span class="paramname"><em>missing</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>configure</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>contactUs</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The note <code><a class="el" href="#ad732a06fd727eba37f154dfdef789a80">writePaidKeyNote</a></code> writes, such as "Town is not in the Resource Key in use. </p>
+<p>It needs a paid Resource Key: create one that includes it at ..., or contact us about which key you need at ...". When only some of the properties need a Pro or Bespoke Resource Key, a key that includes them all needs to be one, and the note names those properties. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">missing</td><td>the properties the key does not include, at least one </td></tr>
+    <tr><td class="paramname">configure</td><td>the link to the configuration page </td></tr>
+    <tr><td class="paramname">contactUs</td><td>the link to the contact page </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the note </dd></dl>
+
+</div>
+</div>
 <a id="aba924caeaaee01f33f0b60c2b5927451" name="aba924caeaaee01f33f0b60c2b5927451"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#aba924caeaaee01f33f0b60c2b5927451">&#9670;&#160;</a></span>useDataFile()</h2>
 
@@ -789,6 +897,60 @@ Static Public Attributes</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">output</td><td>where to write </td></tr>
+    <tr><td class="paramname">contactUs</td><td>the link to the contact page, tagged with the example's file so an enquiry can be traced to it </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad732a06fd727eba37f154dfdef789a80" name="ad732a06fd727eba37f154dfdef789a80"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ad732a06fd727eba37f154dfdef789a80">&#9670;&#160;</a></span>writePaidKeyNote()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">void fiftyone.ipintelligence.examples.shared.DataFileHelper.writePaidKeyNote </td>
+          <td>(</td>
+          <td class="c-table__cell">PrintWriter</td>          <td class="c-table__cell"><span class="paramname"><em>output</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">List&lt; String &gt;</td>          <td class="c-table__cell"><span class="paramname"><em>missing</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>configure</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>contactUs</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Writes, after a cloud example has asked for properties that the Resource Key in use does not include, which they are and that they need a paid Resource Key, or a Pro or Bespoke one for those in <code><a class="el" href="#a5d80cd777d1485d138249e71014620be">PRO_OR_BESPOKE_PROPERTIES</a></code>. </p>
+<p>The properties of a Resource Key are chosen when it is created and cannot be changed, so it says where to create one that includes them, and where to ask which key is needed. Writes nothing when no property is missing. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">output</td><td>where to write </td></tr>
+    <tr><td class="paramname">missing</td><td>the properties the key does not include, as <code><a class="el" href="#aa79488a9657c2ddd90b390174606d474">missingProperties</a></code> gives them </td></tr>
+    <tr><td class="paramname">configure</td><td>the link to the configuration page, tagged with the example's file </td></tr>
     <tr><td class="paramname">contactUs</td><td>the link to the contact page, tagged with the example's file so an enquiry can be traced to it </td></tr>
   </table>
   </dd>
@@ -939,6 +1101,72 @@ Static Public Attributes</h2></td></tr>
 
 <p>Shown in place of a value for a property that the data file in use does not have. </p>
 <p>Every property the examples ask for is in the Enterprise data file. </p>
+
+</div>
+</div>
+<a id="a909d0877d0a94421669e4edc95e12dae" name="a909d0877d0a94421669e4edc95e12dae"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a909d0877d0a94421669e4edc95e12dae">&#9670;&#160;</a></span>PAID_PROPERTIES</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">final String [] fiftyone.ipintelligence.examples.shared.DataFileHelper.PAID_PROPERTIES</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">                                           = {</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&quot;CountryCode&quot;</span>, <span class="c-code__stringliteral">&quot;Region&quot;</span>, <span class="c-code__stringliteral">&quot;Town&quot;</span>, <span class="c-code__stringliteral">&quot;Latitude&quot;</span>, <span class="c-code__stringliteral">&quot;Longitude&quot;</span></div>
+<div class="c-code__line">}</div>
+</div><!-- fragment -->
+<p>Location properties that only the Enterprise data file or a paid Resource Key has, which the cloud examples look for. </p>
+<p>A free key has Country, so it is not one of them. </p>
+
+</div>
+</div>
+<a id="a5d80cd777d1485d138249e71014620be" name="a5d80cd777d1485d138249e71014620be"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a5d80cd777d1485d138249e71014620be">&#9670;&#160;</a></span>PRO_OR_BESPOKE_PROPERTIES</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">final String [] fiftyone.ipintelligence.examples.shared.DataFileHelper.PRO_OR_BESPOKE_PROPERTIES</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">                                                     = {</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&quot;CountryCode&quot;</span>, <span class="c-code__stringliteral">&quot;Region&quot;</span>, <span class="c-code__stringliteral">&quot;State&quot;</span>, <span class="c-code__stringliteral">&quot;County&quot;</span>, <span class="c-code__stringliteral">&quot;Road&quot;</span>,</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&quot;RegisteredName&quot;</span>, <span class="c-code__stringliteral">&quot;RegisteredOwner&quot;</span>, <span class="c-code__stringliteral">&quot;RegisteredCountry&quot;</span>,</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&quot;IpRangeStart&quot;</span>, <span class="c-code__stringliteral">&quot;IpRangeEnd&quot;</span>, <span class="c-code__stringliteral">&quot;Asn&quot;</span>, <span class="c-code__stringliteral">&quot;AsnName&quot;</span></div>
+<div class="c-code__line">}</div>
+</div><!-- fragment -->
+<p>Location and network properties that only a Pro or Bespoke Resource Key has. </p>
+<p>The other paid ones, such as Town, Latitude, and Longitude, a paid Resource Key has from Essentials up. </p>
 
 </div>
 </div>

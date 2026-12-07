@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2mixed_2
 <p>Each time the pipeline processes a request, one request to the cloud service returns the results of every engine in it.</p>
 <p>This example is available in full on <a href="https://github.com/51Degrees/51degrees-python/blob/main/pipeline/fiftyone_pipeline_cloudrequestengine/examples/src/fiftyone_pipeline_examples/cloud/mixed/gettingstarted_web/app.py">GitHub</a>.</p>
 <p>To run this example you need a resource key or a licence key.</p>
-<p>A resource key carries the list of properties it returns. Create one carrying device detection and IP intelligence properties for free at <a href="https://51degrees.com/configure?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_pipeline_cloudrequestengine-examples-src-fiftyone_pipeline_examples-cloud-mixed-gettingstarted_web-app.py&amp;utm_term=header">https://51degrees.com/configure?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_pipeline_cloudrequestengine-examples-src-fiftyone_pipeline_examples-cloud-mixed-gettingstarted_web-app.py&amp;utm_term=header</a> and set the _51DEGREES_RESOURCE_KEY environment variable to it, or pass it as the first argument.</p>
+<p>A resource key carries the list of properties it returns. Create one carrying the free device detection and IP intelligence properties at <a href="https://51degrees.com/configure?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_pipeline_cloudrequestengine-examples-src-fiftyone_pipeline_examples-cloud-mixed-gettingstarted_web-app.py&amp;utm_term=header">https://51degrees.com/configure?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_pipeline_cloudrequestengine-examples-src-fiftyone_pipeline_examples-cloud-mixed-gettingstarted_web-app.py&amp;utm_term=header</a> and set the _51DEGREES_RESOURCE_KEY environment variable to it, or pass it as the first argument. The hardware and IP location properties and the translated country list the page shows need a paid resource key. The page names the hardware and location properties the key cannot return, and shows no country list without it.</p>
 <p>A licence key can be used on its own instead, by setting the _51DEGREES_LICENSE_KEY environment variable to it. A licence key carries no list of properties, so the example asks the cloud service for exactly the properties the page shows. A licence key identifies an account, so it stays on this server. The page and its script only ever talk to this server, never to the cloud service.</p>
 <p>The pipeline talks to cloud.51degrees.com unless the _51DEGREES_CLOUD_ENDPOINT environment variable names another cloud service. A resource key limited to particular domains needs one of them in the _51DEGREES_CLOUD_REQUEST_ORIGIN environment variable.</p>
 <p>Run it from the examples folder, once the requirements there are installed, with </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">python -m <a class="code hl_namespace" href="namespacefiftyone__pipeline__examples_1_1cloud_1_1mixed_1_1gettingstarted__web.html">fiftyone_pipeline_examples.cloud.mixed.gettingstarted_web</a></div>
@@ -178,6 +178,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2mixed_2
 <div class="c-code__line"><span class="c-code__comment"># the second.</span></div>
 <div class="c-code__line">COUNTRY_CODES_PROPERTY = <span class="c-code__stringliteral">&quot;countrycodesgeographicalall&quot;</span></div>
 <div class="c-code__line">COUNTRY_NAMES_PROPERTY = <span class="c-code__stringliteral">&quot;countrynamesgeographicalalltranslated&quot;</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># Where to ask about a paid resource key, for the properties a free key</span></div>
+<div class="c-code__line"><span class="c-code__comment"># does not return.</span></div>
+<div class="c-code__line">CONTACT_US = <span class="c-code__stringliteral">&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_pipeline_cloudrequestengine-examples-src-fiftyone_pipeline_examples-cloud-mixed-gettingstarted_web-app.py&amp;utm_term=paid-resource-key&quot;</span></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment"># Evidence values longer than this are shortened on the page.</span></div>
 <div class="c-code__line">EVIDENCE_DISPLAY_LENGTH = 100</div>
@@ -391,8 +395,22 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2mixed_2
 <div class="c-code__line">    ip_rows.append(ip_row(</div>
 <div class="c-code__line">        <span class="c-code__stringliteral">&quot;Countries (geographical):&quot;</span>, options=country_options(countries)))</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__comment"># Name the properties the key cannot return, once, under the tables.</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># Which of them need a paid resource key is not fixed here. The key is</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># asked for each shown property, so the page is right whatever it</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># includes.</span></div>
+<div class="c-code__line">    missing = [</div>
+<div class="c-code__line">        label.rstrip(<span class="c-code__stringliteral">&quot;:&quot;</span>)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">for</span> element_data, properties <span class="c-code__keywordflow">in</span> (</div>
+<div class="c-code__line">            (device, DEVICE_PROPERTIES),</div>
+<div class="c-code__line">            (ip, [(label, name) <span class="c-code__keywordflow">for</span> label, name, _ <span class="c-code__keywordflow">in</span> IP_PROPERTIES]))</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">for</span> label, name <span class="c-code__keywordflow">in</span> properties</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> ExampleUtils.needs_paid_key(element_data, name)]</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keywordflow">return</span> {</div>
 <div class="c-code__line">        <span class="c-code__stringliteral">&quot;device_message&quot;</span>: device_message,</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&quot;paid_key_note&quot;</span>: ExampleUtils.get_paid_key_note_html(</div>
+<div class="c-code__line">            missing, CONTACT_US),</div>
 <div class="c-code__line">        <span class="c-code__stringliteral">&quot;device_rows&quot;</span>: [</div>
 <div class="c-code__line">            (label, ExampleUtils.get_value_or_unknown(device, name))</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">for</span> label, name <span class="c-code__keywordflow">in</span> DEVICE_PROPERTIES],</div>
@@ -497,7 +515,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2mixed_2
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;service is accessed using a resource key or a licence key. For &quot;</span></div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;more information see &quot;</span></div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;https://51degrees.com/documentation/_services__cloud__resource_keys.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_pipeline_cloudrequestengine-examples-src-fiftyone_pipeline_examples-cloud-mixed-gettingstarted_web-app.py&amp;utm_term=resource-key-required. &quot;</span></div>
-<div class="c-code__line">            <span class="c-code__stringliteral">&quot;A resource key carrying the device detection and IP &quot;</span></div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;A resource key carrying the free device detection and IP &quot;</span></div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;intelligence properties this example uses can be created for &quot;</span></div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;free at &quot;</span></div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;https://51degrees.com/configure?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_pipeline_cloudrequestengine-examples-src-fiftyone_pipeline_examples-cloud-mixed-gettingstarted_web-app.py&amp;utm_term=resource-key-required. &quot;</span></div>

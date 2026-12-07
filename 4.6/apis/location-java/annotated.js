@@ -42,15 +42,19 @@ var annotated =
                 [ "ExampleMvcConfig", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1configuration_1_1_example_mvc_config.html", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1configuration_1_1_example_mvc_config" ]
               ] ],
               [ "controller", null, [
-                [ "ExampleController", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1controller_1_1_example_controller.html", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1controller_1_1_example_controller" ]
+                [ "ExampleController", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1controller_1_1_example_controller.html", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1controller_1_1_example_controller" ],
+                [ "ExampleControllerTests", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1controller_1_1_example_controller_tests.html", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1controller_1_1_example_controller_tests" ]
               ] ],
               [ "ExampleLauncher", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1_example_launcher.html", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1_example_launcher" ]
             ] ],
             [ "servlet", null, [
-              [ "Example", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1servlet_1_1_example.html", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1servlet_1_1_example" ]
+              [ "Example", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1servlet_1_1_example.html", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1servlet_1_1_example" ],
+              [ "ExampleTests", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1servlet_1_1_example_tests.html", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1servlet_1_1_example_tests" ]
             ] ],
             [ "shared", null, [
-              [ "EmbedTomcat", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1shared_1_1_embed_tomcat.html", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1shared_1_1_embed_tomcat" ]
+              [ "EmbedTomcat", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1shared_1_1_embed_tomcat.html", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1shared_1_1_embed_tomcat" ],
+              [ "MissingResourceKey", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1shared_1_1_missing_resource_key.html", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1shared_1_1_missing_resource_key" ],
+              [ "MissingResourceKeyTests", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1shared_1_1_missing_resource_key_tests.html", "classfiftyone_1_1geolocation_1_1web_1_1examples_1_1shared_1_1_missing_resource_key_tests" ]
             ] ]
           ] ]
         ] ],

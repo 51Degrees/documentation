@@ -182,6 +182,20 @@ You can create a Resource Key at
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> FiftyOneDegreesLocation = require(<span class="c-code__stringliteral">&#39;fiftyone.geolocation&#39;</span>);</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// The helpers the location examples share.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> ExampleUtils = require(<span class="c-code__stringliteral">&#39;./exampleUtils&#39;</span>);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// The properties shown that only a paid Resource Key returns. Country and</span></div>
+<div class="c-code__line"><span class="c-code__comment">// JavaScript are in a free key, so they are not here.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> PAID_PROPERTIES = [<span class="c-code__stringliteral">&#39;State&#39;</span>, <span class="c-code__stringliteral">&#39;County&#39;</span>, <span class="c-code__stringliteral">&#39;Town&#39;</span>, <span class="c-code__stringliteral">&#39;Road&#39;</span>];</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Where to ask for a paid Resource Key, tagged with this example.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> CONTACT_US = <span class="c-code__stringliteral">&#39;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=examples-webintegration.js&amp;utm_term=paid-properties&#39;</span>;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Where to create a new Resource Key that includes the paid properties,</span></div>
+<div class="c-code__line"><span class="c-code__comment">// because a Resource Key&#39;s properties cannot be changed after it is created.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> CONFIGURE_US = <span class="c-code__stringliteral">&#39;https://51degrees.com/configure/?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=examples-webintegration.js&amp;utm_term=paid-resource-key&#39;</span>;</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// Where to go next, shown at the end of the page.</span></div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> FIND_OUT_MORE_HTML = `</div>
 <div class="c-code__line">&lt;h3&gt;Find out more&lt;/h3&gt;</div>
@@ -210,8 +224,9 @@ You can create a Resource Key at
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// Obtain a resource key with the properties required to test this</span></div>
 <div class="c-code__line"><span class="c-code__comment">// example for free: https://51degrees.com/configure/v399y42f?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=examples-webintegration.js&amp;utm_term=top</span></div>
-<div class="c-code__line"><span class="c-code__comment">// The properties used in this example are:</span></div>
-<div class="c-code__line"><span class="c-code__comment">// Country, State, County, Town, JavaScript</span></div>
+<div class="c-code__line"><span class="c-code__comment">// The properties used in this example are Country and JavaScript, which a</span></div>
+<div class="c-code__line"><span class="c-code__comment">// free Resource Key includes, and State, County, Town and Road, which need a</span></div>
+<div class="c-code__line"><span class="c-code__comment">// paid Resource Key.</span></div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> myResourceKey = process.env._51DEGREES_RESOURCE_KEY ||</div>
 <div class="c-code__line">  <span class="c-code__stringliteral">&#39;!!YOUR_RESOURCE_KEY!!&#39;</span>;</div>
 <div class="c-code__line"><span class="c-code__comment">// We need &#39;server&#39; to be defined here so that, when this example</span></div>
@@ -283,6 +298,24 @@ You can create a Resource Key at
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__keyword">const</span> data = flowData.location;</div>
 <div class="c-code__line">        console.log(data);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        <span class="c-code__comment">// The paid properties shown that the Resource Key in use does not</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// include. The page says so, and how to get them.</span></div>
+<div class="c-code__line">        <span class="c-code__keyword">const</span> missing = ExampleUtils.getMissingPaidProperties(</div>
+<div class="c-code__line">          pipeline, <span class="c-code__stringliteral">&#39;location&#39;</span>, PAID_PROPERTIES);</div>
+<div class="c-code__line">        <span class="c-code__keyword">const</span> note = ExampleUtils.getPaidKeyNoteText(</div>
+<div class="c-code__line">          ExampleUtils.needsProKey(missing));</div>
+<div class="c-code__line">        <span class="c-code__keyword">const</span> paidNote = missing.length &gt; 0</div>
+<div class="c-code__line">          ? `&lt;p&gt;</div>
+<div class="c-code__line">        ${note.create}</div>
+<div class="c-code__line">        &lt;a href=<span class="c-code__stringliteral">&quot;${CONFIGURE_US}&quot;</span>&gt;${CONFIGURE_US}&lt;/a&gt;</div>
+<div class="c-code__line">    &lt;/p&gt;</div>
+<div class="c-code__line">    &lt;p&gt;</div>
+<div class="c-code__line">        ${note.contact}</div>
+<div class="c-code__line">        &lt;a href=<span class="c-code__stringliteral">&quot;${CONTACT_US}&quot;</span>&gt;${CONTACT_US}&lt;/a&gt;</div>
+<div class="c-code__line">    &lt;/p&gt;</div>
+<div class="c-code__line">    `</div>
+<div class="c-code__line">          : <span class="c-code__stringliteral">&#39;&#39;</span>;</div>
 <div class="c-code__line">        <span class="c-code__comment">// Print results of client side processing to the page.</span></div>
 <div class="c-code__line">        output += `&lt;h2&gt;Example&lt;/h2&gt;</div>
 <div class="c-code__line"> </div>
@@ -309,8 +342,10 @@ You can create a Resource Key at
 <div class="c-code__line">        &lt;dv&gt;` + (data &amp;&amp; data.town &amp;&amp; data.town.hasValue</div>
 <div class="c-code__line">            ? data.town.value</div>
 <div class="c-code__line">            : (<span class="c-code__stringliteral">&#39;Unknown (&#39;</span> + (data &amp;&amp; data.town ? data.town.noValueMessage : <span class="c-code__stringliteral">&#39;no data&#39;</span>) + <span class="c-code__charliteral">&#39;)&#39;</span>)) + `&lt;/dv&gt;</div>
+<div class="c-code__line">        &lt;dt&gt;&lt;strong&gt;Road&lt;/strong&gt;&lt;/dt&gt;</div>
+<div class="c-code__line">        &lt;dv&gt;` + ExampleUtils.describeValue(data, <span class="c-code__stringliteral">&#39;road&#39;</span>) + `&lt;/dv&gt;</div>
 <div class="c-code__line">    &lt;/dl&gt;</div>
-<div class="c-code__line">    &lt;p&gt;</div>
+<div class="c-code__line">    ` + paidNote + `&lt;p&gt;</div>
 <div class="c-code__line">        When the button below is clicked, JavaScript running on the client-side </div>
 <div class="c-code__line">        will be used to obtain additional evidence (i.e. the location information </div>
 <div class="c-code__line">        from the device). If no additional information appears then it may </div>
@@ -344,6 +379,7 @@ You can create a Resource Key at
 <div class="c-code__line">                fieldValues.push([<span class="c-code__stringliteral">&quot;State&quot;</span>, data.location.state]);</div>
 <div class="c-code__line">                fieldValues.push([<span class="c-code__stringliteral">&quot;County&quot;</span>, data.location.county]);</div>
 <div class="c-code__line">                fieldValues.push([<span class="c-code__stringliteral">&quot;Town/City&quot;</span>, data.location.town]);</div>
+<div class="c-code__line">                fieldValues.push([<span class="c-code__stringliteral">&quot;Road&quot;</span>, data.location.road]);</div>
 <div class="c-code__line">            }</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">else</span> {</div>
 <div class="c-code__line">                fieldValue.push([<span class="c-code__stringliteral">&quot;Location data is empty. This probably means that something has gone wrong with the JavaScript evaluation.&quot;</span>, <span class="c-code__stringliteral">&quot;&quot;</span>])</div>
@@ -383,7 +419,8 @@ You can create a Resource Key at
 <div class="c-code__line">    });</div>
 <div class="c-code__line">  });</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">  <span class="c-code__keyword">const</span> port = 5151;</div>
+<div class="c-code__line">  <span class="c-code__comment">// The port is 5151 unless _51DEGREES_EXAMPLE_HTTP_PORTS gives another.</span></div>
+<div class="c-code__line">  <span class="c-code__keyword">const</span> port = Number(process.env._51DEGREES_EXAMPLE_HTTP_PORTS || 5151);</div>
 <div class="c-code__line">  <span class="c-code__comment">// Only the machine the example runs on, at 127.0.0.1 rather than</span></div>
 <div class="c-code__line">  <span class="c-code__comment">// localhost, which can resolve to the IPv6 loopback alone.</span></div>
 <div class="c-code__line">  server.listen(port, <span class="c-code__stringliteral">&#39;127.0.0.1&#39;</span>);</div>

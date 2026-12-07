@@ -79,7 +79,7 @@ Redeemed by the server. The page always sends the sealed value to this server, a
 </ol>
 <p>Environment variables: </p><ul>
 <li>
-_51DEGREES_RESOURCE_KEY, the Resource Key, required </li>
+_51DEGREES_RESOURCE_KEY, the Resource Key, required unless it is given as the first argument. With neither, the example says how to get one and ends </li>
 <li>
 _51DEGREES_LICENSE_KEY, a License Key of the same account, needed to redeem </li>
 <li>
@@ -117,9 +117,12 @@ static&#160;final&#160;int&#160;</td><td class="c-table__cell"><b>DEFAULT_PORT</
 <tr class="c-table__row memdesc:a950ed6770e04ed2288b724dc703b295e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The port the example listens on when no port is set. <br /></td></tr>
 <tr class="c-table__row memitem:a4b512bdaa3b049bddf0433eab3d5549c" id="r_a4b512bdaa3b049bddf0433eab3d5549c"><td class="c-table__cell">static&#160;final&#160;String&#160;</td><td class="c-table__cell"><a class="el" href="#a4b512bdaa3b049bddf0433eab3d5549c">DEFAULT_ENDPOINT</a></td></tr>
 <tr class="c-table__row memdesc:a4b512bdaa3b049bddf0433eab3d5549c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The cloud API base used when _51DEGREES_CLOUD_ENDPOINT isn't set.  <br /></td></tr>
-<tr class="c-table__row memitem:a1e99cd8ad0c3db3dfbe9bff8f60f310b" id="r_a1e99cd8ad0c3db3dfbe9bff8f60f310b"><td class="c-table__cell"><a id="a1e99cd8ad0c3db3dfbe9bff8f60f310b" name="a1e99cd8ad0c3db3dfbe9bff8f60f310b"></a>
-static&#160;final&#160;String&#160;</td><td class="c-table__cell"><b>CONTACT_URL</b> = &quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-java&amp;utm_content=web-human-confidence-src-<a class="el" href="#a509f26b86b96534d678756f5109fdcdd">main</a>-java-fiftyone-devicedetection-examples-web-humanconfidence.java&amp;utm_term=contact-us&quot;</td></tr>
-<tr class="c-table__row memdesc:a1e99cd8ad0c3db3dfbe9bff8f60f310b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Where to ask for a Resource Key that includes <a class="el" href="classfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence.html" title="Human Confidence demo server.">HumanConfidence</a>. <br /></td></tr>
+<tr class="c-table__row memitem:a1e99cd8ad0c3db3dfbe9bff8f60f310b" id="r_a1e99cd8ad0c3db3dfbe9bff8f60f310b"><td class="c-table__cell">static&#160;final&#160;String&#160;</td><td class="c-table__cell"><a class="el" href="#a1e99cd8ad0c3db3dfbe9bff8f60f310b">CONTACT_URL</a></td></tr>
+<tr class="c-table__row memdesc:a1e99cd8ad0c3db3dfbe9bff8f60f310b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Where to ask for a Resource Key that includes <a class="el" href="classfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence.html" title="Human Confidence demo server.">HumanConfidence</a>.  <br /></td></tr>
+<tr class="c-table__row memitem:adda896ad91f78845826f37714541181b" id="r_adda896ad91f78845826f37714541181b"><td class="c-table__cell">static&#160;final&#160;String&#160;</td><td class="c-table__cell"><a class="el" href="#adda896ad91f78845826f37714541181b">CONFIGURE_URL</a></td></tr>
+<tr class="c-table__row memdesc:adda896ad91f78845826f37714541181b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Where to create a Resource Key that includes <a class="el" href="classfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence.html" title="Human Confidence demo server.">HumanConfidence</a>.  <br /></td></tr>
+<tr class="c-table__row memitem:ad501688fbf68ef1d5216ba7020d87af6" id="r_ad501688fbf68ef1d5216ba7020d87af6"><td class="c-table__cell">static&#160;final&#160;String&#160;</td><td class="c-table__cell"><a class="el" href="#ad501688fbf68ef1d5216ba7020d87af6">NOT_IN_KEY</a></td></tr>
+<tr class="c-table__row memdesc:ad501688fbf68ef1d5216ba7020d87af6"><td class="c-table__cell">&#160;</td><td class="c-table__cell">What the console says when the Resource Key in use does not include <a class="el" href="classfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence.html" title="Human Confidence demo server.">HumanConfidence</a>, which only a Pro or Bespoke Resource Key has.  <br /></td></tr>
 <tr class="c-table__row memitem:abacdcb2dae235c42c0d6ecb07877f41a" id="r_abacdcb2dae235c42c0d6ecb07877f41a"><td class="c-table__cell">static&#160;final&#160;String&#160;</td><td class="c-table__cell"><a class="el" href="#abacdcb2dae235c42c0d6ecb07877f41a">PASSIVE_VALUES</a></td></tr>
 <tr class="c-table__row memdesc:abacdcb2dae235c42c0d6ecb07877f41a"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The properties the passive call reads, named in its request.  <br /></td></tr>
 <tr class="c-table__row memitem:ab8e907839b34993dab3625b4a0886312" id="r_ab8e907839b34993dab3625b4a0886312"><td class="c-table__cell"><a id="ab8e907839b34993dab3625b4a0886312" name="ab8e907839b34993dab3625b4a0886312"></a>
@@ -219,9 +222,9 @@ static&#160;final&#160;String&#160;</td><td class="c-table__cell"><b>PAGE_PARAME
 </div><div class="c-member__body">
 
 <p>Runs the demo until the process is stopped. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>With no Resource Key, it says how to get one and ends. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">args</td><td>not used </td></tr>
+    <tr><td class="paramname">args</td><td>the Resource Key, optional, in place of _51DEGREES_RESOURCE_KEY </td></tr>
   </table>
   </dd>
 </dl>
@@ -347,6 +350,69 @@ static&#160;final&#160;String&#160;</td><td class="c-table__cell"><b>PAGE_PARAME
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="g-docs__section-heading">Member Data Documentation</h2>
+<a id="adda896ad91f78845826f37714541181b" name="adda896ad91f78845826f37714541181b"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#adda896ad91f78845826f37714541181b">&#9670;&#160;</a></span>CONFIGURE_URL</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">final String fiftyone.devicedetection.examples.web.HumanConfidence.CONFIGURE_URL</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">                                 =</div>
+<div class="c-code__line"><a class="code hl_class" href="classfiftyone_1_1devicedetection_1_1examples_1_1shared_1_1_find_out_more.html">FindOutMore</a>.<a class="code hl_function" href="classfiftyone_1_1devicedetection_1_1examples_1_1shared_1_1_find_out_more.html#af0524b9aa039eeb7734fa5fa9b7baad6">link</a>(<span class="c-code__stringliteral">&quot;configure&quot;</span>, EXAMPLE_TAG, <span class="c-code__stringliteral">&quot;create-key&quot;</span>)</div>
+<div class="ttc" id="aclassfiftyone_1_1devicedetection_1_1examples_1_1shared_1_1_find_out_more_html"><div class="ttname"><a href="classfiftyone_1_1devicedetection_1_1examples_1_1shared_1_1_find_out_more.html">fiftyone.devicedetection.examples.shared.FindOutMore</a></div><div class="ttdoc">Writes the &quot;Find out more&quot; section that ends every example&#39;s output, set apart from the example&#39;s own...</div><div class="ttdef"><b>Definition</b> FindOutMore.java:35</div></div>
+<div class="ttc" id="aclassfiftyone_1_1devicedetection_1_1examples_1_1shared_1_1_find_out_more_html_af0524b9aa039eeb7734fa5fa9b7baad6"><div class="ttname"><a href="classfiftyone_1_1devicedetection_1_1examples_1_1shared_1_1_find_out_more.html#af0524b9aa039eeb7734fa5fa9b7baad6">fiftyone.devicedetection.examples.shared.FindOutMore.link</a></div><div class="ttdeci">static String link(String page, String example)</div><div class="ttdoc">The address of a page on 51degrees.com, tagged with the example.</div><div class="ttdef"><b>Definition</b> FindOutMore.java:175</div></div>
+</div><!-- fragment -->
+<p>Where to create a Resource Key that includes <a class="el" href="classfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence.html" title="Human Confidence demo server.">HumanConfidence</a>. </p>
+<p>The properties of a Resource Key cannot be changed once it is created. </p>
+
+</div>
+</div>
+<a id="a1e99cd8ad0c3db3dfbe9bff8f60f310b" name="a1e99cd8ad0c3db3dfbe9bff8f60f310b"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a1e99cd8ad0c3db3dfbe9bff8f60f310b">&#9670;&#160;</a></span>CONTACT_URL</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">final String fiftyone.devicedetection.examples.web.HumanConfidence.CONTACT_URL</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">                               =</div>
+<div class="c-code__line"><a class="code hl_class" href="classfiftyone_1_1devicedetection_1_1examples_1_1shared_1_1_find_out_more.html">FindOutMore</a>.<a class="code hl_function" href="classfiftyone_1_1devicedetection_1_1examples_1_1shared_1_1_find_out_more.html#af0524b9aa039eeb7734fa5fa9b7baad6">link</a>(<span class="c-code__stringliteral">&quot;contact-us&quot;</span>, EXAMPLE_TAG, <span class="c-code__stringliteral">&quot;contact-us&quot;</span>)</div>
+</div><!-- fragment -->
+<p>Where to ask for a Resource Key that includes <a class="el" href="classfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence.html" title="Human Confidence demo server.">HumanConfidence</a>. </p>
+
+</div>
+</div>
 <a id="a4b512bdaa3b049bddf0433eab3d5549c" name="a4b512bdaa3b049bddf0433eab3d5549c"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a4b512bdaa3b049bddf0433eab3d5549c">&#9670;&#160;</a></span>DEFAULT_ENDPOINT</h2>
 
@@ -404,6 +470,40 @@ static&#160;final&#160;String&#160;</td><td class="c-table__cell"><b>PAGE_PARAME
 <div class="c-code__line"><span class="c-code__stringliteral">&quot;_51DEGREES_EXAMPLE_HTTP_PORTS&quot;</span></div>
 </div><!-- fragment -->
 <p>The environment variable that names the port to listen on. </p>
+
+</div>
+</div>
+<a id="ad501688fbf68ef1d5216ba7020d87af6" name="ad501688fbf68ef1d5216ba7020d87af6"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ad501688fbf68ef1d5216ba7020d87af6">&#9670;&#160;</a></span>NOT_IN_KEY</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">final String fiftyone.devicedetection.examples.web.HumanConfidence.NOT_IN_KEY</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">                              = <span class="c-code__stringliteral">&quot;HumanConfidence is not in the &quot;</span></div>
+<div class="c-code__line">+ <span class="c-code__stringliteral">&quot;Resource Key in use. It needs a Pro or Bespoke Resource Key: &quot;</span></div>
+<div class="c-code__line">+ <span class="c-code__stringliteral">&quot;create one that includes it at &quot;</span> + <a class="code hl_variable" href="#adda896ad91f78845826f37714541181b">CONFIGURE_URL</a> + <span class="c-code__stringliteral">&quot;, or &quot;</span></div>
+<div class="c-code__line">+ <span class="c-code__stringliteral">&quot;contact us about which key you need at &quot;</span> + <a class="code hl_variable" href="#a1e99cd8ad0c3db3dfbe9bff8f60f310b">CONTACT_URL</a></div>
+<div class="ttc" id="aclassfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence_html_a1e99cd8ad0c3db3dfbe9bff8f60f310b"><div class="ttname"><a href="#a1e99cd8ad0c3db3dfbe9bff8f60f310b">fiftyone.devicedetection.examples.web.HumanConfidence.CONTACT_URL</a></div><div class="ttdeci">static final String CONTACT_URL</div><div class="ttdoc">Where to ask for a Resource Key that includes HumanConfidence.</div><div class="ttdef"><b>Definition</b> HumanConfidence.java:128</div></div>
+<div class="ttc" id="aclassfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence_html_adda896ad91f78845826f37714541181b"><div class="ttname"><a href="#adda896ad91f78845826f37714541181b">fiftyone.devicedetection.examples.web.HumanConfidence.CONFIGURE_URL</a></div><div class="ttdeci">static final String CONFIGURE_URL</div><div class="ttdoc">Where to create a Resource Key that includes HumanConfidence.</div><div class="ttdef"><b>Definition</b> HumanConfidence.java:135</div></div>
+</div><!-- fragment -->
+<p>What the console says when the Resource Key in use does not include <a class="el" href="classfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence.html" title="Human Confidence demo server.">HumanConfidence</a>, which only a Pro or Bespoke Resource Key has. </p>
 
 </div>
 </div>

@@ -178,6 +178,15 @@ var annotated =
         [ "LookupsWithoutHardwareTests", "classtests_1_1test__cloud__lookups__without__hardware_1_1_lookups_without_hardware_tests.html", "classtests_1_1test__cloud__lookups__without__hardware_1_1_lookups_without_hardware_tests" ],
         [ "LookupsMatchingNoDeviceTests", "classtests_1_1test__cloud__lookups__without__hardware_1_1_lookups_matching_no_device_tests.html", "classtests_1_1test__cloud__lookups__without__hardware_1_1_lookups_matching_no_device_tests" ]
       ] ],
+      [ "test_cloud_paid_key_note", "namespacetests_1_1test__cloud__paid__key__note.html", [
+        [ "StandInHandler", "classtests_1_1test__cloud__paid__key__note_1_1_stand_in_handler.html", "classtests_1_1test__cloud__paid__key__note_1_1_stand_in_handler" ],
+        [ "PaidKeyNoteTests", "classtests_1_1test__cloud__paid__key__note_1_1_paid_key_note_tests.html", "classtests_1_1test__cloud__paid__key__note_1_1_paid_key_note_tests" ],
+        [ "WebPaidKeyNoteTests", "classtests_1_1test__cloud__paid__key__note_1_1_web_paid_key_note_tests.html", "classtests_1_1test__cloud__paid__key__note_1_1_web_paid_key_note_tests" ],
+        [ "FakeValue", "classtests_1_1test__cloud__paid__key__note_1_1_fake_value.html", "classtests_1_1test__cloud__paid__key__note_1_1_fake_value" ],
+        [ "MissingProperty", "classtests_1_1test__cloud__paid__key__note_1_1_missing_property.html", null ],
+        [ "FakeData", "classtests_1_1test__cloud__paid__key__note_1_1_fake_data.html", "classtests_1_1test__cloud__paid__key__note_1_1_fake_data" ],
+        [ "PaidKeyHelperTests", "classtests_1_1test__cloud__paid__key__note_1_1_paid_key_helper_tests.html", "classtests_1_1test__cloud__paid__key__note_1_1_paid_key_helper_tests" ]
+      ] ],
       [ "test_cloudexampleimports", "namespacetests_1_1test__cloudexampleimports.html", [
         [ "CloudExampleImportTests", "classtests_1_1test__cloudexampleimports_1_1_cloud_example_import_tests.html", "classtests_1_1test__cloudexampleimports_1_1_cloud_example_import_tests" ]
       ] ],
@@ -249,6 +258,9 @@ var annotated =
       ] ],
       [ "test_licence_key_rule", "namespacetests_1_1test__licence__key__rule.html", [
         [ "LicenceKeyRuleTests", "classtests_1_1test__licence__key__rule_1_1_licence_key_rule_tests.html", "classtests_1_1test__licence__key__rule_1_1_licence_key_rule_tests" ]
+      ] ],
+      [ "test_missing_evidence_file", "namespacetests_1_1test__missing__evidence__file.html", [
+        [ "MissingEvidenceFileTests", "classtests_1_1test__missing__evidence__file_1_1_missing_evidence_file_tests.html", "classtests_1_1test__missing__evidence__file_1_1_missing_evidence_file_tests" ]
       ] ],
       [ "test_missing_property_raises", "namespacetests_1_1test__missing__property__raises.html", [
         [ "StandInEngine", "classtests_1_1test__missing__property__raises_1_1_stand_in_engine.html", "classtests_1_1test__missing__property__raises_1_1_stand_in_engine" ],

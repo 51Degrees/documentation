@@ -115,6 +115,7 @@ The Enterprise data file has every property.
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> argparse</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> json</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> sys</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> time</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> multiprocessing <span class="c-code__keyword">as</span> mp</div>
 <div class="c-code__line"> </div>
@@ -244,6 +245,20 @@ The Enterprise data file has every property.
 <div class="c-code__line">        args.data_file = ExampleUtils.find_file(<span class="c-code__stringliteral">&quot;51Degrees-LiteV4.1.hash&quot;</span>)</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">if</span> args.evidence_file == <span class="c-code__stringliteral">&quot;&quot;</span>:</div>
 <div class="c-code__line">        args.evidence_file = ExampleUtils.find_file(EVIDENCE_FILE_NAME)</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__comment"># Without both files there is nothing to time, so say which is missing</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># and where it goes, and end.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> args.data_file <span class="c-code__keywordflow">is</span> <span class="c-code__keywordtype">None</span>:</div>
+<div class="c-code__line">        print(<span class="c-code__stringliteral">&quot;Failed to find a device detection data file. Make sure the &quot;</span></div>
+<div class="c-code__line">              <span class="c-code__stringliteral">&quot;data submodule is there, by running &quot;</span></div>
+<div class="c-code__line">              <span class="c-code__stringliteral">&quot;`git submodule update --init --recursive`, and run this &quot;</span></div>
+<div class="c-code__line">              <span class="c-code__stringliteral">&quot;example again to download the file.&quot;</span>)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> args.evidence_file <span class="c-code__keywordflow">is</span> <span class="c-code__keywordtype">None</span>:</div>
+<div class="c-code__line">        print(ExampleUtils.get_missing_evidence_file_message(</div>
+<div class="c-code__line">            EVIDENCE_FILE_NAME, <span class="c-code__stringliteral">&quot;with the -e option&quot;</span>))</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> args.data_file <span class="c-code__keywordflow">is</span> <span class="c-code__keywordtype">None</span> <span class="c-code__keywordflow">or</span> args.evidence_file <span class="c-code__keywordflow">is</span> <span class="c-code__keywordtype">None</span>:</div>
+<div class="c-code__line">        ExampleUtils.print_find_out_more(FIND_OUT_MORE)</div>
+<div class="c-code__line">        sys.exit(0)</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment"># First we read the user agent of each of the 20000 evidence records as a list</span></div>
 <div class="c-code__line">    user_agents = ExampleUtils.read_user_agents(args.evidence_file)</div>

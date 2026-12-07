@@ -152,6 +152,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2configu
 <div class="c-code__line">    <span class="c-code__keywordflow">return</span>;</div>
 <div class="c-code__line">}</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// A key is never printed, so an error that ends the example, which can hold</span></div>
+<div class="c-code__line"><span class="c-code__comment">// the address of a request to the cloud service, says what went wrong</span></div>
+<div class="c-code__line"><span class="c-code__comment">// without it.</span></div>
+<div class="c-code__line">Constants::hideKeyInErrors($resourceKey, __FILE__);</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">$pipeline = $builder-&gt;buildFromConfig($config);</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">$flowData = $pipeline-&gt;createFlowData();</div>
@@ -171,16 +176,29 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2configu
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keywordflow">if</span> ($country-&gt;hasValue) {</div>
 <div class="c-code__line">    echo <span class="c-code__stringliteral">&quot;Which country is the location [&quot;</span> . $latitude . <span class="c-code__stringliteral">&quot;,&quot;</span> . $longitude . <span class="c-code__stringliteral">&quot;] in?&quot;</span>;</div>
-<div class="c-code__line">    echo <span class="c-code__stringliteral">&quot;&lt;br /&gt;&quot;</span>;</div>
+<div class="c-code__line">    echo Constants::lineBreak();</div>
 <div class="c-code__line">    echo $flowData-&gt;location-&gt;country-&gt;value;</div>
 <div class="c-code__line">} <span class="c-code__keywordflow">else</span> {</div>
 <div class="c-code__line">    <span class="c-code__comment">// Echo out why the value isn&#39;t meaningful</span></div>
 <div class="c-code__line">    echo $country-&gt;noValueMessage;</div>
 <div class="c-code__line">}</div>
+<div class="c-code__line">echo Constants::lineBreak();</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Road needs a paid resource key. Its value is read only when the key in</span></div>
+<div class="c-code__line"><span class="c-code__comment">// use returns it.</span></div>
+<div class="c-code__line">echo <span class="c-code__stringliteral">&#39;Road: &#39;</span> . Constants::getPaidValue($pipeline, $flowData-&gt;location, Constants::PAID_PROPERTY);</div>
+<div class="c-code__line">echo Constants::lineBreak();</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// A free resource key, or a paid one set up without it, does not return</span></div>
+<div class="c-code__line"><span class="c-code__comment">// Road, so the example says once what to do about it.</span></div>
+<div class="c-code__line">$missing = Constants::getMissingProperties($pipeline, [Constants::PAID_PROPERTY]);</div>
+<div class="c-code__line"><span class="c-code__keywordflow">if</span> ($missing !== []) {</div>
+<div class="c-code__line">    Constants::printPaidPropertiesMessage($missing, __FILE__);</div>
+<div class="c-code__line">}</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">Constants::printFindOutMore(__FILE__);</div>
 <div class="ttc" id="aclassfiftyone_1_1pipeline_1_1core_1_1_pipeline_builder_html"><div class="ttname"><a href="../pipeline-php/classfiftyone_1_1pipeline_1_1core_1_1_pipeline_builder.html">fiftyone\pipeline::core::PipelineBuilder</a></div></div>
-<div class="ttc" id="aclassfiftyone_1_1pipeline_1_1geolocation_1_1examples_1_1cloud_1_1classes_1_1_constants_html"><div class="ttname"><a href="classfiftyone_1_1pipeline_1_1geolocation_1_1examples_1_1cloud_1_1classes_1_1_constants.html">fiftyone\pipeline\geolocation\examples\cloud\classes\Constants</a></div><div class="ttdef"><b>Definition</b> Constants.php:29</div></div>
+<div class="ttc" id="aclassfiftyone_1_1pipeline_1_1geolocation_1_1examples_1_1cloud_1_1classes_1_1_constants_html"><div class="ttname"><a href="classfiftyone_1_1pipeline_1_1geolocation_1_1examples_1_1cloud_1_1classes_1_1_constants.html">fiftyone\pipeline\geolocation\examples\cloud\classes\Constants</a></div><div class="ttdef"><b>Definition</b> Constants.php:31</div></div>
 <div class="ttc" id="aclassfiftyone_1_1pipeline_1_1geolocation_1_1examples_1_1cloud_1_1classes_1_1_environment_variable_html"><div class="ttname"><a href="classfiftyone_1_1pipeline_1_1geolocation_1_1examples_1_1cloud_1_1classes_1_1_environment_variable.html">fiftyone\pipeline\geolocation\examples\cloud\classes\EnvironmentVariable</a></div><div class="ttdoc">Reads an environment variable by its name and, when that is not set or is empty, by the deprecated na...</div><div class="ttdef"><b>Definition</b> EnvironmentVariable.php:33</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->

@@ -20,9 +20,11 @@ var searchData=
   ['example_17',['Example',['../classfiftyone_1_1geolocation_1_1web_1_1examples_1_1servlet_1_1_example.html',1,'fiftyone.geolocation.web.examples.servlet.Example'],['../../pipeline-java/classpipeline_1_1developerexamples_1_1usagesharing_1_1_main_1_1_example.html',1,'pipeline::developerexamples::usagesharing::Main::Example']]],
   ['examplebase_18',['ExampleBase',['../classfiftyone_1_1geolocation_1_1examples_1_1_example_base.html',1,'fiftyone::geolocation::examples']]],
   ['examplecontroller_19',['ExampleController',['../classfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1controller_1_1_example_controller.html',1,'fiftyone::geolocation::web::examples::mvc::controller']]],
-  ['exampleinitializer_20',['ExampleInitializer',['../classfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1configuration_1_1_example_initializer.html',1,'fiftyone::geolocation::web::examples::mvc::configuration']]],
-  ['examplelauncher_21',['ExampleLauncher',['../classfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1_example_launcher.html',1,'fiftyone::geolocation::web::examples::mvc']]],
-  ['examplemvcconfig_22',['ExampleMvcConfig',['../classfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1configuration_1_1_example_mvc_config.html',1,'fiftyone::geolocation::web::examples::mvc::configuration']]],
-  ['executorservicefactory_23',['ExecutorServiceFactory',['../../pipeline-java/interfacefiftyone_1_1pipeline_1_1engines_1_1configuration_1_1_executor_service_factory.html',1,'fiftyone::pipeline::engines::configuration']]],
-  ['executorservicefactorydefault_24',['ExecutorServiceFactoryDefault',['../../pipeline-java/classfiftyone_1_1pipeline_1_1engines_1_1configuration_1_1_executor_service_factory_default.html',1,'fiftyone::pipeline::engines::configuration']]]
+  ['examplecontrollertests_20',['ExampleControllerTests',['../classfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1controller_1_1_example_controller_tests.html',1,'fiftyone::geolocation::web::examples::mvc::controller']]],
+  ['exampleinitializer_21',['ExampleInitializer',['../classfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1configuration_1_1_example_initializer.html',1,'fiftyone::geolocation::web::examples::mvc::configuration']]],
+  ['examplelauncher_22',['ExampleLauncher',['../classfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1_example_launcher.html',1,'fiftyone::geolocation::web::examples::mvc']]],
+  ['examplemvcconfig_23',['ExampleMvcConfig',['../classfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1configuration_1_1_example_mvc_config.html',1,'fiftyone::geolocation::web::examples::mvc::configuration']]],
+  ['exampletests_24',['ExampleTests',['../classfiftyone_1_1geolocation_1_1web_1_1examples_1_1servlet_1_1_example_tests.html',1,'fiftyone::geolocation::web::examples::servlet']]],
+  ['executorservicefactory_25',['ExecutorServiceFactory',['../../pipeline-java/interfacefiftyone_1_1pipeline_1_1engines_1_1configuration_1_1_executor_service_factory.html',1,'fiftyone::pipeline::engines::configuration']]],
+  ['executorservicefactorydefault_26',['ExecutorServiceFactoryDefault',['../../pipeline-java/classfiftyone_1_1pipeline_1_1engines_1_1configuration_1_1_executor_service_factory_default.html',1,'fiftyone::pipeline::engines::configuration']]]
 ];

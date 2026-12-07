@@ -111,6 +111,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ipi-cloud-mixe
 <div class="c-code__line">        analyse_sample(&amp;pipeline, sample, out)?;</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">    // The properties each cloud engine can return are those the Resource Key</div>
+<div class="c-code__line">    // grants, which it has read from the cloud by now. Of the properties shown,</div>
+<div class="c-code__line">    // a free key grants only IsMobile and Country.</div>
+<div class="c-code__line">    let device = examples_shared::element_properties(&amp;pipeline, DEVICE_DATA_KEY.name());</div>
+<div class="c-code__line">    let ip = examples_shared::element_properties(&amp;pipeline, IP_DATA_KEY.name());</div>
+<div class="c-code__line">    if let Some(message) = paid_property_message(device.as_deref(), ip.as_deref()) {</div>
+<div class="c-code__line">        writeln!(out)?;</div>
+<div class="c-code__line">        writeln!(out, &quot;{message}&quot;)?;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">    Ok(())</div>
 <div class="c-code__line">}</div>
 </div><!-- fragment --> </div></div><!-- primary -->

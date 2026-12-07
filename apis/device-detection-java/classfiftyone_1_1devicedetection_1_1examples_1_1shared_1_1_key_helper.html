@@ -77,6 +77,8 @@ Static Public Member Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a4c9cb0dcba983321570387a36e28b972"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The resource key a cloud example runs with, being the key given as its argument, or else the key under the name given, read as an environment variable and then as a system property.  <br /></td></tr>
 <tr class="c-table__row memitem:a403b6a9de5318846938d15c84244a822" id="r_a403b6a9de5318846938d15c84244a822"><td class="c-table__cell">static&#160;void&#160;</td><td class="c-table__cell"><a class="el" href="#a403b6a9de5318846938d15c84244a822">writeNoResourceKey</a> (PrintStream output, String example, String variable, String configuration)</td></tr>
 <tr class="c-table__row memdesc:a403b6a9de5318846938d15c84244a822"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Writes what a cloud example needs when it has no resource key, being the variable to set and the page where a key is created, so that the example can end without an error.  <br /></td></tr>
+<tr class="c-table__row memitem:a587f5991717ad1aad377387dadb8faf0" id="r_a587f5991717ad1aad377387dadb8faf0"><td class="c-table__cell">static&#160;void&#160;</td><td class="c-table__cell"><a class="el" href="#a587f5991717ad1aad377387dadb8faf0">writeNoResourceKey</a> (PrintStream output, String example, String variable, String configuration, boolean paid)</td></tr>
+<tr class="c-table__row memdesc:a587f5991717ad1aad377387dadb8faf0"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Writes what a cloud example needs when it has no resource key, as <code><a class="el" href="#a403b6a9de5318846938d15c84244a822">writeNoResourceKey(PrintStream, String, String, String)</a></code> does, for an example whose properties may need a paid license whichever configuration page it links to.  <br /></td></tr>
 <tr class="c-table__row memitem:a570baf3bb479bd175d4aab58d1f8aef8" id="r_a570baf3bb479bd175d4aab58d1f8aef8"><td class="c-table__cell">static&#160;String&#160;</td><td class="c-table__cell"><a class="el" href="#a570baf3bb479bd175d4aab58d1f8aef8">requireTestResourceKey</a> (String asksFor, String... products)</td></tr>
 <tr class="c-table__row memdesc:a570baf3bb479bd175d4aab58d1f8aef8"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The resource key for a test that calls the live cloud service, from <code><a class="el" href="#a6b9a204d57ace8e20114d1ee906b191b">BESPOKE_RESOURCE_KEY_VARIABLE</a></code>.  <br /></td></tr>
 <tr class="c-table__row memitem:ac68e8a83b24bbffda124e23457fe4a21" id="r_ac68e8a83b24bbffda124e23457fe4a21"><td class="c-table__cell">static&#160;String&#160;</td><td class="c-table__cell"><a class="el" href="#ac68e8a83b24bbffda124e23457fe4a21">requireResourceKey</a> (String exampleName, String asksFor, String... products)</td></tr>
@@ -108,7 +110,7 @@ Static Public Attributes</h2></td></tr>
 <tr class="c-table__row memitem:a2843172b3b2418c11a086e87a28ade39" id="r_a2843172b3b2418c11a086e87a28ade39"><td class="c-table__cell">static&#160;final&#160;String&#160;</td><td class="c-table__cell"><a class="el" href="#a2843172b3b2418c11a086e87a28ade39">RESOURCE_KEY_VARIABLE</a></td></tr>
 <tr class="c-table__row memdesc:a2843172b3b2418c11a086e87a28ade39"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The variable a cloud example reads its resource key from.  <br /></td></tr>
 <tr class="c-table__row memitem:a202c51c415a047140e29f40783bda9ba" id="r_a202c51c415a047140e29f40783bda9ba"><td class="c-table__cell">static&#160;final&#160;String&#160;</td><td class="c-table__cell"><a class="el" href="#a202c51c415a047140e29f40783bda9ba">FREE_PROPERTIES_CONFIGURATION</a></td></tr>
-<tr class="c-table__row memdesc:a202c51c415a047140e29f40783bda9ba"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The configuration page that creates a key with the free properties the cloud examples use.  <br /></td></tr>
+<tr class="c-table__row memdesc:a202c51c415a047140e29f40783bda9ba"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The configuration page with the properties the cloud getting started examples use.  <br /></td></tr>
 <tr class="c-table__row memitem:a34f43f050b3927093aefc9fec1ea4201" id="r_a34f43f050b3927093aefc9fec1ea4201"><td class="c-table__cell">static&#160;final&#160;String&#160;</td><td class="c-table__cell"><a class="el" href="#a34f43f050b3927093aefc9fec1ea4201">PAID_PROPERTIES_CONFIGURATION</a></td></tr>
 <tr class="c-table__row memdesc:a34f43f050b3927093aefc9fec1ea4201"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The configuration page that creates a key with the properties the TAC and native model examples use, which need a paid license.  <br /></td></tr>
 </table>
@@ -420,7 +422,7 @@ Static Public Attributes</h2></td></tr>
 </div>
 </div>
 <a id="a403b6a9de5318846938d15c84244a822" name="a403b6a9de5318846938d15c84244a822"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a403b6a9de5318846938d15c84244a822">&#9670;&#160;</a></span>writeNoResourceKey()</h2>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a403b6a9de5318846938d15c84244a822">&#9670;&#160;</a></span>writeNoResourceKey() <span class="c-member__count">[1/2]</span></h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -467,6 +469,66 @@ Static Public Attributes</h2></td></tr>
     <tr><td class="paramname">example</td><td>the example's tag, as its Find out more section has it </td></tr>
     <tr><td class="paramname">variable</td><td>the variable the example reads its key from </td></tr>
     <tr><td class="paramname">configuration</td><td>the configuration page for the key, such as <code><a class="el" href="#a202c51c415a047140e29f40783bda9ba">FREE_PROPERTIES_CONFIGURATION</a></code> </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a587f5991717ad1aad377387dadb8faf0" name="a587f5991717ad1aad377387dadb8faf0"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a587f5991717ad1aad377387dadb8faf0">&#9670;&#160;</a></span>writeNoResourceKey() <span class="c-member__count">[2/2]</span></h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">void fiftyone.devicedetection.examples.shared.KeyHelper.writeNoResourceKey </td>
+          <td>(</td>
+          <td class="c-table__cell">PrintStream</td>          <td class="c-table__cell"><span class="paramname"><em>output</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>example</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>variable</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">String</td>          <td class="c-table__cell"><span class="paramname"><em>configuration</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">boolean</td>          <td class="c-table__cell"><span class="paramname"><em>paid</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Writes what a cloud example needs when it has no resource key, as <code><a class="el" href="#a403b6a9de5318846938d15c84244a822">writeNoResourceKey(PrintStream, String, String, String)</a></code> does, for an example whose properties may need a paid license whichever configuration page it links to. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">output</td><td>where to write </td></tr>
+    <tr><td class="paramname">example</td><td>the example's tag, as its Find out more section has it </td></tr>
+    <tr><td class="paramname">variable</td><td>the variable the example reads its key from </td></tr>
+    <tr><td class="paramname">configuration</td><td>the configuration page for the key </td></tr>
+    <tr><td class="paramname">paid</td><td>true when the properties need a paid license, which adds a link to the contact page </td></tr>
   </table>
   </dd>
 </dl>
@@ -531,7 +593,8 @@ Static Public Attributes</h2></td></tr>
 <b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">                                                     =</div>
 <div class="c-code__line"><span class="c-code__stringliteral">&quot;configure/jqz435Nc&quot;</span></div>
 </div><!-- fragment -->
-<p>The configuration page that creates a key with the free properties the cloud examples use. </p>
+<p>The configuration page with the properties the cloud getting started examples use. </p>
+<p>Some of them need a paid license, so a key created there without a License Key has only the free ones. </p>
 
 </div>
 </div>

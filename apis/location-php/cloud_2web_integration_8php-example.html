@@ -165,6 +165,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2web_int
 <div class="c-code__line">    <span class="c-code__keywordflow">return</span>;</div>
 <div class="c-code__line">}</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// A key is never printed, so an error that ends the example, which can hold</span></div>
+<div class="c-code__line"><span class="c-code__comment">// the address of a request to the cloud service, says what went wrong</span></div>
+<div class="c-code__line"><span class="c-code__comment">// without it.</span></div>
+<div class="c-code__line">Constants::hideKeyInErrors($resourceKey, __FILE__);</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// We create some settings for the JavaScriptBuilder,</span></div>
 <div class="c-code__line"><span class="c-code__comment">// in this case an endpoint to call back to to retrieve additional</span></div>
 <div class="c-code__line"><span class="c-code__comment">// properties populated by client side evidence</span></div>
@@ -211,14 +216,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2web_int
 <div class="c-code__line"><span class="c-code__comment">// Now we process the flowData</span></div>
 <div class="c-code__line">$result = $flowData-&gt;process();</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__comment">// In the standard call we check if the required properties exist</span></div>
+<div class="c-code__line"><span class="c-code__comment">// In the standard call we check if the free properties exist. Country and</span></div>
+<div class="c-code__line"><span class="c-code__comment">// JavaScript are returned by a free key, while State, County, Town and Road</span></div>
+<div class="c-code__line"><span class="c-code__comment">// need a paid one, so the example reads them through the key-aware path and</span></div>
+<div class="c-code__line"><span class="c-code__comment">// does not require them here.</span></div>
 <div class="c-code__line">$properties = $pipeline-&gt;getElement(<span class="c-code__stringliteral">&quot;location&quot;</span>)-&gt;getProperties();</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__keywordflow">if</span> (!isset($properties[<span class="c-code__stringliteral">&quot;country&quot;</span>]) || !isset($properties[<span class="c-code__stringliteral">&quot;state&quot;</span>]) || </div>
-<div class="c-code__line">  !isset($properties[<span class="c-code__stringliteral">&quot;county&quot;</span>]) || !isset($properties[<span class="c-code__stringliteral">&quot;town&quot;</span>]) || </div>
-<div class="c-code__line">  !isset($properties[<span class="c-code__stringliteral">&quot;javascript&quot;</span>])) {</div>
-<div class="c-code__line">    echo <span class="c-code__stringliteral">&quot;Make sure to include the Country, State, County, Town and &quot;</span> .</div>
-<div class="c-code__line">        <span class="c-code__stringliteral">&quot;JavaScript properties as they are used by this example.\n&lt;br /&gt;&quot;</span>;</div>
+<div class="c-code__line"><span class="c-code__keywordflow">if</span> (!isset($properties[<span class="c-code__stringliteral">&quot;country&quot;</span>]) || !isset($properties[<span class="c-code__stringliteral">&quot;javascript&quot;</span>])) {</div>
+<div class="c-code__line">    echo <span class="c-code__stringliteral">&quot;Make sure to include the Country and JavaScript properties as &quot;</span> .</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&quot;they are used by this example.\n&lt;br /&gt;&quot;</span>;</div>
 <div class="c-code__line">    Constants::printFindOutMore(__FILE__);</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">return</span>;</div>
 <div class="c-code__line">}</div>
@@ -242,41 +248,49 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2web_int
 <div class="c-code__line"> </div>
 <div class="c-code__line">echo <span class="c-code__stringliteral">&quot;&lt;/dd&gt;&quot;</span>;</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">echo <span class="c-code__stringliteral">&quot;&lt;dt&gt;&quot;</span>;</div>
-<div class="c-code__line">echo <span class="c-code__stringliteral">&quot;&lt;strong&gt;State&lt;/strong&gt;&quot;</span>;</div>
-<div class="c-code__line">echo <span class="c-code__stringliteral">&quot;&lt;/dt&gt;&quot;</span>;</div>
-<div class="c-code__line">echo <span class="c-code__stringliteral">&quot;&lt;dd&gt;&quot;</span>;</div>
-<div class="c-code__line"><span class="c-code__keywordflow">if</span> ($result-&gt;location-&gt;state-&gt;hasValue) {</div>
-<div class="c-code__line">    echo $result-&gt;location-&gt;state-&gt;value;</div>
-<div class="c-code__line">} <span class="c-code__keywordflow">else</span> {</div>
-<div class="c-code__line">    echo <span class="c-code__stringliteral">&quot;Unknown (&quot;</span> . $result-&gt;location-&gt;state-&gt;noValueMessage . <span class="c-code__stringliteral">&quot;)&quot;</span>;</div>
-<div class="c-code__line">}</div>
-<div class="c-code__line">echo <span class="c-code__stringliteral">&quot;&lt;/dd&gt;&quot;</span>;</div>
+<div class="c-code__line"><span class="c-code__comment">// State, County, Town and Road each need a paid resource key. Their values</span></div>
+<div class="c-code__line"><span class="c-code__comment">// are read only when the key in use returns them, so the example takes them</span></div>
+<div class="c-code__line"><span class="c-code__comment">// through the key-aware path.</span></div>
+<div class="c-code__line">echo <span class="c-code__stringliteral">&#39;&lt;dt&gt;&#39;</span>;</div>
+<div class="c-code__line">echo <span class="c-code__stringliteral">&#39;&lt;strong&gt;State&lt;/strong&gt;&#39;</span>;</div>
+<div class="c-code__line">echo <span class="c-code__stringliteral">&#39;&lt;/dt&gt;&#39;</span>;</div>
+<div class="c-code__line">echo <span class="c-code__stringliteral">&#39;&lt;dd&gt;&#39;</span>;</div>
+<div class="c-code__line">echo htmlspecialchars(Constants::getPaidValue($pipeline, $result-&gt;location, <span class="c-code__stringliteral">&#39;State&#39;</span>));</div>
+<div class="c-code__line">echo <span class="c-code__stringliteral">&#39;&lt;/dd&gt;&#39;</span>;</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">echo <span class="c-code__stringliteral">&quot;&lt;dt&gt;&quot;</span>;</div>
-<div class="c-code__line">echo <span class="c-code__stringliteral">&quot;&lt;strong&gt;County&lt;/strong&gt;&quot;</span>;</div>
-<div class="c-code__line">echo <span class="c-code__stringliteral">&quot;&lt;/dt&gt;&quot;</span>;</div>
-<div class="c-code__line">echo <span class="c-code__stringliteral">&quot;&lt;dd&gt;&quot;</span>;</div>
-<div class="c-code__line"><span class="c-code__keywordflow">if</span> ($result-&gt;location-&gt;county-&gt;hasValue) {</div>
-<div class="c-code__line">    echo $result-&gt;location-&gt;county-&gt;value;</div>
-<div class="c-code__line">} <span class="c-code__keywordflow">else</span> {</div>
-<div class="c-code__line">    echo <span class="c-code__stringliteral">&quot;Unknown (&quot;</span> . $result-&gt;location-&gt;county-&gt;noValueMessage . <span class="c-code__stringliteral">&quot;)&quot;</span>;</div>
-<div class="c-code__line">}</div>
-<div class="c-code__line">echo <span class="c-code__stringliteral">&quot;&lt;/dd&gt;&quot;</span>;</div>
+<div class="c-code__line">echo <span class="c-code__stringliteral">&#39;&lt;dt&gt;&#39;</span>;</div>
+<div class="c-code__line">echo <span class="c-code__stringliteral">&#39;&lt;strong&gt;County&lt;/strong&gt;&#39;</span>;</div>
+<div class="c-code__line">echo <span class="c-code__stringliteral">&#39;&lt;/dt&gt;&#39;</span>;</div>
+<div class="c-code__line">echo <span class="c-code__stringliteral">&#39;&lt;dd&gt;&#39;</span>;</div>
+<div class="c-code__line">echo htmlspecialchars(Constants::getPaidValue($pipeline, $result-&gt;location, <span class="c-code__stringliteral">&#39;County&#39;</span>));</div>
+<div class="c-code__line">echo <span class="c-code__stringliteral">&#39;&lt;/dd&gt;&#39;</span>;</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">echo <span class="c-code__stringliteral">&#39;&lt;dt&gt;&#39;</span>;</div>
+<div class="c-code__line">echo <span class="c-code__stringliteral">&#39;&lt;strong&gt;Town/City&lt;/strong&gt;&#39;</span>;</div>
+<div class="c-code__line">echo <span class="c-code__stringliteral">&#39;&lt;/dt&gt;&#39;</span>;</div>
+<div class="c-code__line">echo <span class="c-code__stringliteral">&#39;&lt;dd&gt;&#39;</span>;</div>
+<div class="c-code__line">echo htmlspecialchars(Constants::getPaidValue($pipeline, $result-&gt;location, <span class="c-code__stringliteral">&#39;Town&#39;</span>));</div>
+<div class="c-code__line">echo <span class="c-code__stringliteral">&#39;&lt;/dd&gt;&#39;</span>;</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">echo <span class="c-code__stringliteral">&quot;&lt;dt&gt;&quot;</span>;</div>
-<div class="c-code__line">echo <span class="c-code__stringliteral">&quot;&lt;strong&gt;Town/City&lt;/strong&gt;&quot;</span>;</div>
-<div class="c-code__line">echo <span class="c-code__stringliteral">&quot;&lt;/dt&gt;&quot;</span>;</div>
-<div class="c-code__line">echo <span class="c-code__stringliteral">&quot;&lt;dd&gt;&quot;</span>;</div>
-<div class="c-code__line"><span class="c-code__keywordflow">if</span> ($result-&gt;location-&gt;town-&gt;hasValue) {</div>
-<div class="c-code__line">    echo $result-&gt;location-&gt;town-&gt;value;</div>
-<div class="c-code__line">} <span class="c-code__keywordflow">else</span> {</div>
-<div class="c-code__line">    echo <span class="c-code__stringliteral">&quot;Unknown (&quot;</span> . $result-&gt;location-&gt;town-&gt;noValueMessage . <span class="c-code__stringliteral">&quot;)&quot;</span>;</div>
-<div class="c-code__line">}</div>
-<div class="c-code__line">echo <span class="c-code__stringliteral">&quot;&lt;/dd&gt;&quot;</span>;</div>
+<div class="c-code__line">echo <span class="c-code__stringliteral">&#39;&lt;dt&gt;&#39;</span>;</div>
+<div class="c-code__line">echo <span class="c-code__stringliteral">&#39;&lt;strong&gt;Road&lt;/strong&gt;&#39;</span>;</div>
+<div class="c-code__line">echo <span class="c-code__stringliteral">&#39;&lt;/dt&gt;&#39;</span>;</div>
+<div class="c-code__line">echo <span class="c-code__stringliteral">&#39;&lt;dd&gt;&#39;</span>;</div>
+<div class="c-code__line">echo htmlspecialchars(Constants::getPaidValue($pipeline, $result-&gt;location, Constants::PAID_PROPERTY));</div>
+<div class="c-code__line">echo <span class="c-code__stringliteral">&#39;&lt;/dd&gt;&#39;</span>;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">echo <span class="c-code__stringliteral">&quot;&lt;/dl&gt;&quot;</span>;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// A free resource key, or a paid one set up without them, does not return</span></div>
+<div class="c-code__line"><span class="c-code__comment">// the paid location properties the page shows, so it says once what to do</span></div>
+<div class="c-code__line"><span class="c-code__comment">// about the ones that are missing.</span></div>
+<div class="c-code__line">$missing = Constants::getMissingProperties(</div>
+<div class="c-code__line">    $pipeline,</div>
+<div class="c-code__line">    [<span class="c-code__stringliteral">&#39;State&#39;</span>, <span class="c-code__stringliteral">&#39;County&#39;</span>, <span class="c-code__stringliteral">&#39;Town&#39;</span>, Constants::PAID_PROPERTY]</div>
+<div class="c-code__line">);</div>
+<div class="c-code__line"><span class="c-code__keywordflow">if</span> ($missing !== []) {</div>
+<div class="c-code__line">    Constants::printPaidPropertiesMessage($missing, __FILE__);</div>
+<div class="c-code__line">}</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">echo <span class="c-code__stringliteral">&quot;</span></div>
 <div class="c-code__line"><span class="c-code__stringliteral">&lt;p&gt;</span></div>
@@ -365,7 +379,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2web_int
 <div class="c-code__line">&lt;?php Constants::printFindOutMore(__FILE__); ?&gt;</div>
 <div class="ttc" id="aclassfiftyone_1_1pipeline_1_1core_1_1_utils_html"><div class="ttname"><a href="../pipeline-php/classfiftyone_1_1pipeline_1_1core_1_1_utils.html">fiftyone\pipeline::core::Utils</a></div></div>
 <div class="ttc" id="aclassfiftyone_1_1pipeline_1_1geolocation_1_1_geo_location_pipeline_builder_html"><div class="ttname"><a href="../pipeline-php/classfiftyone_1_1pipeline_1_1geolocation_1_1_geo_location_pipeline_builder.html">fiftyone\pipeline\geolocation::GeoLocationPipelineBuilder</a></div></div>
-<div class="ttc" id="aclassfiftyone_1_1pipeline_1_1geolocation_1_1examples_1_1cloud_1_1classes_1_1_constants_html"><div class="ttname"><a href="classfiftyone_1_1pipeline_1_1geolocation_1_1examples_1_1cloud_1_1classes_1_1_constants.html">fiftyone\pipeline\geolocation\examples\cloud\classes\Constants</a></div><div class="ttdef"><b>Definition</b> Constants.php:29</div></div>
+<div class="ttc" id="aclassfiftyone_1_1pipeline_1_1geolocation_1_1examples_1_1cloud_1_1classes_1_1_constants_html"><div class="ttname"><a href="classfiftyone_1_1pipeline_1_1geolocation_1_1examples_1_1cloud_1_1classes_1_1_constants.html">fiftyone\pipeline\geolocation\examples\cloud\classes\Constants</a></div><div class="ttdef"><b>Definition</b> Constants.php:31</div></div>
 <div class="ttc" id="aclassfiftyone_1_1pipeline_1_1geolocation_1_1examples_1_1cloud_1_1classes_1_1_environment_variable_html"><div class="ttname"><a href="classfiftyone_1_1pipeline_1_1geolocation_1_1examples_1_1cloud_1_1classes_1_1_environment_variable.html">fiftyone\pipeline\geolocation\examples\cloud\classes\EnvironmentVariable</a></div><div class="ttdoc">Reads an environment variable by its name and, when that is not set or is empty, by the deprecated na...</div><div class="ttdef"><b>Definition</b> EnvironmentVariable.php:33</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->

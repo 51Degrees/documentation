@@ -1,5 +1,6 @@
 var classfiftyone_1_1pipeline_1_1devicedetection_1_1examples_1_1onpremise_1_1classes_1_1_example_utils =
 [
+    [ "bold", "classfiftyone_1_1pipeline_1_1devicedetection_1_1examples_1_1onpremise_1_1classes_1_1_example_utils.html#a237508dd1730f8e413e3b4162e85f605", null ],
     [ "checkDataFile", "classfiftyone_1_1pipeline_1_1devicedetection_1_1examples_1_1onpremise_1_1classes_1_1_example_utils.html#a45d80c2604023eccc203e66e4106a3df", null ],
     [ "downloadMissingDataFile", "classfiftyone_1_1pipeline_1_1devicedetection_1_1examples_1_1onpremise_1_1classes_1_1_example_utils.html#aedb278f432ea7213290eda8206dfda9a", null ],
     [ "getDataFile", "classfiftyone_1_1pipeline_1_1devicedetection_1_1examples_1_1onpremise_1_1classes_1_1_example_utils.html#ac83e748904826e6d96560ebfbd2d378e", null ],
@@ -12,6 +13,7 @@ var classfiftyone_1_1pipeline_1_1devicedetection_1_1examples_1_1onpremise_1_1cla
     [ "getTaggedLink", "classfiftyone_1_1pipeline_1_1devicedetection_1_1examples_1_1onpremise_1_1classes_1_1_example_utils.html#ac463471c872e3d564715784602b3f9a3", null ],
     [ "hasProperty", "classfiftyone_1_1pipeline_1_1devicedetection_1_1examples_1_1onpremise_1_1classes_1_1_example_utils.html#ad85c5fb91e407e1887a8c37ed6a58575", null ],
     [ "isLiteDataFile", "classfiftyone_1_1pipeline_1_1devicedetection_1_1examples_1_1onpremise_1_1classes_1_1_example_utils.html#a5f8bdf4c74ddc4fbf2c4383148626324", null ],
+    [ "lineBreak", "classfiftyone_1_1pipeline_1_1devicedetection_1_1examples_1_1onpremise_1_1classes_1_1_example_utils.html#a6707016a3086382cf203d1f9ea967ad4", null ],
     [ "printFindOutMore", "classfiftyone_1_1pipeline_1_1devicedetection_1_1examples_1_1onpremise_1_1classes_1_1_example_utils.html#ab42258d2aa436479215af19f47ebca00", null ],
     [ "startWithEngine", "classfiftyone_1_1pipeline_1_1devicedetection_1_1examples_1_1onpremise_1_1classes_1_1_example_utils.html#a9e4e59f9d988b09fb6bc1c32eee8297b", null ],
     [ "useDataFileFromEnv", "classfiftyone_1_1pipeline_1_1devicedetection_1_1examples_1_1onpremise_1_1classes_1_1_example_utils.html#a525ef3f0cd30b796be38bade7ea452c2", null ],

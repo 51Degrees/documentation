@@ -160,6 +160,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2userage
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> <a id="_a1" name="_a1"></a><a class="code hl_class" href="class_example_utils.html">ExampleUtils</a> = require(path.join(__dirname, <span class="c-code__stringliteral">&#39;/../exampleUtils&#39;</span>));</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// The properties shown that only a paid Resource Key returns.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> PAID_PROPERTIES = [</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;HardwareVendor&#39;</span>, <span class="c-code__stringliteral">&#39;HardwareName&#39;</span>, <span class="c-code__stringliteral">&#39;PlatformVendor&#39;</span>, <span class="c-code__stringliteral">&#39;PlatformName&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;PlatformVersion&#39;</span>, <span class="c-code__stringliteral">&#39;BrowserVendor&#39;</span>, <span class="c-code__stringliteral">&#39;BrowserName&#39;</span>, <span class="c-code__stringliteral">&#39;BrowserVersion&#39;</span>];</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Where to ask for a paid Resource Key, tagged with this example.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> CONTACT_US = <span class="c-code__stringliteral">&#39;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.cloud-examples-cloud-useragentclienthints-web-useragentclienthintsweb.js&amp;utm_term=paid-properties&#39;</span>;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Where to create a new Resource Key that includes the paid properties,</span></div>
+<div class="c-code__line"><span class="c-code__comment">// because a Resource Key&#39;s properties cannot be changed after it is created.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> CONFIGURE_US = <span class="c-code__stringliteral">&#39;https://51degrees.com/configure/?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.cloud-examples-cloud-useragentclienthints-web-useragentclienthintsweb.js&amp;utm_term=paid-resource-key&#39;</span>;</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// Where to go next, printed when the example ends with no resource key. The</span></div>
 <div class="c-code__line"><span class="c-code__comment">// page holds the same section when the server runs.</span></div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> FIND_OUT_MORE = [</div>
@@ -230,9 +242,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2userage
 <div class="c-code__line">        <span class="c-code__stringliteral">&#39;https://51degrees.com/configure/hYzn3TV3?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.cloud-examples-cloud-useragentclienthints-web-useragentclienthintsweb.js&amp;utm_term=resource-key-required and set the environment &#39;</span> +</div>
 <div class="c-code__line">        <span class="c-code__stringliteral">&#39;variable _51DEGREES_RESOURCE_KEY to it, or paste it into the &#39;</span> +</div>
 <div class="c-code__line">        <span class="c-code__stringliteral">&#39;code, replacing !!YOUR_RESOURCE_KEY!!. This example displays &#39;</span> +</div>
-<div class="c-code__line">        <span class="c-code__stringliteral">&#39;paid properties, so a paid subscription is needed to populate &#39;</span> +</div>
-<div class="c-code__line">        <span class="c-code__stringliteral">&#39;them all. See https://51degrees.com/pricing?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.cloud-examples-cloud-useragentclienthints-web-useragentclienthintsweb.js&amp;utm_term=resource-key-required to get a paid &#39;</span> +</div>
-<div class="c-code__line">        <span class="c-code__stringliteral">&#39;subscription with more properties.&#39;</span>);</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&#39;paid properties, so a paid Resource Key is needed to populate &#39;</span> +</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&#39;them all. Contact us for a paid Resource Key at &#39;</span> +</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&#39;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.cloud-examples-cloud-useragentclienthints-web-useragentclienthintsweb.js&amp;utm_term=paid-resource-key.&#39;</span>);</div>
 <div class="c-code__line">  console.log(FIND_OUT_MORE);</div>
 <div class="c-code__line">} <span class="c-code__keywordflow">else</span> {</div>
 <div class="c-code__line">  <span class="c-code__keyword">const</span> http = require(<span class="c-code__stringliteral">&#39;http&#39;</span>);</div>
@@ -293,10 +305,20 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2userage
 <div class="c-code__line">        }</div>
 <div class="c-code__line">      }</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">      <span class="c-code__comment">// The paid properties shown that the Resource Key in use does not</span></div>
+<div class="c-code__line">      <span class="c-code__comment">// include. The page says so, and how to get them.</span></div>
+<div class="c-code__line">      <span class="c-code__keyword">const</span> missing = <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.getMissingPaidProperties(</div>
+<div class="c-code__line">        pipeline, <span class="c-code__stringliteral">&#39;device&#39;</span>, PAID_PROPERTIES);</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">      <span class="c-code__comment">// Compile a response</span></div>
 <div class="c-code__line">      res.end(compiledFunction(</div>
 <div class="c-code__line">        {</div>
 <div class="c-code__line">          evidenceUsed,</div>
+<div class="c-code__line">          paidKeyNote: missing.length &gt; 0</div>
+<div class="c-code__line">            ? <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.getPaidKeyNoteText()</div>
+<div class="c-code__line">            : <span class="c-code__keyword">null</span>,</div>
+<div class="c-code__line">          configureUs: CONFIGURE_US,</div>
+<div class="c-code__line">          contactUs: CONTACT_US,</div>
 <div class="c-code__line">          hardwareVendor: getValueHelper(flowData, <span class="c-code__stringliteral">&#39;hardwarevendor&#39;</span>),</div>
 <div class="c-code__line">          hardwareName: getValueHelper(flowData, <span class="c-code__stringliteral">&#39;hardwarename&#39;</span>),</div>
 <div class="c-code__line">          deviceType: getValueHelper(flowData, <span class="c-code__stringliteral">&#39;devicetype&#39;</span>),</div>

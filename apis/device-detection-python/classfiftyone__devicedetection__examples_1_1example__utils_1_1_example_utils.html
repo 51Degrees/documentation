@@ -75,6 +75,14 @@ Static Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a82c006d33afc7610303763fbb9dc84a5" id="r_a82c006d33afc7610303763fbb9dc84a5"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a82c006d33afc7610303763fbb9dc84a5">set_data_file_in_config</a> (config, file)</td></tr>
 <tr class="c-table__row memitem:a30c81bf9bb3ad202d42ab1f0812f10d8" id="r_a30c81bf9bb3ad202d42ab1f0812f10d8"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a30c81bf9bb3ad202d42ab1f0812f10d8">get_human_readable</a> (device, property)</td></tr>
 <tr class="c-table__row memdesc:a30c81bf9bb3ad202d42ab1f0812f10d8"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Format a property value for display.  <br /></td></tr>
+<tr class="c-table__row memitem:a25fffd6c5165e0eeef51d500684a632c" id="r_a25fffd6c5165e0eeef51d500684a632c"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a25fffd6c5165e0eeef51d500684a632c">needs_paid_key</a> (data, property_name)</td></tr>
+<tr class="c-table__row memdesc:a25fffd6c5165e0eeef51d500684a632c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">True when the resource key in use cannot return the property and the property needs a paid resource key.  <br /></td></tr>
+<tr class="c-table__row memitem:a6a384478391ea71e2795f54b83fa0e01" id="r_a6a384478391ea71e2795f54b83fa0e01"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a6a384478391ea71e2795f54b83fa0e01">get_paid_key_note</a> (missing, contact_us)</td></tr>
+<tr class="c-table__row memdesc:a6a384478391ea71e2795f54b83fa0e01"><td class="c-table__cell">&#160;</td><td class="c-table__cell">What to do about the properties the resource key in use cannot return, written once after an example has shown them.  <br /></td></tr>
+<tr class="c-table__row memitem:ae96538764a91ea03bf00b877a973238f" id="r_ae96538764a91ea03bf00b877a973238f"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ae96538764a91ea03bf00b877a973238f">get_paid_key_note_html</a> (missing, contact_us)</td></tr>
+<tr class="c-table__row memdesc:ae96538764a91ea03bf00b877a973238f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The paid key note as HTML for a page, with each link shown as a link, or an empty string when nothing is missing.  <br /></td></tr>
+<tr class="c-table__row memitem:a02411f18f36d10f2651f072773c36d27" id="r_a02411f18f36d10f2651f072773c36d27"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a02411f18f36d10f2651f072773c36d27">get_missing_evidence_file_message</a> (file_name, argument)</td></tr>
+<tr class="c-table__row memdesc:a02411f18f36d10f2651f072773c36d27"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The message shown when the file of evidence records an example reads is missing, saying where the file goes.  <br /></td></tr>
 <tr class="c-table__row memitem:a7e4f03ae295425ac814254c70eb707a9" id="r_a7e4f03ae295425ac814254c70eb707a9"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a7e4f03ae295425ac814254c70eb707a9">get_resource_key</a> ()</td></tr>
 <tr class="c-table__row memitem:ad603fb2168650d3a17c430a82353d6de" id="r_ad603fb2168650d3a17c430a82353d6de"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#ad603fb2168650d3a17c430a82353d6de">get_license_key</a> ()</td></tr>
 <tr class="c-table__row memdesc:ad603fb2168650d3a17c430a82353d6de"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The licence key from the environment, or an empty string.  <br /></td></tr>
@@ -114,6 +122,9 @@ Static Public Attributes</h2></td></tr>
 <tr class="c-table__row memitem:a93ef113934a3e3857411e5b468659276" id="r_a93ef113934a3e3857411e5b468659276"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a93ef113934a3e3857411e5b468659276">DATA_FOLDER</a> = os.path.join(&quot;cxx&quot;, &quot;data&quot;, &quot;device-detection&quot;)</td></tr>
 <tr class="c-table__row memitem:a2244cc292663420bd94b123b61256728" id="r_a2244cc292663420bd94b123b61256728"><td class="c-table__cell">str&#160;</td><td class="c-table__cell"><a class="el" href="#a2244cc292663420bd94b123b61256728">DOWNLOAD_SOURCE</a> = &quot;examples-51degrees-python&quot;</td></tr>
 <tr class="c-table__row memitem:ae7651482f880ff8b06b6f6aa5d3df9e9" id="r_ae7651482f880ff8b06b6f6aa5d3df9e9"><td class="c-table__cell">str&#160;</td><td class="c-table__cell"><a class="el" href="#ae7651482f880ff8b06b6f6aa5d3df9e9">NEEDS_ENTERPRISE</a> = &quot;needs the Enterprise data file&quot;</td></tr>
+<tr class="c-table__row memitem:a5e08db4f6d28f90c79698e3741b82252" id="r_a5e08db4f6d28f90c79698e3741b82252"><td class="c-table__cell">str&#160;</td><td class="c-table__cell"><a class="el" href="#a5e08db4f6d28f90c79698e3741b82252">PAID_FEATURE</a> = &quot;paid feature&quot;</td></tr>
+<tr class="c-table__row memitem:a31848bcc39c94d2613e60e464a45670a" id="r_a31848bcc39c94d2613e60e464a45670a"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a31848bcc39c94d2613e60e464a45670a">FREE_PROPERTIES</a></td></tr>
+<tr class="c-table__row memitem:a7c849f75216d149fb61c660f6e0c35e9" id="r_a7c849f75216d149fb61c660f6e0c35e9"><td class="c-table__cell">str&#160;</td><td class="c-table__cell"><a class="el" href="#a7c849f75216d149fb61c660f6e0c35e9">CONFIGURE</a> = &quot;https://51degrees.com/configure/?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=<a class="el" href="namespacefiftyone__devicedetection__examples.html">fiftyone_devicedetection_examples</a>-src-<a class="el" href="namespacefiftyone__devicedetection__examples.html">fiftyone_devicedetection_examples</a>-example_utils.py&amp;utm_term=resource-key-required&quot;</td></tr>
 <tr class="c-table__row memitem:a5720131230c049be42c258a82acdd73c" id="r_a5720131230c049be42c258a82acdd73c"><td class="c-table__cell">str&#160;</td><td class="c-table__cell"><a class="el" href="#a5720131230c049be42c258a82acdd73c">USER_AGENT_KEY</a> = &quot;header.user-agent:&quot;</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
@@ -527,6 +538,42 @@ Static Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a02411f18f36d10f2651f072773c36d27" name="a02411f18f36d10f2651f072773c36d27"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a02411f18f36d10f2651f072773c36d27">&#9670;&#160;</a></span>get_missing_evidence_file_message()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone_devicedetection_examples.example_utils.ExampleUtils.get_missing_evidence_file_message </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>file_name</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>argument</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The message shown when the file of evidence records an example reads is missing, saying where the file goes. </p>
+<p>argument says how the example takes the file's path instead. </p>
+
+</div>
+</div>
 <a id="ab624067f966c330094a3f46518ffe231" name="ab624067f966c330094a3f46518ffe231"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#ab624067f966c330094a3f46518ffe231">&#9670;&#160;</a></span>get_missing_resource_key_message()</h2>
 
@@ -555,6 +602,77 @@ Static Public Attributes</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The message shown when no resource key is set, naming the variable that was wanted rather than leaving the reader to guess. </p>
+
+</div>
+</div>
+<a id="a6a384478391ea71e2795f54b83fa0e01" name="a6a384478391ea71e2795f54b83fa0e01"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a6a384478391ea71e2795f54b83fa0e01">&#9670;&#160;</a></span>get_paid_key_note()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone_devicedetection_examples.example_utils.ExampleUtils.get_paid_key_note </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>missing</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>contact_us</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>What to do about the properties the resource key in use cannot return, written once after an example has shown them. </p>
+<p>A resource key's properties are chosen when it is created and cannot be changed, so the note says to create a new resource key that includes them, and gives the link to contact us for a paid resource key. missing is the properties the example shows that the key cannot return, used to tell whether a note is needed. The contact link is tagged with the example's file, so that an enquiry can be traced to the example. </p>
+
+</div>
+</div>
+<a id="ae96538764a91ea03bf00b877a973238f" name="ae96538764a91ea03bf00b877a973238f"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ae96538764a91ea03bf00b877a973238f">&#9670;&#160;</a></span>get_paid_key_note_html()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone_devicedetection_examples.example_utils.ExampleUtils.get_paid_key_note_html </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>missing</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>contact_us</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>The paid key note as HTML for a page, with each link shown as a link, or an empty string when nothing is missing. </p>
 
 </div>
 </div>
@@ -680,6 +798,42 @@ Static Public Attributes</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>True when the engine uses the free Lite data file. </p>
+
+</div>
+</div>
+<a id="a25fffd6c5165e0eeef51d500684a632c" name="a25fffd6c5165e0eeef51d500684a632c"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a25fffd6c5165e0eeef51d500684a632c">&#9670;&#160;</a></span>needs_paid_key()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone_devicedetection_examples.example_utils.ExampleUtils.needs_paid_key </td>
+          <td>(</td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"></td>          <td class="c-table__cell"><span class="paramname"><em>property_name</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>True when the resource key in use cannot return the property and the property needs a paid resource key. </p>
+<p>A free property is never counted, so a key that leaves one out is not taken to need a paid one. Otherwise the results leave the property out, or give it no value with a reason that says it is a paid feature. </p>
 
 </div>
 </div>
@@ -844,6 +998,32 @@ Static Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a7c849f75216d149fb61c660f6e0c35e9" name="a7c849f75216d149fb61c660f6e0c35e9"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a7c849f75216d149fb61c660f6e0c35e9">&#9670;&#160;</a></span>CONFIGURE</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">str fiftyone_devicedetection_examples.example_utils.ExampleUtils.CONFIGURE = &quot;https://51degrees.com/configure/?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=<a class="el" href="namespacefiftyone__devicedetection__examples.html">fiftyone_devicedetection_examples</a>-src-<a class="el" href="namespacefiftyone__devicedetection__examples.html">fiftyone_devicedetection_examples</a>-example_utils.py&amp;utm_term=resource-key-required&quot;</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+</div>
+</div>
 <a id="a6ee88046cddd830a21bea29583db4dbd" name="a6ee88046cddd830a21bea29583db4dbd"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a6ee88046cddd830a21bea29583db4dbd">&#9670;&#160;</a></span>DATA_FILE_AGE_WARNING</h2>
 
@@ -974,6 +1154,34 @@ Static Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a31848bcc39c94d2613e60e464a45670a" name="a31848bcc39c94d2613e60e464a45670a"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a31848bcc39c94d2613e60e464a45670a">&#9670;&#160;</a></span>FREE_PROPERTIES</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fiftyone_devicedetection_examples.example_utils.ExampleUtils.FREE_PROPERTIES</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">=  frozenset(</div>
+<div class="c-code__line">        {<span class="c-code__stringliteral">&quot;ismobile&quot;</span>, <span class="c-code__stringliteral">&quot;devicetype&quot;</span>, <span class="c-code__stringliteral">&quot;country&quot;</span>, <span class="c-code__stringliteral">&quot;javascript&quot;</span>})</div>
+</div><!-- fragment -->
+</div>
+</div>
 <a id="a8c30f3400fba254638c429b4f17e3761" name="a8c30f3400fba254638c429b4f17e3761"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a8c30f3400fba254638c429b4f17e3761">&#9670;&#160;</a></span>LICENSE_KEY_ENV_VAR</h2>
 
@@ -1013,6 +1221,32 @@ Static Public Attributes</h2></td></tr>
           <table class="c-table c-table--article">
             <tr class="c-table__row">
               <td class="c-table__cell">str fiftyone_devicedetection_examples.example_utils.ExampleUtils.NEEDS_ENTERPRISE = &quot;needs the Enterprise data file&quot;</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+</div>
+</div>
+<a id="a5e08db4f6d28f90c79698e3741b82252" name="a5e08db4f6d28f90c79698e3741b82252"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a5e08db4f6d28f90c79698e3741b82252">&#9670;&#160;</a></span>PAID_FEATURE</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">str fiftyone_devicedetection_examples.example_utils.ExampleUtils.PAID_FEATURE = &quot;paid feature&quot;</td>
             </tr>
           </table>
         </div>

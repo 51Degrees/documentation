@@ -181,6 +181,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2getting
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> <a id="_a2" name="_a2"></a><a class="code hl_class" href="class_example_utils.html">ExampleUtils</a> = require(path.join(__dirname, <span class="c-code__stringliteral">&#39;/../exampleUtils&#39;</span>));</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// The properties shown that only a paid Resource Key returns.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> PAID_PROPERTIES = [</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;HardwareVendor&#39;</span>, <span class="c-code__stringliteral">&#39;HardwareName&#39;</span>, <span class="c-code__stringliteral">&#39;PlatformVendor&#39;</span>, <span class="c-code__stringliteral">&#39;PlatformName&#39;</span>,</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;PlatformVersion&#39;</span>, <span class="c-code__stringliteral">&#39;BrowserVendor&#39;</span>, <span class="c-code__stringliteral">&#39;BrowserName&#39;</span>, <span class="c-code__stringliteral">&#39;BrowserVersion&#39;</span>];</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Where to ask for a paid Resource Key, tagged with this example.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> CONTACT_US = <span class="c-code__stringliteral">&#39;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.cloud-examples-cloud-gettingstarted-web-gettingstarted.js&amp;utm_term=paid-properties&#39;</span>;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Where to create a new Resource Key that includes the paid properties,</span></div>
+<div class="c-code__line"><span class="c-code__comment">// because a Resource Key&#39;s properties cannot be changed after it is created.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> CONFIGURE_US = <span class="c-code__stringliteral">&#39;https://51degrees.com/configure/?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.cloud-examples-cloud-gettingstarted-web-gettingstarted.js&amp;utm_term=paid-resource-key&#39;</span>;</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment">// Where to go next, printed when the example ends with no resource key. The</span></div>
 <div class="c-code__line"><span class="c-code__comment">// page holds the same section when the server runs.</span></div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> FIND_OUT_MORE = [</div>
@@ -211,9 +223,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2getting
 <div class="c-code__line">  <span class="c-code__stringliteral">&#39;be created at https://51degrees.com/configure/Wkqxf3Bs?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.cloud-examples-cloud-gettingstarted-web-gettingstarted.js&amp;utm_term=resource-key-required. A free &#39;</span> +</div>
 <div class="c-code__line">  <span class="c-code__stringliteral">&#39;key populates the free properties only, whilst a key created at &#39;</span> +</div>
 <div class="c-code__line">  <span class="c-code__stringliteral">&#39;https://51degrees.com/configure/hYzn3TV3?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.cloud-examples-cloud-gettingstarted-web-gettingstarted.js&amp;utm_term=resource-key-required also includes the paid &#39;</span> +</div>
-<div class="c-code__line">  <span class="c-code__stringliteral">&#39;properties this example displays. See &#39;</span> +</div>
-<div class="c-code__line">  <span class="c-code__stringliteral">&#39;https://51degrees.com/pricing?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.cloud-examples-cloud-gettingstarted-web-gettingstarted.js&amp;utm_term=resource-key-required to get a paid subscription with &#39;</span> +</div>
-<div class="c-code__line">  <span class="c-code__stringliteral">&#39;more properties. Once complete, populate the config file or &#39;</span> +</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;properties this example displays. Contact us for a paid Resource &#39;</span> +</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;Key at &#39;</span> +</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-node&amp;utm_content=fiftyone.devicedetection.cloud-examples-cloud-gettingstarted-web-gettingstarted.js&amp;utm_term=paid-resource-key. &#39;</span> +</div>
+<div class="c-code__line">  <span class="c-code__stringliteral">&#39;Once complete, populate the config file or &#39;</span> +</div>
 <div class="c-code__line">  <span class="c-code__stringliteral">&#39;environment variable mentioned at the start of this message &#39;</span> +</div>
 <div class="c-code__line">  <span class="c-code__stringliteral">&#39;with the key.&#39;</span>;</div>
 <div class="c-code__line"> </div>
@@ -327,6 +340,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2getting
 <div class="c-code__line"> </div>
 <div class="c-code__line">      <span class="c-code__keyword">const</span> device = flowData.device;</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line">      <span class="c-code__comment">// The paid properties shown that the Resource Key in use does not</span></div>
+<div class="c-code__line">      <span class="c-code__comment">// include. The page says so, and how to get them.</span></div>
+<div class="c-code__line">      <span class="c-code__keyword">const</span> missing = <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.getMissingPaidProperties(</div>
+<div class="c-code__line">        pipeline, <span class="c-code__stringliteral">&#39;device&#39;</span>, PAID_PROPERTIES);</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line">      <span class="c-code__comment">// Compile a response</span></div>
 <div class="c-code__line">      res.end(compiledFunction(</div>
 <div class="c-code__line">        {</div>
@@ -334,6 +352,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2getting
 <div class="c-code__line">          evidenceUsed: evidences,</div>
 <div class="c-code__line">          allEvidence,</div>
 <div class="c-code__line">          coreJsPath,</div>
+<div class="c-code__line">          paidKeyNote: missing.length &gt; 0</div>
+<div class="c-code__line">            ? <a class="code hl_class" href="class_example_utils.html">ExampleUtils</a>.getPaidKeyNoteText()</div>
+<div class="c-code__line">            : <span class="c-code__keyword">null</span>,</div>
+<div class="c-code__line">          configureUs: CONFIGURE_US,</div>
+<div class="c-code__line">          contactUs: CONTACT_US,</div>
 <div class="c-code__line">          hardwareVendor: <a class="code hl_class" href="class_data_extension.html">DataExtension</a>.<a id="a4" name="a4"></a><a class="code hl_function" href="class_data_extension.html#a208dbc998aec51823620213f54daf71b">getValueHelper</a>(device, <span class="c-code__stringliteral">&#39;hardwarevendor&#39;</span>),</div>
 <div class="c-code__line">          hardwareName: <a class="code hl_class" href="class_data_extension.html">DataExtension</a>.<a class="code hl_function" href="class_data_extension.html#a208dbc998aec51823620213f54daf71b">getValueHelper</a>(device, <span class="c-code__stringliteral">&#39;hardwarename&#39;</span>),</div>
 <div class="c-code__line">          deviceType: <a class="code hl_class" href="class_data_extension.html">DataExtension</a>.<a class="code hl_function" href="class_data_extension.html#a208dbc998aec51823620213f54daf71b">getValueHelper</a>(device, <span class="c-code__stringliteral">&#39;devicetype&#39;</span>),</div>

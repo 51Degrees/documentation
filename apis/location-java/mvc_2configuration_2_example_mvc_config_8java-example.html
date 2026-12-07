@@ -154,8 +154,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mvc_2configura
 <div class="c-code__line"><span class="c-code__comment">                https://51degrees.com/configure?utm_source=code&amp;amp;utm_medium=example&amp;amp;utm_campaign=51degrees-java&amp;amp;utm_content=geo-location.web.examples-geo-location.web.examples.mvc-src-main-webapp-web-inf-51degrees-cloud.xml&amp;amp;utm_term=buildparameters</span></div>
 <div class="c-code__line"><span class="c-code__comment">                Make sure to include the &#39;Country&#39;,&#39;State&#39;,</span></div>
 <div class="c-code__line"><span class="c-code__comment">                &#39;County&#39;,&#39;Town&#39; properties as they are used</span></div>
-<div class="c-code__line"><span class="c-code__comment">                by this example. --&gt;</span></div>
-<div class="c-code__line">                &lt;<span class="c-code__keywordtype">ResourceKey</span>&gt;!!<span class="c-code__keyword">YOUR_RESOURCE_KEY</span>!!&lt;/<span class="c-code__keywordtype">ResourceKey</span>&gt;</div>
+<div class="c-code__line"><span class="c-code__comment">                by this example. The key is read from the environment</span></div>
+<div class="c-code__line"><span class="c-code__comment">                variable or system property &quot;_51DEGREES_RESOURCE_KEY&quot;. --&gt;</span></div>
+<div class="c-code__line">                &lt;<span class="c-code__keywordtype">ResourceKey</span>&gt;${<span class="c-code__keyword">_51DEGREES_RESOURCE_KEY</span>}&lt;/<span class="c-code__keywordtype">ResourceKey</span>&gt;</div>
 <div class="c-code__line">            &lt;/<span class="c-code__keywordtype">BuildParameters</span>&gt;</div>
 <div class="c-code__line">            &lt;<span class="c-code__keywordtype">BuilderName</span>&gt;<span class="c-code__keyword">CloudRequestEngine</span>&lt;/<span class="c-code__keywordtype">BuilderName</span>&gt;</div>
 <div class="c-code__line">        &lt;/<span class="c-code__keywordtype">Element</span>&gt;</div>
@@ -234,7 +235,10 @@ public class ExampleController {
 <div class="c-code__line"><span class="c-code__keyword">package </span>fiftyone.geolocation.web.examples.mvc.controller;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.geolocation.core.data.GeoData;</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.geolocation.examples.FindOutMore;</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.geolocation.web.examples.mvc.ExampleLauncher;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.pipeline.core.data.FlowData;</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.pipeline.engines.data.AspectPropertyValue;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> org.springframework.beans.factory.annotation.Autowired;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> org.springframework.stereotype.Controller;</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> org.springframework.ui.ModelMap;</div>
@@ -243,6 +247,7 @@ public class ExampleController {
 <div class="c-code__line"><span class="c-code__keyword">import</span> fiftyone.pipeline.web.mvc.components.FlowDataProvider;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> javax.servlet.http.HttpServletRequest;</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> java.util.function.Supplier;</div>
 <div class="c-code__line"></div>
 <div class="c-code__line">@Controller</div>
 <div class="c-code__line">@RequestMapping(<span class="c-code__stringliteral">&quot;/&quot;</span>)</div>
@@ -263,14 +268,31 @@ public class ExampleController {
 <div class="c-code__line">        FlowData data = flowDataProvider.getFlowData(request);</div>
 <div class="c-code__line">        GeoData geo = data.get(GeoData.class);</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        model.addAttribute(<span class="c-code__stringliteral">&quot;town&quot;</span>, geo.getTown());</div>
-<div class="c-code__line">        model.addAttribute(<span class="c-code__stringliteral">&quot;county&quot;</span>, geo.getCounty());</div>
-<div class="c-code__line">        model.addAttribute(<span class="c-code__stringliteral">&quot;state&quot;</span>, geo.getState());</div>
-<div class="c-code__line">        model.addAttribute(<span class="c-code__stringliteral">&quot;country&quot;</span>, geo.getCountry());</div>
+<div class="c-code__line">        <span class="c-code__comment">// The first request has no location evidence, so a property with</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// no value is expected. Town needs a paid Resource Key, and County</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// and State a Pro or Bespoke one, so when the key does not include</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// one the page says so, with links to the configuration page and</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// the contact page tagged with this example. A free key has</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// Country, so when the key does not include it the page says where</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// to create a Resource Key that includes it.</span></div>
+<div class="c-code__line">        model.addAttribute(<span class="c-code__stringliteral">&quot;town&quot;</span>, paidValue(geo::getTown, <span class="c-code__stringliteral">&quot;Town&quot;</span>));</div>
+<div class="c-code__line">        model.addAttribute(<span class="c-code__stringliteral">&quot;county&quot;</span>, paidValue(geo::getCounty, <span class="c-code__stringliteral">&quot;County&quot;</span>));</div>
+<div class="c-code__line">        model.addAttribute(<span class="c-code__stringliteral">&quot;state&quot;</span>, paidValue(geo::getState, <span class="c-code__stringliteral">&quot;State&quot;</span>));</div>
+<div class="c-code__line">        model.addAttribute(<span class="c-code__stringliteral">&quot;country&quot;</span>, FindOutMore.htmlText(</div>
+<div class="c-code__line">            FindOutMore.valueOrNotInKey(</div>
+<div class="c-code__line">                geo::getCountry, ExampleLauncher.EXAMPLE_TAG)));</div>
+<div class="c-code__line">        model.addAttribute(<span class="c-code__stringliteral">&quot;findOutMore&quot;</span>, ExampleLauncher.findOutMoreHtml());</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;example&quot;</span>;</div>
 <div class="c-code__line">    }</div>
+<div class="c-code__line"></div>
+<div class="c-code__line">    <span class="c-code__keyword">private</span> <span class="c-code__keyword">static</span> String paidValue(</div>
+<div class="c-code__line">        Supplier&lt;AspectPropertyValue&lt;String&gt;&gt; value,</div>
+<div class="c-code__line">        String property) {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> FindOutMore.htmlText(FindOutMore.valueOrPaid(</div>
+<div class="c-code__line">            value, property, ExampleLauncher.EXAMPLE_TAG));</div>
+<div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
-<div class="ttc" id="aclassfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1controller_1_1_example_controller_html_ae300d7888e95afea07435d1999f31401"><div class="ttname"><a href="classfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1controller_1_1_example_controller.html#ae300d7888e95afea07435d1999f31401">fiftyone.geolocation.web.examples.mvc.controller.ExampleController.ExampleController</a></div><div class="ttdeci">ExampleController(FlowDataProvider flowDataProvider)</div><div class="ttdoc">Create a new instance.</div><div class="ttdef"><b>Definition</b> ExampleController.java:49</div></div>
+<div class="ttc" id="aclassfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1controller_1_1_example_controller_html_ae300d7888e95afea07435d1999f31401"><div class="ttname"><a href="classfiftyone_1_1geolocation_1_1web_1_1examples_1_1mvc_1_1controller_1_1_example_controller.html#ae300d7888e95afea07435d1999f31401">fiftyone.geolocation.web.examples.mvc.controller.ExampleController.ExampleController</a></div><div class="ttdeci">ExampleController(FlowDataProvider flowDataProvider)</div><div class="ttdoc">Create a new instance.</div><div class="ttdef"><b>Definition</b> ExampleController.java:53</div></div>
 </div><!-- fragment --><h2>Config</h2>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment">/* *********************************************************************</span></div>
 <div class="c-code__line"><span class="c-code__comment"> * This Original Work is copyright of 51 Degrees Mobile Experts Limited.</span></div>

@@ -86,8 +86,14 @@ You can create a Resource Key at
 <a href="https://configure.51degrees.com">configure.51degrees.com</a>.
 </p>
   </p>
-<p>Expected output, before the Find out more section: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">What country <span class="c-code__keywordflow">is</span> at coordinates:-0.9822207999999999, 51.458048?</div>
-<div class="c-code__line">United Kingdom</div>
+<p>Expected output, before the Find out more section, with a free resource key that returns the country but not the road: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">What <span class="c-code__keywordflow">is</span> at coordinates:-0.9822207999999999, 51.458048?</div>
+<div class="c-code__line">Country: United Kingdom</div>
+<div class="c-code__line">Road: Unknown (...)</div>
+<div class="c-code__line">Some of these properties need a paid Resource Key. A Resource Key<span class="c-code__stringliteral">&#39;s</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">properties are chosen when it </span><span class="c-code__keywordflow">is</span> created <span class="c-code__keywordflow">and</span> cannot be changed, so create a</div>
+<div class="c-code__line">new Resource Key that includes them at ...</div>
+<div class="c-code__line">A paid Resource Key needs a paid License Key. If you do <span class="c-code__keywordflow">not</span> have one,</div>
+<div class="c-code__line">contact us at ...</div>
 </div><!-- fragment --><div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment"># *********************************************************************</span></div>
 <div class="c-code__line"><span class="c-code__comment"># This Original Work is copyright of 51 Degrees Mobile Experts Limited.</span></div>
 <div class="c-code__line"><span class="c-code__comment"># Copyright 2026 51 Degrees Mobile Experts Limited, Davidson House,</span></div>
@@ -121,6 +127,28 @@ You can create a Resource Key at
 <div class="c-code__line"><span class="c-code__comment"># and paste it into the code, replacing !!YOUR_RESOURCE_KEY!! below.</span></div>
 <div class="c-code__line"><span class="c-code__comment"># Alternatively, add a _51DEGREES_RESOURCE_KEY environment variable.</span></div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> os</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> sys</div>
+<div class="c-code__line"><span class="c-code__keyword">from</span> pathlib <span class="c-code__keyword">import</span> Path</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keywordflow">try</span>:</div>
+<div class="c-code__line">    <span class="c-code__comment"># Imported as part of a package, as the tests do.</span></div>
+<div class="c-code__line">    <span class="c-code__keyword">from</span> .example_utils <span class="c-code__keyword">import</span> (</div>
+<div class="c-code__line">        get_human_readable, get_paid_key_note, needs_paid_key)</div>
+<div class="c-code__line"><span class="c-code__keywordflow">except</span> ImportError:</div>
+<div class="c-code__line">    <span class="c-code__comment"># Run as a script, so the helper is read from the folder beside it.</span></div>
+<div class="c-code__line">    sys.path.insert(0, str(Path(__file__).resolve().parent))</div>
+<div class="c-code__line">    <span class="c-code__keyword">from</span> example_utils <span class="c-code__keyword">import</span> (  <span class="c-code__comment"># pylint: disable=import-error</span></div>
+<div class="c-code__line">        get_human_readable, get_paid_key_note, needs_paid_key)</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># The properties this example shows, as the label to print and the property</span></div>
+<div class="c-code__line"><span class="c-code__comment"># name to read. The country is free and the road needs a paid resource key,</span></div>
+<div class="c-code__line"><span class="c-code__comment"># but which the key returns is not decided here. The key is asked for each</span></div>
+<div class="c-code__line"><span class="c-code__comment"># one, and any it cannot return is named in a note at the end.</span></div>
+<div class="c-code__line">DISPLAY_PROPERTIES = [(<span class="c-code__stringliteral">&quot;Country&quot;</span>, <span class="c-code__stringliteral">&quot;country&quot;</span>), (<span class="c-code__stringliteral">&quot;Road&quot;</span>, <span class="c-code__stringliteral">&quot;road&quot;</span>)]</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># Where to ask about a paid resource key, for the properties a free key</span></div>
+<div class="c-code__line"><span class="c-code__comment"># does not return.</span></div>
+<div class="c-code__line">CONTACT_US = <span class="c-code__stringliteral">&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=examples-cloud-gettingstarted.py&amp;utm_term=paid-resource-key&quot;</span></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment"># Where to go next, printed when the example ends.</span></div>
 <div class="c-code__line">FIND_OUT_MORE = [</div>
@@ -145,7 +173,7 @@ You can create a Resource Key at
 <div class="c-code__line"><span class="c-code__stringliteral">    https://51degrees.com/configure?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=examples-cloud-gettingstarted.py&amp;utm_term=resource-key-required and set the</span></div>
 <div class="c-code__line"><span class="c-code__stringliteral">    _51DEGREES_RESOURCE_KEY environment variable to it, or paste it into the</span></div>
 <div class="c-code__line"><span class="c-code__stringliteral">    code in place of !!YOUR_RESOURCE_KEY!!.</span></div>
-<div class="c-code__line"><span class="c-code__stringliteral">    To get a resource key with the properties used in this example go to https://51degrees.com/configure/GCrtGh1L?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=examples-cloud-gettingstarted.py&amp;utm_term=resource-key-required</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    To get a resource key set up for this example go to https://51degrees.com/configure/GCrtGh1L?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=examples-cloud-gettingstarted.py&amp;utm_term=resource-key-required</span></div>
 <div class="c-code__line"><span class="c-code__stringliteral">    &quot;&quot;&quot;</span>)</div>
 <div class="c-code__line"><span class="c-code__keywordflow">else</span>:</div>
 <div class="c-code__line"> </div>
@@ -168,11 +196,16 @@ You can create a Resource Key at
 <div class="c-code__line"> </div>
 <div class="c-code__line">    flow_data.process()</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    print(<span class="c-code__stringliteral">&quot;What country is at coordinates:&quot;</span> + longitude + <span class="c-code__stringliteral">&quot;, &quot;</span> + latitude + <span class="c-code__stringliteral">&quot;?&quot;</span>)</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">if</span> flow_data.location.country.has_value():</div>
-<div class="c-code__line">        print(flow_data.location.country.value())</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">else</span>:</div>
-<div class="c-code__line">        print(flow_data.location.country.no_value_message())</div>
+<div class="c-code__line">    print(<span class="c-code__stringliteral">&quot;What is at coordinates:&quot;</span> + longitude + <span class="c-code__stringliteral">&quot;, &quot;</span> + latitude + <span class="c-code__stringliteral">&quot;?&quot;</span>)</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__comment"># Show each property, and note any the resource key in use cannot return.</span></div>
+<div class="c-code__line">    missing = []</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">for</span> label, name <span class="c-code__keywordflow">in</span> DISPLAY_PROPERTIES:</div>
+<div class="c-code__line">        print(f<span class="c-code__stringliteral">&quot;{label}: {get_human_readable(flow_data.location, name)}&quot;</span>)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> needs_paid_key(flow_data.location, name):</div>
+<div class="c-code__line">            missing.append(label)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> missing:</div>
+<div class="c-code__line">        print(get_paid_key_note(missing, CONTACT_US))</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">print(<span class="c-code__stringliteral">&quot;=&quot;</span> * 79)</div>
 <div class="c-code__line">print(<span class="c-code__stringliteral">&quot;Find out more:&quot;</span>)</div>

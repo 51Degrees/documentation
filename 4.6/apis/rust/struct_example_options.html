@@ -68,6 +68,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_example
 <div class="textblock"><p><a class="el" href="struct_options.html" title="Options that drive [run].">Options</a> the example runs with. </p>
 <p>The options that drive a run of this example.</p>
 <p><a class="el" href="struct_options.html" title="Options that drive [run].">Options</a> the example runs with, so <code><a class="el" href="device-detection-examples_2build_8rs.html#a4483f136ccbe73e03510e03655bc8bee">main</a></code> and the test share one entry point.</p>
+<p>Keeping the inputs in one struct lets <code><a class="el" href="device-detection-examples_2build_8rs.html#a4483f136ccbe73e03510e03655bc8bee">main</a></code> and the test feed the same <code><a class="el" href="dd-cloud-configurator_8rs.html#ac7e55d94d4b0d30224a9605be73e557f" title="Run the cloud configurator example.">run</a></code> entry point.</p>
 <p>Holding the inputs in one struct lets <code><a class="el" href="device-detection-examples_2build_8rs.html#a4483f136ccbe73e03510e03655bc8bee">main</a></code> and the test feed the same <code><a class="el" href="dd-cloud-configurator_8rs.html#ac7e55d94d4b0d30224a9605be73e557f" title="Run the cloud configurator example.">run</a></code> entry point.</p>
 <p>Keeping the inputs in one struct lets <code><a class="el" href="device-detection-examples_2build_8rs.html#a4483f136ccbe73e03510e03655bc8bee">main</a></code> (reading the environment and the command line) and the test (supplying fixed values) share the same [<code><a class="el" href="dd-cloud-configurator_8rs.html#ac7e55d94d4b0d30224a9605be73e557f" title="Run the cloud configurator example.">run</a></code>] entry point. </p>
 </div><table class="c-table c-table--directory">
@@ -83,6 +84,10 @@ Public Attributes</h2></td></tr>
 <tr class="c-table__row memdesc:aa0cfa76fcfee8705c33ddff597daf6eb"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The User-Agent to detect and dump every property for.  <br /></td></tr>
 <tr class="c-table__row memitem:af08891d9016e2ab4014e53682c0ff7fb" id="r_af08891d9016e2ab4014e53682c0ff7fb"><td class="c-table__cell">pub&#160;pub&#160;pub&#160;</td><td class="c-table__cell"><a class="el" href="#af08891d9016e2ab4014e53682c0ff7fb">native_models</a>: Vec&lt;<a class="el" href="#a8ac985865d2bf3b9c0c3e515c130d4b5">String</a>&gt;</td></tr>
 <tr class="c-table__row memdesc:af08891d9016e2ab4014e53682c0ff7fb"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The native model names to look up. Defaults to [<code><a class="el" href="dd-cloud-native-model_8rs.html#af7898cdbc091729863422e91dfb2eee4" title="The two sample native model names the example looks up (an Android and an iOS model identifier).">SAMPLE_NATIVE_MODELS</a></code>].  <br /></td></tr>
+<tr class="c-table__row memitem:a1188a7bb5861c6d14f08f76c6e36968d" id="r_a1188a7bb5861c6d14f08f76c6e36968d"><td class="c-table__cell">pub&#160;</td><td class="c-table__cell"><a class="el" href="#a1188a7bb5861c6d14f08f76c6e36968d">options_file</a>: <a class="el" href="ipi-web-getting-started-onprem_8rs.html#a36282740ed407fcac2ef7800fa2fbaf2">PathBuf</a></td></tr>
+<tr class="c-table__row memdesc:a1188a7bb5861c6d14f08f76c6e36968d"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The options file the pipeline is built from.  <br /></td></tr>
+<tr class="c-table__row memitem:aedf38a2adf3887ae516fcac04ebed94f" id="r_aedf38a2adf3887ae516fcac04ebed94f"><td class="c-table__cell">pub&#160;pub&#160;</td><td class="c-table__cell"><a class="el" href="#aedf38a2adf3887ae516fcac04ebed94f">resource_key</a>: <a class="el" href="#a8ac985865d2bf3b9c0c3e515c130d4b5">String</a></td></tr>
+<tr class="c-table__row memdesc:aedf38a2adf3887ae516fcac04ebed94f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The cloud resource key, which replaces the one the options file holds.  <br /></td></tr>
 <tr class="c-table__row memitem:aa968ecd87038bd72e14a6011804e2484" id="r_aa968ecd87038bd72e14a6011804e2484"><td class="c-table__cell">pub&#160;pub&#160;pub&#160;</td><td class="c-table__cell"><a class="el" href="#aa968ecd87038bd72e14a6011804e2484">tacs</a>: Vec&lt;<a class="el" href="#a8ac985865d2bf3b9c0c3e515c130d4b5">String</a>&gt;</td></tr>
 <tr class="c-table__row memdesc:aa968ecd87038bd72e14a6011804e2484"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The TACs to look up. Defaults to [<code><a class="el" href="dd-cloud-tac_8rs.html#a03a7981bfa8db1c94864bf0bc65b7dcb" title="The two sample TACs the example looks up.">SAMPLE_TACS</a></code>].  <br /></td></tr>
 <tr class="c-table__row memitem:a79ef4af416ee8c3472e3fa41025a685b" id="r_a79ef4af416ee8c3472e3fa41025a685b"><td class="c-table__cell">pub&#160;</td><td class="c-table__cell"><a class="el" href="#a79ef4af416ee8c3472e3fa41025a685b">data_file</a>: <a class="el" href="ipi-web-getting-started-onprem_8rs.html#a36282740ed407fcac2ef7800fa2fbaf2">PathBuf</a></td></tr>
@@ -97,8 +102,6 @@ Public Attributes</h2></td></tr>
 <tr class="c-table__row memdesc:ad34053ab8a8dcc3ff6f642028d8cf0ce"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The path to write the YAML results to.  <br /></td></tr>
 <tr class="c-table__row memitem:a4891117f74dc9a8c32a5a8ef1b635e85" id="r_a4891117f74dc9a8c32a5a8ef1b635e85"><td class="c-table__cell">pub&#160;pub&#160;pub&#160;pub&#160;</td><td class="c-table__cell"><a class="el" href="#a4891117f74dc9a8c32a5a8ef1b635e85">max_records</a>: <a class="el" href="hardware__lookup_8rs.html#a6beac28897d393ff5130c8bb86349811">usize</a></td></tr>
 <tr class="c-table__row memdesc:a4891117f74dc9a8c32a5a8ef1b635e85"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The maximum number of records to process.  <br /></td></tr>
-<tr class="c-table__row memitem:a1188a7bb5861c6d14f08f76c6e36968d" id="r_a1188a7bb5861c6d14f08f76c6e36968d"><td class="c-table__cell">pub&#160;</td><td class="c-table__cell"><a class="el" href="#a1188a7bb5861c6d14f08f76c6e36968d">options_file</a>: <a class="el" href="ipi-web-getting-started-onprem_8rs.html#a36282740ed407fcac2ef7800fa2fbaf2">PathBuf</a></td></tr>
-<tr class="c-table__row memdesc:a1188a7bb5861c6d14f08f76c6e36968d"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The options file the pipeline is built from.  <br /></td></tr>
 <tr class="c-table__row memitem:ae535648164bd6dbdfa219d7505ecf039" id="r_ae535648164bd6dbdfa219d7505ecf039"><td class="c-table__cell">pub&#160;pub&#160;</td><td class="c-table__cell"><a class="el" href="#ae535648164bd6dbdfa219d7505ecf039">data_file</a>: <a class="el" href="ipi-web-getting-started-onprem_8rs.html#a36282740ed407fcac2ef7800fa2fbaf2">PathBuf</a></td></tr>
 <tr class="c-table__row memdesc:ae535648164bd6dbdfa219d7505ecf039"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The path to the on-premise Hash data file, which replaces the one the options file names.  <br /></td></tr>
 <tr class="c-table__row memitem:a2d54d098407316668c973a1862d2cda9" id="r_a2d54d098407316668c973a1862d2cda9"><td class="c-table__cell">pub&#160;pub&#160;pub&#160;</td><td class="c-table__cell"><a class="el" href="#a2d54d098407316668c973a1862d2cda9">thread_count</a>: <a class="el" href="hardware__lookup_8rs.html#a6beac28897d393ff5130c8bb86349811">usize</a></td></tr>
@@ -235,6 +238,8 @@ Public Attributes</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>An optional override for the cloud endpoint. </p>
+<p>An optional override for the cloud endpoint, read from <code>_51DEGREES_CLOUD_ENDPOINT</code>.</p>
+<p><code>None</code> leaves the choice to the cloud request engine, which reads the same variable and defaults to the public cloud. </p>
 
 </div>
 </div>
@@ -633,7 +638,7 @@ Public Attributes</h2></td></tr>
 </div>
 </div>
 <a id="ab291a232fc6e4d369209ae9c4898b174" name="ab291a232fc6e4d369209ae9c4898b174"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ab291a232fc6e4d369209ae9c4898b174">&#9670;&#160;</a></span>resource_key</h2>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ab291a232fc6e4d369209ae9c4898b174">&#9670;&#160;</a></span>resource_key <span class="c-member__count">[1/2]</span></h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -654,6 +659,26 @@ Public Attributes</h2></td></tr>
 <p>The cloud resource key the pipeline authenticates with.</p>
 <p>Native model lookup needs a key that includes HardwarePlatform.Profiles.</p>
 <p>TAC lookup needs a key that includes HardwarePlatform.Profiles. </p>
+
+</div>
+</div>
+<a id="aedf38a2adf3887ae516fcac04ebed94f" name="aedf38a2adf3887ae516fcac04ebed94f"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aedf38a2adf3887ae516fcac04ebed94f">&#9670;&#160;</a></span>resource_key <span class="c-member__count">[2/2]</span></h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">pub pub ExampleOptions::resource_key</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The cloud resource key, which replaces the one the options file holds. </p>
 
 </div>
 </div>

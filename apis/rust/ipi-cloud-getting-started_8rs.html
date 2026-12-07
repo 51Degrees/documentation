@@ -76,6 +76,8 @@ Classes</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="c-table__row memitem:aba3f12f75d2aa525a41a3da34beb616b" id="r_aba3f12f75d2aa525a41a3da34beb616b"><td class="c-table__cell">pub&#160;struct&#160;<a class="el" href="struct_options.html">Options</a>&#160;</td><td class="c-table__cell"><a class="el" href="#aba3f12f75d2aa525a41a3da34beb616b">run</a> (options:Options) -&gt; Result&lt;()&gt;</td></tr>
 <tr class="c-table__row memdesc:aba3f12f75d2aa525a41a3da34beb616b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The example logic: build a cloud IP-intelligence pipeline from a resource key, then analyse an IPv4 and an IPv6 address, printing the network and location properties for each.  <br /></td></tr>
+<tr class="c-table__row memitem:a47026e4572b991dadb670be23bf4f655" id="r_a47026e4572b991dadb670be23bf4f655"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a47026e4572b991dadb670be23bf4f655">paid_property_message</a> (available:&amp;[<a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>]) -&gt; Option&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td></tr>
+<tr class="c-table__row memdesc:a47026e4572b991dadb670be23bf4f655"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The message naming the properties in [<code><a class="el" href="device-detection-examples_2src_2lib_8rs.html#ab8f5a546771e4375388c4076a39c94f9" title="Properties only a paid Resource Key returns.">PAID_RESOURCE_KEY_PROPERTIES</a></code>] that <code><a class="el" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5" title="The properties the data file carries.">available</a></code>, the properties the Resource Key returns, does not hold, with where to create a new key that includes them and where to ask about a paid Resource Key, naming the missing properties that are only in the Pro and Bespoke Resource Keys.  <br /></td></tr>
 <tr class="c-table__row memitem:a29b89e87fbe7e61ad002a5a4ade448c6" id="r_a29b89e87fbe7e61ad002a5a4ade448c6"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a29b89e87fbe7e61ad002a5a4ade448c6">analyse_ip</a> (pipeline:&amp;Arc&lt; Pipeline &gt;, ip:&amp;str) -&gt; Result&lt;()&gt;</td></tr>
 <tr class="c-table__row memdesc:a29b89e87fbe7e61ad002a5a4ade448c6"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Process a single IP address and print the IP-intelligence results.  <br /></td></tr>
 <tr class="c-table__row memitem:a438cda7833e289627ebeb85cfdb89625" id="r_a438cda7833e289627ebeb85cfdb89625"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a438cda7833e289627ebeb85cfdb89625">print_string_property</a> (name:&amp;str, property:&amp;AspectPropertyValue&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;)</td></tr>
@@ -87,16 +89,20 @@ Functions</h2></td></tr>
 <tr class="c-table__row memitem:a0edae8bdf9851297f82fa0580c15060d" id="r_a0edae8bdf9851297f82fa0580c15060d"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a0edae8bdf9851297f82fa0580c15060d">print_bool_property</a> (name:&amp;str, property:&amp;AspectPropertyValue&lt; <a class="el" href="data__paths_8rs.html#ace367d07d2cbc650fd186739e5511adb">bool</a> &gt;)</td></tr>
 <tr class="c-table__row memdesc:a0edae8bdf9851297f82fa0580c15060d"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Print a plain boolean property (a network flag).  <br /></td></tr>
 <tr class="c-table__row memitem:a537b69dfb63389da33efc814fafc3acf" id="r_a537b69dfb63389da33efc814fafc3acf"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a537b69dfb63389da33efc814fafc3acf">print_weighted_property</a> (name:&amp;str, property:&amp;AspectPropertyValue&lt; Vec&lt; WeightedValue&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt; &gt; &gt;)</td></tr>
-<tr class="c-table__row memdesc:a537b69dfb63389da33efc814fafc3acf"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Print a weighted property (the country-code distributions, <code><a class="el" href="ipi-onprem-getting-started_8rs.html#a7c00cae4aeb6106a3784bc0885e0507c">Mcc</a></code>) as a comma-separated list of <code><a class="el" href="ip-intelligence-examples_2src_2web__support_2mod_8rs.html#a451961dd347700d7bb5d36beec33eb80" title="The resolved value, or the no-value message.">value</a> (weight)</code> candidates ordered most probable first, or its no-value message when absent.  <br /></td></tr>
+<tr class="c-table__row memdesc:a537b69dfb63389da33efc814fafc3acf"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Print a weighted property (the country-code distributions, <code><a class="el" href="enterprise_8rs.html#aa384a7673a971882a7818ed747a0d5a6">Mcc</a></code>) as a comma-separated list of <code><a class="el" href="ip-intelligence-examples_2src_2web__support_2mod_8rs.html#a451961dd347700d7bb5d36beec33eb80" title="The resolved value, or the no-value message.">value</a> (weight)</code> candidates ordered most probable first, or its no-value message when absent.  <br /></td></tr>
 <tr class="c-table__row memitem:a685047298dbf9911e9f06a366e9b1bb4" id="r_a685047298dbf9911e9f06a366e9b1bb4"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a685047298dbf9911e9f06a366e9b1bb4">main</a> () -&gt; Result&lt;()&gt;</td></tr>
 <tr class="c-table__row memdesc:a685047298dbf9911e9f06a366e9b1bb4"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Read the resource key and optional endpoint from the environment (or the first command-line argument) and run the example.  <br /></td></tr>
+<tr class="c-table__row memitem:a5c47bb03b43d809e06473246b08a9016" id="r_a5c47bb03b43d809e06473246b08a9016"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a5c47bb03b43d809e06473246b08a9016">a_free_key_is_told_to_create_a_new_key_and_notes_pro_and_bespoke</a> ()</td></tr>
+<tr class="c-table__row memdesc:a5c47bb03b43d809e06473246b08a9016"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A free key, which returns Country and none of the paid properties, is told to create a new Resource Key that includes them and which of them are only in the Pro and Bespoke Resource Keys, because a Resource Key's properties cannot be changed once it is created.  <br /></td></tr>
+<tr class="c-table__row memitem:acdc409733abd00756721cd65f2fb8822" id="r_acdc409733abd00756721cd65f2fb8822"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#acdc409733abd00756721cd65f2fb8822">an_essentials_only_gap_is_told_any_paid_key</a> ()</td></tr>
+<tr class="c-table__row memdesc:acdc409733abd00756721cd65f2fb8822"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A key that returns every Pro-only property but lacks properties an Essentials key has is told any paid key will do, with no mention of Pro or Bespoke.  <br /></td></tr>
 <tr class="c-table__row memitem:acf46d6bd4ac71a8cdcd9312b8f995321" id="r_acf46d6bd4ac71a8cdcd9312b8f995321"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#acf46d6bd4ac71a8cdcd9312b8f995321">runs_against_the_cloud</a> ()</td></tr>
 <tr class="c-table__row memdesc:acf46d6bd4ac71a8cdcd9312b8f995321"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The example runs end to end when a resource key is available.  <br /></td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-var-members" class="g-docs__section-heading"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="c-table__row memitem:ad25b7f6d0c89d56f4024e2b559cf89cc" id="r_ad25b7f6d0c89d56f4024e2b559cf89cc"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#ad25b7f6d0c89d56f4024e2b559cf89cc">FIND_OUT_MORE</a></td></tr>
-<tr class="c-table__row memdesc:ad25b7f6d0c89d56f4024e2b559cf89cc"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The links the example's output ends with.  <br /></td></tr>
+<tr class="c-table__row memitem:a65560ade98913e76a1868a9845e47e52" id="r_a65560ade98913e76a1868a9845e47e52"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a65560ade98913e76a1868a9845e47e52">CONTACT_US_URL</a></td></tr>
+<tr class="c-table__row memdesc:a65560ade98913e76a1868a9845e47e52"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Where to ask about a paid Resource Key.  <br /></td></tr>
 <tr class="c-table__row memitem:a59c09f4d2e77fa42c030902215658830" id="r_a59c09f4d2e77fa42c030902215658830"><td class="c-table__cell">const&#160;&amp;&#160;</td><td class="c-table__cell"><a class="el" href="#a59c09f4d2e77fa42c030902215658830">str</a></td></tr>
 <tr class="c-table__row memitem:ace022a29563ed7cbd82d7bfe115d7108" id="r_ace022a29563ed7cbd82d7bfe115d7108"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#ace022a29563ed7cbd82d7bfe115d7108">CLIENT_IP_EVIDENCE_KEY</a></td></tr>
 <tr class="c-table__row memdesc:ace022a29563ed7cbd82d7bfe115d7108"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The evidence key under which a client IP address is supplied to the cloud pipeline.  <br /></td></tr>
@@ -107,6 +113,53 @@ Variables</h2></td></tr>
 <tr class="c-table__row memitem:ab60c545115f42f88c00b55f384f5ffc0" id="r_ab60c545115f42f88c00b55f384f5ffc0"><td class="c-table__cell">mod&#160;</td><td class="c-table__cell"><a class="el" href="#ab60c545115f42f88c00b55f384f5ffc0">tests</a></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Function Documentation</h2>
+<a id="a5c47bb03b43d809e06473246b08a9016" name="a5c47bb03b43d809e06473246b08a9016"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a5c47bb03b43d809e06473246b08a9016">&#9670;&#160;</a></span>a_free_key_is_told_to_create_a_new_key_and_notes_pro_and_bespoke()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn a_free_key_is_told_to_create_a_new_key_and_notes_pro_and_bespoke </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>A free key, which returns Country and none of the paid properties, is told to create a new Resource Key that includes them and which of them are only in the Pro and Bespoke Resource Keys, because a Resource Key's properties cannot be changed once it is created. </p>
+<p>A key that returns them all gets none. </p>
+
+</div>
+</div>
+<a id="acdc409733abd00756721cd65f2fb8822" name="acdc409733abd00756721cd65f2fb8822"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#acdc409733abd00756721cd65f2fb8822">&#9670;&#160;</a></span>an_essentials_only_gap_is_told_any_paid_key()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn an_essentials_only_gap_is_told_any_paid_key </td>
+          <td>(</td>
+          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>A key that returns every Pro-only property but lacks properties an Essentials key has is told any paid key will do, with no mention of Pro or Bespoke. </p>
+
+</div>
+</div>
 <a id="a29b89e87fbe7e61ad002a5a4ade448c6" name="a29b89e87fbe7e61ad002a5a4ade448c6"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a29b89e87fbe7e61ad002a5a4ade448c6">&#9670;&#160;</a></span>analyse_ip()</h2>
 
@@ -155,6 +208,30 @@ Variables</h2></td></tr>
 
 <p>Read the resource key and optional endpoint from the environment (or the first command-line argument) and run the example. </p>
 <p>Without a key the example prints how to obtain one and exits successfully, so it is safe to run offline. </p>
+
+</div>
+</div>
+<a id="a47026e4572b991dadb670be23bf4f655" name="a47026e4572b991dadb670be23bf4f655"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a47026e4572b991dadb670be23bf4f655">&#9670;&#160;</a></span>paid_property_message()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">fn paid_property_message </td>
+          <td>(</td>
+          <td class="c-table__cell">available:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>[String]</td><td>)</td>
+          <td> -&gt; Option&lt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>The message naming the properties in [<code><a class="el" href="device-detection-examples_2src_2lib_8rs.html#ab8f5a546771e4375388c4076a39c94f9" title="Properties only a paid Resource Key returns.">PAID_RESOURCE_KEY_PROPERTIES</a></code>] that <code><a class="el" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5" title="The properties the data file carries.">available</a></code>, the properties the Resource Key returns, does not hold, with where to create a new key that includes them and where to ask about a paid Resource Key, naming the missing properties that are only in the Pro and Bespoke Resource Keys. </p>
+<p><code>None</code> when the key returns them all. </p>
 
 </div>
 </div>
@@ -289,7 +366,7 @@ Variables</h2></td></tr>
       </div>
 </div><div class="c-member__body">
 
-<p>Print a weighted property (the country-code distributions, <code><a class="el" href="ipi-onprem-getting-started_8rs.html#a7c00cae4aeb6106a3784bc0885e0507c">Mcc</a></code>) as a comma-separated list of <code><a class="el" href="ip-intelligence-examples_2src_2web__support_2mod_8rs.html#a451961dd347700d7bb5d36beec33eb80" title="The resolved value, or the no-value message.">value</a> (weight)</code> candidates ordered most probable first, or its no-value message when absent. </p>
+<p>Print a weighted property (the country-code distributions, <code><a class="el" href="enterprise_8rs.html#aa384a7673a971882a7818ed747a0d5a6">Mcc</a></code>) as a comma-separated list of <code><a class="el" href="ip-intelligence-examples_2src_2web__support_2mod_8rs.html#a451961dd347700d7bb5d36beec33eb80" title="The resolved value, or the no-value message.">value</a> (weight)</code> candidates ordered most probable first, or its no-value message when absent. </p>
 
 </div>
 </div>
@@ -313,6 +390,7 @@ Variables</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The example logic: build a cloud IP-intelligence pipeline from a resource key, then analyse an IPv4 and an IPv6 address, printing the network and location properties for each. </p>
+<p>Finishes by naming the properties that need a paid Resource Key and that the key in use does not return, with where to ask about a paid key. </p>
 
 </div>
 </div>
@@ -362,6 +440,27 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="a65560ade98913e76a1868a9845e47e52" name="a65560ade98913e76a1868a9845e47e52"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a65560ade98913e76a1868a9845e47e52">&#9670;&#160;</a></span>CONTACT_US_URL</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const CONTACT_US_URL</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Where to ask about a paid Resource Key. </p>
+<p>Some of the properties are only in the Pro and Bespoke Resource Keys. </p>
+
+</div>
+</div>
 <a id="ae83ce8e91df378a7e5b2f394db2631ad" name="ae83ce8e91df378a7e5b2f394db2631ad"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#ae83ce8e91df378a7e5b2f394db2631ad">&#9670;&#160;</a></span>endpoint</h2>
 
@@ -380,26 +479,6 @@ Variables</h2></td></tr>
 
 <p>An optional override for the cloud endpoint. </p>
 <p>When <code>None</code> the public 51Degrees cloud endpoint is used. </p>
-
-</div>
-</div>
-<a id="ad25b7f6d0c89d56f4024e2b559cf89cc" name="ad25b7f6d0c89d56f4024e2b559cf89cc"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ad25b7f6d0c89d56f4024e2b559cf89cc">&#9670;&#160;</a></span>FIND_OUT_MORE</h2>
-
-<div class="c-member__main">
-<div class="c-member__head">
-      <div class="c-member__split">
-        <div class="g-table g-table--overflow">
-          <table class="c-table c-table--article">
-            <tr class="c-table__row">
-              <td class="c-table__cell">const FIND_OUT_MORE</td>
-            </tr>
-          </table>
-        </div>
-      </div>
-</div><div class="c-member__body">
-
-<p>The links the example's output ends with. </p>
 
 </div>
 </div>
@@ -438,7 +517,7 @@ Variables</h2></td></tr>
         </div>
       </div>
 </div><div class="c-member__body">
-<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">                        = &amp;[</div>
+<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">     = &amp;[</div>
 <div class="c-code__line">    (<span class="c-code__stringliteral">&quot;IP Intelligence&quot;</span>, <span class="c-code__stringliteral">&quot;https://51degrees.com/ip-intelligence?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-rust&amp;utm_content=examples-ip-intelligence-examples-src-bin-ipi-cloud-getting-started.rs&amp;utm_term=find-out-more&quot;</span>),</div>
 <div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Pricing&quot;</span>, <span class="c-code__stringliteral">&quot;https://51degrees.com/pricing?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-rust&amp;utm_content=examples-ip-intelligence-examples-src-bin-ipi-cloud-getting-started.rs&amp;utm_term=find-out-more&quot;</span>),</div>
 <div class="c-code__line">    (<span class="c-code__stringliteral">&quot;Documentation&quot;</span>, <span class="c-code__stringliteral">&quot;https://51degrees.com/documentation/index.html?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-rust&amp;utm_content=examples-ip-intelligence-examples-src-bin-ipi-cloud-getting-started.rs&amp;utm_term=find-out-more&quot;</span>),</div>
