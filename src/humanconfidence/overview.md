@@ -29,7 +29,7 @@ To try it, follow the [Quick Start](@ref HumanConfidence_Quickstart).
 
 **Measure.** Send Human Confidence to your analytics as a custom dimension and your reports show how much of your traffic is likely to be people. Nothing changes for your visitors. The steps for any analytics tool are in @ref HumanConfidence_Analytics, and there's a separate page for Google Analytics 4, @ref Integrations_GoogleAnalytics.
 
-**Act.** Your server gets Human Confidence from the cloud before it sends a page and decides what to send. See @ref Services_Cloud_HumanConfidence for the code.
+**Act.** Your page hands the sealed value to your server, which redeems it and decides what to send. See @ref Services_Cloud_HumanConfidence for the code.
 
 You can do either on its own, or measure first and act once you know your numbers.
 

@@ -38,7 +38,7 @@ Select only the properties you will send. HardwareName, PriceBand, and ReleaseAg
 
 The key sits in your page where anyone can read it, so limit it to your own domains, otherwise someone else could spend your requests.
 
-# Step 2. Send one event to GA4
+# Step 2. Send the page's event to GA4
 
 Add the 51Degrees script below your Google tag (gtag.js), with your Resource Key in place of `RESOURCE_KEY`. When the script finishes, `fod.complete` passes the values to your function, and the function sends them to GA4 as one event called `fod`. A property that isn't on your key is left out of the event.
 
@@ -89,7 +89,7 @@ Add any of the custom dimensions as a secondary dimension on a report, or build 
 - Conversion rate by price band or by device age, to see whether people on newer or more expensive devices behave differently.
 - Engagement by country and region, from the visitor's IP address.
 - Crawlers by name and usage, page by page, to see which ones read what.
-- A conversion rate filtered to Human Confidence High covers the visits most likely to be people. Break Medium and Low down by page to see which pages they visit and how that changes month to month. There are more ideas in @ref HumanConfidence_Analytics.
+- Count the Human Confidence events your server sends by High, Medium, and Low, and watch how the mix changes month to month. There are more ideas in @ref HumanConfidence_Analytics.
 
 # WordPress
 
