@@ -59,9 +59,11 @@ var annotated =
           [ "Tests", "namespace_fifty_one_1_1_device_detection_1_1_example_1_1_tests.html", [
             [ "Cloud", "namespace_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud.html", [
               [ "CloudExamplesWithoutKeyTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_cloud_examples_without_key_tests.html", null ],
+              [ "CloudStandInShutdownTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_cloud_stand_in_shutdown_tests.html", null ],
               [ "HardwareLookupMatchingNothingTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_hardware_lookup_matching_nothing_tests.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_hardware_lookup_matching_nothing_tests" ],
               [ "HardwareLookupOutputTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_hardware_lookup_output_tests.html", null ],
               [ "HardwareLookupWithoutTheLookupTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_hardware_lookup_without_the_lookup_tests.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_hardware_lookup_without_the_lookup_tests" ],
+              [ "LoopbackHttpListenerTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_loopback_http_listener_tests.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_loopback_http_listener_tests" ],
               [ "PaidPropertiesTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_paid_properties_tests.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_paid_properties_tests" ],
               [ "PmpWebTemplateTests", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_pmp_web_template_tests.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_pmp_web_template_tests" ],
               [ "TestExamples", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_test_examples.html", "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_cloud_1_1_test_examples" ]

@@ -39,8 +39,8 @@ var NAVTREEHIDESYNC = true;
 var NAVTREEINDEX =
 [
 "/documentation/4.6/index.html",
-"class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_parameters.html",
-"class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_data_1_1_value_meta_data.html#a9fbee771d99cef582d2225bc3209a1be"
+"class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_on_premise_1_1_legacy_web_without_settings_test.html",
+"class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_data_1_1_value_meta_data.html#a65b30b00813d23ea75d5a6fcc5fe3356"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

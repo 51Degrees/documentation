@@ -1,5 +1,8 @@
 var NAVTREEINDEX1 =
 {
+"class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_on_premise_1_1_legacy_web_without_settings_test.html":[2,5,0,2,0,3,1,10],
+"class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_on_premise_1_1_parameters.html":[2,5,0,2,0,3,1,11],
+"class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_on_premise_1_1_parameters.html#ad3928acaa985aa1a3d871a9e0fa63b1c":[2,5,0,2,0,3,1,11,0],
 "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_parameters.html":[2,5,0,2,0,3,11],
 "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_parameters.html#a4fd8df45afa0de54a4ca5b807d38a16a":[2,5,0,2,0,3,11,1],
 "class_fifty_one_1_1_device_detection_1_1_example_1_1_tests_1_1_web_1_1_parameters.html#ae295c224fbf23c71d335d27f9ff672b5":[2,5,0,2,0,3,11,2],
@@ -246,8 +249,5 @@ var NAVTREEINDEX1 =
 "class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_data_1_1_value_meta_data.html":[2,5,0,4,0,0,0,6],
 "class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_data_1_1_value_meta_data.html#a135f2ef9c974c1c8d2c29d7eae8187b8":[2,5,0,4,0,0,0,6,4],
 "class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_data_1_1_value_meta_data.html#a19dba268d50aaeb0371497e50b27c21e":[2,5,0,4,0,0,0,6,0],
-"class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_data_1_1_value_meta_data.html#a1de8c39bdff14376a578fded9d749121":[2,5,0,4,0,0,0,6,6],
-"class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_data_1_1_value_meta_data.html#a65b30b00813d23ea75d5a6fcc5fe3356":[2,5,0,4,0,0,0,6,2],
-"class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_data_1_1_value_meta_data.html#a766624784e06a46bd46a311bd32f31f3":[2,5,0,4,0,0,0,6,3],
-"class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_data_1_1_value_meta_data.html#a9aa167c277c2cc821226a4c4d1696b9b":[2,5,0,4,0,0,0,6,9]
+"class_fifty_one_1_1_device_detection_1_1_hash_1_1_engine_1_1_on_premise_1_1_data_1_1_value_meta_data.html#a1de8c39bdff14376a578fded9d749121":[2,5,0,4,0,0,0,6,6]
 };
