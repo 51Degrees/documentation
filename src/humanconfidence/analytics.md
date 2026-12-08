@@ -10,13 +10,13 @@ You can split that out yourself by sending Human Confidence and the crawler prop
 
 | Property | What it tells you | Example values | Custom dimension name |
 | -------- | ----------------- | -------------- | --------------------- |
-| HumanConfidence | How likely it is that a person is looking at the page. | High, Medium, Low, or no value | `derived_humanconfidence` |
+| HumanConfidence | How likely it is that a person is looking at the page. Your server sends this one (see below). | High, Medium, Low, or no value | `derived_humanconfidence` |
 | IsCrawler | Whether the request says it's an automated process. | true, false | `device_iscrawler` |
 | CrawlerName | Which crawler. | OpenAI GPTBot, NotCrawler | `device_crawlername` |
 | CrawlerUsage | What the crawler uses your content for. | Train, Input, Index, Search, N/A | `device_crawlerusage` |
 | IsArtificialIntelligence | Whether the crawler works for an AI purpose. | True, False, N/A | `device_isartificialintelligence` |
 
-Each name is the engine, then the property, in lower case. The [51Degrees WordPress plugin](https://wordpress.org/plugins/51degrees-optimize-by-device-location/) uses the same names, so a WordPress site and a hand-coded one can share one set of dimensions.
+Each name is the engine, then the property, in lower case. The [51Degrees WordPress plugin](https://wordpress.org/plugins/51degrees-optimize-by-device-location/) uses the same names, so a WordPress site and a hand-coded one can share one set of dimensions. If you use the plugin, give it a Resource Key that doesn't have Human Confidence, because the plugin sends its values from the browser.
 
 What your tool calls a custom dimension varies. Matomo calls it a custom dimension, Adobe Analytics uses an eVar or a prop, and Google Analytics 4 takes an event parameter that you register as a custom dimension.
 
@@ -24,18 +24,22 @@ What your tool calls a custom dimension varies. Matomo calls it a custom dimensi
 
 1. [Create a Resource Key from this link](https://configure.51degrees.com/AQRVdgJ-Hdo_5wU130g). It opens with the properties in the table, and the ones Human Confidence needs, already ticked. Add the License Key from your plan.
 2. The key sits in your page where anyone can read it, so limit it to your own domains. Otherwise someone else could use it and spend your requests.
-3. Add the 51Degrees script after your analytics tag and pick up the values when it finishes.
+3. Add the 51Degrees script after your analytics tag and pick up the values when it finishes. As in the @ref HumanConfidence_Quickstart, your server puts its value for the session in the script address as `transaction`, in place of `SESSION_TRANSACTION`, and sends it with the redeem. Send that page with `Cache-Control: no-store`, and use each value once. The page sends the crawler values straight to your analytics. Human Confidence is sealed in the page, so the page passes it to your own server instead.
 
 ```html
-<script src="https://cloud.51degrees.com/api/v4/RESOURCE_KEY.js"></script>
+<script src="https://cloud.51degrees.com/api/v4/RESOURCE_KEY.js?transaction=SESSION_TRANSACTION"></script>
 <script>
   var fodSent = false;
   fod.complete(function (data) {
     // Send once, even if the values are refreshed later.
     if (fodSent) return;
     fodSent = true;
+    // Human Confidence is sealed in the page. Your server redeems it.
+    fetch('/human-check', {
+      method: 'POST',
+      body: new URLSearchParams({ humanconfidence: data.derived.humanconfidence })
+    });
     var values = {
-      derived_humanconfidence: data.derived.humanconfidence,
       device_iscrawler: String(data.device.iscrawler),
       device_crawlername: data.device.crawlername,
       // A list for most crawlers, sent as one comma-separated value.
@@ -48,6 +52,7 @@ What your tool calls a custom dimension varies. Matomo calls it a custom dimensi
 ```
 
 4. Hand `values` to whatever call your tool uses for custom dimensions or event properties. For GA4 that's one `gtag` event, and @ref Integrations_GoogleAnalytics walks through it.
+5. Redeem the sealed value on your server. Step 4 of the @ref HumanConfidence_Quickstart shows how. Then send the High, Medium, or Low you get back to your analytics tool as `derived_humanconfidence`. Send it from the server, through the tool's own server-side collection. So that the value joins the visit your tag recorded, have the page send its analytics ID with the sealed value, the `client_id` for GA4 or the visitor ID for Matomo, and have the server send both.
 
 # What to look at
 

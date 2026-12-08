@@ -23,7 +23,7 @@ Pick the ones you want. Each is sent as an event parameter named after the eleme
 | `device_platformname` | PlatformName | The name of the operating system | Essentials |
 | `device_isartificialintelligence` | IsArtificialIntelligence | True when the crawler works for an AI purpose, going by its CrawlerUsage | Essentials |
 | `device_priceband` | PriceBand | The device's recommended retail price when it was released, as a range in US dollars | Pro |
-| `derived_humanconfidence` | HumanConfidence | How confident 51Degrees is that a person is viewing the page, High, Medium or Low, or no value | Pro |
+| `derived_humanconfidence` | HumanConfidence | How confident 51Degrees is that a person is viewing the page, High, Medium or Low, or no value. Your server sends this one (see below) | Pro |
 | `ip_countrycode` | CountryCode | The 2-character ISO 3166-1 code of the country the IP address is in | Pro |
 | `ip_state` | State | The top-level subdivision, such as a US state or a UK country | Pro |
 | `ip_region` | Region | The subdivision one level below State | Pro |
@@ -63,7 +63,6 @@ Add the 51Degrees script below your Google tag (gtag.js), with your Resource Key
      'hardwarevendor', 'hardwarename', 'releaseage', 'browsername',
      'platformname', 'isartificialintelligence', 'priceband']
       .forEach(function (property) { add('device', property); });
-    add('derived', 'humanconfidence');
     ['countrycode', 'state', 'region']
       .forEach(function (property) { add('ip', property); });
     gtag('event', 'fod', params);
@@ -72,6 +71,8 @@ Add the 51Degrees script below your Google tag (gtag.js), with your Resource Key
 ```
 
 The event doesn't include a page view.
+
+You won't find Human Confidence in this event. The page only ever has it as a sealed value, which the page passes to your own server. Your server redeems the sealed value and sends `derived_humanconfidence` to GA4. @ref HumanConfidence_Analytics takes you through the steps.
 
 While testing, add `debug_mode: true` to the event parameters and watch for `fod` in DebugView (Admin, then Data display). Take it out before you go live.
 
@@ -92,7 +93,7 @@ Add any of the custom dimensions as a secondary dimension on a report, or build 
 
 # WordPress
 
-You don't need the code on WordPress. The free [51Degrees WordPress plugin](https://wordpress.org/plugins/51degrees-optimize-by-device-location/) connects to GA4 from its Google Analytics tab and tracks the properties on your Resource Key as custom dimensions. For that connection the key has to be limited to your domains. The steps are in @ref DeviceDetection_OtherIntegrations_Wordpress.
+You don't need the code on WordPress. The free [51Degrees WordPress plugin](https://wordpress.org/plugins/51degrees-optimize-by-device-location/) connects to GA4 from its Google Analytics tab and tracks the properties on your Resource Key as custom dimensions. The plugin sends them from the browser, so the key you give it shouldn't include Human Confidence. For that connection the key has to be limited to your domains. The steps are in @ref DeviceDetection_OtherIntegrations_Wordpress.
 
 # Find out more
 
