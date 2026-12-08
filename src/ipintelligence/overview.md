@@ -4,6 +4,8 @@
 
 IP Intelligence returns geolocation, ISP, connection type, and network information for IP addresses. Use this data to adapt content delivery and assess requests.
 
+An alternative to MaxMind, IP2Location, IPinfo, DB-IP and Digital Element.
+
 [Quick Start Guide](@ref IpIntelligence_Quickstart) - Get running in minutes.
 
 ---
