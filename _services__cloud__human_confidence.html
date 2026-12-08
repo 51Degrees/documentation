@@ -70,165 +70,171 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_services__clo
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
 <div class="textblock"><p>This guide puts a gate in front of the pages you choose. Before your server sends one of them, it gets Human Confidence for the visitor from the 51Degrees cloud and decides what to send. The worked example gates a retailer's product pages and price API, and the same gate suits a publisher's articles, a listing site's search results, a sign-up form, or any API that serves one person at a time.</p>
-<p>You need a holding page, one server file in Node.js, PHP or Python, and a <a class="el" href="_services__cloud__resource_keys.html" title="Resource Keys">Resource Key</a>. There's no 51Degrees package to install on the server.</p>
+<p>You'll need one server file in Node.js, PHP, or Python, plus two keys, a Resource Key for the page and a License Key for the server. The License Key has to be valid for Human Confidence. A free License Key won't work, because Human Confidence starts at Pro. There's no 51Degrees package to install on the server.</p>
+<p>You can do this two ways. Use the first, in step 1, which works on almost any host. In that route the page runs the 51Degrees script and your server redeems what the script returns. The second is for hosts whose edge reports the visitor's JA4 and HTTP/2 settings, and it's described after step 1.</p>
 <p>If you'd rather see how much of your traffic is people before you change what anyone gets, start with <a class="el" href="_human_confidence__analytics.html" title="Human and bot traffic in your analytics">Human and bot traffic in your analytics</a>.</p>
 <p><b>Get a License Key with Human Confidence:</b> <a href="https://51degrees.com/referrer?url=https%3A%2F%2F51degrees-eu.chargifypay.com%2Fsubscribe%2Fsby5q4mtwdrd%2Fpro-monthly&amp;conversion=SignUp">buy the Pro plan online</a> for the cloud service, or <a href="https://51degrees.com/contact-us">talk to us</a> about the Bespoke plan to run it on your own servers in a Docker container. <a href="https://51degrees.com/pricing">Compare plans</a>.</p>
 <h2 class="doxsection" id="how-it-works-3">How it works<a class="headerlink" href="#how-it-works-3" aria-label="Permalink to this section">🔗</a></h2>
 <ol type="1">
-<li>The first request for a protected page gets a small holding page instead. It runs the 51Degrees script, posts the script's values to your server and reloads. A person sees it for a moment.</li>
-<li>Your server sends those values to the cloud along with the request headers the cloud uses and the visitor's IP address. Human Confidence comes back in the response, and the server caches it in the session for 30 minutes.</li>
-<li>The server serves the page for High. In the examples Medium goes to a challenge and Low to a page about licensing your data, which you change to suit your site. The check is done on the server because anything a browser sends can be forged.</li>
+<li>When a visitor first asks for a protected page, your server sends a short holding page instead. The holding page loads the 51Degrees script with your Resource Key, which gives it a sealed value. The server makes a random value for each session, and the script request carries it, so the sealed value belongs to that session. The page posts the sealed value to your server and reloads.</li>
+<li>Your server redeems the sealed value with the cloud, using your License Key, and sends the session's value with it. A sealed value made for another session doesn't redeem. Human Confidence comes back as High, Medium, or Low. The License Key stays on your server and never goes in a page.</li>
+<li>The server keeps the answer in the session for 30 minutes.</li>
+<li>The server serves the page for High. In the examples Medium goes to a challenge and Low to a page about licensing your data, which you change to suit your site. The decision is made on the server, and only a value the cloud redeems counts.</li>
 </ol>
-<h2 class="doxsection" id="step-1-create-a-resource-key">Step 1. Create a Resource Key<a class="headerlink" href="#step-1-create-a-resource-key" aria-label="Permalink to this section">🔗</a></h2>
-<p><a href="https://configure.51degrees.com/AQRVdgJ-fPDE5gU130g">Create a Resource Key from this link</a>. It opens with the properties Human Confidence needs already ticked. Add the License Key from your plan. A free License Key won't work, because Human Confidence starts at Pro.</p>
-<p>Don't add other properties to this key. Some properties carry a script of their own that the holding page has to run, and each of those slows it down.</p>
-<p>Leave the domain list empty. The server calls the cloud with the same key, and a server request has no <code>Origin</code> header, so a key limited to domains fails with <code>401</code> and <code>This resource key is not authorised for the domain ''</code>. If you want the limit anyway, send an <code>Origin</code> header naming one of your domains on the server's request, for example <code>Origin: <a href="https://www.example.com">https://www.example.com</a></code>.</p>
-<p>Only the Resource Key goes in the holding page, never the License Key.</p>
-<p>To check the key, open <code><a href="https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.json">https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.json</a></code> in a browser. You should see this.</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line">&quot;derived&quot;: {</div>
-<div class="c-code__line">  &quot;humanconfidence&quot;: &quot;Medium&quot;</div>
-<div class="c-code__line">}</div>
-</div><!-- fragment --><h2 class="doxsection" id="step-2-add-the-holding-page">Step 2. Add the holding page<a class="headerlink" href="#step-2-add-the-holding-page" aria-label="Permalink to this section">🔗</a></h2>
-<p>Save this as <code>holding.html</code> next to your server code. The server code in step 3 puts your Resource Key in place of <code>RESOURCE_KEY</code>.</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line">&lt;!DOCTYPE html&gt;</div>
-<div class="c-code__line">&lt;html lang=&quot;en&quot;&gt;</div>
-<div class="c-code__line">&lt;head&gt;</div>
-<div class="c-code__line">  &lt;meta charset=&quot;utf-8&quot;&gt;</div>
-<div class="c-code__line">  &lt;meta name=&quot;robots&quot; content=&quot;noindex&quot;&gt;</div>
-<div class="c-code__line">  &lt;title&gt;One moment&lt;/title&gt;</div>
-<div class="c-code__line">&lt;/head&gt;</div>
-<div class="c-code__line">&lt;body&gt;</div>
-<div class="c-code__line">  &lt;p&gt;Checking your browser. This needs JavaScript and cookies.&lt;/p&gt;</div>
-<div class="c-code__line">  &lt;script&gt;</div>
-<div class="c-code__line">    // Send the values the 51Degrees script stored, in cookies whose names</div>
-<div class="c-code__line">    // start 51D_, to the server once. Then reload to get the real page.</div>
-<div class="c-code__line">    var sent = false;</div>
-<div class="c-code__line">    function check() {</div>
-<div class="c-code__line">      if (sent || !navigator.cookieEnabled) return;</div>
-<div class="c-code__line">      sent = true;</div>
-<div class="c-code__line">      var values = new URLSearchParams();</div>
-<div class="c-code__line">      document.cookie.split(&#39;; &#39;).forEach(function (cookie) {</div>
-<div class="c-code__line">        var equals = cookie.indexOf(&#39;=&#39;);</div>
-<div class="c-code__line">        if (cookie.indexOf(&#39;51D_&#39;) === 0) {</div>
-<div class="c-code__line">          values.append(cookie.slice(0, equals), cookie.slice(equals + 1));</div>
-<div class="c-code__line">        }</div>
-<div class="c-code__line">      });</div>
-<div class="c-code__line">      fetch(&#39;/human-check&#39;, { method: &#39;POST&#39;, body: values })</div>
-<div class="c-code__line">        .then(function () { location.reload(); });</div>
-<div class="c-code__line">    }</div>
-<div class="c-code__line">    // Never hold a visitor for more than three seconds.</div>
-<div class="c-code__line">    setTimeout(check, 3000);</div>
-<div class="c-code__line">  &lt;/script&gt;</div>
-<div class="c-code__line">  &lt;!-- Check once the 51Degrees script has finished. If the script cannot</div>
-<div class="c-code__line">       load, check anyway, and the server decides with what it has. --&gt;</div>
-<div class="c-code__line">  &lt;script src=&quot;https://cloud.51degrees.com/api/v4/RESOURCE_KEY.js?fod-js-enable-cookies=true&quot;</div>
-<div class="c-code__line">          onload=&quot;fod.complete(check)&quot; onerror=&quot;check()&quot;&gt;&lt;/script&gt;</div>
-<div class="c-code__line">&lt;/body&gt;</div>
-<div class="c-code__line">&lt;/html&gt;</div>
-</div><!-- fragment --><ul>
-<li><code>fod-js-enable-cookies=true</code> asks the 51Degrees script to keep its values in cookies with names that start <code>51D_</code>. Without the parameter, the script keeps the values in session storage, which your server cannot read. See <a class="el" href="_pipeline_api__features__client_side_evidence.html" title="Client-side evidence">Client-side evidence</a> for more.</li>
-<li>Clients that don't run JavaScript, such as curl, stay on the holding page.</li>
-</ul>
-<h2 class="doxsection" id="step-3-ask-the-cloud-from-your-server-and-decide">Step 3. Ask the cloud from your server and decide<a class="headerlink" href="#step-3-ask-the-cloud-from-your-server-and-decide" aria-label="Permalink to this section">🔗</a></h2>
+<h2 class="doxsection" id="step-1-check-the-visitor-in-the-page-and-decide-on-your-server">Step 1. Check the visitor in the page and decide on your server<a class="headerlink" href="#step-1-check-the-visitor-in-the-page-and-decide-on-your-server" aria-label="Permalink to this section">🔗</a></h2>
+<p>First, <a href="https://configure.51degrees.com/AQRVdgJ-fPDE5gU130g">create a Resource Key from this link</a>. It opens with the properties Human Confidence needs already ticked. Add the License Key from your plan. See <a class="el" href="_services__cloud__resource_keys.html" title="Resource Keys">Resource Keys</a> for more. The key sits in your holding page where anyone can read it, so limit it to your own domains. Otherwise someone else could use it and spend your requests.</p>
 <ol type="1">
-<li>The server code sends the holding page to any session it has not checked, with <code>Cache-Control: no-store</code> so that no cache keeps the holding page.</li>
-<li>When the holding page posts to <code>/human-check</code>, the server asks the cloud. It posts a form to <code><a href="https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.json">https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.json</a></code> with the visitor's headers, every <code>51D_</code> value, and the visitor's IP address as <code>client-ip</code>. It reads <code>derived.humanconfidence</code> from the JSON response and caches it in the session.</li>
-<li>Every later request for a protected page or API uses the cached value.</li>
+<li>The first time a session asks for a protected page, the server sends a holding page with <code>Cache-Control: no-store</code>. The server also makes a random value for the session and keeps it in the session. The page loads <code><a href="https://cloud.51degrees.com/api/v4/RESOURCE_KEY.js?transaction=VALUE">https://cloud.51degrees.com/api/v4/RESOURCE_KEY.js?transaction=VALUE</a></code>, with your Resource Key in place of <code>RESOURCE_KEY</code> and the session's value in place of <code>VALUE</code>. When the script completes, the page posts <code>derived.humanconfidence</code>, the sealed value, to <code>/human-check</code> on your server as <code>humanconfidence</code>, and reloads. If the script hasn't completed after 3 seconds, the page posts an empty value and reloads.</li>
+<li>The server takes the session's value out of the session, so it's used once, and posts it as <code>transaction</code> with the sealed value as <code>sealedResult</code> to <code><a href="https://cloud.51degrees.com/api/v4/hc/redeem">https://cloud.51degrees.com/api/v4/hc/redeem</a></code>, with your License Key in the <code>X-51D-License-Key</code> header. A JSON answer whose <code>status</code> is <code>success</code> gives <code>humanConfidence</code>, which is High, Medium, or Low. A sealed value made for another session doesn't redeem, and counts as Medium. The server keeps the answer in the session for 30 minutes.</li>
+<li>Every later request for a protected page or API uses the kept value. When it's more than 30 minutes old, a page sends the holding page again, and the API refuses the call.</li>
 </ol>
+<p>It's fine for the Resource Key to be in a page, because that's what it's made for. The License Key is different. It goes in a request header and stays on your server, so don't put it in a URL or in a page. The examples read both keys from the <code>RESOURCE_KEY</code> and <code>LICENSE_KEY</code> environment variables.</p>
 <p>Things to check when you adapt the code:</p>
 <ul>
-<li>The server sends only the headers the cloud uses, as the 51Degrees SDKs do. Their names are the entries starting <code>header.</code> in the list at <a href="https://cloud.51degrees.com/api/v4/evidencekeys">https://cloud.51degrees.com/api/v4/evidencekeys</a>. Other headers, such as <code>Authorization</code>, stay on your server. The Node.js and Python examples read that list on their first check and keep it. The PHP example reads it on every check, because PHP keeps nothing between requests, so cache it if you check often.</li>
-<li>The server sets <code>client-ip</code> last. A visitor's own <code>Client-IP</code> header can't then replace the address. If your site sits behind a load balancer or a CDN, make sure the address is the visitor's and not the load balancer's. Each example has a comment where this matters.</li>
-<li>Node.js writes IPv4 addresses in the form <code>::ffff:203.0.113.7</code>. The Node.js code removes the <code>::ffff:</code> part before sending the address.</li>
+<li>The server takes a sealed value of up to 16384 bytes. It doesn't send a larger one to the cloud, and counts the visitor as Medium. It treats an empty value the same way. A sealed value from a session that has no random value is never sent either, and counts as Medium.</li>
+<li>Unless the cloud gives a JSON answer with <code>status</code> set to <code>success</code>, the visitor counts as Medium. An error status counts as Medium too, and so does an answer that isn't JSON.</li>
+<li>When the cloud can't be reached, or takes more than 2 seconds to answer, the server lets the visitor through for that one page. It checks again on the next request.</li>
+<li>The example price API only answers sessions that are High, so it refuses calls until a check has worked.</li>
 </ul>
-<p>If the cloud can't be reached, takes longer than 2 seconds to answer a request, or returns an error status, the server lets the visitor through for that page and tries again on the next request. A check that also reads the evidence key list makes two requests, each with its own 2 second limit. If the cloud does respond but with no value, the visitor gets your challenge (step 4). The example price API only answers sessions that are High, so it refuses calls until a check has worked.</p>
-<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <button class="b-btn b-btn--tab" data-lang="php" onclick="showSnippet(this,'php')">PHP</button>   <button class="b-btn b-btn--tab" data-lang="python" onclick="showSnippet(this,'python')">Python</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Choose a language to see the server code.  </div>   <div class="c-tabgroup__main" data-lang="node" style="display:none;">  This uses Express and needs Node.js 18 or later. Save it as <code>server.mjs</code> next to <code>holding.html</code>, then run these two commands.</p>
+<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <button class="b-btn b-btn--tab" data-lang="php" onclick="showSnippet(this,'php')">PHP</button>   <button class="b-btn b-btn--tab" data-lang="python" onclick="showSnippet(this,'python')">Python</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Choose a language to see the server code.  </div>   <div class="c-tabgroup__main" data-lang="node" style="display:none;">  This uses Express and needs Node.js 18 or later. Save it as <code>server.mjs</code>, then run these two commands. The second command creates a fresh random session secret every time you run it. Keep that secret to yourself, as anyone who knows it can forge a session.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">npm install express express-session</div>
-<div class="c-code__line">RESOURCE_KEY=YOUR_RESOURCE_KEY SESSION_SECRET=any-long-random-text node server.mjs</div>
+<div class="c-code__line">RESOURCE_KEY=YOUR_RESOURCE_KEY LICENSE_KEY=YOUR_LICENSE_KEY SESSION_SECRET=$(node -e &quot;console.log(require(&#39;crypto&#39;).randomBytes(32).toString(&#39;hex&#39;))&quot;) node server.mjs</div>
 </div><!-- fragment --><div class="c-code__block c-code__block--outline"><div class="c-code__line">// A Human Confidence gate for Express.</div>
-<div class="c-code__line">import { readFileSync } from &#39;node:fs&#39;;</div>
+<div class="c-code__line">import { randomBytes } from &#39;node:crypto&#39;;</div>
 <div class="c-code__line">import express from &#39;express&#39;;</div>
 <div class="c-code__line">import session from &#39;express-session&#39;;</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">const CLOUD = &#39;https://cloud.51degrees.com/api/v4/&#39;;</div>
-<div class="c-code__line">const KEY = process.env.RESOURCE_KEY;</div>
-<div class="c-code__line">const KEEP_MS = 30 * 60 * 1000; // ask the cloud again after 30 minutes</div>
+<div class="c-code__line">const LICENSE = process.env.LICENSE_KEY; // stays on the server</div>
+<div class="c-code__line">const RESOURCE = process.env.RESOURCE_KEY ?? &#39;&#39;; // goes in the holding page</div>
+<div class="c-code__line">const KEEP_MS = 30 * 60 * 1000; // check again after 30 minutes</div>
 <div class="c-code__line">const TIMEOUT_MS = 2000; // 2 second limit, so a slow cloud cannot hang the website</div>
-<div class="c-code__line">const HOLDING_PAGE = readFileSync(new URL(&#39;holding.html&#39;, import.meta.url),</div>
-<div class="c-code__line">  &#39;utf8&#39;).replace(&#39;RESOURCE_KEY&#39;, KEY);</div>
+<div class="c-code__line">const MAX_SEALED = 16384; // larger than any sealed value, never sent</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">// The request headers the cloud uses, read on the first check and kept.</div>
-<div class="c-code__line">// Only these are sent.</div>
-<div class="c-code__line">let headerNames;</div>
-<div class="c-code__line">async function cloudHeaders() {</div>
-<div class="c-code__line">  headerNames ??= new Set((await (await fetch(CLOUD + &#39;evidencekeys&#39;,</div>
-<div class="c-code__line">    { signal: AbortSignal.timeout(TIMEOUT_MS) })).json())</div>
-<div class="c-code__line">    .filter((key) =&gt; key.startsWith(&#39;header.&#39;))</div>
-<div class="c-code__line">    .map((key) =&gt; key.slice(7).toLowerCase()));</div>
-<div class="c-code__line">  return headerNames;</div>
+<div class="c-code__line">// Calls the cloud. Returns the JSON answer, or undefined for an error status</div>
+<div class="c-code__line">// or an answer that isn&#39;t JSON. Throws only if the cloud can&#39;t be reached or</div>
+<div class="c-code__line">// doesn&#39;t answer in time.</div>
+<div class="c-code__line">async function cloud(path, options = {}) {</div>
+<div class="c-code__line">  const response = await fetch(CLOUD + path,</div>
+<div class="c-code__line">    { ...options, signal: AbortSignal.timeout(TIMEOUT_MS) });</div>
+<div class="c-code__line">  const text = await response.text();</div>
+<div class="c-code__line">  if (!response.ok) return undefined;</div>
+<div class="c-code__line">  try {</div>
+<div class="c-code__line">    return JSON.parse(text);</div>
+<div class="c-code__line">  } catch {</div>
+<div class="c-code__line">    return undefined;</div>
+<div class="c-code__line">  }</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">// The page an unchecked session gets. It loads the 51Degrees script with the</div>
+<div class="c-code__line">// Resource Key and the session&#39;s transaction value, posts the sealed value to</div>
+<div class="c-code__line">// /human-check, and reloads.</div>
+<div class="c-code__line">const holdingPage = (transaction) =&gt; `&lt;!doctype html&gt;</div>
+<div class="c-code__line">&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;One moment&lt;/title&gt;&lt;/head&gt;</div>
+<div class="c-code__line">&lt;body&gt;&lt;p&gt;One moment, please.&lt;/p&gt;</div>
+<div class="c-code__line">&lt;script src=&quot;https://cloud.51degrees.com/api/v4/${encodeURIComponent(RESOURCE)}.js?transaction=${encodeURIComponent(transaction)}&quot;&gt;&lt;/script&gt;</div>
+<div class="c-code__line">&lt;script&gt;</div>
+<div class="c-code__line">var sent = false;</div>
+<div class="c-code__line">function send(value) {</div>
+<div class="c-code__line">  if (sent) return;</div>
+<div class="c-code__line">  sent = true;</div>
+<div class="c-code__line">  fetch(&#39;/human-check&#39;, {</div>
+<div class="c-code__line">    method: &#39;POST&#39;,</div>
+<div class="c-code__line">    headers: { &#39;Content-Type&#39;: &#39;application/x-www-form-urlencoded&#39; },</div>
+<div class="c-code__line">    body: &#39;humanconfidence=&#39; + encodeURIComponent(value || &#39;&#39;)</div>
+<div class="c-code__line">  }).finally(function () { location.reload(); });</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line">// If the script hasn&#39;t completed after 3 seconds, carry on without it.</div>
+<div class="c-code__line">setTimeout(function () { send(&#39;&#39;); }, 3000);</div>
+<div class="c-code__line">if (typeof fod !== &#39;undefined&#39;) {</div>
+<div class="c-code__line">  fod.complete(function (data) {</div>
+<div class="c-code__line">    send(data.derived &amp;&amp; data.derived.humanconfidence);</div>
+<div class="c-code__line">  });</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line">&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;`;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">// Redeems a sealed value with the cloud, for the session&#39;s transaction value.</div>
+<div class="c-code__line">// Returns High, Medium, or Low. Throws only if the cloud can&#39;t be reached or</div>
+<div class="c-code__line">// doesn&#39;t answer in time.</div>
+<div class="c-code__line">async function redeem(sealed, transaction) {</div>
+<div class="c-code__line">  // An empty or oversized value is never sent, and counts as Medium. So is a</div>
+<div class="c-code__line">  // value from a session with no transaction, which can&#39;t be tied to it.</div>
+<div class="c-code__line">  if (!sealed || Buffer.byteLength(sealed) &gt; MAX_SEALED) return &#39;Medium&#39;;</div>
+<div class="c-code__line">  if (typeof transaction !== &#39;string&#39; || !transaction) return &#39;Medium&#39;;</div>
+<div class="c-code__line">  const json = await cloud(&#39;hc/redeem&#39;, {</div>
+<div class="c-code__line">    method: &#39;POST&#39;,</div>
+<div class="c-code__line">    // The License Key goes in a header, never the URL or the page.</div>
+<div class="c-code__line">    headers: { &#39;X-51D-License-Key&#39;: LICENSE },</div>
+<div class="c-code__line">    // The cloud redeems the value only for the transaction it was made for.</div>
+<div class="c-code__line">    body: new URLSearchParams({ sealedResult: sealed, transaction })</div>
+<div class="c-code__line">  });</div>
+<div class="c-code__line">  return json?.status === &#39;success&#39; ? json.humanConfidence : &#39;Medium&#39;;</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">// The session&#39;s answer, if it&#39;s still fresh. Otherwise undefined, and the</div>
+<div class="c-code__line">// session counts as unchecked.</div>
+<div class="c-code__line">function checked(req) {</div>
+<div class="c-code__line">  const human = req.session.human;</div>
+<div class="c-code__line">  // An answer counts only for the IP address it was given for.</div>
+<div class="c-code__line">  return human &amp;&amp; human.until &gt; Date.now() &amp;&amp; human.ip === req.ip ?</div>
+<div class="c-code__line">    human : undefined;</div>
 <div class="c-code__line">}</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">const app = express();</div>
 <div class="c-code__line">// Behind a load balancer or CDN, uncomment this so req.ip is the visitor.</div>
 <div class="c-code__line">// app.set(&#39;trust proxy&#39;, 1);</div>
-<div class="c-code__line">app.use(express.urlencoded({ extended: false }));</div>
+<div class="c-code__line">// The secret signs the session cookie, so a short or missing one would let a</div>
+<div class="c-code__line">// visitor forge a session.</div>
+<div class="c-code__line">const SECRET = process.env.SESSION_SECRET ?? &#39;&#39;;</div>
+<div class="c-code__line">if (SECRET.length &lt; 32) {</div>
+<div class="c-code__line">  throw new Error(&#39;Set SESSION_SECRET to a private random value of 32 or more characters.&#39;);</div>
+<div class="c-code__line">}</div>
 <div class="c-code__line">app.use(session({</div>
-<div class="c-code__line">  secret: process.env.SESSION_SECRET, resave: false, saveUninitialized: false</div>
+<div class="c-code__line">  secret: SECRET, resave: false, saveUninitialized: false</div>
 <div class="c-code__line">}));</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">// The holding page posts the 51D_ values here. Ask the cloud, keep the answer.</div>
-<div class="c-code__line">app.post(&#39;/human-check&#39;, async (req, res) =&gt; {</div>
-<div class="c-code__line">  // Node writes IPv4 as ::ffff:a.b.c.d.</div>
-<div class="c-code__line">  const ip = req.ip.replace(/^::ffff:/, &#39;&#39;);</div>
-<div class="c-code__line">  let answer;</div>
-<div class="c-code__line">  try {</div>
-<div class="c-code__line">    const headers = await cloudHeaders();</div>
-<div class="c-code__line">    const evidence = new URLSearchParams();</div>
-<div class="c-code__line">    for (const [name, value] of Object.entries(req.headers)) {</div>
-<div class="c-code__line">      if (headers.has(name)) evidence.set(name, value);</div>
+<div class="c-code__line">// The holding page posts the sealed value here.</div>
+<div class="c-code__line">app.post(&#39;/human-check&#39;, express.urlencoded({ extended: false, limit: &#39;64kb&#39; }),</div>
+<div class="c-code__line">  async (req, res) =&gt; {</div>
+<div class="c-code__line">    const sealed = typeof req.body.humanconfidence === &#39;string&#39; ?</div>
+<div class="c-code__line">      req.body.humanconfidence : &#39;&#39;;</div>
+<div class="c-code__line">    // Take the transaction value out of the session, so it&#39;s used once.</div>
+<div class="c-code__line">    const transaction = req.session.transaction;</div>
+<div class="c-code__line">    delete req.session.transaction;</div>
+<div class="c-code__line">    try {</div>
+<div class="c-code__line">      const answer = await redeem(sealed, transaction);</div>
+<div class="c-code__line">      if (answer === &#39;Low&#39;) console.log(&#39;Low:&#39;, req.ip, req.get(&#39;user-agent&#39;));</div>
+<div class="c-code__line">      req.session.human = { answer, until: Date.now() + KEEP_MS, ip: req.ip };</div>
+<div class="c-code__line">    } catch (error) {</div>
+<div class="c-code__line">      // The cloud could not answer. Let the visitor through for the next</div>
+<div class="c-code__line">      // page, and check again after that.</div>
+<div class="c-code__line">      console.error(&#39;51Degrees:&#39;, error.message);</div>
+<div class="c-code__line">      req.session.pass = true;</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line">    for (const [name, value] of Object.entries(req.body ?? {})) {</div>
-<div class="c-code__line">      if (name.startsWith(&#39;51D_&#39;)) evidence.set(name, value);</div>
-<div class="c-code__line">    }</div>
-<div class="c-code__line">    evidence.set(&#39;client-ip&#39;, ip); // set last, so no header can replace it</div>
-<div class="c-code__line">    const response = await fetch(CLOUD + KEY + &#39;.json&#39;, {</div>
-<div class="c-code__line">      method: &#39;POST&#39;, body: evidence, signal: AbortSignal.timeout(TIMEOUT_MS)</div>
-<div class="c-code__line">    });</div>
-<div class="c-code__line">    const json = await response.json();</div>
-<div class="c-code__line">    if (!response.ok) throw new Error(JSON.stringify(json.errors));</div>
-<div class="c-code__line">    answer = json.derived?.humanconfidence ?? &#39;Medium&#39;;</div>
-<div class="c-code__line">  } catch (error) {</div>
-<div class="c-code__line">    // The cloud could not answer. Let the visitor through once, and check</div>
-<div class="c-code__line">    // again on the next request.</div>
-<div class="c-code__line">    console.error(&#39;51Degrees:&#39;, error.message);</div>
-<div class="c-code__line">    req.session.human = { once: true };</div>
-<div class="c-code__line">    return res.sendStatus(204);</div>
-<div class="c-code__line">  }</div>
-<div class="c-code__line">  if (answer === &#39;Low&#39;) console.log(&#39;Low:&#39;, ip, req.get(&#39;user-agent&#39;));</div>
-<div class="c-code__line">  req.session.human = { answer, until: Date.now() + KEEP_MS };</div>
-<div class="c-code__line">  res.sendStatus(204);</div>
-<div class="c-code__line">});</div>
+<div class="c-code__line">    res.sendStatus(204);</div>
+<div class="c-code__line">  });</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">// Pages for people. Unchecked sessions get the holding page.</div>
+<div class="c-code__line">// Pages for people. Unchecked sessions get the holding page first.</div>
 <div class="c-code__line">function humansOnly(req, res, next) {</div>
-<div class="c-code__line">  const human = req.session.human;</div>
-<div class="c-code__line">  if (human?.once) {</div>
-<div class="c-code__line">    delete req.session.human; // checked again on the next request</div>
+<div class="c-code__line">  if (req.session.pass) {</div>
+<div class="c-code__line">    delete req.session.pass;</div>
 <div class="c-code__line">    return next();</div>
 <div class="c-code__line">  }</div>
-<div class="c-code__line">  if (!human || human.until &lt; Date.now()) {</div>
-<div class="c-code__line">    res.set(&#39;Cache-Control&#39;, &#39;no-store&#39;);</div>
-<div class="c-code__line">    return res.send(HOLDING_PAGE);</div>
+<div class="c-code__line">  const human = checked(req);</div>
+<div class="c-code__line">  if (!human) {</div>
+<div class="c-code__line">    // A random value ties the sealed value the page gets to this session.</div>
+<div class="c-code__line">    req.session.transaction ??= randomBytes(32).toString(&#39;hex&#39;);</div>
+<div class="c-code__line">    return res.set(&#39;Cache-Control&#39;, &#39;no-store&#39;)</div>
+<div class="c-code__line">      .send(holdingPage(req.session.transaction));</div>
 <div class="c-code__line">  }</div>
 <div class="c-code__line">  if (human.answer === &#39;High&#39;) return next();</div>
 <div class="c-code__line">  if (human.answer === &#39;Low&#39;) return res.redirect(&#39;/automated-access&#39;);</div>
-<div class="c-code__line">  res.redirect(&#39;/challenge&#39;); // Medium, or no value</div>
+<div class="c-code__line">  res.redirect(&#39;/challenge&#39;); // Medium, or anything else</div>
 <div class="c-code__line">}</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">// APIs answer only sessions the gate has let in.</div>
 <div class="c-code__line">function humansOnlyApi(req, res, next) {</div>
-<div class="c-code__line">  const human = req.session.human;</div>
-<div class="c-code__line">  if (human?.answer === &#39;High&#39; &amp;&amp; human.until &gt; Date.now()) return next();</div>
+<div class="c-code__line">  if (checked(req)?.answer === &#39;High&#39;) return next();</div>
 <div class="c-code__line">  res.sendStatus(403);</div>
 <div class="c-code__line">}</div>
 <div class="c-code__line"> </div>
@@ -242,98 +248,160 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_services__clo
 <div class="c-code__line">  &#39;people. To use our prices in software, ask us about a data license.&#39;));</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">app.listen(3000, () =&gt; console.log(&#39;Open http://localhost:3000/products/1&#39;));</div>
-</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="php" style="display:none;">  This needs PHP 8 or later. Save it as <code>index.php</code> next to <code>holding.html</code>, then run this command to try it with the server built into PHP.</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line">RESOURCE_KEY=YOUR_RESOURCE_KEY php -S localhost:3000 index.php</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="php" style="display:none;">  This needs PHP 8 or later. There's no session secret to set, because PHP keeps the session on the server. Save it as <code>index.php</code>, then run this command to try it with the server built into PHP.</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">RESOURCE_KEY=YOUR_RESOURCE_KEY LICENSE_KEY=YOUR_LICENSE_KEY php -S localhost:3000 index.php</div>
 </div><!-- fragment --><div class="c-code__block c-code__block--outline"><div class="c-code__line">&lt;?php</div>
 <div class="c-code__line"><span class="c-code__comment">// A Human Confidence gate for PHP.</span></div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> CLOUD = <span class="c-code__stringliteral">&#39;https://cloud.51degrees.com/api/v4/&#39;</span>;</div>
-<div class="c-code__line"><span class="c-code__keyword">const</span> KEEP_SECONDS = 30 * 60; <span class="c-code__comment">// ask the cloud again after 30 minutes</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> KEEP_SECONDS = 30 * 60; <span class="c-code__comment">// check again after 30 minutes</span></div>
 <div class="c-code__line"><span class="c-code__keyword">const</span> TIMEOUT_SECONDS = 2; <span class="c-code__comment">// 2 second limit, so a slow cloud cannot hang the website</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> MAX_SEALED = 16384; <span class="c-code__comment">// larger than any sealed value, never sent</span></div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// PHP keeps the session on the server. The cookie holds only its ID.</span></div>
 <div class="c-code__line">session_start();</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__comment">// Calls the cloud. Returns the JSON answer, or null if the cloud could not</span></div>
-<div class="c-code__line"><span class="c-code__comment">// answer in time or answered with an error.</span></div>
+<div class="c-code__line"><span class="c-code__comment">// Calls the cloud. Returns the JSON answer, or [] for an error status or an</span></div>
+<div class="c-code__line"><span class="c-code__comment">// answer that isn&#39;t JSON. Returns null only if the cloud can&#39;t be reached or</span></div>
+<div class="c-code__line"><span class="c-code__comment">// doesn&#39;t answer in time.</span></div>
 <div class="c-code__line"><span class="c-code__keyword">function</span> cloud(<span class="c-code__keywordtype">string</span> $path, array $http = []): ?array</div>
 <div class="c-code__line">{</div>
 <div class="c-code__line">    $http[<span class="c-code__stringliteral">&#39;timeout&#39;</span>] = TIMEOUT_SECONDS;</div>
+<div class="c-code__line">    $http[<span class="c-code__stringliteral">&#39;ignore_errors&#39;</span>] = <span class="c-code__keyword">true</span>; <span class="c-code__comment">// read an error answer instead of failing</span></div>
 <div class="c-code__line">    $body = @file_get_contents(CLOUD . $path, <span class="c-code__keyword">false</span>,</div>
 <div class="c-code__line">        stream_context_create([<span class="c-code__stringliteral">&#39;http&#39;</span> =&gt; $http]));</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($body === <span class="c-code__keyword">false</span>) {</div>
 <div class="c-code__line">        error_log(<span class="c-code__stringliteral">&#39;51Degrees: &#39;</span> . (error_get_last()[<span class="c-code__stringliteral">&#39;message&#39;</span>] ?? <span class="c-code__stringliteral">&#39;no answer&#39;</span>));</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">null</span>;</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">return</span> json_decode($body, <span class="c-code__keyword">true</span>);</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (!preg_match(<span class="c-code__stringliteral">&#39;{^HTTP/\S+ 2\d\d}&#39;</span>, $http_response_header[0] ?? <span class="c-code__stringliteral">&#39;&#39;</span>)) {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> [];</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    $json = json_decode($body, <span class="c-code__keyword">true</span>);</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> is_array($json) ? $json : [];</div>
 <div class="c-code__line">}</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__comment">// The holding page posts the 51D_ values here. Ask the cloud, keep the answer.</span></div>
+<div class="c-code__line"><span class="c-code__comment">// The page an unchecked session gets. It loads the 51Degrees script with the</span></div>
+<div class="c-code__line"><span class="c-code__comment">// Resource Key and the session&#39;s transaction value, posts the sealed value to</span></div>
+<div class="c-code__line"><span class="c-code__comment">// /human-check, and reloads.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">function</span> holding_page(<span class="c-code__keywordtype">string</span> $transaction): void</div>
+<div class="c-code__line">{</div>
+<div class="c-code__line">    header(<span class="c-code__stringliteral">&#39;Cache-Control: no-store&#39;</span>);</div>
+<div class="c-code__line">    $resource = htmlspecialchars(rawurlencode((<span class="c-code__keywordtype">string</span>) getenv(<span class="c-code__stringliteral">&#39;RESOURCE_KEY&#39;</span>)));</div>
+<div class="c-code__line">    $transaction = htmlspecialchars(rawurlencode($transaction));</div>
+<div class="c-code__line">    echo &lt;&lt;&lt;HTML</div>
+<div class="c-code__line">&lt;!doctype html&gt;</div>
+<div class="c-code__line">&lt;html lang=<span class="c-code__stringliteral">&quot;en&quot;</span>&gt;&lt;head&gt;&lt;meta charset=<span class="c-code__stringliteral">&quot;utf-8&quot;</span>&gt;&lt;title&gt;One moment&lt;/title&gt;&lt;/head&gt;</div>
+<div class="c-code__line">&lt;body&gt;&lt;p&gt;One moment, please.&lt;/p&gt;</div>
+<div class="c-code__line">&lt;script src=<span class="c-code__stringliteral">&quot;https://cloud.51degrees.com/api/v4/{$resource}.js?transaction={$transaction}&quot;</span>&gt;&lt;/script&gt;</div>
+<div class="c-code__line">&lt;script&gt;</div>
+<div class="c-code__line">var sent = <span class="c-code__keyword">false</span>;</div>
+<div class="c-code__line"><span class="c-code__keyword">function</span> send(value) {</div>
+<div class="c-code__line">  <span class="c-code__keywordflow">if</span> (sent) <span class="c-code__keywordflow">return</span>;</div>
+<div class="c-code__line">  sent = <span class="c-code__keyword">true</span>;</div>
+<div class="c-code__line">  fetch(<span class="c-code__stringliteral">&#39;/human-check&#39;</span>, {</div>
+<div class="c-code__line">    method: <span class="c-code__stringliteral">&#39;POST&#39;</span>,</div>
+<div class="c-code__line">    headers: { <span class="c-code__stringliteral">&#39;Content-Type&#39;</span>: <span class="c-code__stringliteral">&#39;application/x-www-form-urlencoded&#39;</span> },</div>
+<div class="c-code__line">    body: <span class="c-code__stringliteral">&#39;humanconfidence=&#39;</span> + encodeURIComponent(value || <span class="c-code__stringliteral">&#39;&#39;</span>)</div>
+<div class="c-code__line">  }).<span class="c-code__keywordflow">finally</span>(<span class="c-code__keyword">function</span> () { location.reload(); });</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"><span class="c-code__comment">// If the script hasn&#39;t completed after 3 seconds, carry on without it.</span></div>
+<div class="c-code__line">setTimeout(<span class="c-code__keyword">function</span> () { send(<span class="c-code__stringliteral">&#39;&#39;</span>); }, 3000);</div>
+<div class="c-code__line"><span class="c-code__keywordflow">if</span> (typeof fod !== <span class="c-code__stringliteral">&#39;undefined&#39;</span>) {</div>
+<div class="c-code__line">  fod.complete(<span class="c-code__keyword">function</span> (data) {</div>
+<div class="c-code__line">    send(data.derived &amp;&amp; data.derived.humanconfidence);</div>
+<div class="c-code__line">  });</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line">&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</div>
+<div class="c-code__line">HTML;</div>
+<div class="c-code__line">    exit;</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Redeems a sealed value with the cloud, for the session&#39;s transaction value.</span></div>
+<div class="c-code__line"><span class="c-code__comment">// Returns High, Medium, or Low, or null if the cloud can&#39;t be reached or</span></div>
+<div class="c-code__line"><span class="c-code__comment">// doesn&#39;t answer in time.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">function</span> redeem(<span class="c-code__keywordtype">string</span> $sealed, <span class="c-code__keywordtype">string</span> $transaction): ?string</div>
+<div class="c-code__line">{</div>
+<div class="c-code__line">    <span class="c-code__comment">// An empty or oversized value is never sent, and counts as Medium. So is a</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// value from a session with no transaction, which can&#39;t be tied to it.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($sealed === <span class="c-code__stringliteral">&#39;&#39;</span> || strlen($sealed) &gt; MAX_SEALED || $transaction === <span class="c-code__stringliteral">&#39;&#39;</span>) {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&#39;Medium&#39;</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    $json = cloud(<span class="c-code__stringliteral">&#39;hc/redeem&#39;</span>, [</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&#39;method&#39;</span> =&gt; <span class="c-code__stringliteral">&#39;POST&#39;</span>,</div>
+<div class="c-code__line">        <span class="c-code__comment">// The License Key goes in a header, never the URL or the page.</span></div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&#39;header&#39;</span> =&gt; <span class="c-code__stringliteral">&quot;Content-Type: application/x-www-form-urlencoded\r\n&quot;</span></div>
+<div class="c-code__line">            . <span class="c-code__stringliteral">&#39;X-51D-License-Key: &#39;</span> . getenv(<span class="c-code__stringliteral">&#39;LICENSE_KEY&#39;</span>),</div>
+<div class="c-code__line">        <span class="c-code__comment">// The cloud redeems the value only for the transaction it was made for.</span></div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&#39;content&#39;</span> =&gt; http_build_query([<span class="c-code__stringliteral">&#39;sealedResult&#39;</span> =&gt; $sealed,</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&#39;transaction&#39;</span> =&gt; $transaction]),</div>
+<div class="c-code__line">    ]);</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($json === <span class="c-code__keyword">null</span>) {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">null</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (($json[<span class="c-code__stringliteral">&#39;status&#39;</span>] ?? <span class="c-code__keyword">null</span>) !== <span class="c-code__stringliteral">&#39;success&#39;</span>) {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&#39;Medium&#39;</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> is_string($json[<span class="c-code__stringliteral">&#39;humanConfidence&#39;</span>] ?? <span class="c-code__keyword">null</span>)</div>
+<div class="c-code__line">        ? $json[<span class="c-code__stringliteral">&#39;humanConfidence&#39;</span>] : <span class="c-code__stringliteral">&#39;Medium&#39;</span>;</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// The holding page posts the sealed value here.</span></div>
 <div class="c-code__line"><span class="c-code__keyword">function</span> human_check(): void</div>
 <div class="c-code__line">{</div>
-<div class="c-code__line">    <span class="c-code__comment">// Behind a load balancer or CDN, use the visitor&#39;s address it passes on,</span></div>
-<div class="c-code__line">    <span class="c-code__comment">// not REMOTE_ADDR.</span></div>
-<div class="c-code__line">    $ip = preg_replace(<span class="c-code__stringliteral">&#39;/^::ffff:/&#39;</span>, <span class="c-code__stringliteral">&#39;&#39;</span>, $_SERVER[<span class="c-code__stringliteral">&#39;REMOTE_ADDR&#39;</span>]);</div>
-<div class="c-code__line">    $json = <span class="c-code__keyword">null</span>;</div>
-<div class="c-code__line">    $keys = cloud(<span class="c-code__stringliteral">&#39;evidencekeys&#39;</span>);</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($keys !== <span class="c-code__keyword">null</span>) {</div>
-<div class="c-code__line">        <span class="c-code__comment">// The request headers the cloud uses. Only these are sent.</span></div>
-<div class="c-code__line">        $headers = [];</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">foreach</span> ($keys as $key) {</div>
-<div class="c-code__line">            <span class="c-code__keywordflow">if</span> (str_starts_with($key, <span class="c-code__stringliteral">&#39;header.&#39;</span>)) {</div>
-<div class="c-code__line">                $headers[strtolower(substr($key, 7))] = <span class="c-code__keyword">true</span>;</div>
-<div class="c-code__line">            }</div>
+<div class="c-code__line">    $sealed = $_POST[<span class="c-code__stringliteral">&#39;humanconfidence&#39;</span>] ?? <span class="c-code__stringliteral">&#39;&#39;</span>;</div>
+<div class="c-code__line">    <span class="c-code__comment">// Take the transaction value out of the session, so it&#39;s used once.</span></div>
+<div class="c-code__line">    $transaction = $_SESSION[<span class="c-code__stringliteral">&#39;transaction&#39;</span>] ?? <span class="c-code__stringliteral">&#39;&#39;</span>;</div>
+<div class="c-code__line">    unset($_SESSION[<span class="c-code__stringliteral">&#39;transaction&#39;</span>]);</div>
+<div class="c-code__line">    $answer = redeem(is_string($sealed) ? $sealed : <span class="c-code__stringliteral">&#39;&#39;</span>,</div>
+<div class="c-code__line">        is_string($transaction) ? $transaction : <span class="c-code__stringliteral">&#39;&#39;</span>);</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($answer === <span class="c-code__keyword">null</span>) {</div>
+<div class="c-code__line">        <span class="c-code__comment">// The cloud could not answer. Let the visitor through for the next</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// page, and check again after that.</span></div>
+<div class="c-code__line">        $_SESSION[<span class="c-code__stringliteral">&#39;pass&#39;</span>] = <span class="c-code__keyword">true</span>;</div>
+<div class="c-code__line">    } <span class="c-code__keywordflow">else</span> {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> ($answer === <span class="c-code__stringliteral">&#39;Low&#39;</span>) {</div>
+<div class="c-code__line">            error_log(<span class="c-code__stringliteral">&quot;Low: {$_SERVER[&#39;REMOTE_ADDR&#39;]} &quot;</span></div>
+<div class="c-code__line">                . ($_SERVER[<span class="c-code__stringliteral">&#39;HTTP_USER_AGENT&#39;</span>] ?? <span class="c-code__stringliteral">&#39;&#39;</span>));</div>
 <div class="c-code__line">        }</div>
-<div class="c-code__line">        $evidence = [];</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">foreach</span> (getallheaders() as $name =&gt; $value) {</div>
-<div class="c-code__line">            <span class="c-code__keywordflow">if</span> (isset($headers[strtolower($name)])) {</div>
-<div class="c-code__line">                $evidence[strtolower($name)] = $value;</div>
-<div class="c-code__line">            }</div>
-<div class="c-code__line">        }</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">foreach</span> ($_POST as $name =&gt; $value) {</div>
-<div class="c-code__line">            <span class="c-code__keywordflow">if</span> (str_starts_with($name, <span class="c-code__stringliteral">&#39;51D_&#39;</span>)) {</div>
-<div class="c-code__line">                $evidence[$name] = $value;</div>
-<div class="c-code__line">            }</div>
-<div class="c-code__line">        }</div>
-<div class="c-code__line">        $evidence[<span class="c-code__stringliteral">&#39;client-ip&#39;</span>] = $ip; <span class="c-code__comment">// set last, so no header can replace it</span></div>
-<div class="c-code__line">        $json = cloud(getenv(<span class="c-code__stringliteral">&#39;RESOURCE_KEY&#39;</span>) . <span class="c-code__stringliteral">&#39;.json&#39;</span>, [</div>
-<div class="c-code__line">            <span class="c-code__stringliteral">&#39;method&#39;</span> =&gt; <span class="c-code__stringliteral">&#39;POST&#39;</span>,</div>
-<div class="c-code__line">            <span class="c-code__stringliteral">&#39;header&#39;</span> =&gt; <span class="c-code__stringliteral">&#39;Content-Type: application/x-www-form-urlencoded&#39;</span>,</div>
-<div class="c-code__line">            <span class="c-code__stringliteral">&#39;content&#39;</span> =&gt; http_build_query($evidence),</div>
-<div class="c-code__line">        ]);</div>
+<div class="c-code__line">        $_SESSION[<span class="c-code__stringliteral">&#39;human&#39;</span>] = [<span class="c-code__stringliteral">&#39;answer&#39;</span> =&gt; $answer,</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&#39;until&#39;</span> =&gt; time() + KEEP_SECONDS,</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&#39;ip&#39;</span> =&gt; $_SERVER[<span class="c-code__stringliteral">&#39;REMOTE_ADDR&#39;</span>]];</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">    http_response_code(204);</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($json === <span class="c-code__keyword">null</span>) {</div>
-<div class="c-code__line">        <span class="c-code__comment">// The cloud could not answer. Let the visitor through once, and check</span></div>
-<div class="c-code__line">        <span class="c-code__comment">// again on the next request.</span></div>
-<div class="c-code__line">        $_SESSION[<span class="c-code__stringliteral">&#39;human&#39;</span>] = [<span class="c-code__stringliteral">&#39;once&#39;</span> =&gt; <span class="c-code__keyword">true</span>];</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">return</span>;</div>
-<div class="c-code__line">    }</div>
-<div class="c-code__line">    $answer = $json[<span class="c-code__stringliteral">&#39;derived&#39;</span>][<span class="c-code__stringliteral">&#39;humanconfidence&#39;</span>] ?? <span class="c-code__stringliteral">&#39;Medium&#39;</span>;</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($answer === <span class="c-code__stringliteral">&#39;Low&#39;</span>) {</div>
-<div class="c-code__line">        error_log(<span class="c-code__stringliteral">&quot;Low: $ip &quot;</span> . ($_SERVER[<span class="c-code__stringliteral">&#39;HTTP_USER_AGENT&#39;</span>] ?? <span class="c-code__stringliteral">&#39;&#39;</span>));</div>
-<div class="c-code__line">    }</div>
-<div class="c-code__line">    $_SESSION[<span class="c-code__stringliteral">&#39;human&#39;</span>] = [<span class="c-code__stringliteral">&#39;answer&#39;</span> =&gt; $answer, <span class="c-code__stringliteral">&#39;until&#39;</span> =&gt; time() + KEEP_SECONDS];</div>
 <div class="c-code__line">}</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__comment">// Pages for people. Unchecked sessions get the holding page.</span></div>
-<div class="c-code__line"><span class="c-code__keyword">function</span> humans_only(): void</div>
+<div class="c-code__line"><span class="c-code__comment">// The session&#39;s answer, if it&#39;s still fresh. Otherwise null, and the session</span></div>
+<div class="c-code__line"><span class="c-code__comment">// counts as unchecked.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">function</span> checked(): ?array</div>
 <div class="c-code__line">{</div>
 <div class="c-code__line">    $human = $_SESSION[<span class="c-code__stringliteral">&#39;human&#39;</span>] ?? <span class="c-code__keyword">null</span>;</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (!empty($human[<span class="c-code__stringliteral">&#39;once&#39;</span>])) {</div>
-<div class="c-code__line">        unset($_SESSION[<span class="c-code__stringliteral">&#39;human&#39;</span>]); <span class="c-code__comment">// checked again on the next request</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// An answer counts only for the IP address it was given for.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($human === <span class="c-code__keyword">null</span> || $human[<span class="c-code__stringliteral">&#39;until&#39;</span>] &lt; time()</div>
+<div class="c-code__line">        || ($human[<span class="c-code__stringliteral">&#39;ip&#39;</span>] ?? <span class="c-code__keyword">null</span>) !== $_SERVER[<span class="c-code__stringliteral">&#39;REMOTE_ADDR&#39;</span>]) {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">null</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> $human;</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Pages for people. Unchecked sessions get the holding page first.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">function</span> humans_only(): void</div>
+<div class="c-code__line">{</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (!empty($_SESSION[<span class="c-code__stringliteral">&#39;pass&#39;</span>])) {</div>
+<div class="c-code__line">        unset($_SESSION[<span class="c-code__stringliteral">&#39;pass&#39;</span>]);</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span>;</div>
 <div class="c-code__line">    }</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($human === <span class="c-code__keyword">null</span> || $human[<span class="c-code__stringliteral">&#39;until&#39;</span>] &lt; time()) {</div>
-<div class="c-code__line">        header(<span class="c-code__stringliteral">&#39;Cache-Control: no-store&#39;</span>);</div>
-<div class="c-code__line">        $page = file_get_contents(__DIR__ . <span class="c-code__stringliteral">&#39;/holding.html&#39;</span>);</div>
-<div class="c-code__line">        echo str_replace(<span class="c-code__stringliteral">&#39;RESOURCE_KEY&#39;</span>, getenv(<span class="c-code__stringliteral">&#39;RESOURCE_KEY&#39;</span>), $page);</div>
-<div class="c-code__line">        exit;</div>
+<div class="c-code__line">    $human = checked();</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($human === <span class="c-code__keyword">null</span>) {</div>
+<div class="c-code__line">        <span class="c-code__comment">// A random value ties the sealed value the page gets to this session.</span></div>
+<div class="c-code__line">        $_SESSION[<span class="c-code__stringliteral">&#39;transaction&#39;</span>] ??= bin2hex(random_bytes(32));</div>
+<div class="c-code__line">        holding_page($_SESSION[<span class="c-code__stringliteral">&#39;transaction&#39;</span>]);</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($human[<span class="c-code__stringliteral">&#39;answer&#39;</span>] === <span class="c-code__stringliteral">&#39;Low&#39;</span>) {</div>
 <div class="c-code__line">        header(<span class="c-code__stringliteral">&#39;Location: /automated-access&#39;</span>);</div>
 <div class="c-code__line">        exit;</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($human[<span class="c-code__stringliteral">&#39;answer&#39;</span>] !== <span class="c-code__stringliteral">&#39;High&#39;</span>) {</div>
-<div class="c-code__line">        header(<span class="c-code__stringliteral">&#39;Location: /challenge&#39;</span>); <span class="c-code__comment">// Medium, or no value</span></div>
+<div class="c-code__line">        header(<span class="c-code__stringliteral">&#39;Location: /challenge&#39;</span>); <span class="c-code__comment">// Medium, or anything else</span></div>
 <div class="c-code__line">        exit;</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">}</div>
@@ -341,8 +409,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_services__clo
 <div class="c-code__line"><span class="c-code__comment">// APIs answer only sessions the gate has let in.</span></div>
 <div class="c-code__line"><span class="c-code__keyword">function</span> humans_only_api(): void</div>
 <div class="c-code__line">{</div>
-<div class="c-code__line">    $human = $_SESSION[<span class="c-code__stringliteral">&#39;human&#39;</span>] ?? <span class="c-code__keyword">null</span>;</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (($human[<span class="c-code__stringliteral">&#39;answer&#39;</span>] ?? <span class="c-code__keyword">null</span>) !== <span class="c-code__stringliteral">&#39;High&#39;</span> || $human[<span class="c-code__stringliteral">&#39;until&#39;</span>] &lt; time()) {</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> ((checked()[<span class="c-code__stringliteral">&#39;answer&#39;</span>] ?? <span class="c-code__keyword">null</span>) !== <span class="c-code__stringliteral">&#39;High&#39;</span>) {</div>
 <div class="c-code__line">        http_response_code(403);</div>
 <div class="c-code__line">        exit;</div>
 <div class="c-code__line">    }</div>
@@ -366,92 +433,171 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_services__clo
 <div class="c-code__line">} <span class="c-code__keywordflow">else</span> {</div>
 <div class="c-code__line">    http_response_code(404);</div>
 <div class="c-code__line">}</div>
-</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="python" style="display:none;">  This uses Flask and needs Python 3.9 or later. Save it as <code>app.py</code> next to <code>holding.html</code>, then run these two commands.</p>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="python" style="display:none;">  This uses Flask and needs Python 3.9 or later. Save it as <code>app.py</code>, then run these two commands. The second command creates a fresh random secret every time you run it. Flask stores the session in the visitor's cookie and signs it with this secret, so keep the secret private. Anyone who knows the secret can forge a session.</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">pip install flask</div>
-<div class="c-code__line">RESOURCE_KEY=YOUR_RESOURCE_KEY SECRET_KEY=any-long-random-text python app.py</div>
+<div class="c-code__line">RESOURCE_KEY=YOUR_RESOURCE_KEY LICENSE_KEY=YOUR_LICENSE_KEY SECRET_KEY=$(python -c &quot;import secrets; print(secrets.token_hex(32))&quot;) python app.py</div>
 </div><!-- fragment --><div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment"># A Human Confidence gate for Flask.</span></div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> functools</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> json</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> os</div>
-<div class="c-code__line"><span class="c-code__keyword">import</span> pathlib</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> secrets</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> time</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> urllib.error</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> urllib.parse</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> urllib.request</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">from</span> flask <span class="c-code__keyword">import</span> Flask, abort, redirect, request, session</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">CLOUD = <span class="c-code__stringliteral">&#39;https://cloud.51degrees.com/api/v4/&#39;</span></div>
-<div class="c-code__line">KEY = os.environ[<span class="c-code__stringliteral">&#39;RESOURCE_KEY&#39;</span>]</div>
-<div class="c-code__line">KEEP_SECONDS = 30 * 60  <span class="c-code__comment"># ask the cloud again after 30 minutes</span></div>
+<div class="c-code__line">LICENSE = os.environ[<span class="c-code__stringliteral">&#39;LICENSE_KEY&#39;</span>]  <span class="c-code__comment"># stays on the server</span></div>
+<div class="c-code__line">RESOURCE = os.environ.get(<span class="c-code__stringliteral">&#39;RESOURCE_KEY&#39;</span>, <span class="c-code__stringliteral">&#39;&#39;</span>)  <span class="c-code__comment"># goes in the holding page</span></div>
+<div class="c-code__line">KEEP_SECONDS = 30 * 60  <span class="c-code__comment"># check again after 30 minutes</span></div>
 <div class="c-code__line">TIMEOUT_SECONDS = 2  <span class="c-code__comment"># 2 second limit, so a slow cloud cannot hang the website</span></div>
-<div class="c-code__line">HOLDING_PAGE = (pathlib.Path(__file__).with_name(<span class="c-code__stringliteral">&#39;holding.html&#39;</span>)</div>
-<div class="c-code__line">                .read_text().replace(<span class="c-code__stringliteral">&#39;RESOURCE_KEY&#39;</span>, KEY))</div>
-<div class="c-code__line">HEADERS = <span class="c-code__keywordtype">None</span>  <span class="c-code__comment"># the request headers the cloud uses, read on the first check</span></div>
+<div class="c-code__line">MAX_SEALED = 16384  <span class="c-code__comment"># larger than any sealed value, never sent</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># The page an unchecked session gets. It loads the 51Degrees script with the</span></div>
+<div class="c-code__line"><span class="c-code__comment"># Resource Key and the session&#39;s transaction value, posts the sealed value to</span></div>
+<div class="c-code__line"><span class="c-code__comment"># /human-check, and reloads.</span></div>
+<div class="c-code__line">HOLDING_PAGE = <span class="c-code__stringliteral">&#39;&#39;&#39;&lt;!doctype html&gt;</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;One moment&lt;/title&gt;&lt;/head&gt;</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">&lt;body&gt;&lt;p&gt;One moment, please.&lt;/p&gt;</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">&lt;script src=&quot;SCRIPT_URL&quot;&gt;&lt;/script&gt;</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">&lt;script&gt;</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">var sent = false;</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">function send(value) {</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">  if (sent) return;</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">  sent = true;</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">  fetch(&#39;/human-check&#39;, {</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    method: &#39;POST&#39;,</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    headers: { &#39;Content-Type&#39;: &#39;application/x-www-form-urlencoded&#39; },</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    body: &#39;humanconfidence=&#39; + encodeURIComponent(value || &#39;&#39;)</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">  }).finally(function () { location.reload(); });</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">}</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">// If the script hasn&#39;t completed after 3 seconds, carry on without it.</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">setTimeout(function () { send(&#39;&#39;); }, 3000);</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">if (typeof fod !== &#39;undefined&#39;) {</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">  fod.complete(function (data) {</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    send(data.derived &amp;&amp; data.derived.humanconfidence);</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">  });</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">}</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;&#39;&#39;&#39;</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>holding_page(transaction):</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;The holding page, with the session&#39;s transaction value in the</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    script URL.&quot;&quot;&quot;</span></div>
+<div class="c-code__line">    script = (CLOUD + urllib.parse.quote(RESOURCE) + <span class="c-code__stringliteral">&#39;.js?transaction=&#39;</span></div>
+<div class="c-code__line">              + urllib.parse.quote(transaction, safe=<span class="c-code__stringliteral">&#39;&#39;</span>))</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> HOLDING_PAGE.replace(<span class="c-code__stringliteral">&#39;SCRIPT_URL&#39;</span>, script)</div>
+<div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">app = Flask(__name__)</div>
-<div class="c-code__line">app.secret_key = os.environ[<span class="c-code__stringliteral">&#39;SECRET_KEY&#39;</span>]</div>
+<div class="c-code__line"><span class="c-code__comment"># The secret signs the session cookie, so a short or missing one would let a</span></div>
+<div class="c-code__line"><span class="c-code__comment"># visitor forge a session.</span></div>
+<div class="c-code__line">SECRET = os.environ.get(<span class="c-code__stringliteral">&#39;SECRET_KEY&#39;</span>, <span class="c-code__stringliteral">&#39;&#39;</span>)</div>
+<div class="c-code__line"><span class="c-code__keywordflow">if</span> len(SECRET) &lt; 32:</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">raise</span> SystemExit(<span class="c-code__stringliteral">&#39;Set SECRET_KEY to a private random value of 32 or more characters.&#39;</span>)</div>
+<div class="c-code__line">app.secret_key = SECRET</div>
 <div class="c-code__line"><span class="c-code__comment"># Behind a load balancer or CDN, uncomment these so remote_addr is the visitor.</span></div>
 <div class="c-code__line"><span class="c-code__comment"># from werkzeug.middleware.proxy_fix import ProxyFix</span></div>
 <div class="c-code__line"><span class="c-code__comment"># app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)</span></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__keyword">def </span>cloud_headers():</div>
-<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;The request headers the cloud uses, read once and kept. Only these are</span></div>
-<div class="c-code__line"><span class="c-code__stringliteral">    sent.&quot;&quot;&quot;</span></div>
-<div class="c-code__line">    <span class="c-code__keyword">global</span> HEADERS</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">if</span> HEADERS <span class="c-code__keywordflow">is</span> <span class="c-code__keywordtype">None</span>:</div>
-<div class="c-code__line">        <span class="c-code__keyword">with</span> urllib.request.urlopen(CLOUD + <span class="c-code__stringliteral">&#39;evidencekeys&#39;</span>,</div>
-<div class="c-code__line">                                    timeout=TIMEOUT_SECONDS) <span class="c-code__keyword">as</span> response:</div>
-<div class="c-code__line">            HEADERS = {key[7:].lower() <span class="c-code__keywordflow">for</span> key <span class="c-code__keywordflow">in</span> json.load(response)</div>
-<div class="c-code__line">                       <span class="c-code__keywordflow">if</span> key.startswith(<span class="c-code__stringliteral">&#39;header.&#39;</span>)}</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">return</span> HEADERS</div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>cloud(path, body=None, headers=None):</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;Calls the cloud. Returns the JSON answer, or None for an error status</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    or an answer that isn&#39;t JSON. Raises OSError if the cloud can&#39;t be</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    reached, doesn&#39;t answer in time, or drops the connection.&quot;&quot;&quot;</span></div>
+<div class="c-code__line">    call = urllib.request.Request(CLOUD + path, body, headers <span class="c-code__keywordflow">or</span> {})</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">try</span>:</div>
+<div class="c-code__line">        <span class="c-code__keyword">with</span> urllib.request.urlopen(call, timeout=TIMEOUT_SECONDS) <span class="c-code__keyword">as</span> response:</div>
+<div class="c-code__line">            text = response.read()</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">except</span> urllib.error.HTTPError:</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__keywordtype">None</span>  <span class="c-code__comment"># the cloud answered with an error status</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">try</span>:</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> json.loads(text)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">except</span> ValueError:</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__keywordtype">None</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>redeem(sealed, transaction):</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;Redeems a sealed value with the cloud, for the session&#39;s transaction</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    value. Returns High, Medium, or Low. Raises OSError if the cloud can&#39;t be</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    reached or doesn&#39;t answer in time.&quot;&quot;&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># An empty or oversized value is never sent, and counts as Medium. So is a</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># value from a session with no transaction, which can&#39;t be tied to it.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> <span class="c-code__keywordflow">not</span> sealed <span class="c-code__keywordflow">or</span> len(sealed.encode()) &gt; MAX_SEALED:</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&#39;Medium&#39;</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> <span class="c-code__keywordflow">not</span> isinstance(transaction, str) <span class="c-code__keywordflow">or</span> <span class="c-code__keywordflow">not</span> transaction:</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&#39;Medium&#39;</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># The cloud redeems the value only for the transaction it was made for.</span></div>
+<div class="c-code__line">    body = urllib.parse.urlencode({<span class="c-code__stringliteral">&#39;sealedResult&#39;</span>: sealed,</div>
+<div class="c-code__line">                                   <span class="c-code__stringliteral">&#39;transaction&#39;</span>: transaction}).encode()</div>
+<div class="c-code__line">    <span class="c-code__comment"># The License Key goes in a header, never the URL or the page.</span></div>
+<div class="c-code__line">    result = cloud(<span class="c-code__stringliteral">&#39;hc/redeem&#39;</span>, body, {<span class="c-code__stringliteral">&#39;X-51D-License-Key&#39;</span>: LICENSE})</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> isinstance(result, dict) <span class="c-code__keywordflow">and</span> result.get(<span class="c-code__stringliteral">&#39;status&#39;</span>) == <span class="c-code__stringliteral">&#39;success&#39;</span>:</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> result.get(<span class="c-code__stringliteral">&#39;humanConfidence&#39;</span>) <span class="c-code__keywordflow">or</span> <span class="c-code__stringliteral">&#39;Medium&#39;</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&#39;Medium&#39;</span></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__preprocessor">@app.post(&#39;/human-check&#39;)</span></div>
 <div class="c-code__line"><span class="c-code__keyword">def </span>human_check():</div>
-<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;The holding page posts the 51D_ values here. Ask the cloud, keep the</span></div>
-<div class="c-code__line"><span class="c-code__stringliteral">    answer.&quot;&quot;&quot;</span></div>
-<div class="c-code__line">    ip = request.remote_addr.removeprefix(<span class="c-code__stringliteral">&#39;::ffff:&#39;</span>)</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;The holding page posts the sealed value here.&quot;&quot;&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># Take the transaction value out of the session, so it&#39;s used once.</span></div>
+<div class="c-code__line">    transaction = session.pop(<span class="c-code__stringliteral">&#39;transaction&#39;</span>, <span class="c-code__keywordtype">None</span>)</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">try</span>:</div>
-<div class="c-code__line">        headers = cloud_headers()</div>
-<div class="c-code__line">        evidence = {name.lower(): value</div>
-<div class="c-code__line">                    <span class="c-code__keywordflow">for</span> name, value <span class="c-code__keywordflow">in</span> request.headers.items()</div>
-<div class="c-code__line">                    <span class="c-code__keywordflow">if</span> name.lower() <span class="c-code__keywordflow">in</span> headers}</div>
-<div class="c-code__line">        evidence.update({name: value <span class="c-code__keywordflow">for</span> name, value <span class="c-code__keywordflow">in</span> request.form.items()</div>
-<div class="c-code__line">                         <span class="c-code__keywordflow">if</span> name.startswith(<span class="c-code__stringliteral">&#39;51D_&#39;</span>)})</div>
-<div class="c-code__line">        evidence[<span class="c-code__stringliteral">&#39;client-ip&#39;</span>] = ip  <span class="c-code__comment"># set last, so no header can replace it</span></div>
-<div class="c-code__line">        body = urllib.parse.urlencode(evidence).encode()</div>
-<div class="c-code__line">        <span class="c-code__keyword">with</span> urllib.request.urlopen(CLOUD + KEY + <span class="c-code__stringliteral">&#39;.json&#39;</span>, body,</div>
-<div class="c-code__line">                                    timeout=TIMEOUT_SECONDS) <span class="c-code__keyword">as</span> response:</div>
-<div class="c-code__line">            derived = json.load(response).get(<span class="c-code__stringliteral">&#39;derived&#39;</span>, {})</div>
-<div class="c-code__line">        answer = derived.get(<span class="c-code__stringliteral">&#39;humanconfidence&#39;</span>, <span class="c-code__stringliteral">&#39;Medium&#39;</span>)</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">except</span> (OSError, ValueError) <span class="c-code__keyword">as</span> error:</div>
-<div class="c-code__line">        <span class="c-code__comment"># The cloud could not answer. Let the visitor through once, and check</span></div>
-<div class="c-code__line">        <span class="c-code__comment"># again on the next request.</span></div>
+<div class="c-code__line">        answer = redeem(request.form.get(<span class="c-code__stringliteral">&#39;humanconfidence&#39;</span>, <span class="c-code__stringliteral">&#39;&#39;</span>), transaction)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">except</span> OSError <span class="c-code__keyword">as</span> error:</div>
+<div class="c-code__line">        <span class="c-code__comment"># The cloud could not answer. Let the visitor through for the next</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># page, and check again after that.</span></div>
 <div class="c-code__line">        app.logger.error(<span class="c-code__stringliteral">&#39;51Degrees: %s&#39;</span>, error)</div>
-<div class="c-code__line">        session[<span class="c-code__stringliteral">&#39;human&#39;</span>] = {<span class="c-code__stringliteral">&#39;once&#39;</span>: <span class="c-code__keyword">True</span>}</div>
+<div class="c-code__line">        <span class="c-code__comment"># The session is in the visitor&#39;s cookie, which they can send again,</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># so the pass lasts 10 seconds and holds only for this IP address.</span></div>
+<div class="c-code__line">        session[<span class="c-code__stringliteral">&#39;pass&#39;</span>] = {<span class="c-code__stringliteral">&#39;until&#39;</span>: time.time() + 10,</div>
+<div class="c-code__line">                           <span class="c-code__stringliteral">&#39;ip&#39;</span>: request.remote_addr}</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&#39;&#39;</span>, 204</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">if</span> answer == <span class="c-code__stringliteral">&#39;Low&#39;</span>:</div>
-<div class="c-code__line">        app.logger.warning(<span class="c-code__stringliteral">&#39;Low: %s %s&#39;</span>, ip, request.user_agent)</div>
-<div class="c-code__line">    session[<span class="c-code__stringliteral">&#39;human&#39;</span>] = {<span class="c-code__stringliteral">&#39;answer&#39;</span>: answer, <span class="c-code__stringliteral">&#39;until&#39;</span>: time.time() + KEEP_SECONDS}</div>
+<div class="c-code__line">        app.logger.warning(<span class="c-code__stringliteral">&#39;Low: %s %s&#39;</span>, request.remote_addr,</div>
+<div class="c-code__line">                           request.user_agent)</div>
+<div class="c-code__line">    session[<span class="c-code__stringliteral">&#39;human&#39;</span>] = {<span class="c-code__stringliteral">&#39;answer&#39;</span>: answer,</div>
+<div class="c-code__line">                        <span class="c-code__stringliteral">&#39;until&#39;</span>: time.time() + KEEP_SECONDS,</div>
+<div class="c-code__line">                        <span class="c-code__stringliteral">&#39;ip&#39;</span>: request.remote_addr}</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&#39;&#39;</span>, 204</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>checked():</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;The session&#39;s answer, if it&#39;s still fresh. Otherwise None, and the</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    session counts as unchecked.&quot;&quot;&quot;</span></div>
+<div class="c-code__line">    human = session.get(<span class="c-code__stringliteral">&#39;human&#39;</span>)</div>
+<div class="c-code__line">    <span class="c-code__comment"># An answer counts only for the IP address it was given for.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (human <span class="c-code__keywordflow">and</span> human[<span class="c-code__stringliteral">&#39;until&#39;</span>] &gt; time.time()</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">and</span> human.get(<span class="c-code__stringliteral">&#39;ip&#39;</span>) == request.remote_addr):</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> human</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> <span class="c-code__keywordtype">None</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">def </span>humans_only(view):</div>
-<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;Pages for people. Unchecked sessions get the holding page.&quot;&quot;&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;Pages for people. Unchecked sessions get the holding page first.&quot;&quot;&quot;</span></div>
 <div class="c-code__line">    <span class="c-code__preprocessor">@functools.wraps(view)</span></div>
 <div class="c-code__line">    <span class="c-code__keyword">def </span>gated(*args, **kwargs):</div>
-<div class="c-code__line">        human = session.get(<span class="c-code__stringliteral">&#39;human&#39;</span>)</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">if</span> human <span class="c-code__keywordflow">and</span> human.get(<span class="c-code__stringliteral">&#39;once&#39;</span>):</div>
-<div class="c-code__line">            session.pop(<span class="c-code__stringliteral">&#39;human&#39;</span>)  <span class="c-code__comment"># checked again on the next request</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># A pass counts once, while it&#39;s fresh, for the IP address it was</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># given for.</span></div>
+<div class="c-code__line">        allowed = session.pop(<span class="c-code__stringliteral">&#39;pass&#39;</span>, <span class="c-code__keywordtype">None</span>)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> (isinstance(allowed, dict) <span class="c-code__keywordflow">and</span> allowed.get(<span class="c-code__stringliteral">&#39;until&#39;</span>, 0) &gt; time.time()</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">and</span> allowed.get(<span class="c-code__stringliteral">&#39;ip&#39;</span>) == request.remote_addr):</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">return</span> view(*args, **kwargs)</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">if</span> <span class="c-code__keywordflow">not</span> human <span class="c-code__keywordflow">or</span> human[<span class="c-code__stringliteral">&#39;until&#39;</span>] &lt; time.time():</div>
-<div class="c-code__line">            <span class="c-code__keywordflow">return</span> HOLDING_PAGE, {<span class="c-code__stringliteral">&#39;Cache-Control&#39;</span>: <span class="c-code__stringliteral">&#39;no-store&#39;</span>}</div>
+<div class="c-code__line">        human = checked()</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> human <span class="c-code__keywordflow">is</span> <span class="c-code__keywordtype">None</span>:</div>
+<div class="c-code__line">            <span class="c-code__comment"># A random value ties the sealed value the page gets to this</span></div>
+<div class="c-code__line">            <span class="c-code__comment"># session.</span></div>
+<div class="c-code__line">            <span class="c-code__keywordflow">if</span> <span class="c-code__keywordflow">not</span> session.get(<span class="c-code__stringliteral">&#39;transaction&#39;</span>):</div>
+<div class="c-code__line">                session[<span class="c-code__stringliteral">&#39;transaction&#39;</span>] = secrets.token_urlsafe(32)</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span> (holding_page(session[<span class="c-code__stringliteral">&#39;transaction&#39;</span>]), 200,</div>
+<div class="c-code__line">                    {<span class="c-code__stringliteral">&#39;Cache-Control&#39;</span>: <span class="c-code__stringliteral">&#39;no-store&#39;</span>})</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">if</span> human[<span class="c-code__stringliteral">&#39;answer&#39;</span>] == <span class="c-code__stringliteral">&#39;High&#39;</span>:</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">return</span> view(*args, **kwargs)</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">if</span> human[<span class="c-code__stringliteral">&#39;answer&#39;</span>] == <span class="c-code__stringliteral">&#39;Low&#39;</span>:</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">return</span> redirect(<span class="c-code__stringliteral">&#39;/automated-access&#39;</span>)</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">return</span> redirect(<span class="c-code__stringliteral">&#39;/challenge&#39;</span>)  <span class="c-code__comment"># Medium, or no value</span></div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> redirect(<span class="c-code__stringliteral">&#39;/challenge&#39;</span>)  <span class="c-code__comment"># Medium, or anything else</span></div>
 <div class="c-code__line">    <span class="c-code__keywordflow">return</span> gated</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
@@ -459,9 +605,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_services__clo
 <div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;APIs answer only sessions the gate has let in.&quot;&quot;&quot;</span></div>
 <div class="c-code__line">    <span class="c-code__preprocessor">@functools.wraps(view)</span></div>
 <div class="c-code__line">    <span class="c-code__keyword">def </span>gated(*args, **kwargs):</div>
-<div class="c-code__line">        human = session.get(<span class="c-code__stringliteral">&#39;human&#39;</span>)</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">if</span> (human <span class="c-code__keywordflow">and</span> human.get(<span class="c-code__stringliteral">&#39;answer&#39;</span>) == <span class="c-code__stringliteral">&#39;High&#39;</span></div>
-<div class="c-code__line">                <span class="c-code__keywordflow">and</span> human[<span class="c-code__stringliteral">&#39;until&#39;</span>] &gt; time.time()):</div>
+<div class="c-code__line">        human = checked()</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> human <span class="c-code__keywordflow">and</span> human.get(<span class="c-code__stringliteral">&#39;answer&#39;</span>) == <span class="c-code__stringliteral">&#39;High&#39;</span>:</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">return</span> view(*args, **kwargs)</div>
 <div class="c-code__line">        abort(403)</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">return</span> gated</div>
@@ -493,7 +638,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_services__clo
 <div class="c-code__line"><span class="c-code__keywordflow">if</span> __name__ == <span class="c-code__stringliteral">&#39;__main__&#39;</span>:</div>
 <div class="c-code__line">    app.run(port=3000)</div>
 </div><!-- fragment --><p>  </div> </p>
-<h2 class="doxsection" id="step-4-decide-what-each-value-gets">Step 4. Decide what each value gets<a class="headerlink" href="#step-4-decide-what-each-value-gets" aria-label="Permalink to this section">🔗</a></h2>
+<h2 class="doxsection" id="step-2-decide-what-each-value-gets">Step 2. Decide what each value gets<a class="headerlink" href="#step-2-decide-what-each-value-gets" aria-label="Permalink to this section">🔗</a></h2>
 <table class="c-table">
 <tr class="c-table__row--heading">
 <td class="c-table__cell">Value  </td><td class="c-table__cell">What it means  </td><td class="c-table__cell">Pages  </td><td class="c-table__cell">APIs  </td></tr>
@@ -516,22 +661,561 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_services__clo
 </ul>
 <p>Whatever Low gets, send Medium somewhere a person can prove themselves, and let the search engines you want through by name.</p>
 <p>The examples send Medium, and no value, to <code>/challenge</code> and Low to <code>/automated-access</code>, and the example price API refuses every session that is not High. Replace those two pages with your own. When a visitor passes your challenge, set the cached value to High so they can carry on.</p>
-<p>Search engine crawlers get the holding page too, like any session the gate has not checked. If your product pages must appear in search results, let genuine search engine crawlers skip the gate. <a href="https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests">Google</a> and <a href="https://www.bing.com/webmasters/help/how-to-verify-bingbot-3905dc26">Bing</a> explain how to check that a crawler really is theirs.</p>
-<h2 class="doxsection" id="test-it">Test it<a class="headerlink" href="#test-it" aria-label="Permalink to this section">🔗</a></h2>
-<p>Start one of the servers with your key and try the following. The addresses are the same whichever server you run.</p>
+<p>The gate treats search engine crawlers like any other visitor. If your product pages must appear in search results, let genuine search engine crawlers skip the gate. <a href="https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests">Google</a> and <a href="https://www.bing.com/webmasters/help/how-to-verify-bingbot-3905dc26">Bing</a> explain how to check that a crawler really is theirs.</p>
+<h2 class="doxsection" id="if-your-edge-can-measure-ja4-http2-and-the-ip-address">If your edge can measure JA4, HTTP/2 and the IP address<a class="headerlink" href="#if-your-edge-can-measure-ja4-http2-and-the-ip-address" aria-label="Permalink to this section">🔗</a></h2>
+<p>Use this route only if your host's TLS terminator or load balancer reports the visitor's JA4 and HTTP/2 settings. Most don't, in which case stay with step 1. This route has no holding page. Your server sends what it measures to the cloud, and Human Confidence comes straight back. From there your server decides what each value gets, as in step 2.</p>
 <ol type="1">
-<li>Run <code>curl -i <a href="http://localhost:3000/products/1">http://localhost:3000/products/1</a></code>. You get the holding page. curl runs no JavaScript, so it never gets further.</li>
-<li>Run <code>curl -i <a href="http://localhost:3000/api/prices/1">http://localhost:3000/api/prices/1</a></code>. The response is <code>403 Forbidden</code>. Nothing has checked the session yet.</li>
-<li>Open <a href="http://localhost:3000/products/1">http://localhost:3000/products/1</a> in your browser. After a moment the browser shows the challenge page. When you test on your own computer, expect Medium. On a public server, the same browser normally gets High and the product page.</li>
-<li>Open the same address in a headless browser, for example with Playwright. The browser reaches <code>/automated-access</code>, and the server logs a line that starts <code>Low:</code>.</li>
+<li>When a session first asks for a protected page, the server asks the cloud. It posts a form to <code><a href="https://cloud.51degrees.com/api/v4/json">https://cloud.51degrees.com/api/v4/json</a></code>. The form holds your License Key as <code>license</code>, <code>values=derived.humanconfidence,derived.humanconfidencesource</code>, the visitor's headers, the visitor's JA4 as <code>ja4</code>, the visitor's HTTP/2 settings as <code>h2</code>, and the visitor's IP address as <code>client-ip</code>. The server reads <code>derived.humanconfidence</code> from the JSON response and caches it in the session, along with the visitor's IP address, JA4, and HTTP/2 settings.</li>
+<li>Later requests for a protected page or API use the cached value for as long as the IP address, JA4, and HTTP/2 settings all match. If one of them is different, the session counts as unchecked. When that happens a page asks the cloud again, and the API refuses the call.</li>
 </ol>
+<p>On this route your server sends the License Key in the form body, and the key stays on your server. Don't put the License Key in the URL or in a page. The examples take it from the <code>LICENSE_KEY</code> environment variable.</p>
+<p>Your server has to give the cloud the visitor's JA4 and HTTP/2 settings (<code>h2</code>), as reported by your TLS terminator or load balancer, together with the visitor's IP address. Without those, the answer comes back with no value and the examples treat the visitor as Medium. The examples look for JA4 and <code>h2</code> in the request headers that the <code>JA4_HEADER</code> and <code>H2_HEADER</code> environment variables name. If yours reports them some other way, change the code at the point where the examples read them.</p>
+<p>Things to check when you adapt the code:</p>
+<ul>
+<li>The server sends only the headers the cloud uses, as the 51Degrees SDKs do. Their names are the entries starting <code>header.</code> in the list at <a href="https://cloud.51degrees.com/api/v4/evidencekeys">https://cloud.51degrees.com/api/v4/evidencekeys</a>. Other headers, such as <code>Authorization</code>, stay on your server. The Node.js and Python examples read that list on their first check and keep it. The PHP example reads it on every check, because PHP keeps nothing between requests, so cache it if you check often.</li>
+<li>A visitor can set <code>protocol</code>, <code>id.usage</code>, <code>id.email</code>, <code>id.salt</code>, <code>signature</code>, <code>signature-input</code>, and <code>signature-agent</code> to anything, so the server drops them once it has copied the headers. <code>protocol</code> describes the connection, and only your server knows that. Only send the <code>signature</code> headers if your own server verifies Web Bot Auth. The examples don't.</li>
+<li>The server sets <code>client-ip</code> last. A visitor's own <code>Client-IP</code> header can't then replace the address. If your site sits behind a load balancer or a CDN, make sure the address is the visitor's and not the load balancer's. Each example has a comment where this matters.</li>
+<li>Node.js writes IPv4 addresses in the form <code>::ffff:203.0.113.7</code>. The Node.js code removes the <code>::ffff:</code> part before sending the address.</li>
+<li>Make sure the headers that <code>JA4_HEADER</code> and <code>H2_HEADER</code> name come from your TLS terminator or load balancer, and that it replaces any the visitor sends. If it doesn't, a visitor could send their own. The examples also drop any <code>ja4</code> or <code>h2</code> header from the visitor before they add those values.</li>
+</ul>
+<p>If the cloud can't be reached or takes longer than 2 seconds to answer a request, the server lets the visitor through for that page and asks again on the next request. A check that also reads the evidence key list makes two requests, each with its own 2 second limit. When the cloud does answer but sends an error status, something that isn't JSON, or no value, the visitor gets your challenge (step 2). The server also skips the cloud when the visitor's headers are larger than any browser sends, and the visitor gets your challenge. The example price API only answers sessions that are High, so it refuses calls until a check has worked.</p>
+<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <button class="b-btn b-btn--tab" data-lang="php" onclick="showSnippet(this,'php')">PHP</button>   <button class="b-btn b-btn--tab" data-lang="python" onclick="showSnippet(this,'python')">Python</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Choose a language to see the server code.  </div>   <div class="c-tabgroup__main" data-lang="node" style="display:none;">  This uses Express and needs Node.js 18 or later. Save it as <code>server.mjs</code>, then run these two commands. The second command creates a fresh random session secret every time you run it. Keep that secret to yourself, as anyone who knows it can forge a session.</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">npm install express express-session</div>
+<div class="c-code__line">LICENSE_KEY=YOUR_LICENSE_KEY SESSION_SECRET=$(node -e &quot;console.log(require(&#39;crypto&#39;).randomBytes(32).toString(&#39;hex&#39;))&quot;) node server.mjs</div>
+</div><!-- fragment --><div class="c-code__block c-code__block--outline"><div class="c-code__line">// A Human Confidence gate for Express.</div>
+<div class="c-code__line">import express from &#39;express&#39;;</div>
+<div class="c-code__line">import session from &#39;express-session&#39;;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">const CLOUD = &#39;https://cloud.51degrees.com/api/v4/&#39;;</div>
+<div class="c-code__line">const LICENSE = process.env.LICENSE_KEY; // stays on the server</div>
+<div class="c-code__line">// The request headers your TLS terminator or load balancer puts the visitor&#39;s</div>
+<div class="c-code__line">// JA4 and HTTP/2 settings in. Without them the answer has no value.</div>
+<div class="c-code__line">const JA4_HEADER = process.env.JA4_HEADER;</div>
+<div class="c-code__line">const H2_HEADER = process.env.H2_HEADER;</div>
+<div class="c-code__line">const VALUES = &#39;derived.humanconfidence,derived.humanconfidencesource&#39;;</div>
+<div class="c-code__line">const KEEP_MS = 30 * 60 * 1000; // ask the cloud again after 30 minutes</div>
+<div class="c-code__line">const TIMEOUT_MS = 2000; // 2 second limit, so a slow cloud cannot hang the website</div>
+<div class="c-code__line">// Headers on the cloud&#39;s list that a visitor can set to anything. They are</div>
+<div class="c-code__line">// never sent. protocol describes the connection, which only the server knows.</div>
+<div class="c-code__line">// Send the signature headers only if your server verifies Web Bot Auth.</div>
+<div class="c-code__line">const DROPPED = [&#39;protocol&#39;, &#39;id.usage&#39;, &#39;id.email&#39;, &#39;id.salt&#39;,</div>
+<div class="c-code__line">  &#39;signature&#39;, &#39;signature-input&#39;, &#39;signature-agent&#39;];</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">// Calls the cloud. Returns the JSON answer, or undefined for an error status</div>
+<div class="c-code__line">// or an answer that isn&#39;t JSON. Throws only if the cloud can&#39;t be reached or</div>
+<div class="c-code__line">// doesn&#39;t answer in time.</div>
+<div class="c-code__line">async function cloud(path, options = {}) {</div>
+<div class="c-code__line">  const response = await fetch(CLOUD + path,</div>
+<div class="c-code__line">    { ...options, signal: AbortSignal.timeout(TIMEOUT_MS) });</div>
+<div class="c-code__line">  const text = await response.text();</div>
+<div class="c-code__line">  if (!response.ok) return undefined;</div>
+<div class="c-code__line">  try {</div>
+<div class="c-code__line">    return JSON.parse(text);</div>
+<div class="c-code__line">  } catch {</div>
+<div class="c-code__line">    return undefined;</div>
+<div class="c-code__line">  }</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">// The request headers the cloud uses, read on the first check and kept.</div>
+<div class="c-code__line">// Only these are sent.</div>
+<div class="c-code__line">let headerNames;</div>
+<div class="c-code__line">async function cloudHeaders() {</div>
+<div class="c-code__line">  if (!headerNames) {</div>
+<div class="c-code__line">    const keys = await cloud(&#39;evidencekeys&#39;);</div>
+<div class="c-code__line">    if (!Array.isArray(keys)) return undefined;</div>
+<div class="c-code__line">    headerNames = new Set(keys</div>
+<div class="c-code__line">      .filter((key) =&gt; typeof key === &#39;string&#39; &amp;&amp; key.startsWith(&#39;header.&#39;))</div>
+<div class="c-code__line">      .map((key) =&gt; key.slice(7).toLowerCase()));</div>
+<div class="c-code__line">  }</div>
+<div class="c-code__line">  return headerNames;</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">// The visitor&#39;s IP address, JA4, and HTTP/2 settings, as your server sees</div>
+<div class="c-code__line">// them.</div>
+<div class="c-code__line">function visitor(req) {</div>
+<div class="c-code__line">  return {</div>
+<div class="c-code__line">    ip: req.ip.replace(/^::ffff:/, &#39;&#39;), // Node writes IPv4 as ::ffff:a.b.c.d</div>
+<div class="c-code__line">    ja4: (JA4_HEADER &amp;&amp; req.get(JA4_HEADER)) || null,</div>
+<div class="c-code__line">    h2: (H2_HEADER &amp;&amp; req.get(H2_HEADER)) || null</div>
+<div class="c-code__line">  };</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">// Asks the cloud for the visitor&#39;s Human Confidence. Returns the answer to</div>
+<div class="c-code__line">// keep in the session, or undefined if the cloud can&#39;t be reached or doesn&#39;t</div>
+<div class="c-code__line">// answer in time.</div>
+<div class="c-code__line">async function humanCheck(req) {</div>
+<div class="c-code__line">  const { ip, ja4, h2 } = visitor(req);</div>
+<div class="c-code__line">  let answer = &#39;Medium&#39;; // for an error status or an answer that isn&#39;t JSON</div>
+<div class="c-code__line">  try {</div>
+<div class="c-code__line">    const headers = await cloudHeaders();</div>
+<div class="c-code__line">    if (headers) {</div>
+<div class="c-code__line">      const evidence = new URLSearchParams();</div>
+<div class="c-code__line">      for (const [name, value] of Object.entries(req.headers)) {</div>
+<div class="c-code__line">        if (headers.has(name)) evidence.set(name, value);</div>
+<div class="c-code__line">      }</div>
+<div class="c-code__line">      for (const name of DROPPED) evidence.delete(name);</div>
+<div class="c-code__line">      // Only your TLS terminator&#39;s values count, never ones the visitor sends.</div>
+<div class="c-code__line">      evidence.delete(&#39;ja4&#39;);</div>
+<div class="c-code__line">      evidence.delete(&#39;h2&#39;);</div>
+<div class="c-code__line">      if (ja4) evidence.set(&#39;ja4&#39;, ja4);</div>
+<div class="c-code__line">      if (h2) evidence.set(&#39;h2&#39;, h2);</div>
+<div class="c-code__line">      // The License Key goes in the body, never the URL.</div>
+<div class="c-code__line">      evidence.set(&#39;license&#39;, LICENSE);</div>
+<div class="c-code__line">      evidence.set(&#39;values&#39;, VALUES);</div>
+<div class="c-code__line">      evidence.set(&#39;client-ip&#39;, ip); // set last, so no header can replace it</div>
+<div class="c-code__line">      const body = evidence.toString();</div>
+<div class="c-code__line">      // Larger than any browser sends. Never forwarded, treated as Medium.</div>
+<div class="c-code__line">      const json = body.length &lt;= 16384 ?</div>
+<div class="c-code__line">        await cloud(&#39;json&#39;, { method: &#39;POST&#39;, body: evidence }) : undefined;</div>
+<div class="c-code__line">      answer = json?.derived?.humanconfidence ?? &#39;Medium&#39;;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">  } catch (error) {</div>
+<div class="c-code__line">    console.error(&#39;51Degrees:&#39;, error.message);</div>
+<div class="c-code__line">    return undefined;</div>
+<div class="c-code__line">  }</div>
+<div class="c-code__line">  if (answer === &#39;Low&#39;) console.log(&#39;Low:&#39;, ip, req.get(&#39;user-agent&#39;));</div>
+<div class="c-code__line">  return { answer, until: Date.now() + KEEP_MS, ip, ja4, h2 };</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">// The session&#39;s answer, if it&#39;s still fresh and was given for this IP address,</div>
+<div class="c-code__line">// JA4, and HTTP/2 settings. Otherwise undefined, and the session counts as</div>
+<div class="c-code__line">// unchecked.</div>
+<div class="c-code__line">function checked(req) {</div>
+<div class="c-code__line">  const human = req.session.human;</div>
+<div class="c-code__line">  const { ip, ja4, h2 } = visitor(req);</div>
+<div class="c-code__line">  if (human &amp;&amp; human.until &gt; Date.now() &amp;&amp; human.ip === ip &amp;&amp;</div>
+<div class="c-code__line">      human.ja4 === ja4 &amp;&amp; human.h2 === h2) return human;</div>
+<div class="c-code__line">  return undefined;</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">const app = express();</div>
+<div class="c-code__line">// Behind a load balancer or CDN, uncomment this so req.ip is the visitor.</div>
+<div class="c-code__line">// app.set(&#39;trust proxy&#39;, 1);</div>
+<div class="c-code__line">// The secret signs the session cookie, so a short or missing one would let a</div>
+<div class="c-code__line">// visitor forge a session.</div>
+<div class="c-code__line">const SECRET = process.env.SESSION_SECRET ?? &#39;&#39;;</div>
+<div class="c-code__line">if (SECRET.length &lt; 32) {</div>
+<div class="c-code__line">  throw new Error(&#39;Set SESSION_SECRET to a private random value of 32 or more characters.&#39;);</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line">app.use(session({</div>
+<div class="c-code__line">  secret: SECRET, resave: false, saveUninitialized: false</div>
+<div class="c-code__line">}));</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">// Pages for people. Unchecked sessions are checked first.</div>
+<div class="c-code__line">async function humansOnly(req, res, next) {</div>
+<div class="c-code__line">  let human = checked(req);</div>
+<div class="c-code__line">  if (!human) {</div>
+<div class="c-code__line">    human = await humanCheck(req);</div>
+<div class="c-code__line">    // The cloud could not answer. Let the visitor through for this page, and</div>
+<div class="c-code__line">    // ask again on the next request.</div>
+<div class="c-code__line">    if (!human) return next();</div>
+<div class="c-code__line">    req.session.human = human;</div>
+<div class="c-code__line">  }</div>
+<div class="c-code__line">  if (human.answer === &#39;High&#39;) return next();</div>
+<div class="c-code__line">  if (human.answer === &#39;Low&#39;) return res.redirect(&#39;/automated-access&#39;);</div>
+<div class="c-code__line">  res.redirect(&#39;/challenge&#39;); // Medium, or no value</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">// APIs answer only sessions the gate has let in.</div>
+<div class="c-code__line">function humansOnlyApi(req, res, next) {</div>
+<div class="c-code__line">  if (checked(req)?.answer === &#39;High&#39;) return next();</div>
+<div class="c-code__line">  res.sendStatus(403);</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">app.get(&#39;/products/:id&#39;, humansOnly,</div>
+<div class="c-code__line">  (req, res) =&gt; res.send(&#39;Product page with prices&#39;));</div>
+<div class="c-code__line">app.get(&#39;/api/prices/:id&#39;, humansOnlyApi,</div>
+<div class="c-code__line">  (req, res) =&gt; res.json({ price: 19.99 }));</div>
+<div class="c-code__line">app.get(&#39;/challenge&#39;,</div>
+<div class="c-code__line">  (req, res) =&gt; res.send(&#39;Your CAPTCHA, sign-in, or notice goes here.&#39;));</div>
+<div class="c-code__line">app.get(&#39;/automated-access&#39;, (req, res) =&gt; res.send(&#39;This page is for &#39; +</div>
+<div class="c-code__line">  &#39;people. To use our prices in software, ask us about a data license.&#39;));</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">app.listen(3000, () =&gt; console.log(&#39;Open http://localhost:3000/products/1&#39;));</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="php" style="display:none;">  This needs PHP 8 or later. Save it as <code>index.php</code>, then run this command to try it with the server built into PHP.</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">LICENSE_KEY=YOUR_LICENSE_KEY php -S localhost:3000 index.php</div>
+</div><!-- fragment --><div class="c-code__block c-code__block--outline"><div class="c-code__line">&lt;?php</div>
+<div class="c-code__line"><span class="c-code__comment">// A Human Confidence gate for PHP.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> CLOUD = <span class="c-code__stringliteral">&#39;https://cloud.51degrees.com/api/v4/&#39;</span>;</div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> KEEP_SECONDS = 30 * 60; <span class="c-code__comment">// ask the cloud again after 30 minutes</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> TIMEOUT_SECONDS = 2; <span class="c-code__comment">// 2 second limit, so a slow cloud cannot hang the website</span></div>
+<div class="c-code__line"><span class="c-code__keyword">const</span> VALUES = <span class="c-code__stringliteral">&#39;derived.humanconfidence,derived.humanconfidencesource&#39;</span>;</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">session_start();</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Calls the cloud. Returns the JSON answer, or [] for an error status or an</span></div>
+<div class="c-code__line"><span class="c-code__comment">// answer that isn&#39;t JSON. Returns null only if the cloud can&#39;t be reached or</span></div>
+<div class="c-code__line"><span class="c-code__comment">// doesn&#39;t answer in time.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">function</span> cloud(<span class="c-code__keywordtype">string</span> $path, array $http = []): ?array</div>
+<div class="c-code__line">{</div>
+<div class="c-code__line">    $http[<span class="c-code__stringliteral">&#39;timeout&#39;</span>] = TIMEOUT_SECONDS;</div>
+<div class="c-code__line">    $http[<span class="c-code__stringliteral">&#39;ignore_errors&#39;</span>] = <span class="c-code__keyword">true</span>; <span class="c-code__comment">// read an error answer instead of failing</span></div>
+<div class="c-code__line">    $body = @file_get_contents(CLOUD . $path, <span class="c-code__keyword">false</span>,</div>
+<div class="c-code__line">        stream_context_create([<span class="c-code__stringliteral">&#39;http&#39;</span> =&gt; $http]));</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($body === <span class="c-code__keyword">false</span>) {</div>
+<div class="c-code__line">        error_log(<span class="c-code__stringliteral">&#39;51Degrees: &#39;</span> . (error_get_last()[<span class="c-code__stringliteral">&#39;message&#39;</span>] ?? <span class="c-code__stringliteral">&#39;no answer&#39;</span>));</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">null</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (!preg_match(<span class="c-code__stringliteral">&#39;{^HTTP/\S+ 2\d\d}&#39;</span>, $http_response_header[0] ?? <span class="c-code__stringliteral">&#39;&#39;</span>)) {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> [];</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    $json = json_decode($body, <span class="c-code__keyword">true</span>);</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> is_array($json) ? $json : [];</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// The visitor&#39;s IP address, JA4, and HTTP/2 settings, as your server sees</span></div>
+<div class="c-code__line"><span class="c-code__comment">// them.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">function</span> visitor(): array</div>
+<div class="c-code__line">{</div>
+<div class="c-code__line">    <span class="c-code__comment">// Behind a load balancer or CDN, use the visitor&#39;s address it passes on,</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// not REMOTE_ADDR.</span></div>
+<div class="c-code__line">    $ip = preg_replace(<span class="c-code__stringliteral">&#39;/^::ffff:/&#39;</span>, <span class="c-code__stringliteral">&#39;&#39;</span>, $_SERVER[<span class="c-code__stringliteral">&#39;REMOTE_ADDR&#39;</span>]);</div>
+<div class="c-code__line">    $header = strtolower((<span class="c-code__keywordtype">string</span>) getenv(<span class="c-code__stringliteral">&#39;JA4_HEADER&#39;</span>));</div>
+<div class="c-code__line">    $request = array_change_key_case(getallheaders());</div>
+<div class="c-code__line">    $ja4 = $header !== <span class="c-code__stringliteral">&#39;&#39;</span> ? ($request[$header] ?? <span class="c-code__keyword">null</span>) : null;</div>
+<div class="c-code__line">    $h2Header = strtolower((<span class="c-code__keywordtype">string</span>) getenv(<span class="c-code__stringliteral">&#39;H2_HEADER&#39;</span>));</div>
+<div class="c-code__line">    $h2 = $h2Header !== <span class="c-code__stringliteral">&#39;&#39;</span> ? ($request[$h2Header] ?? <span class="c-code__keyword">null</span>) : null;</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> [$ip, $ja4, $h2];</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Asks the cloud for the visitor&#39;s Human Confidence. Returns the answer to</span></div>
+<div class="c-code__line"><span class="c-code__comment">// keep in the session, or null if the cloud can&#39;t be reached or doesn&#39;t</span></div>
+<div class="c-code__line"><span class="c-code__comment">// answer in time.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">function</span> human_check(): ?array</div>
+<div class="c-code__line">{</div>
+<div class="c-code__line">    [$ip, $ja4, $h2] = visitor();</div>
+<div class="c-code__line">    $answer = <span class="c-code__stringliteral">&#39;Medium&#39;</span>; <span class="c-code__comment">// for an error status or an answer that isn&#39;t JSON</span></div>
+<div class="c-code__line">    $keys = cloud(<span class="c-code__stringliteral">&#39;evidencekeys&#39;</span>);</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($keys === <span class="c-code__keyword">null</span>) {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">null</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    <span class="c-code__comment">// The request headers the cloud uses. Only these are sent.</span></div>
+<div class="c-code__line">    $headers = [];</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">foreach</span> ($keys as $key) {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> (is_string($key) &amp;&amp; str_starts_with($key, <span class="c-code__stringliteral">&#39;header.&#39;</span>)) {</div>
+<div class="c-code__line">            $headers[strtolower(substr($key, 7))] = <span class="c-code__keyword">true</span>;</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($headers !== []) {</div>
+<div class="c-code__line">        $request = array_change_key_case(getallheaders());</div>
+<div class="c-code__line">        $evidence = [];</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">foreach</span> ($request as $name =&gt; $value) {</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">if</span> (isset($headers[$name])) {</div>
+<div class="c-code__line">                $evidence[$name] = $value;</div>
+<div class="c-code__line">            }</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        <span class="c-code__comment">// Headers on the cloud&#39;s list that a visitor can set to anything.</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// They are never sent. protocol describes the connection, which only</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// the server knows. Send the signature headers only if your server</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// verifies Web Bot Auth.</span></div>
+<div class="c-code__line">        unset($evidence[<span class="c-code__stringliteral">&#39;protocol&#39;</span>], $evidence[<span class="c-code__stringliteral">&#39;id.usage&#39;</span>],</div>
+<div class="c-code__line">            $evidence[<span class="c-code__stringliteral">&#39;id.email&#39;</span>], $evidence[<span class="c-code__stringliteral">&#39;id.salt&#39;</span>],</div>
+<div class="c-code__line">            $evidence[<span class="c-code__stringliteral">&#39;signature&#39;</span>], $evidence[<span class="c-code__stringliteral">&#39;signature-input&#39;</span>],</div>
+<div class="c-code__line">            $evidence[<span class="c-code__stringliteral">&#39;signature-agent&#39;</span>]);</div>
+<div class="c-code__line">        <span class="c-code__comment">// The visitor&#39;s JA4 and HTTP/2 settings, from the request headers</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// your TLS terminator or load balancer puts them in. Without them the</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// answer has no value. Any the visitor sent are dropped first.</span></div>
+<div class="c-code__line">        unset($evidence[<span class="c-code__stringliteral">&#39;ja4&#39;</span>], $evidence[<span class="c-code__stringliteral">&#39;h2&#39;</span>]);</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> ($ja4 !== <span class="c-code__keyword">null</span>) {</div>
+<div class="c-code__line">            $evidence[<span class="c-code__stringliteral">&#39;ja4&#39;</span>] = $ja4;</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> ($h2 !== <span class="c-code__keyword">null</span>) {</div>
+<div class="c-code__line">            $evidence[<span class="c-code__stringliteral">&#39;h2&#39;</span>] = $h2;</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        <span class="c-code__comment">// The License Key goes in the body, never the URL.</span></div>
+<div class="c-code__line">        $evidence[<span class="c-code__stringliteral">&#39;license&#39;</span>] = getenv(<span class="c-code__stringliteral">&#39;LICENSE_KEY&#39;</span>);</div>
+<div class="c-code__line">        $evidence[<span class="c-code__stringliteral">&#39;values&#39;</span>] = VALUES;</div>
+<div class="c-code__line">        $evidence[<span class="c-code__stringliteral">&#39;client-ip&#39;</span>] = $ip; <span class="c-code__comment">// set last, so no header can replace it</span></div>
+<div class="c-code__line">        $content = http_build_query($evidence);</div>
+<div class="c-code__line">        <span class="c-code__comment">// Larger than any browser sends. Never forwarded, treated as Medium.</span></div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> (strlen($content) &gt; 16384) {</div>
+<div class="c-code__line">            $json = [];</div>
+<div class="c-code__line">        } <span class="c-code__keywordflow">else</span> {</div>
+<div class="c-code__line">            $json = cloud(<span class="c-code__stringliteral">&#39;json&#39;</span>, [</div>
+<div class="c-code__line">                <span class="c-code__stringliteral">&#39;method&#39;</span> =&gt; <span class="c-code__stringliteral">&#39;POST&#39;</span>,</div>
+<div class="c-code__line">                <span class="c-code__stringliteral">&#39;header&#39;</span> =&gt; <span class="c-code__stringliteral">&#39;Content-Type: application/x-www-form-urlencoded&#39;</span>,</div>
+<div class="c-code__line">                <span class="c-code__stringliteral">&#39;content&#39;</span> =&gt; $content,</div>
+<div class="c-code__line">            ]);</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> ($json === <span class="c-code__keyword">null</span>) {</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">null</span>;</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        $answer = $json[<span class="c-code__stringliteral">&#39;derived&#39;</span>][<span class="c-code__stringliteral">&#39;humanconfidence&#39;</span>] ?? <span class="c-code__stringliteral">&#39;Medium&#39;</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($answer === <span class="c-code__stringliteral">&#39;Low&#39;</span>) {</div>
+<div class="c-code__line">        error_log(<span class="c-code__stringliteral">&quot;Low: $ip &quot;</span> . ($_SERVER[<span class="c-code__stringliteral">&#39;HTTP_USER_AGENT&#39;</span>] ?? <span class="c-code__stringliteral">&#39;&#39;</span>));</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> [<span class="c-code__stringliteral">&#39;answer&#39;</span> =&gt; $answer, <span class="c-code__stringliteral">&#39;until&#39;</span> =&gt; time() + KEEP_SECONDS,</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&#39;ip&#39;</span> =&gt; $ip, <span class="c-code__stringliteral">&#39;ja4&#39;</span> =&gt; $ja4, <span class="c-code__stringliteral">&#39;h2&#39;</span> =&gt; $h2];</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// The session&#39;s answer, if it&#39;s still fresh and was given for this IP address,</span></div>
+<div class="c-code__line"><span class="c-code__comment">// JA4, and HTTP/2 settings. Otherwise null, and the session counts as</span></div>
+<div class="c-code__line"><span class="c-code__comment">// unchecked.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">function</span> checked(): ?array</div>
+<div class="c-code__line">{</div>
+<div class="c-code__line">    $human = $_SESSION[<span class="c-code__stringliteral">&#39;human&#39;</span>] ?? <span class="c-code__keyword">null</span>;</div>
+<div class="c-code__line">    [$ip, $ja4, $h2] = visitor();</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($human === <span class="c-code__keyword">null</span> || $human[<span class="c-code__stringliteral">&#39;until&#39;</span>] &lt; time()</div>
+<div class="c-code__line">        || $human[<span class="c-code__stringliteral">&#39;ip&#39;</span>] !== $ip || $human[<span class="c-code__stringliteral">&#39;ja4&#39;</span>] !== $ja4</div>
+<div class="c-code__line">        || $human[<span class="c-code__stringliteral">&#39;h2&#39;</span>] !== $h2) {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">null</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> $human;</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// Pages for people. Unchecked sessions are checked first.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">function</span> humans_only(): void</div>
+<div class="c-code__line">{</div>
+<div class="c-code__line">    $human = checked();</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($human === <span class="c-code__keyword">null</span>) {</div>
+<div class="c-code__line">        $human = human_check();</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> ($human === <span class="c-code__keyword">null</span>) {</div>
+<div class="c-code__line">            <span class="c-code__comment">// The cloud could not answer. Let the visitor through for this</span></div>
+<div class="c-code__line">            <span class="c-code__comment">// page, and ask again on the next request.</span></div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span>;</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        $_SESSION[<span class="c-code__stringliteral">&#39;human&#39;</span>] = $human;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($human[<span class="c-code__stringliteral">&#39;answer&#39;</span>] === <span class="c-code__stringliteral">&#39;Low&#39;</span>) {</div>
+<div class="c-code__line">        header(<span class="c-code__stringliteral">&#39;Location: /automated-access&#39;</span>);</div>
+<div class="c-code__line">        exit;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($human[<span class="c-code__stringliteral">&#39;answer&#39;</span>] !== <span class="c-code__stringliteral">&#39;High&#39;</span>) {</div>
+<div class="c-code__line">        header(<span class="c-code__stringliteral">&#39;Location: /challenge&#39;</span>); <span class="c-code__comment">// Medium, or no value</span></div>
+<div class="c-code__line">        exit;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment">// APIs answer only sessions the gate has let in.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">function</span> humans_only_api(): void</div>
+<div class="c-code__line">{</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> ((checked()[<span class="c-code__stringliteral">&#39;answer&#39;</span>] ?? <span class="c-code__keyword">null</span>) !== <span class="c-code__stringliteral">&#39;High&#39;</span>) {</div>
+<div class="c-code__line">        http_response_code(403);</div>
+<div class="c-code__line">        exit;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">$path = parse_url($_SERVER[<span class="c-code__stringliteral">&#39;REQUEST_URI&#39;</span>], PHP_URL_PATH);</div>
+<div class="c-code__line"><span class="c-code__keywordflow">if</span> (str_starts_with($path, <span class="c-code__stringliteral">&#39;/products/&#39;</span>)) {</div>
+<div class="c-code__line">    humans_only();</div>
+<div class="c-code__line">    echo <span class="c-code__stringliteral">&#39;Product page with prices&#39;</span>;</div>
+<div class="c-code__line">} elseif (str_starts_with($path, <span class="c-code__stringliteral">&#39;/api/prices/&#39;</span>)) {</div>
+<div class="c-code__line">    humans_only_api();</div>
+<div class="c-code__line">    header(<span class="c-code__stringliteral">&#39;Content-Type: application/json&#39;</span>);</div>
+<div class="c-code__line">    echo json_encode([<span class="c-code__stringliteral">&#39;price&#39;</span> =&gt; 19.99]);</div>
+<div class="c-code__line">} elseif ($path === <span class="c-code__stringliteral">&#39;/challenge&#39;</span>) {</div>
+<div class="c-code__line">    echo <span class="c-code__stringliteral">&#39;Your CAPTCHA, sign-in, or notice goes here.&#39;</span>;</div>
+<div class="c-code__line">} elseif ($path === <span class="c-code__stringliteral">&#39;/automated-access&#39;</span>) {</div>
+<div class="c-code__line">    echo <span class="c-code__stringliteral">&#39;This page is for people. To use our prices in software, &#39;</span></div>
+<div class="c-code__line">        . <span class="c-code__stringliteral">&#39;ask us about a data license.&#39;</span>;</div>
+<div class="c-code__line">} <span class="c-code__keywordflow">else</span> {</div>
+<div class="c-code__line">    http_response_code(404);</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="python" style="display:none;">  This uses Flask and needs Python 3.9 or later. Save it as <code>app.py</code>, then run these two commands. The second command creates a fresh random secret every time you run it. Flask stores the session in the visitor's cookie and signs it with this secret, so keep the secret private. Anyone who knows the secret can forge a session.</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">pip install flask</div>
+<div class="c-code__line">LICENSE_KEY=YOUR_LICENSE_KEY SECRET_KEY=$(python -c &quot;import secrets; print(secrets.token_hex(32))&quot;) python app.py</div>
+</div><!-- fragment --><div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment"># A Human Confidence gate for Flask.</span></div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> functools</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> json</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> os</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> time</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> urllib.error</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> urllib.parse</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> urllib.request</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">from</span> flask <span class="c-code__keyword">import</span> Flask, abort, redirect, request, session</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">CLOUD = <span class="c-code__stringliteral">&#39;https://cloud.51degrees.com/api/v4/&#39;</span></div>
+<div class="c-code__line">LICENSE = os.environ[<span class="c-code__stringliteral">&#39;LICENSE_KEY&#39;</span>]  <span class="c-code__comment"># stays on the server</span></div>
+<div class="c-code__line"><span class="c-code__comment"># The request headers your TLS terminator or load balancer puts the visitor&#39;s</span></div>
+<div class="c-code__line"><span class="c-code__comment"># JA4 and HTTP/2 settings in. Without them the answer has no value.</span></div>
+<div class="c-code__line">JA4_HEADER = os.environ.get(<span class="c-code__stringliteral">&#39;JA4_HEADER&#39;</span>)</div>
+<div class="c-code__line">H2_HEADER = os.environ.get(<span class="c-code__stringliteral">&#39;H2_HEADER&#39;</span>)</div>
+<div class="c-code__line">VALUES = <span class="c-code__stringliteral">&#39;derived.humanconfidence,derived.humanconfidencesource&#39;</span></div>
+<div class="c-code__line">KEEP_SECONDS = 30 * 60  <span class="c-code__comment"># ask the cloud again after 30 minutes</span></div>
+<div class="c-code__line">TIMEOUT_SECONDS = 2  <span class="c-code__comment"># 2 second limit, so a slow cloud cannot hang the website</span></div>
+<div class="c-code__line"><span class="c-code__comment"># Headers on the cloud&#39;s list that a visitor can set to anything. They are</span></div>
+<div class="c-code__line"><span class="c-code__comment"># never sent. protocol describes the connection, which only the server knows.</span></div>
+<div class="c-code__line"><span class="c-code__comment"># Send the signature headers only if your server verifies Web Bot Auth.</span></div>
+<div class="c-code__line">DROPPED = (<span class="c-code__stringliteral">&#39;protocol&#39;</span>, <span class="c-code__stringliteral">&#39;id.usage&#39;</span>, <span class="c-code__stringliteral">&#39;id.email&#39;</span>, <span class="c-code__stringliteral">&#39;id.salt&#39;</span>,</div>
+<div class="c-code__line">           <span class="c-code__stringliteral">&#39;signature&#39;</span>, <span class="c-code__stringliteral">&#39;signature-input&#39;</span>, <span class="c-code__stringliteral">&#39;signature-agent&#39;</span>)</div>
+<div class="c-code__line">HEADERS = <span class="c-code__keywordtype">None</span>  <span class="c-code__comment"># the request headers the cloud uses, read on the first check</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">app = Flask(__name__)</div>
+<div class="c-code__line"><span class="c-code__comment"># The secret signs the session cookie, so a short or missing one would let a</span></div>
+<div class="c-code__line"><span class="c-code__comment"># visitor forge a session.</span></div>
+<div class="c-code__line">SECRET = os.environ.get(<span class="c-code__stringliteral">&#39;SECRET_KEY&#39;</span>, <span class="c-code__stringliteral">&#39;&#39;</span>)</div>
+<div class="c-code__line"><span class="c-code__keywordflow">if</span> len(SECRET) &lt; 32:</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">raise</span> SystemExit(<span class="c-code__stringliteral">&#39;Set SECRET_KEY to a private random value of 32 or more characters.&#39;</span>)</div>
+<div class="c-code__line">app.secret_key = SECRET</div>
+<div class="c-code__line"><span class="c-code__comment"># Behind a load balancer or CDN, uncomment these so remote_addr is the visitor.</span></div>
+<div class="c-code__line"><span class="c-code__comment"># from werkzeug.middleware.proxy_fix import ProxyFix</span></div>
+<div class="c-code__line"><span class="c-code__comment"># app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>cloud(path, body=None):</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;Calls the cloud. Returns the JSON answer, or None for an error status</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    or an answer that isn&#39;t JSON. Raises OSError if the cloud can&#39;t be</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    reached, doesn&#39;t answer in time, or drops the connection.&quot;&quot;&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">try</span>:</div>
+<div class="c-code__line">        <span class="c-code__keyword">with</span> urllib.request.urlopen(CLOUD + path, body,</div>
+<div class="c-code__line">                                    timeout=TIMEOUT_SECONDS) <span class="c-code__keyword">as</span> response:</div>
+<div class="c-code__line">            text = response.read()</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">except</span> urllib.error.HTTPError:</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__keywordtype">None</span>  <span class="c-code__comment"># the cloud answered with an error status</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">try</span>:</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> json.loads(text)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">except</span> ValueError:</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__keywordtype">None</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>cloud_headers():</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;The request headers the cloud uses, read once and kept. Only these are</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    sent.&quot;&quot;&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__keyword">global</span> HEADERS</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> HEADERS <span class="c-code__keywordflow">is</span> <span class="c-code__keywordtype">None</span>:</div>
+<div class="c-code__line">        keys = cloud(<span class="c-code__stringliteral">&#39;evidencekeys&#39;</span>)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> <span class="c-code__keywordflow">not</span> isinstance(keys, list):</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span> <span class="c-code__keywordtype">None</span></div>
+<div class="c-code__line">        HEADERS = {key[7:].lower() <span class="c-code__keywordflow">for</span> key <span class="c-code__keywordflow">in</span> keys</div>
+<div class="c-code__line">                   <span class="c-code__keywordflow">if</span> isinstance(key, str) <span class="c-code__keywordflow">and</span> key.startswith(<span class="c-code__stringliteral">&#39;header.&#39;</span>)}</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> HEADERS</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>visitor():</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;The visitor&#39;s IP address, JA4, and HTTP/2 settings, as your server</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    sees them.&quot;&quot;&quot;</span></div>
+<div class="c-code__line">    ip = request.remote_addr.removeprefix(<span class="c-code__stringliteral">&#39;::ffff:&#39;</span>)</div>
+<div class="c-code__line">    ja4 = request.headers.get(JA4_HEADER) <span class="c-code__keywordflow">if</span> JA4_HEADER <span class="c-code__keywordflow">else</span> <span class="c-code__keywordtype">None</span></div>
+<div class="c-code__line">    h2 = request.headers.get(H2_HEADER) <span class="c-code__keywordflow">if</span> H2_HEADER <span class="c-code__keywordflow">else</span> <span class="c-code__keywordtype">None</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> ip, ja4, h2</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>human_check():</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;Asks the cloud for the visitor&#39;s Human Confidence. Returns the answer</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    to keep in the session, or None if the cloud can&#39;t be reached or doesn&#39;t</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    answer in time.&quot;&quot;&quot;</span></div>
+<div class="c-code__line">    ip, ja4, h2 = visitor()</div>
+<div class="c-code__line">    answer = <span class="c-code__stringliteral">&#39;Medium&#39;</span>  <span class="c-code__comment"># for an error status or an answer that isn&#39;t JSON</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">try</span>:</div>
+<div class="c-code__line">        headers = cloud_headers()</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> headers <span class="c-code__keywordflow">is</span> <span class="c-code__keywordflow">not</span> <span class="c-code__keywordtype">None</span>:</div>
+<div class="c-code__line">            evidence = {name.lower(): value</div>
+<div class="c-code__line">                        <span class="c-code__keywordflow">for</span> name, value <span class="c-code__keywordflow">in</span> request.headers.items()</div>
+<div class="c-code__line">                        <span class="c-code__keywordflow">if</span> name.lower() <span class="c-code__keywordflow">in</span> headers}</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">for</span> name <span class="c-code__keywordflow">in</span> DROPPED:</div>
+<div class="c-code__line">                evidence.pop(name, <span class="c-code__keywordtype">None</span>)</div>
+<div class="c-code__line">            <span class="c-code__comment"># Only your TLS terminator&#39;s values count, never ones the visitor</span></div>
+<div class="c-code__line">            <span class="c-code__comment"># sends.</span></div>
+<div class="c-code__line">            evidence.pop(<span class="c-code__stringliteral">&#39;ja4&#39;</span>, <span class="c-code__keywordtype">None</span>)</div>
+<div class="c-code__line">            evidence.pop(<span class="c-code__stringliteral">&#39;h2&#39;</span>, <span class="c-code__keywordtype">None</span>)</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">if</span> ja4:</div>
+<div class="c-code__line">                evidence[<span class="c-code__stringliteral">&#39;ja4&#39;</span>] = ja4</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">if</span> h2:</div>
+<div class="c-code__line">                evidence[<span class="c-code__stringliteral">&#39;h2&#39;</span>] = h2</div>
+<div class="c-code__line">            <span class="c-code__comment"># The License Key goes in the body, never the URL.</span></div>
+<div class="c-code__line">            evidence[<span class="c-code__stringliteral">&#39;license&#39;</span>] = LICENSE</div>
+<div class="c-code__line">            evidence[<span class="c-code__stringliteral">&#39;values&#39;</span>] = VALUES</div>
+<div class="c-code__line">            evidence[<span class="c-code__stringliteral">&#39;client-ip&#39;</span>] = ip  <span class="c-code__comment"># set last, so no header can replace it</span></div>
+<div class="c-code__line">            body = urllib.parse.urlencode(evidence).encode()</div>
+<div class="c-code__line">            <span class="c-code__comment"># Larger than any browser sends. Never forwarded, treated as Medium.</span></div>
+<div class="c-code__line">            result = cloud(<span class="c-code__stringliteral">&#39;json&#39;</span>, body) <span class="c-code__keywordflow">if</span> len(body) &lt;= 16384 <span class="c-code__keywordflow">else</span> <span class="c-code__keywordtype">None</span></div>
+<div class="c-code__line">            <span class="c-code__keywordflow">if</span> isinstance(result, dict) <span class="c-code__keywordflow">and</span> isinstance(result.get(<span class="c-code__stringliteral">&#39;derived&#39;</span>),</div>
+<div class="c-code__line">                                                       dict):</div>
+<div class="c-code__line">                answer = result[<span class="c-code__stringliteral">&#39;derived&#39;</span>].get(<span class="c-code__stringliteral">&#39;humanconfidence&#39;</span>) <span class="c-code__keywordflow">or</span> <span class="c-code__stringliteral">&#39;Medium&#39;</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">except</span> OSError <span class="c-code__keyword">as</span> error:</div>
+<div class="c-code__line">        app.logger.error(<span class="c-code__stringliteral">&#39;51Degrees: %s&#39;</span>, error)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__keywordtype">None</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> answer == <span class="c-code__stringliteral">&#39;Low&#39;</span>:</div>
+<div class="c-code__line">        app.logger.warning(<span class="c-code__stringliteral">&#39;Low: %s %s&#39;</span>, ip, request.user_agent)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> {<span class="c-code__stringliteral">&#39;answer&#39;</span>: answer, <span class="c-code__stringliteral">&#39;until&#39;</span>: time.time() + KEEP_SECONDS,</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&#39;ip&#39;</span>: ip, <span class="c-code__stringliteral">&#39;ja4&#39;</span>: ja4, <span class="c-code__stringliteral">&#39;h2&#39;</span>: h2}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>checked():</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;The session&#39;s answer, if it&#39;s still fresh and was given for this IP</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    address, JA4, and HTTP/2 settings. Otherwise None, and the session</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    counts as unchecked.&quot;&quot;&quot;</span></div>
+<div class="c-code__line">    human = session.get(<span class="c-code__stringliteral">&#39;human&#39;</span>)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (human <span class="c-code__keywordflow">and</span> human[<span class="c-code__stringliteral">&#39;until&#39;</span>] &gt; time.time()</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">and</span> (human.get(<span class="c-code__stringliteral">&#39;ip&#39;</span>), human.get(<span class="c-code__stringliteral">&#39;ja4&#39;</span>),</div>
+<div class="c-code__line">                 human.get(<span class="c-code__stringliteral">&#39;h2&#39;</span>)) == visitor()):</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> human</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> <span class="c-code__keywordtype">None</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>humans_only(view):</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;Pages for people. Unchecked sessions are checked first.&quot;&quot;&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__preprocessor">@functools.wraps(view)</span></div>
+<div class="c-code__line">    <span class="c-code__keyword">def </span>gated(*args, **kwargs):</div>
+<div class="c-code__line">        human = checked()</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> human <span class="c-code__keywordflow">is</span> <span class="c-code__keywordtype">None</span>:</div>
+<div class="c-code__line">            human = human_check()</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">if</span> human <span class="c-code__keywordflow">is</span> <span class="c-code__keywordtype">None</span>:</div>
+<div class="c-code__line">                <span class="c-code__comment"># The cloud could not answer. Let the visitor through for this</span></div>
+<div class="c-code__line">                <span class="c-code__comment"># page, and ask again on the next request.</span></div>
+<div class="c-code__line">                <span class="c-code__keywordflow">return</span> view(*args, **kwargs)</div>
+<div class="c-code__line">            session[<span class="c-code__stringliteral">&#39;human&#39;</span>] = human</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> human[<span class="c-code__stringliteral">&#39;answer&#39;</span>] == <span class="c-code__stringliteral">&#39;High&#39;</span>:</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span> view(*args, **kwargs)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> human[<span class="c-code__stringliteral">&#39;answer&#39;</span>] == <span class="c-code__stringliteral">&#39;Low&#39;</span>:</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span> redirect(<span class="c-code__stringliteral">&#39;/automated-access&#39;</span>)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> redirect(<span class="c-code__stringliteral">&#39;/challenge&#39;</span>)  <span class="c-code__comment"># Medium, or no value</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> gated</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>humans_only_api(view):</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;APIs answer only sessions the gate has let in.&quot;&quot;&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__preprocessor">@functools.wraps(view)</span></div>
+<div class="c-code__line">    <span class="c-code__keyword">def </span>gated(*args, **kwargs):</div>
+<div class="c-code__line">        human = checked()</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> human <span class="c-code__keywordflow">and</span> human.get(<span class="c-code__stringliteral">&#39;answer&#39;</span>) == <span class="c-code__stringliteral">&#39;High&#39;</span>:</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span> view(*args, **kwargs)</div>
+<div class="c-code__line">        abort(403)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> gated</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__preprocessor">@app.get(&#39;/products/&lt;id&gt;&#39;)</span></div>
+<div class="c-code__line"><span class="c-code__preprocessor">@humans_only</span></div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>product(id):</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&#39;Product page with prices&#39;</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__preprocessor">@app.get(&#39;/api/prices/&lt;id&gt;&#39;)</span></div>
+<div class="c-code__line"><span class="c-code__preprocessor">@humans_only_api</span></div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>price(id):</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> {<span class="c-code__stringliteral">&#39;price&#39;</span>: 19.99}</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__preprocessor">@app.get(&#39;/challenge&#39;)</span></div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>challenge():</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&#39;Your CAPTCHA, sign-in, or notice goes here.&#39;</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__preprocessor">@app.get(&#39;/automated-access&#39;)</span></div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>automated_access():</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> (<span class="c-code__stringliteral">&#39;This page is for people. To use our prices in software, &#39;</span></div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&#39;ask us about a data license.&#39;</span>)</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keywordflow">if</span> __name__ == <span class="c-code__stringliteral">&#39;__main__&#39;</span>:</div>
+<div class="c-code__line">    app.run(port=3000)</div>
+</div><!-- fragment --><p>  </div> </p>
+<h2 class="doxsection" id="test-it">Test it<a class="headerlink" href="#test-it" aria-label="Permalink to this section">🔗</a></h2>
+<p>Start one of the step 1 servers with your keys and try the following. The addresses are the same whichever server you run.</p>
+<ol type="1">
+<li>Run <code>curl -i <a href="http://localhost:3000/products/1">http://localhost:3000/products/1</a></code>. You get the holding page back, with <code>Cache-Control: no-store</code>. Because curl doesn't run the script, nothing gets posted to <code>/human-check</code>.</li>
+<li>Run <code>curl -i <a href="http://localhost:3000/api/prices/1">http://localhost:3000/api/prices/1</a></code>. The response is <code>403 Forbidden</code>. curl didn't send a session cookie, so the session hasn't been checked.</li>
+<li>Open <a href="http://localhost:3000/products/1">http://localhost:3000/products/1</a> in your browser. Your browser shows the holding page, and the holding page posts the sealed value and reloads. What you see next depends on the answer. With High you get the product page, with Medium the challenge, and with Low <code>/automated-access</code>.</li>
+</ol>
+<p>On your own computer, the server from the section on JA4, HTTP/2 and the IP address has no TLS terminator to report the visitor's JA4 and HTTP/2 settings. The answer has no value, so every visitor ends up at the challenge. If you want to see High, Medium, and Low with that server, put it behind a TLS terminator or load balancer that reports them, and set <code>JA4_HEADER</code> and <code>H2_HEADER</code>.</p>
 <h2 class="doxsection" id="find-out-more-1">Find out more<a class="headerlink" href="#find-out-more-1" aria-label="Permalink to this section">🔗</a></h2>
 <ul>
 <li><a href="https://51degrees.com/bots-and-humans">Bots and humans</a></li>
 <li><a href="https://51degrees.com/blog/how-to-detect-bot-traffic-and-charge-ai">How likely is your traffic to be from real humans?</a>, our post on what each answer means</li>
 <li><a href="https://51degrees.com/robots-txt">Robots.txt generator</a></li>
 <li><a href="https://51degrees.com/developers/property-dictionary?item=Derived%7CHuman%20Detection">Human Confidence in the property dictionary</a></li>
-<li><a class="el" href="_services__cloud__resource_keys.html" title="Resource Keys">Resource Keys</a></li>
 <li><a class="el" href="_human_confidence__analytics.html" title="Human and bot traffic in your analytics">Human and bot traffic in your analytics</a></li>
 </ul>
 <p>Human Confidence needs the Pro plan, which you can <a href="https://51degrees.com/referrer?url=https%3A%2F%2F51degrees-eu.chargifypay.com%2Fsubscribe%2Fsby5q4mtwdrd%2Fpro-monthly&amp;conversion=SignUp">buy online</a>, or the Bespoke plan for your own servers. Ask us about Bespoke through the <a href="https://51degrees.com/contact-us">contact page</a>. </p>

@@ -76,42 +76,78 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_human_confide
 <h3 class="doxsection" id="analytics">Analytics<a class="headerlink" href="#analytics" aria-label="Permalink to this section">🔗</a></h3>
 <p><b>Best for:</b> Finding out how much of your traffic is people before you change anything</p>
 <p><b>Benefits:</b></p><ul>
-<li><b>No server changes</b> - The script and your analytics tag both run in the browser</li>
+<li><b>No change for visitors</b> - People get every page just as they did before, while your server records the value</li>
 <li><b>Any analytics tool</b> - GA4, Matomo, Adobe Analytics or anything else that takes custom dimensions</li>
 </ul>
 <p><b>Things to consider:</b></p><ul>
 <li><b>Reports only</b> - Visitors aren't stopped or challenged</li>
+<li><b>A server step</b> - The browser only ever holds a sealed value, so your server has to redeem it and send Human Confidence on to your analytics</li>
 <li><b>JavaScript only</b> - Crawlers that don't run JavaScript don't fire your tag either</li>
 </ul>
+<p><b>How the value gets to your analytics:</b></p><ol type="1">
+<li>The 51Degrees script runs on your page and gets Human Confidence as a sealed value, which the page can't read.</li>
+<li>Your page posts that sealed value to your own server.</li>
+<li>Your server uses its License Key to redeem the sealed value and gets back High, Medium, or Low. The code is in steps 3 and 4 of the quick start below.</li>
+<li>It's your server that sends the answer to your analytics tool, and nothing about Human Confidence goes from the browser.</li>
+</ol>
 <p><b>Guide:</b> <a class="el" href="_human_confidence__analytics.html" title="Human and bot traffic in your analytics">Human and bot traffic in your analytics</a>, with <a class="el" href="_integrations__google_analytics.html" title="Google Analytics 4 (GA4)">Google Analytics 4 (GA4)</a> for GA4</p>
 <hr  />
 <h3 class="doxsection" id="server">Server<a class="headerlink" href="#server" aria-label="Permalink to this section">🔗</a></h3>
 <p><b>Best for:</b> Deciding what each visit gets, for example a product page, an article, a listing, a form, or an API</p>
 <p><b>Benefits:</b></p><ul>
-<li><b>Server-side decision</b> - The value goes from the cloud to your server, so a browser can't change it</li>
+<li><b>Server-side decision</b> - Your server takes the sealed value from the page, redeems it with its License Key, and makes the decision</li>
 <li><b>No SDK needed</b> - Use the single-file Node.js, PHP, and Python examples to call the cloud over HTTPS</li>
 </ul>
 <p><b>Things to consider:</b></p><ul>
 <li><b>Holding page</b> - A visitor you haven't checked yet waits a moment on a holding page while the script runs</li>
-<li><b>Network dependency</b> - The server calls the cloud once and caches the value for 30 minutes. If the cloud can't be reached, the examples let the request through and try again next time</li>
+<li><b>Network dependency</b> - Your server redeems the value once, then caches the answer for 30 minutes. When the cloud can't be reached, or takes more than 2 seconds, the examples let the request through and ask again next time. An error answer from the cloud counts as Medium</li>
 </ul>
 <p><b>Guide:</b> <a class="el" href="_services__cloud__human_confidence.html" title="Deploy Human Confidence with the cloud">Deploy Human Confidence with the cloud</a></p>
 <hr  />
 <h2 class="doxsection" id="quick-start">Quick start<a class="headerlink" href="#quick-start" aria-label="Permalink to this section">🔗</a></h2>
 <ol type="1">
 <li><a href="https://configure.51degrees.com/AQRVdgJ-fPDE5gU130g">Create a Resource Key from this link</a>. It opens with the properties Human Confidence needs already ticked. Add the License Key from your plan and create the key.</li>
-<li>Open <code><a href="https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.json">https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.json</a></code> in a browser to check the key. You should see this. <div class="c-code__block c-code__block--outline"><div class="c-code__line">&quot;derived&quot;: {</div>
-<div class="c-code__line">  &quot;humanconfidence&quot;: &quot;Medium&quot;</div>
-<div class="c-code__line">}</div>
-</div><!-- fragment --></li>
-<li>Add the script to a page, with your Resource Key in place of <code>YOUR_RESOURCE_KEY</code>, and read the value once the script has finished. <div class="c-code__block c-code__block--outline"><div class="c-code__line">&lt;script src=&quot;https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.js&quot;&gt;&lt;/script&gt;</div>
+<li>Open <code><a href="https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.json">https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.json</a></code> in a browser to check the key. Don't expect High, Medium, or Low in <code>derived.humanconfidence</code>. It holds a sealed string that the browser can't read.</li>
+<li>Add the script to a page, with your Resource Key in place of <code>YOUR_RESOURCE_KEY</code>. Your server makes a random value for each visitor's session, keeps it in the session, and puts it in the script address as <code>transaction</code>, in place of <code>SESSION_TRANSACTION</code>. Send that page with <code>Cache-Control: no-store</code>, so no cache gives one visitor's value to another, and take the value out of the session when you redeem, so it's used once. When the script finishes, the page sends the sealed value to your own server. <div class="c-code__block c-code__block--outline"><div class="c-code__line">&lt;script src=&quot;https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.js?transaction=SESSION_TRANSACTION&quot;&gt;&lt;/script&gt;</div>
 <div class="c-code__line">&lt;script&gt;</div>
+<div class="c-code__line">  var fodSent = false;</div>
 <div class="c-code__line">  fod.complete(function (data) {</div>
-<div class="c-code__line">    console.log(data.derived.humanconfidence);</div>
+<div class="c-code__line">    // Send once, even if the values are refreshed later.</div>
+<div class="c-code__line">    if (fodSent) return;</div>
+<div class="c-code__line">    fodSent = true;</div>
+<div class="c-code__line">    // The page only holds a sealed value. Send it to your own server.</div>
+<div class="c-code__line">    fetch(&#39;/human-check&#39;, {</div>
+<div class="c-code__line">      method: &#39;POST&#39;,</div>
+<div class="c-code__line">      body: new URLSearchParams({ humanconfidence: data.derived.humanconfidence })</div>
+<div class="c-code__line">    });</div>
 <div class="c-code__line">  });</div>
 <div class="c-code__line">&lt;/script&gt;</div>
 </div><!-- fragment --></li>
-<li>Load the page in your browser and look at the console, which shows High, Medium, or Low.</li>
+<li><p class="startli">On your server, redeem the sealed value straight away. Post it as <code>sealedResult</code> to <code><a href="https://cloud.51degrees.com/api/v4/hc/redeem">https://cloud.51degrees.com/api/v4/hc/redeem</a></code>, and send your License Key either in the <code>X-51D-License-Key</code> header or as the <code>license</code> form field. Send the session's value as <code>transaction</code> too. A sealed value made for another session doesn't redeem with it. Keep the License Key on your server and never put it in a page. The answer is JSON. Its <code>humanConfidence</code> is High, Medium, or Low, and its <code>status</code> is <code>success</code> when the value was redeemed. Any other <code>status</code> means the value wasn't redeemed, so treat the answer as Medium. The other values are <code>expired</code>, <code>replayed</code>, <code>unreadable</code>, and <code>unconfirmed</code>, which comes with a 503. You can redeem a sealed value once, and only within 10 seconds of it being made. The cloud doesn't always refuse a second try, so don't trust a second <code>success</code> for the same value. Your server can then act on the value or send it to your analytics.</p>
+<p class="startli">Here's the call in Python, using the <code>requests</code> package. </p><div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__keyword">import</span> os</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> requests</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>redeem(sealed_value, transaction):</div>
+<div class="c-code__line">    <span class="c-code__comment"># transaction is the value your server put in this session&#39;s script</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># address. Without it nothing can redeem, so treat that as Medium.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> <span class="c-code__keywordflow">not</span> transaction:</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&#39;Medium&#39;</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">try</span>:</div>
+<div class="c-code__line">        answer = requests.post(</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&#39;https://cloud.51degrees.com/api/v4/hc/redeem&#39;</span>,</div>
+<div class="c-code__line">            headers={<span class="c-code__stringliteral">&#39;X-51D-License-Key&#39;</span>: os.environ[<span class="c-code__stringliteral">&#39;LICENSE_KEY&#39;</span>]},</div>
+<div class="c-code__line">            data={<span class="c-code__stringliteral">&#39;sealedResult&#39;</span>: sealed_value, <span class="c-code__stringliteral">&#39;transaction&#39;</span>: transaction},</div>
+<div class="c-code__line">            timeout=2)</div>
+<div class="c-code__line">        result = answer.json()</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">except</span> (requests.RequestException, ValueError):</div>
+<div class="c-code__line">        <span class="c-code__comment"># No answer, or one that isn&#39;t JSON. Treat it as Medium.</span></div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&#39;Medium&#39;</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># A value that wasn&#39;t redeemed is treated as Medium.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> result.get(<span class="c-code__stringliteral">&#39;status&#39;</span>) == <span class="c-code__stringliteral">&#39;success&#39;</span>:</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> result.get(<span class="c-code__stringliteral">&#39;humanConfidence&#39;</span>) <span class="c-code__keywordflow">or</span> <span class="c-code__stringliteral">&#39;Medium&#39;</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&#39;Medium&#39;</span></div>
+</div><!-- fragment --><p class="startli">You don't have to call <code>hc/redeem</code> yourself. The 51Did client packages for .NET, Java, Node.js, PHP, Python, and Rust include <code>HumanConfidenceClient</code>. You can use that instead, and it gives a <code>status</code> too.</p>
+</li>
 </ol>
 <hr  />
 <h2 class="doxsection" id="find-out-more-2">Find out more<a class="headerlink" href="#find-out-more-2" aria-label="Permalink to this section">🔗</a></h2>

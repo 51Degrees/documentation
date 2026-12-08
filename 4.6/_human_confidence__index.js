@@ -19,10 +19,9 @@ var _human_confidence__index =
     ] ],
     [ "Deploy Human Confidence with the cloud", "_services__cloud__human_confidence.html", [
       [ "How it works", "_services__cloud__human_confidence.html#how-it-works-3", null ],
-      [ "Step 1. Create a Resource Key", "_services__cloud__human_confidence.html#step-1-create-a-resource-key", null ],
-      [ "Step 2. Add the holding page", "_services__cloud__human_confidence.html#step-2-add-the-holding-page", null ],
-      [ "Step 3. Ask the cloud from your server and decide", "_services__cloud__human_confidence.html#step-3-ask-the-cloud-from-your-server-and-decide", null ],
-      [ "Step 4. Decide what each value gets", "_services__cloud__human_confidence.html#step-4-decide-what-each-value-gets", null ],
+      [ "Step 1. Check the visitor in the page and decide on your server", "_services__cloud__human_confidence.html#step-1-check-the-visitor-in-the-page-and-decide-on-your-server", null ],
+      [ "Step 2. Decide what each value gets", "_services__cloud__human_confidence.html#step-2-decide-what-each-value-gets", null ],
+      [ "If your edge can measure JA4, HTTP/2 and the IP address", "_services__cloud__human_confidence.html#if-your-edge-can-measure-ja4-http2-and-the-ip-address", null ],
       [ "Test it", "_services__cloud__human_confidence.html#test-it", null ],
       [ "Find out more", "_services__cloud__human_confidence.html#find-out-more-1", null ]
     ] ],

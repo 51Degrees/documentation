@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_human_confide
 <tr class="c-table__row--heading">
 <td class="c-table__cell">Property  </td><td class="c-table__cell">What it tells you  </td><td class="c-table__cell">Example values  </td><td class="c-table__cell">Custom dimension name  </td></tr>
 <tr class="c-table__row">
-<td class="c-table__cell">HumanConfidence  </td><td class="c-table__cell">How likely it is that a person is looking at the page.  </td><td class="c-table__cell">High, Medium, Low, or no value  </td><td class="c-table__cell"><code>derived_humanconfidence</code>  </td></tr>
+<td class="c-table__cell">HumanConfidence  </td><td class="c-table__cell">How likely it is that a person is looking at the page. Your server sends this one (see below).  </td><td class="c-table__cell">High, Medium, Low, or no value  </td><td class="c-table__cell"><code>derived_humanconfidence</code>  </td></tr>
 <tr class="c-table__row">
 <td class="c-table__cell">IsCrawler  </td><td class="c-table__cell">Whether the request says it's an automated process.  </td><td class="c-table__cell">true, false  </td><td class="c-table__cell"><code>device_iscrawler</code>  </td></tr>
 <tr class="c-table__row">
@@ -85,23 +85,27 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_human_confide
 <tr class="c-table__row">
 <td class="c-table__cell">IsArtificialIntelligence  </td><td class="c-table__cell">Whether the crawler works for an AI purpose.  </td><td class="c-table__cell">True, False, N/A  </td><td class="c-table__cell"><code>device_isartificialintelligence</code>  </td></tr>
 </table>
-<p>Each name is the engine, then the property, in lower case. The <a href="https://wordpress.org/plugins/51degrees-optimize-by-device-location/">51Degrees WordPress plugin</a> uses the same names, so a WordPress site and a hand-coded one can share one set of dimensions.</p>
+<p>Each name is the engine, then the property, in lower case. The <a href="https://wordpress.org/plugins/51degrees-optimize-by-device-location/">51Degrees WordPress plugin</a> uses the same names, so a WordPress site and a hand-coded one can share one set of dimensions. If you use the plugin, give it a Resource Key that doesn't have Human Confidence, because the plugin sends its values from the browser.</p>
 <p>What your tool calls a custom dimension varies. Matomo calls it a custom dimension, Adobe Analytics uses an eVar or a prop, and Google Analytics 4 takes an event parameter that you register as a custom dimension.</p>
 <h2 class="doxsection" id="get-the-values-into-the-page">Get the values into the page<a class="headerlink" href="#get-the-values-into-the-page" aria-label="Permalink to this section">🔗</a></h2>
 <ol type="1">
 <li><a href="https://configure.51degrees.com/AQRVdgJ-Hdo_5wU130g">Create a Resource Key from this link</a>. It opens with the properties in the table, and the ones Human Confidence needs, already ticked. Add the License Key from your plan.</li>
 <li>The key sits in your page where anyone can read it, so limit it to your own domains. Otherwise someone else could use it and spend your requests.</li>
-<li>Add the 51Degrees script after your analytics tag and pick up the values when it finishes.</li>
+<li>Add the 51Degrees script after your analytics tag and pick up the values when it finishes. As in the <a class="el" href="_human_confidence__quickstart.html" title="Human Confidence quick start">Human Confidence quick start</a>, your server puts its value for the session in the script address as <code>transaction</code>, in place of <code>SESSION_TRANSACTION</code>, and sends it with the redeem. Send that page with <code>Cache-Control: no-store</code>, and use each value once. The page sends the crawler values straight to your analytics. Human Confidence is sealed in the page, so the page passes it to your own server instead.</li>
 </ol>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line">&lt;script src=&quot;https://cloud.51degrees.com/api/v4/RESOURCE_KEY.js&quot;&gt;&lt;/script&gt;</div>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">&lt;script src=&quot;https://cloud.51degrees.com/api/v4/RESOURCE_KEY.js?transaction=SESSION_TRANSACTION&quot;&gt;&lt;/script&gt;</div>
 <div class="c-code__line">&lt;script&gt;</div>
 <div class="c-code__line">  var fodSent = false;</div>
 <div class="c-code__line">  fod.complete(function (data) {</div>
 <div class="c-code__line">    // Send once, even if the values are refreshed later.</div>
 <div class="c-code__line">    if (fodSent) return;</div>
 <div class="c-code__line">    fodSent = true;</div>
+<div class="c-code__line">    // Human Confidence is sealed in the page. Your server redeems it.</div>
+<div class="c-code__line">    fetch(&#39;/human-check&#39;, {</div>
+<div class="c-code__line">      method: &#39;POST&#39;,</div>
+<div class="c-code__line">      body: new URLSearchParams({ humanconfidence: data.derived.humanconfidence })</div>
+<div class="c-code__line">    });</div>
 <div class="c-code__line">    var values = {</div>
-<div class="c-code__line">      derived_humanconfidence: data.derived.humanconfidence,</div>
 <div class="c-code__line">      device_iscrawler: String(data.device.iscrawler),</div>
 <div class="c-code__line">      device_crawlername: data.device.crawlername,</div>
 <div class="c-code__line">      // A list for most crawlers, sent as one comma-separated value.</div>
@@ -113,12 +117,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_human_confide
 <div class="c-code__line">&lt;/script&gt;</div>
 </div><!-- fragment --><ol type="1">
 <li>Hand <code>values</code> to whatever call your tool uses for custom dimensions or event properties. For GA4 that's one <code>gtag</code> event, and <a class="el" href="_integrations__google_analytics.html" title="Google Analytics 4 (GA4)">Google Analytics 4 (GA4)</a> walks through it.</li>
+<li>Redeem the sealed value on your server. Step 4 of the <a class="el" href="_human_confidence__quickstart.html" title="Human Confidence quick start">Human Confidence quick start</a> shows how. Then send the High, Medium, or Low you get back to your analytics tool as <code>derived_humanconfidence</code>. Send it from the server, through the tool's own server-side collection. So that the value joins the visit your tag recorded, have the page send its analytics ID with the sealed value, the <code>client_id</code> for GA4 or the visitor ID for Matomo, and have the server send both.</li>
 </ol>
 <h2 class="doxsection" id="what-to-look-at">What to look at<a class="headerlink" href="#what-to-look-at" aria-label="Permalink to this section">🔗</a></h2>
 <p>Put Human Confidence next to the reports you already read.</p>
 <ul>
-<li>Filter conversions to High to get a conversion rate for the visits most likely to be people, and compare it with your overall rate.</li>
-<li>Chart Medium and Low by month and by page, alongside High.</li>
+<li>Chart High, Medium, and Low by month.</li>
 <li>Use CrawlerName, CrawlerUsage, and IsArtificialIntelligence to see which crawlers read which pages, and whether they index, train, or answer questions with them. Then set your robots.txt rules from what you see.</li>
 </ul>
 <div class="image">
