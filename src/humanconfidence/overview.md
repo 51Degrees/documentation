@@ -4,6 +4,8 @@
 
 Human Confidence tells you how likely it is that a person is looking at the page. The value for each visit is High, Medium, or Low. Where it can't be worked out, it has no value, and the response says why.
 
+A browser is only ever given the value sealed, and can't read it. Your server gets the value by redeeming the sealed value that the page passes to it, and it needs a License Key valid for Human Confidence to do that. If your server's edge can measure the visitor's JA4, HTTP/2 settings, and IP address, your server can call the cloud with those directly instead.
+
 It comes from the 51Degrees cloud as the property `derived.HumanConfidence`, on the Pro plan, our cloud service, and on the Bespoke plan for your own servers.
 
 **Get a License Key with Human Confidence:** [buy the Pro plan online](https://51degrees.com/referrer?url=https%3A%2F%2F51degrees-eu.chargifypay.com%2Fsubscribe%2Fsby5q4mtwdrd%2Fpro-monthly&conversion=SignUp) for the cloud service, or [talk to us](https://51degrees.com/contact-us) about the Bespoke plan to run it on your own servers in a Docker container. [Compare plans](https://51degrees.com/pricing).
@@ -27,7 +29,7 @@ To try it, follow the [Quick Start](@ref HumanConfidence_Quickstart).
 
 **Measure.** Send Human Confidence to your analytics as a custom dimension and your reports show how much of your traffic is likely to be people. Nothing changes for your visitors. The steps for any analytics tool are in @ref HumanConfidence_Analytics, and there's a separate page for Google Analytics 4, @ref Integrations_GoogleAnalytics.
 
-**Act.** Your server gets Human Confidence from the cloud before it sends a page and decides what to send. See @ref Services_Cloud_HumanConfidence for the code.
+**Act.** Your page hands the sealed value to your server, which redeems it and decides what to send. See @ref Services_Cloud_HumanConfidence for the code.
 
 You can do either on its own, or measure first and act once you know your numbers.
 
