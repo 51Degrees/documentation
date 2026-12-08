@@ -38,6 +38,8 @@ Identify devices, browsers, and capabilities to deliver tailored experiences acr
 
 Retrieve geolocation, ISP, and network data for fraud prevention, personalization, and geographical restrictions.
 
+An alternative to MaxMind, IP2Location, IPinfo, DB-IP and Digital Element.
+
 - [Overview](@ref IpIntelligence_Overview) - Understand network data and location capabilities
 - [Quick Start](@ref IpIntelligence_Quickstart) - Integrate in minutes
 

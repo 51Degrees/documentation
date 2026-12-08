@@ -4,6 +4,8 @@
 
 IP Intelligence provides geolocation, ISP, connection type, and network information from IP addresses. It helps enhance user experience, security, and content delivery.
 
+An alternative to MaxMind, IP2Location, IPinfo, DB-IP and Digital Element.
+
 ## Choose your integration
 
 ### Cloud API
