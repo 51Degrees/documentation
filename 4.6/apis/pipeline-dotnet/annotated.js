@@ -73,11 +73,6 @@ var annotated =
           [ "RedeemRoute", "class_examples_1_1_did_1_1_creator_context_web_1_1_redeem_route.html", "class_examples_1_1_did_1_1_creator_context_web_1_1_redeem_route" ]
         ] ]
       ] ],
-      [ "HumanConfidence", "namespace_examples_1_1_human_confidence.html", [
-        [ "HumanConfidenceWeb", "namespace_examples_1_1_human_confidence_1_1_human_confidence_web.html", [
-          [ "HumanConfidencePipeline", "class_examples_1_1_human_confidence_1_1_human_confidence_web_1_1_human_confidence_pipeline.html", "class_examples_1_1_human_confidence_1_1_human_confidence_web_1_1_human_confidence_pipeline" ]
-        ] ]
-      ] ],
       [ "OnPremiseEngine", "namespace_examples_1_1_on_premise_engine.html", [
         [ "Data", "namespace_examples_1_1_on_premise_engine_1_1_data.html", [
           [ "IStarSignData", "interface_examples_1_1_on_premise_engine_1_1_data_1_1_i_star_sign_data.html", null ]

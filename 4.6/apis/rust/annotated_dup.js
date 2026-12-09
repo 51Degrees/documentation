@@ -1,6 +1,7 @@
 var annotated_dup =
 [
     [ "BenchmarkResult", "struct_benchmark_result.html", "struct_benchmark_result" ],
+    [ "BrowserTests", "struct_browser_tests.html", "struct_browser_tests" ],
     [ "CachedStarSignEngine", "struct_cached_star_sign_engine.html", "struct_cached_star_sign_engine" ],
     [ "Captured", "struct_captured.html", "struct_captured" ],
     [ "Cloud", "struct_cloud.html", "struct_cloud" ],
@@ -9,7 +10,6 @@ var annotated_dup =
     [ "DownloadCommand", "struct_download_command.html", "struct_download_command" ],
     [ "Example", "struct_example.html", "struct_example" ],
     [ "ExampleOptions", "struct_example_options.html", "struct_example_options" ],
-    [ "FakeCloud", "struct_fake_cloud.html", "struct_fake_cloud" ],
     [ "FakeOnPremiseEngine", "struct_fake_on_premise_engine.html", "struct_fake_on_premise_engine" ],
     [ "Host", "struct_host.html", "struct_host" ],
     [ "Listed", "struct_listed.html", "struct_listed" ],
@@ -18,7 +18,6 @@ var annotated_dup =
     [ "PageState", "struct_page_state.html", "struct_page_state" ],
     [ "PerformanceResults", "struct_performance_results.html", "struct_performance_results" ],
     [ "ProfileArguments", "struct_profile_arguments.html", "struct_profile_arguments" ],
-    [ "RedeemQuery", "struct_redeem_query.html", "struct_redeem_query" ],
     [ "Sample", "struct_sample.html", "struct_sample" ],
     [ "SessionData", "struct_session_data.html", "struct_session_data" ],
     [ "Settings", "struct_settings.html", "struct_settings" ],

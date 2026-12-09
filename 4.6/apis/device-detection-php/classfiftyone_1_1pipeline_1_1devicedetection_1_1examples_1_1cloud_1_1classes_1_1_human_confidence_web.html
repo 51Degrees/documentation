@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classfiftyone_
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
 <a name="details" id="details"></a><h2 id="header-details" class="g-docs__section-heading">Detailed Description</h2>
-<div class="textblock"><p>Human Confidence demo server. </p>
+<div class="textblock"><p>Human Confidence gate. </p>
 <p>See ../humanConfidenceWeb.php for the flow. </p>
 </div><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pub-methods" class="g-docs__section-heading"><a id="pub-methods" name="pub-methods"></a>
@@ -83,9 +83,15 @@ Data Fields</h2></td></tr>
 <tr class="c-table__row memitem:a520fd4f3c25b695fa141e0444f03c38d" id="r_a520fd4f3c25b695fa141e0444f03c38d"><td class="c-table__cell"><a id="a520fd4f3c25b695fa141e0444f03c38d" name="a520fd4f3c25b695fa141e0444f03c38d"></a>
 const&#160;</td><td class="c-table__cell"><b>LICENSE_KEY_VARIABLE</b> = '_51DEGREES_LICENSE_KEY'</td></tr>
 <tr class="c-table__row memitem:a8f445cbb1c72b51278dffc5aabd3fd55" id="r_a8f445cbb1c72b51278dffc5aabd3fd55"><td class="c-table__cell"><a id="a8f445cbb1c72b51278dffc5aabd3fd55" name="a8f445cbb1c72b51278dffc5aabd3fd55"></a>
-const&#160;</td><td class="c-table__cell"><b>TIMEOUT_SECONDS_DEFAULT</b> = 10.0</td></tr>
-<tr class="c-table__row memitem:af10fbaf400cfc64d41d70692916f56de" id="r_af10fbaf400cfc64d41d70692916f56de"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#af10fbaf400cfc64d41d70692916f56de">MESSAGE_NOT_BUILT</a></td></tr>
-<tr class="c-table__row memitem:a428dfff073da10dd5608b41ca7efdddc" id="r_a428dfff073da10dd5608b41ca7efdddc"><td class="c-table__cell">const&#160;</td><td class="c-table__cell"><a class="el" href="#a428dfff073da10dd5608b41ca7efdddc">MESSAGE_NOT_READ</a></td></tr>
+const&#160;</td><td class="c-table__cell"><b>TIMEOUT_SECONDS_DEFAULT</b> = 2.0</td></tr>
+<tr class="c-table__row memitem:abf9ec81875c22145fa15612f6063841d" id="r_abf9ec81875c22145fa15612f6063841d"><td class="c-table__cell"><a id="abf9ec81875c22145fa15612f6063841d" name="abf9ec81875c22145fa15612f6063841d"></a>
+const&#160;</td><td class="c-table__cell"><b>KEEP_SECONDS</b> = 30 * 60</td></tr>
+<tr class="c-table__row memitem:ad55077275fb99a4e8a2483b68b81e04c" id="r_ad55077275fb99a4e8a2483b68b81e04c"><td class="c-table__cell"><a id="ad55077275fb99a4e8a2483b68b81e04c" name="ad55077275fb99a4e8a2483b68b81e04c"></a>
+const&#160;</td><td class="c-table__cell"><b>MAX_SEALED</b> = 16384</td></tr>
+<tr class="c-table__row memitem:ac5b5e0bedec8ee91c11a943334f4bdc9" id="r_ac5b5e0bedec8ee91c11a943334f4bdc9"><td class="c-table__cell"><a id="ac5b5e0bedec8ee91c11a943334f4bdc9" name="ac5b5e0bedec8ee91c11a943334f4bdc9"></a>
+const&#160;</td><td class="c-table__cell"><b>HUMAN_CHECK_PATH</b> = '/human-check'</td></tr>
+<tr class="c-table__row memitem:acfa5b400f010a2701f019a62ca5a6a1f" id="r_acfa5b400f010a2701f019a62ca5a6a1f"><td class="c-table__cell"><a id="acfa5b400f010a2701f019a62ca5a6a1f" name="acfa5b400f010a2701f019a62ca5a6a1f"></a>
+const&#160;</td><td class="c-table__cell"><b>RELOADED_PARAMETER</b> = 'reloaded'</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
 <a id="abc67f674ed97e40518fce7491fe5b309" name="abc67f674ed97e40518fce7491fe5b309"></a>
@@ -146,53 +152,12 @@ const&#160;</td><td class="c-table__cell"><b>TIMEOUT_SECONDS_DEFAULT</b> = 10.0<
 <p>Answers the request PHP is serving. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramtype"></td><td class="paramname">array&lt;string,mixed&gt;</td><td>$settings resourceKey, the Resource Key, required. licenseKey, a License Key of the same account, which the Cloud Request Engine needs to redeem. cloudEndPoint, the API base including the /api/v4/ segment. timeoutSeconds, the limit on each request to the cloud. </td></tr>
+    <tr><td class="paramtype"></td><td class="paramname">array&lt;string,mixed&gt;</td><td>$settings resourceKey, the Resource Key, required. licenseKey, a License Key valid for Human Confidence, which the server needs to redeem. cloudEndPoint, the API base including the /api/v4/ segment. timeoutSeconds, the limit on each request to the cloud. </td></tr>
     <tr><td class="paramtype">callable</td><td class="paramname">$output</td><td>Writes the answer </td></tr>
   </table>
   </dd>
 </dl>
 
-</div>
-</div>
-<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="g-docs__section-heading">Field Documentation</h2>
-<a id="af10fbaf400cfc64d41d70692916f56de" name="af10fbaf400cfc64d41d70692916f56de"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#af10fbaf400cfc64d41d70692916f56de">&#9670;&#160;</a></span>MESSAGE_NOT_BUILT</h2>
-
-<div class="c-member__main">
-<div class="c-member__head">
-      <div class="c-member__split">
-        <div class="g-table g-table--overflow">
-          <table class="c-table c-table--article">
-            <tr class="c-table__row">
-              <td class="c-table__cell">const fiftyone\pipeline\devicedetection\examples\cloud\classes\HumanConfidenceWeb::MESSAGE_NOT_BUILT</td>
-            </tr>
-          </table>
-        </div>
-      </div>
-</div><div class="c-member__body">
-<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">                           =</div>
-<div class="c-code__line"><span class="c-code__stringliteral">&quot;The Pipeline couldn&#39;t be built. The server log has the details.&quot;</span></div>
-</div><!-- fragment -->
-</div>
-</div>
-<a id="a428dfff073da10dd5608b41ca7efdddc" name="a428dfff073da10dd5608b41ca7efdddc"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a428dfff073da10dd5608b41ca7efdddc">&#9670;&#160;</a></span>MESSAGE_NOT_READ</h2>
-
-<div class="c-member__main">
-<div class="c-member__head">
-      <div class="c-member__split">
-        <div class="g-table g-table--overflow">
-          <table class="c-table c-table--article">
-            <tr class="c-table__row">
-              <td class="c-table__cell">const fiftyone\pipeline\devicedetection\examples\cloud\classes\HumanConfidenceWeb::MESSAGE_NOT_READ</td>
-            </tr>
-          </table>
-        </div>
-      </div>
-</div><div class="c-member__body">
-<b>Initial value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">                          =</div>
-<div class="c-code__line"><span class="c-code__stringliteral">&quot;The Property couldn&#39;t be read. The server log has the details.&quot;</span></div>
-</div><!-- fragment -->
 </div>
 </div>
 </div><!-- primary -->

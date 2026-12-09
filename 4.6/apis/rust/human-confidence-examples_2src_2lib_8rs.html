@@ -76,6 +76,13 @@ Functions</h2></td></tr>
 <tr class="c-table__row memdesc:a75216d97644c6dc5b0319d9946e90571"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The Pipeline holding the cloud request engine, built once.  <br /></td></tr>
 <tr class="c-table__row memitem:ae5369e02a16ea452429b4671e480f194" id="r_ae5369e02a16ea452429b4671e480f194"><td class="c-table__cell">pub&#160;struct&#160;<a class="el" href="struct_settings.html">Settings</a>&#160;struct&#160;</td><td class="c-table__cell"><a class="el" href="#ae5369e02a16ea452429b4671e480f194">Transport</a> (<a class="el" href="#a6c1676bc04f375689067ee622385803f">reqwest::Client</a>)</td></tr>
 <tr class="c-table__row memdesc:ae5369e02a16ea452429b4671e480f194"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The cloud request engine's transport, over this demo's reqwest client.  <br /></td></tr>
+<tr class="c-table__row memitem:a5ec29f6cc63f0b1749195b485e397a3f" id="r_a5ec29f6cc63f0b1749195b485e397a3f"><td class="c-table__cell">async&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#a5ec29f6cc63f0b1749195b485e397a3f">passive</a> (<a class="el" href="enterprise_8rs.html#aa133da895f0c98846e489a1a28f06d83">State</a>(<a class="el" href="human__confidence__web_8rs.html#a46c695a8e860860a6a6635d87aaabb5f">demo</a>):<a class="el" href="enterprise_8rs.html#aa133da895f0c98846e489a1a28f06d83">State</a>&lt; Arc&lt; Demo &gt; &gt;, ConnectInfo(peer):ConnectInfo&lt; <a class="el" href="ipi-web-getting-started-onprem_8rs.html#a563d47276a0c0f08118b289443d2fa13">SocketAddr</a> &gt;, headers:HeaderMap,) -&gt; Response</td></tr>
+<tr class="c-table__row memdesc:a5ec29f6cc63f0b1749195b485e397a3f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Passive.  <br /></td></tr>
+<tr class="c-table__row memitem:a5774d08ce84a902807ac458b0ab1887c" id="r_a5774d08ce84a902807ac458b0ab1887c"><td class="c-table__cell">async&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#a5774d08ce84a902807ac458b0ab1887c">ask_passive</a> (demo:&amp;Demo, peer:Option&lt; <a class="el" href="ipi-web-getting-started-onprem_8rs.html#a563d47276a0c0f08118b289443d2fa13">SocketAddr</a> &gt;, headers:&amp;HeaderMap,) -&gt; Result&lt; Value, <a class="el" href="#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td></tr>
+<tr class="c-table__row memitem:a490b8d0f874db6cb1a38dd461e4248aa" id="r_a490b8d0f874db6cb1a38dd461e4248aa"><td class="c-table__cell">pub&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#a490b8d0f874db6cb1a38dd461e4248aa">is_level</a> (value:&amp;str) -&gt; <a class="el" href="data__paths_8rs.html#ace367d07d2cbc650fd186739e5511adb">bool</a></td></tr>
+<tr class="c-table__row memdesc:a490b8d0f874db6cb1a38dd461e4248aa"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Whether <code><a class="el" href="ip-intelligence-examples_2src_2web__support_2mod_8rs.html#a451961dd347700d7bb5d36beec33eb80" title="The resolved value, or the no-value message.">value</a></code> is a level HumanConfidence can have in the clear, being one of the values <code>High</code>, <code>Medium</code> or <code>Low</code> in any letter case, as the cloud request engine compares them.  <br /></td></tr>
+<tr class="c-table__row memitem:ac78b3ba75b006e5a0cf585808126b48d" id="r_ac78b3ba75b006e5a0cf585808126b48d"><td class="c-table__cell">async&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#ac78b3ba75b006e5a0cf585808126b48d">active</a> (<a class="el" href="enterprise_8rs.html#aa133da895f0c98846e489a1a28f06d83">State</a>(<a class="el" href="human__confidence__web_8rs.html#a46c695a8e860860a6a6635d87aaabb5f">demo</a>):<a class="el" href="enterprise_8rs.html#aa133da895f0c98846e489a1a28f06d83">State</a>&lt; Arc&lt; Demo &gt; &gt;, Form(form):Form&lt; HashMap&lt; <a class="el" href="#aed72ec5ddc32fe7790932bca82982172">String</a>, <a class="el" href="#aed72ec5ddc32fe7790932bca82982172">String</a> &gt; &gt;,) -&gt; Response</td></tr>
+<tr class="c-table__row memdesc:ac78b3ba75b006e5a0cf585808126b48d"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Active.  <br /></td></tr>
 <tr class="c-table__row memitem:a5373f26419cec96e5f5b95ec8230f7fe" id="r_a5373f26419cec96e5f5b95ec8230f7fe"><td class="c-table__cell">async&#160;fn&#160;</td><td class="c-table__cell"><a class="el" href="#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a> (demo:&amp;Demo) -&gt; Result&lt;&amp;(Arc&lt; CloudRequestEngine &gt;, Arc&lt; Pipeline &gt;), <a class="el" href="#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td></tr>
 <tr class="c-table__row memdesc:a5373f26419cec96e5f5b95ec8230f7fe"><td class="c-table__cell">&#160;</td><td class="c-table__cell">The Pipeline with the cloud request engine, built the first time a sealed value arrives.  <br /></td></tr>
 <tr class="c-table__row memitem:a438af2d773177329723308efef9536e3" id="r_a438af2d773177329723308efef9536e3"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a438af2d773177329723308efef9536e3">json_response</a> (status:StatusCode, body:Value) -&gt; Response</td></tr>
@@ -109,8 +116,92 @@ Variables</h2></td></tr>
 <tr class="c-table__row memitem:a19ded4cc692786409e1a53bccb0c68bc" id="r_a19ded4cc692786409e1a53bccb0c68bc"><td class="c-table__cell">pub&#160;pub&#160;pub&#160;pub&#160;</td><td class="c-table__cell"><a class="el" href="#a19ded4cc692786409e1a53bccb0c68bc">human_confidence</a></td></tr>
 <tr class="c-table__row memdesc:a19ded4cc692786409e1a53bccb0c68bc"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Whether the Resource Key includes HumanConfidence.  <br /></td></tr>
 <tr class="c-table__row memitem:a4dcad5280f61737e04f9cd8800595507" id="r_a4dcad5280f61737e04f9cd8800595507"><td class="c-table__cell">impl&#160;AsyncCloudHttpClient&#160;for&#160;</td><td class="c-table__cell"><a class="el" href="#a4dcad5280f61737e04f9cd8800595507">Transport</a></td></tr>
+<tr class="c-table__row memitem:a24e1f2803922133009d313c5561a558a" id="r_a24e1f2803922133009d313c5561a558a"><td class="c-table__cell">pub&#160;const&#160;</td><td class="c-table__cell"><a class="el" href="#a24e1f2803922133009d313c5561a558a">READ_FAILED</a></td></tr>
+<tr class="c-table__row memdesc:a24e1f2803922133009d313c5561a558a"><td class="c-table__cell">&#160;</td><td class="c-table__cell">What the page is told when the Pipeline can't be built or read.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Function Documentation</h2>
+<a id="ac78b3ba75b006e5a0cf585808126b48d" name="ac78b3ba75b006e5a0cf585808126b48d"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ac78b3ba75b006e5a0cf585808126b48d">&#9670;&#160;</a></span>active()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">async fn active </td>
+          <td>(</td>
+          <td class="c-table__cell"><a class="el" href="enterprise_8rs.html#aa133da895f0c98846e489a1a28f06d83">State</a>(<a class="el" href="human__confidence__web_8rs.html#a46c695a8e860860a6a6635d87aaabb5f">demo</a>):<a class="el" href="enterprise_8rs.html#aa133da895f0c98846e489a1a28f06d83">State</a>&lt; Arc&lt; Demo &gt; &gt;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">Form(form):Form&lt; HashMap&lt; <a class="el" href="#aed72ec5ddc32fe7790932bca82982172">String</a>, <a class="el" href="#aed72ec5ddc32fe7790932bca82982172">String</a> &gt; &gt;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>&#160;) -&gt; Response</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Active. </p>
+<p>The page sends its sealed value as <code>humanconfidence</code> and its page id as <code>humanconfidencepage</code>, which become the evidence the cloud request engine redeems with, in the flow data's one call to the cloud. This server only reads the two Properties it gives, which are the source the cloud gave, <code>Passive</code> or <code>Active</code>, and the level, or no source, with the message that says why, and <code>Medium</code> where the sealed value wasn't redeemed. </p>
+
+</div>
+</div>
+<a id="a5774d08ce84a902807ac458b0ab1887c" name="a5774d08ce84a902807ac458b0ab1887c"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a5774d08ce84a902807ac458b0ab1887c">&#9670;&#160;</a></span>ask_passive()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">async fn ask_passive </td>
+          <td>(</td>
+          <td class="c-table__cell">demo:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>Demo</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">peer:Option&lt; <a class="el" href="ipi-web-getting-started-onprem_8rs.html#a563d47276a0c0f08118b289443d2fa13">SocketAddr</a> &gt;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">headers:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>HeaderMap</em></span>&#160;) -&gt; Result&lt; Value, <a class="el" href="#aed72ec5ddc32fe7790932bca82982172">String</a> &gt;</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+</div>
+</div>
+<a id="a490b8d0f874db6cb1a38dd461e4248aa" name="a490b8d0f874db6cb1a38dd461e4248aa"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a490b8d0f874db6cb1a38dd461e4248aa">&#9670;&#160;</a></span>is_level()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">pub fn is_level </td>
+          <td>(</td>
+          <td class="c-table__cell">value:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="data__paths_8rs.html#ace367d07d2cbc650fd186739e5511adb">bool</a></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Whether <code><a class="el" href="ip-intelligence-examples_2src_2web__support_2mod_8rs.html#a451961dd347700d7bb5d36beec33eb80" title="The resolved value, or the no-value message.">value</a></code> is a level HumanConfidence can have in the clear, being one of the values <code>High</code>, <code>Medium</code> or <code>Low</code> in any letter case, as the cloud request engine compares them. </p>
+<p>Any other text, such as a sealed result or <code>Unknown</code>, is not a level. </p>
+
+</div>
+</div>
 <a id="a438af2d773177329723308efef9536e3" name="a438af2d773177329723308efef9536e3"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a438af2d773177329723308efef9536e3">&#9670;&#160;</a></span>json_response()</h2>
 
@@ -163,6 +254,39 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="a5ec29f6cc63f0b1749195b485e397a3f" name="a5ec29f6cc63f0b1749195b485e397a3f"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a5ec29f6cc63f0b1749195b485e397a3f">&#9670;&#160;</a></span>passive()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">async fn passive </td>
+          <td>(</td>
+          <td class="c-table__cell"><a class="el" href="enterprise_8rs.html#aa133da895f0c98846e489a1a28f06d83">State</a>(<a class="el" href="human__confidence__web_8rs.html#a46c695a8e860860a6a6635d87aaabb5f">demo</a>):<a class="el" href="enterprise_8rs.html#aa133da895f0c98846e489a1a28f06d83">State</a>&lt; Arc&lt; Demo &gt; &gt;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">ConnectInfo(peer):ConnectInfo&lt; <a class="el" href="ipi-web-getting-started-onprem_8rs.html#a563d47276a0c0f08118b289443d2fa13">SocketAddr</a> &gt;</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">headers:HeaderMap</td>          <td class="c-table__cell"><span class="paramname"><em></em></span>&#160;) -&gt; Response</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Passive. </p>
+<p>This server asks the cloud for the visitor, with the visitor's headers and IP address, and reads the result from the answer. </p>
+
+</div>
+</div>
 <a id="a5373f26419cec96e5f5b95ec8230f7fe" name="a5373f26419cec96e5f5b95ec8230f7fe"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a5373f26419cec96e5f5b95ec8230f7fe">&#9670;&#160;</a></span>pipeline()</h2>
 
@@ -183,7 +307,7 @@ Variables</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>The Pipeline with the cloud request engine, built the first time a sealed value arrives. </p>
-<p>With a License Key the engine authenticates with that alone and names the one Property it reads, so the key travels only in a request body. Without one it has the Resource Key, and every sealed value reads as <code>Medium</code>. </p>
+<p>With a License Key the engine authenticates with that alone and names the one Property it reads. On this engine path the key goes in the request body rather than in a header. Without one it has the Resource Key, and every sealed value reads as <code>Medium</code>. </p>
 
 </div>
 </div>
@@ -392,6 +516,27 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="a24e1f2803922133009d313c5561a558a" name="a24e1f2803922133009d313c5561a558a"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a24e1f2803922133009d313c5561a558a">&#9670;&#160;</a></span>READ_FAILED</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">pub const READ_FAILED</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>What the page is told when the Pipeline can't be built or read. </p>
+<p>The details go to the server's log instead. </p>
+
+</div>
+</div>
 <a id="a4c3d53cc817ab7f6a8e320b5f0e602a4" name="a4c3d53cc817ab7f6a8e320b5f0e602a4"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a4c3d53cc817ab7f6a8e320b5f0e602a4">&#9670;&#160;</a></span>resource_key</h2>
 
@@ -464,7 +609,7 @@ Variables</h2></td></tr>
         <div class="g-table g-table--overflow">
           <table class="c-table c-table--article">
             <tr class="c-table__row">
-              <td class="c-table__cell">passive String</td>
+              <td class="c-table__cell"><a class="el" href="#a5ec29f6cc63f0b1749195b485e397a3f">passive</a> String</td>
             </tr>
           </table>
         </div>

@@ -171,6 +171,12 @@ var annotated =
           [ "IpIntelligenceCloud", "classfiftyone__pipeline__examples_1_1cloud_1_1engines_1_1_ip_intelligence_cloud.html", "classfiftyone__pipeline__examples_1_1cloud_1_1engines_1_1_ip_intelligence_cloud" ],
           [ "CountriesTranslationCloud", "classfiftyone__pipeline__examples_1_1cloud_1_1engines_1_1_countries_translation_cloud.html", "classfiftyone__pipeline__examples_1_1cloud_1_1engines_1_1_countries_translation_cloud" ]
         ] ],
+        [ "humanconfidence_web", "namespacefiftyone__pipeline__examples_1_1cloud_1_1humanconfidence__web.html", [
+          [ "app", "namespacefiftyone__pipeline__examples_1_1cloud_1_1humanconfidence__web_1_1app.html", [
+            [ "Transactions", "classfiftyone__pipeline__examples_1_1cloud_1_1humanconfidence__web_1_1app_1_1_transactions.html", "classfiftyone__pipeline__examples_1_1cloud_1_1humanconfidence__web_1_1app_1_1_transactions" ],
+            [ "SentValues", "classfiftyone__pipeline__examples_1_1cloud_1_1humanconfidence__web_1_1app_1_1_sent_values.html", "classfiftyone__pipeline__examples_1_1cloud_1_1humanconfidence__web_1_1app_1_1_sent_values" ]
+          ] ]
+        ] ],
         [ "mixed", "namespacefiftyone__pipeline__examples_1_1cloud_1_1mixed.html", [
           [ "gettingstarted_console", "namespacefiftyone__pipeline__examples_1_1cloud_1_1mixed_1_1gettingstarted__console.html", [
             [ "GettingStartedConsole", "classfiftyone__pipeline__examples_1_1cloud_1_1mixed_1_1gettingstarted__console_1_1_getting_started_console.html", "classfiftyone__pipeline__examples_1_1cloud_1_1mixed_1_1gettingstarted__console_1_1_getting_started_console" ]

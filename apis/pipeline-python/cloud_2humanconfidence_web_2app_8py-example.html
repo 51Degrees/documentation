@@ -72,9 +72,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2humanco
 </div><!-- fragment --><p> then open <a href="http://localhost:5151/">http://localhost:5151/</a></p>
 <p>Human Confidence says how likely it is that a person is looking at the page. It comes in two ways, and this demo shows both.</p>
 <ol type="1">
-<li>Asked by the server. This server asks the cloud itself, sending the visitor's request headers and IP address with the Resource Key. A call with the Resource Key alone is the browser's route, so HumanConfidence comes back sealed, and the page shows it as sealed. Only a call with a License Key valid for Human Confidence that also sends the visitor's ja4, h2 and client-ip, the server route, gets a plain level on the first call. A web server like this one doesn't see ja4 or h2, which come from the visitor's TLS connection, so this example doesn't make that call.</li>
-<li>In the page. The page loads the 51Degrees client script, which runs the browser tests and sends the answers to the cloud. When the script completes, HumanConfidence holds a sealed result the browser can't read or change, whether HumanConfidenceSource is Active or Passive. The package gives each page its own script address, which binds the sealed result to that page.</li>
-<li>Read on the server. The page always sends the sealed result back to this server as humanconfidence, with its page id as humanconfidencepage, and never looks at HumanConfidenceSource to decide. The server adds them to the evidence of a pipeline holding the Cloud Request Engine, and reads the two properties from flowdata.derived. The package redeems the sealed result itself, with the License Key, so this server never redeems it and the browser never sees the License Key. A sealed result redeems once, so sending it again gives Medium and no source, with the reason.</li>
+<li>Asked by the server. This server asks the cloud itself, sending the visitor's request headers and IP address with the Resource Key. A call with the Resource Key alone is the browser's route, so HumanConfidence comes back sealed, and the page shows it as sealed. Headers the visitor could use to pose as the server, such as ja4, h2 and client-ip, are never passed on. The IP address is the one of the connection, set by this server.</li>
+<li>In the page. For each page this server makes a random transaction and keeps it on the server. The page loads the 51Degrees client script with the transaction in its address. When the script completes, HumanConfidence holds a sealed value the browser can't read or change, whether HumanConfidenceSource is Active or Passive.</li>
+<li>Read on the server. The page always sends the sealed value back to this server as humanconfidence, with its page id as humanconfidencepage, and never looks at HumanConfidenceSource to decide. The server takes the page's transaction out of its store and posts both to the cloud's hc/redeem address with the License Key in a header, so the browser never sees the License Key. Unless the cloud answers with the status success, the visitor counts as Medium. The server acts on the level, then shows it in the page. A sealed result redeems once, so sending it again gives Medium and no source, with the reason, and the server doesn't send it to the cloud.</li>
 </ol>
 <p>The page code a consumer writes, once the client script completes: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">var body = new URLSearchParams();</div>
 <div class="c-code__line">body.set(<span class="c-code__stringliteral">&quot;humanconfidence&quot;</span>, data.derived.humanconfidence || <span class="c-code__stringliteral">&quot;&quot;</span>);</div>
@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2humanco
 </div><!-- fragment --><p>This example is available in full on <a href="https://github.com/51Degrees/51degrees-python/blob/main/pipeline/fiftyone_pipeline_cloudrequestengine/examples/src/fiftyone_pipeline_examples/cloud/humanconfidence_web/app.py">GitHub</a>.</p>
 <p>Environment variables:</p><ul>
 <li>_51DEGREES_RESOURCE_KEY, the Resource Key, required</li>
-<li>_51DEGREES_LICENSE_KEY, a License Key of the same account, required to redeem</li>
+<li>_51DEGREES_LICENSE_KEY, a License Key of the same account, required to redeem the sealed value</li>
 <li>_51DEGREES_CLOUD_ENDPOINT, the API base including the /api/v4/ segment, defaults to <a href="https://cloud.51degrees.com/api/v4/">https://cloud.51degrees.com/api/v4/</a></li>
 <li>_51DEGREES_EXAMPLE_HTTP_PORTS, the port to listen on, defaults to 5151</li>
 </ul>
@@ -115,23 +115,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2humanco
 <div class="c-code__line"> </div>
 <div class="c-code__line"></div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> hashlib</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> ipaddress</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> logging</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> os</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> secrets</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> sys</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> threading</div>
+<div class="c-code__line"><span class="c-code__keyword">import</span> time</div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> urllib.parse</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">import</span> requests</div>
 <div class="c-code__line"><span class="c-code__keyword">from</span> flask <span class="c-code__keyword">import</span> Flask, jsonify, make_response, render_template</div>
 <div class="c-code__line"><span class="c-code__keyword">from</span> flask <span class="c-code__keyword">import</span> request</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__pipeline__cloudrequestengine_1_1cloudrequestengine.html">fiftyone_pipeline_cloudrequestengine.cloudrequestengine</a> <span class="c-code__keyword">import</span> \</div>
-<div class="c-code__line">    CloudRequestEngine</div>
 <div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__pipeline__cloudrequestengine_1_1constants.html">fiftyone_pipeline_cloudrequestengine.constants</a> <span class="c-code__keyword">import</span> Constants</div>
-<div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__pipeline__cloudrequestengine_1_1humanconfidence.html">fiftyone_pipeline_cloudrequestengine.humanconfidence</a> <span class="c-code__keyword">import</span> \</div>
-<div class="c-code__line">    DerivedCloud, HumanConfidenceTransactions</div>
-<div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__pipeline__core_1_1pipelinebuilder.html">fiftyone_pipeline_core.pipelinebuilder</a> <span class="c-code__keyword">import</span> PipelineBuilder</div>
 <div class="c-code__line"><span class="c-code__keyword">from</span> <a class="code hl_namespace" href="namespacefiftyone__pipeline__examples_1_1example__utils.html">fiftyone_pipeline_examples.example_utils</a> <span class="c-code__keyword">import</span> ExampleUtils</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">DEFAULT_API = <span class="c-code__stringliteral">&quot;https://cloud.51degrees.com/api/v4/&quot;</span></div>
@@ -142,11 +140,37 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2humanco
 <div class="c-code__line"><span class="c-code__comment"># A short limit, in seconds, so a slow cloud can&#39;t hang the demo.</span></div>
 <div class="c-code__line">TIMEOUT = 10</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__comment"># What the page is told when the pipeline can&#39;t be built or a property</span></div>
-<div class="c-code__line"><span class="c-code__comment"># can&#39;t be read. The details go to the server&#39;s log instead, because an</span></div>
-<div class="c-code__line"><span class="c-code__comment"># error&#39;s text can name the License Key, which no page may receive.</span></div>
-<div class="c-code__line">BUILD_FAILED = <span class="c-code__stringliteral">&quot;The pipeline could not be built. See the server&#39;s log.&quot;</span></div>
-<div class="c-code__line">READ_FAILED = <span class="c-code__stringliteral">&quot;The property could not be read. See the server&#39;s log.&quot;</span></div>
+<div class="c-code__line"><span class="c-code__comment"># The redeem call has a shorter limit, as the page waits for it.</span></div>
+<div class="c-code__line">REDEEM_TIMEOUT = 2</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># Larger than any sealed value. A larger one is never sent to the cloud.</span></div>
+<div class="c-code__line">MAX_SEALED = 16384</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># Why the level is Medium for a sealed value this server has sent before.</span></div>
+<div class="c-code__line">ALREADY_SENT = <span class="c-code__stringliteral">&quot;This sealed value was already sent.&quot;</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># How long, in seconds, a page&#39;s transaction is kept for its sealed value,</span></div>
+<div class="c-code__line"><span class="c-code__comment"># and how many pages&#39; transactions are kept at most.</span></div>
+<div class="c-code__line">KEEP_SECONDS = 60</div>
+<div class="c-code__line">MAX_KEPT = 10000</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># The levels HumanConfidence takes.</span></div>
+<div class="c-code__line">LEVELS = (<span class="c-code__stringliteral">&quot;High&quot;</span>, <span class="c-code__stringliteral">&quot;Medium&quot;</span>, <span class="c-code__stringliteral">&quot;Low&quot;</span>)</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># Headers the cloud lists that only a server may supply, or that are not</span></div>
+<div class="c-code__line"><span class="c-code__comment"># the visitor&#39;s to set. Any the visitor sends are never passed on. The</span></div>
+<div class="c-code__line"><span class="c-code__comment"># address of the connection is set as client-ip instead.</span></div>
+<div class="c-code__line">DROPPED = (<span class="c-code__stringliteral">&quot;ja4&quot;</span>, <span class="c-code__stringliteral">&quot;h2&quot;</span>, <span class="c-code__stringliteral">&quot;client-ip&quot;</span>, <span class="c-code__stringliteral">&quot;protocol&quot;</span>, <span class="c-code__stringliteral">&quot;id.usage&quot;</span>, <span class="c-code__stringliteral">&quot;id.email&quot;</span>,</div>
+<div class="c-code__line">           <span class="c-code__stringliteral">&quot;id.salt&quot;</span>, <span class="c-code__stringliteral">&quot;signature&quot;</span>, <span class="c-code__stringliteral">&quot;signature-input&quot;</span>, <span class="c-code__stringliteral">&quot;signature-agent&quot;</span>)</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># What this demo says it does with each level, as the examples in the</span></div>
+<div class="c-code__line"><span class="c-code__comment"># documentation do. A site does what suits it.</span></div>
+<div class="c-code__line">ACTIONS = {</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;High&quot;</span>: <span class="c-code__stringliteral">&quot;served the page&quot;</span>,</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;Medium&quot;</span>: <span class="c-code__stringliteral">&quot;would send the visitor to a challenge&quot;</span>,</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;Low&quot;</span>: <span class="c-code__stringliteral">&quot;logged the visit and would send the visitor to a page about &quot;</span></div>
+<div class="c-code__line">           <span class="c-code__stringliteral">&quot;licensing the data&quot;</span>,</div>
+<div class="c-code__line">}</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">LOGGER = logging.getLogger(__name__)</div>
 <div class="c-code__line"> </div>
@@ -191,7 +215,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2humanco
 <div class="c-code__line">    <span class="c-code__keywordflow">return</span> (endpoint <span class="c-code__keywordflow">or</span> DEFAULT_API).rstrip(<span class="c-code__stringliteral">&quot;/&quot;</span>) + <span class="c-code__stringliteral">&quot;/&quot;</span></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__keyword">def </span>ask_cloud(method, url, endpoint, data=None):</div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>ask_cloud(method, url, endpoint, data=None, headers=None,</div>
+<div class="c-code__line">              timeout=TIMEOUT):</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;!</span></div>
 <div class="c-code__line"><span class="c-code__stringliteral">    Send one request to the cloud and give its answer. A redirect is never</span></div>
@@ -201,8 +226,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2humanco
 <div class="c-code__line"><span class="c-code__stringliteral">    https://github.com/51Degrees/specifications/blob/main/pipeline-specification/pipeline-elements/cloud-request-engine.md#http-requests</span></div>
 <div class="c-code__line"><span class="c-code__stringliteral">    &quot;&quot;&quot;</span></div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    answer = requests.request(method, url, data=data, timeout=TIMEOUT,</div>
-<div class="c-code__line">                              allow_redirects=<span class="c-code__keyword">False</span>)</div>
+<div class="c-code__line">    answer = requests.request(method, url, data=data, headers=headers,</div>
+<div class="c-code__line">                              timeout=timeout, allow_redirects=<span class="c-code__keyword">False</span>)</div>
 <div class="c-code__line">    <span class="c-code__keywordflow">if</span> 300 &lt;= answer.status_code &lt; 400:</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">raise</span> ValueError(Constants.MESSAGE_REDIRECT.format(</div>
 <div class="c-code__line">            endpoint, answer.status_code))</div>
@@ -231,46 +256,173 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2humanco
 <div class="c-code__line">    <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">False</span></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">class </span>Transactions:</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;!</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    The random transaction made for each page, kept on the server by page</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    id. Taking one out removes it, so each is used once.</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__keyword">def </span>__init__(self):</div>
+<div class="c-code__line">        self._kept = {}</div>
+<div class="c-code__line">        self._lock = threading.Lock()</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__keyword">def </span>issue(self):</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&quot;&quot;&quot;!</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">        A new page id and transaction. The page id goes in the page, and</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">        the transaction in the client script address.</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        page_id = secrets.token_urlsafe(18)</div>
+<div class="c-code__line">        transaction = secrets.token_urlsafe(32)</div>
+<div class="c-code__line">        now = time.monotonic()</div>
+<div class="c-code__line">        <span class="c-code__keyword">with</span> self._lock:</div>
+<div class="c-code__line">            <span class="c-code__comment"># Drop the ones too old to be redeemed, and the oldest when</span></div>
+<div class="c-code__line">            <span class="c-code__comment"># there are too many, so the store can&#39;t grow without limit.</span></div>
+<div class="c-code__line">            <span class="c-code__keywordflow">for</span> kept_id, (_, made) <span class="c-code__keywordflow">in</span> list(self._kept.items()):</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">if</span> now - made &gt; KEEP_SECONDS <span class="c-code__keywordflow">or</span> len(self._kept) &gt;= MAX_KEPT:</div>
+<div class="c-code__line">                    del self._kept[kept_id]</div>
+<div class="c-code__line">            self._kept[page_id] = (transaction, now)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> page_id, transaction</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__keyword">def </span>take(self, page_id):</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&quot;&quot;&quot;!</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">        The transaction kept for the page, removed from the store, or None</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">        when none is kept or it is too old.</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        <span class="c-code__keyword">with</span> self._lock:</div>
+<div class="c-code__line">            kept = self._kept.pop(page_id, <span class="c-code__keywordtype">None</span>)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> kept <span class="c-code__keywordflow">is</span> <span class="c-code__keywordtype">None</span> <span class="c-code__keywordflow">or</span> time.monotonic() - kept[1] &gt; KEEP_SECONDS:</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span> <span class="c-code__keywordtype">None</span></div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> kept[0]</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">class </span>SentValues:</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;!</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    The sealed values this server has sent to the cloud, kept as hashes for</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    as long as a transaction is kept. A sealed value goes to the cloud</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    once, whichever page posts it.</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__keyword">def </span>__init__(self):</div>
+<div class="c-code__line">        self._sent = {}</div>
+<div class="c-code__line">        self._lock = threading.Lock()</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__keyword">def </span>first_time(self, sealed):</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&quot;&quot;&quot;!</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">        True when the sealed value has not been seen before, and it is then</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">        remembered. False when it has.</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        digest = hashlib.sha256(sealed.encode(<span class="c-code__stringliteral">&quot;utf-8&quot;</span>)).hexdigest()</div>
+<div class="c-code__line">        now = time.monotonic()</div>
+<div class="c-code__line">        <span class="c-code__keyword">with</span> self._lock:</div>
+<div class="c-code__line">            <span class="c-code__comment"># Drop the ones too old to be redeemed, and the oldest when</span></div>
+<div class="c-code__line">            <span class="c-code__comment"># there are too many, so the store can&#39;t grow without limit.</span></div>
+<div class="c-code__line">            <span class="c-code__keywordflow">for</span> kept, made <span class="c-code__keywordflow">in</span> list(self._sent.items()):</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">if</span> now - made &gt; KEEP_SECONDS <span class="c-code__keywordflow">or</span> len(self._sent) &gt;= MAX_KEPT:</div>
+<div class="c-code__line">                    del self._sent[kept]</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">if</span> digest <span class="c-code__keywordflow">in</span> self._sent:</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">False</span></div>
+<div class="c-code__line">            self._sent[digest] = now</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__keyword">True</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>script_url(api, resource_key, transaction):</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;!</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    The address of the 51Degrees client script for the Resource Key, with</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    the page&#39;s transaction.</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> (api + urllib.parse.quote(resource_key, safe=<span class="c-code__stringliteral">&quot;&quot;</span>) +</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;.js?transaction=&quot;</span> + urllib.parse.quote(transaction, safe=<span class="c-code__stringliteral">&quot;&quot;</span>))</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>redeem(api, license_key, sealed, transaction):</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;!</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    Redeem a sealed value with the cloud for the page&#39;s transaction. Gives</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    the level, the source, and why the level is Medium when it was not</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    redeemed. Never raises.</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__comment"># An empty or oversized value is never sent, and counts as Medium. So</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># is one for a page with no kept transaction, or with no License Key.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> <span class="c-code__keywordflow">not</span> sealed:</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;Medium&quot;</span>, <span class="c-code__keywordtype">None</span>, <span class="c-code__stringliteral">&quot;No sealed value was sent.&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> len(sealed.encode(<span class="c-code__stringliteral">&quot;utf-8&quot;</span>)) &gt; MAX_SEALED:</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;Medium&quot;</span>, <span class="c-code__keywordtype">None</span>, <span class="c-code__stringliteral">&quot;The sealed value is too large to send.&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> <span class="c-code__keywordflow">not</span> transaction:</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;Medium&quot;</span>, <span class="c-code__keywordtype">None</span>, <span class="c-code__stringliteral">&quot;No transaction is kept for this page.&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> <span class="c-code__keywordflow">not</span> license_key:</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;Medium&quot;</span>, <span class="c-code__keywordtype">None</span>, <span class="c-code__stringliteral">&quot;No License Key is set on the server.&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">try</span>:</div>
+<div class="c-code__line">        <span class="c-code__comment"># The License Key goes in a header, never the address or the page.</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># The cloud redeems the value only for the transaction it was made</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># for.</span></div>
+<div class="c-code__line">        answer = ask_cloud(</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;POST&quot;</span>, api + <span class="c-code__stringliteral">&quot;hc/redeem&quot;</span>, api + <span class="c-code__stringliteral">&quot;hc/redeem&quot;</span>,</div>
+<div class="c-code__line">            data={<span class="c-code__stringliteral">&quot;sealedResult&quot;</span>: sealed, <span class="c-code__stringliteral">&quot;transaction&quot;</span>: transaction},</div>
+<div class="c-code__line">            headers={<span class="c-code__stringliteral">&quot;X-51D-License-Key&quot;</span>: license_key},</div>
+<div class="c-code__line">            timeout=REDEEM_TIMEOUT)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">except</span> (requests.RequestException, ValueError) <span class="c-code__keyword">as</span> error:</div>
+<div class="c-code__line">        <span class="c-code__comment"># Only the kind of error is logged, as its text can hold the</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># License Key.</span></div>
+<div class="c-code__line">        LOGGER.error(<span class="c-code__stringliteral">&quot;Redeeming failed: %s&quot;</span>, type(error).__name__)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;Medium&quot;</span>, <span class="c-code__keywordtype">None</span>, <span class="c-code__stringliteral">&quot;The cloud could not be reached.&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> answer.status_code != 200:</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> (<span class="c-code__stringliteral">&quot;Medium&quot;</span>, <span class="c-code__keywordtype">None</span>,</div>
+<div class="c-code__line">                f<span class="c-code__stringliteral">&quot;The cloud answered HTTP {answer.status_code}.&quot;</span>)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">try</span>:</div>
+<div class="c-code__line">        result = answer.json()</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">except</span> ValueError:</div>
+<div class="c-code__line">        result = <span class="c-code__keywordtype">None</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> <span class="c-code__keywordflow">not</span> isinstance(result, dict):</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;Medium&quot;</span>, <span class="c-code__keywordtype">None</span>, <span class="c-code__stringliteral">&quot;The cloud&#39;s answer is not JSON.&quot;</span></div>
+<div class="c-code__line">    status = result.get(<span class="c-code__stringliteral">&quot;status&quot;</span>)</div>
+<div class="c-code__line">    level = result.get(<span class="c-code__stringliteral">&quot;humanConfidence&quot;</span>)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> status != <span class="c-code__stringliteral">&quot;success&quot;</span> <span class="c-code__keywordflow">or</span> level <span class="c-code__keywordflow">not</span> <span class="c-code__keywordflow">in</span> LEVELS:</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> (<span class="c-code__stringliteral">&quot;Medium&quot;</span>, <span class="c-code__keywordtype">None</span>,</div>
+<div class="c-code__line">                f<span class="c-code__stringliteral">&quot;Not redeemed, status {read(result, &#39;status&#39;)}.&quot;</span>)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> level, read(result, <span class="c-code__stringliteral">&quot;humanConfidenceSource&quot;</span>), <span class="c-code__keywordtype">None</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__keyword">def </span>act_on(level):</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;!</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    Act on the redeemed level, and say what was done. This demo logs a Low</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    visitor. A site acts here before it sends anything.</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> level == <span class="c-code__stringliteral">&quot;Low&quot;</span>:</div>
+<div class="c-code__line">        LOGGER.warning(<span class="c-code__stringliteral">&quot;Low: %s %s&quot;</span>, request.remote_addr,</div>
+<div class="c-code__line">                       request.headers.get(<span class="c-code__stringliteral">&quot;User-Agent&quot;</span>, <span class="c-code__stringliteral">&quot;&quot;</span>))</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> ACTIONS[level]</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">def </span>create_app(resource_key, license_key, api):</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;!</span></div>
 <div class="c-code__line"><span class="c-code__stringliteral">    Create the Flask application that serves the page, asks the cloud for</span></div>
-<div class="c-code__line"><span class="c-code__stringliteral">    the passive level, and reads the active level through a pipeline,</span></div>
-<div class="c-code__line"><span class="c-code__stringliteral">    whose Cloud Request Engine redeems the sealed result.</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    the passive level, and redeems the sealed value from the page with the</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    License Key.</span></div>
 <div class="c-code__line"><span class="c-code__stringliteral">    &quot;&quot;&quot;</span></div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment"># Serve the files in the static folder from the root, so the stylesheet</span></div>
 <div class="c-code__line">    <span class="c-code__comment"># is at /css, as in the other web examples.</span></div>
 <div class="c-code__line">    app = Flask(__name__, static_url_path=<span class="c-code__stringliteral">&quot;&quot;</span>)</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__comment"># Issues each page its transaction and keeps it here, on the server.</span></div>
-<div class="c-code__line">    transactions = HumanConfidenceTransactions()</div>
+<div class="c-code__line">    <span class="c-code__comment"># Keeps each page&#39;s transaction here, on the server.</span></div>
+<div class="c-code__line">    transactions = Transactions()</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__comment"># The pipeline, built on first use, so the page is served without</span></div>
-<div class="c-code__line">    <span class="c-code__comment"># asking the cloud anything.</span></div>
-<div class="c-code__line">    built = []</div>
-<div class="c-code__line">    building = threading.Lock()</div>
-<div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__keyword">def </span>pipeline():</div>
-<div class="c-code__line">        <span class="c-code__keyword">with</span> building:</div>
-<div class="c-code__line">            <span class="c-code__keywordflow">if</span> <span class="c-code__keywordflow">not</span> built:</div>
-<div class="c-code__line">                settings = {</div>
-<div class="c-code__line">                    <span class="c-code__stringliteral">&quot;resource_key&quot;</span>: resource_key,</div>
-<div class="c-code__line">                    <span class="c-code__stringliteral">&quot;cloud_endpoint&quot;</span>: api,</div>
-<div class="c-code__line">                    <span class="c-code__stringliteral">&quot;timeout_seconds&quot;</span>: TIMEOUT,</div>
-<div class="c-code__line">                    <span class="c-code__stringliteral">&quot;human_confidence_transactions&quot;</span>: transactions}</div>
-<div class="c-code__line">                <span class="c-code__keywordflow">if</span> license_key:</div>
-<div class="c-code__line">                    settings[<span class="c-code__stringliteral">&quot;license_key&quot;</span>] = license_key</div>
-<div class="c-code__line">                built.append(PipelineBuilder({</div>
-<div class="c-code__line">                    <span class="c-code__stringliteral">&quot;add_javascript_builder&quot;</span>: <span class="c-code__keyword">False</span>,</div>
-<div class="c-code__line">                    <span class="c-code__stringliteral">&quot;use_setheader_properties&quot;</span>: <span class="c-code__keyword">False</span>,</div>
-<div class="c-code__line">                    <span class="c-code__comment"># A failed cloud request still gives the two</span></div>
-<div class="c-code__line">                    <span class="c-code__comment"># properties, so it is recorded rather than raised.</span></div>
-<div class="c-code__line">                    <span class="c-code__stringliteral">&quot;suppress_process_exceptions&quot;</span>: <span class="c-code__keyword">True</span>})</div>
-<div class="c-code__line">                    .add(CloudRequestEngine(settings))</div>
-<div class="c-code__line">                    .add(DerivedCloud())</div>
-<div class="c-code__line">                    .build())</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">return</span> built[0]</div>
+<div class="c-code__line">    <span class="c-code__comment"># Remembers each sealed value sent to the cloud, so none is sent again.</span></div>
+<div class="c-code__line">    sent = SentValues()</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment"># The request headers the cloud reads, from its own list, fetched once.</span></div>
 <div class="c-code__line">    <span class="c-code__comment"># Only these are passed on, so headers such as Authorization stay here.</span></div>
@@ -292,11 +444,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2humanco
 <div class="c-code__line">    <span class="c-code__keyword">def </span>index():</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">        <span class="c-code__comment"># A new transaction for each page. The page loads the client script</span></div>
-<div class="c-code__line">        <span class="c-code__comment"># from the address the package gives, and sends back the page id.</span></div>
-<div class="c-code__line">        page = transactions.issue()</div>
+<div class="c-code__line">        <span class="c-code__comment"># with it, and sends back the page id.</span></div>
+<div class="c-code__line">        page_id, transaction = transactions.issue()</div>
 <div class="c-code__line">        response = make_response(render_template(</div>
-<div class="c-code__line">            <span class="c-code__stringliteral">&quot;index.html&quot;</span>, script_url=page.script_url(api, resource_key),</div>
-<div class="c-code__line">            page_id=page.id))</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;index.html&quot;</span>,</div>
+<div class="c-code__line">            script_url=script_url(api, resource_key, transaction),</div>
+<div class="c-code__line">            page_id=page_id))</div>
 <div class="c-code__line">        <span class="c-code__comment"># The page must never come from a cache, as each load runs the</span></div>
 <div class="c-code__line">        <span class="c-code__comment"># tests.</span></div>
 <div class="c-code__line">        response.headers[<span class="c-code__stringliteral">&quot;Cache-Control&quot;</span>] = <span class="c-code__stringliteral">&quot;no-store&quot;</span></div>
@@ -305,7 +458,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2humanco
 <div class="c-code__line">    <span class="c-code__comment"># Step 1: this server asks the cloud for the visitor, with the</span></div>
 <div class="c-code__line">    <span class="c-code__comment"># visitor&#39;s headers and IP address and the Resource Key. With the</span></div>
 <div class="c-code__line">    <span class="c-code__comment"># Resource Key alone the cloud seals HumanConfidence, so the answer</span></div>
-<div class="c-code__line">    <span class="c-code__comment"># holds a sealed result rather than a level.</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># holds a sealed value rather than a level.</span></div>
 <div class="c-code__line">    <span class="c-code__preprocessor">@app.route(&quot;/passive&quot;)</span></div>
 <div class="c-code__line">    <span class="c-code__keyword">def </span>passive():</div>
 <div class="c-code__line"> </div>
@@ -313,14 +466,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2humanco
 <div class="c-code__line">            names = cloud_headers()</div>
 <div class="c-code__line">            evidence = {}</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">for</span> name, value <span class="c-code__keywordflow">in</span> request.headers.items():</div>
-<div class="c-code__line">                <span class="c-code__keywordflow">if</span> name.lower() <span class="c-code__keywordflow">in</span> names:</div>
-<div class="c-code__line">                    evidence[name.lower()] = value</div>
+<div class="c-code__line">                name = name.lower()</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">if</span> name <span class="c-code__keywordflow">in</span> names <span class="c-code__keywordflow">and</span> name <span class="c-code__keywordflow">not</span> <span class="c-code__keywordflow">in</span> DROPPED <span class="c-code__keywordflow">and</span> \</div>
+<div class="c-code__line">                        <span class="c-code__keywordflow">not</span> name.startswith((<span class="c-code__stringliteral">&quot;id.&quot;</span>, <span class="c-code__stringliteral">&quot;signature&quot;</span>)):</div>
+<div class="c-code__line">                    evidence[name] = value</div>
 <div class="c-code__line">            <span class="c-code__comment"># Behind a load balancer or CDN, use the visitor&#39;s address it</span></div>
 <div class="c-code__line">            <span class="c-code__comment"># passes on. Set last, so no header can replace it.</span></div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> request.remote_addr:</div>
 <div class="c-code__line">                evidence[<span class="c-code__stringliteral">&quot;client-ip&quot;</span>] = client_ip(request.remote_addr)</div>
 <div class="c-code__line">            answer = ask_cloud(</div>
-<div class="c-code__line">                <span class="c-code__stringliteral">&quot;POST&quot;</span>, api + resource_key + <span class="c-code__stringliteral">&quot;.json&quot;</span>,</div>
+<div class="c-code__line">                <span class="c-code__stringliteral">&quot;POST&quot;</span>,</div>
+<div class="c-code__line">                api + urllib.parse.quote(resource_key, safe=<span class="c-code__stringliteral">&quot;&quot;</span>) + <span class="c-code__stringliteral">&quot;.json&quot;</span>,</div>
 <div class="c-code__line">                api + Constants.HIDDEN_VALUE + <span class="c-code__stringliteral">&quot;.json&quot;</span>, data=evidence)</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">if</span> answer.status_code &gt;= 400:</div>
 <div class="c-code__line">                <span class="c-code__keywordflow">return</span> jsonify(</div>
@@ -332,56 +488,26 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2humanco
 <div class="c-code__line">        <span class="c-code__keywordflow">except</span> (requests.RequestException, ValueError) <span class="c-code__keyword">as</span> error:</div>
 <div class="c-code__line">            <span class="c-code__keywordflow">return</span> jsonify(error=str(error))</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__comment"># Active: the page sends the sealed result and its page id. They go</span></div>
-<div class="c-code__line">    <span class="c-code__comment"># into the evidence, and the two properties are read from the derived</span></div>
-<div class="c-code__line">    <span class="c-code__comment"># data. The package redeems the sealed result while processing.</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># Active: the page sends the sealed value and its page id. The server</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># redeems the value for the page&#39;s transaction, acts on the level, and</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># only then tells the page.</span></div>
 <div class="c-code__line">    <span class="c-code__preprocessor">@app.route(&quot;/humanconfidence&quot;, methods=[&quot;POST&quot;])</span></div>
 <div class="c-code__line">    <span class="c-code__keyword">def </span>human_confidence():</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">        <span class="c-code__keywordflow">try</span>:</div>
-<div class="c-code__line">            flowdata = pipeline().create_flowdata()</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">except</span> Exception <span class="c-code__keyword">as</span> error:</div>
-<div class="c-code__line">            LOGGER.error(<span class="c-code__stringliteral">&quot;Building the pipeline failed: %s&quot;</span>,</div>
-<div class="c-code__line">                         hide(str(error), license_key))</div>
-<div class="c-code__line">            <span class="c-code__keywordflow">return</span> jsonify(error=BUILD_FAILED)</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">for</span> name <span class="c-code__keywordflow">in</span> (<span class="c-code__stringliteral">&quot;humanconfidence&quot;</span>, <span class="c-code__stringliteral">&quot;humanconfidencepage&quot;</span>):</div>
-<div class="c-code__line">            flowdata.evidence.add(</div>
-<div class="c-code__line">                <span class="c-code__stringliteral">&quot;query.&quot;</span> + name, request.form.get(name, <span class="c-code__stringliteral">&quot;&quot;</span>))</div>
-<div class="c-code__line">        flowdata.process()</div>
-<div class="c-code__line">        source, source_reason = property_of(</div>
-<div class="c-code__line">            flowdata, <span class="c-code__stringliteral">&quot;humanconfidencesource&quot;</span>)</div>
-<div class="c-code__line">        value, reason = property_of(flowdata, <span class="c-code__stringliteral">&quot;humanconfidence&quot;</span>)</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">return</span> jsonify(source=source, humanConfidence=value,</div>
-<div class="c-code__line">                       humanConfidenceNullReason=reason,</div>
-<div class="c-code__line">                       humanConfidenceSourceNullReason=source_reason)</div>
+<div class="c-code__line">        sealed = request.form.get(<span class="c-code__stringliteral">&quot;humanconfidence&quot;</span>, <span class="c-code__stringliteral">&quot;&quot;</span>)</div>
+<div class="c-code__line">        transaction = transactions.take(</div>
+<div class="c-code__line">            request.form.get(<span class="c-code__stringliteral">&quot;humanconfidencepage&quot;</span>, <span class="c-code__stringliteral">&quot;&quot;</span>))</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> transaction <span class="c-code__keywordflow">is</span> <span class="c-code__keywordflow">not</span> <span class="c-code__keywordtype">None</span> <span class="c-code__keywordflow">and</span> sealed.strip() \</div>
+<div class="c-code__line">                <span class="c-code__keywordflow">and</span> <span class="c-code__keywordflow">not</span> sent.first_time(sealed):</div>
+<div class="c-code__line">            level, source, reason = <span class="c-code__stringliteral">&quot;Medium&quot;</span>, <span class="c-code__keywordtype">None</span>, ALREADY_SENT</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">else</span>:</div>
+<div class="c-code__line">            level, source, reason = redeem(</div>
+<div class="c-code__line">                api, license_key, sealed, transaction)</div>
+<div class="c-code__line">        action = act_on(level)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> jsonify(source=source, humanConfidence=level, reason=reason,</div>
+<div class="c-code__line">                       action=action)</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keywordflow">return</span> app</div>
-<div class="c-code__line"> </div>
-<div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__keyword">def </span>property_of(flowdata, name):</div>
-<div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;!</span></div>
-<div class="c-code__line"><span class="c-code__stringliteral">    A property of the derived data as its value and the reason it has none,</span></div>
-<div class="c-code__line"><span class="c-code__stringliteral">    one of them None.</span></div>
-<div class="c-code__line"><span class="c-code__stringliteral">    &quot;&quot;&quot;</span></div>
-<div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__keywordflow">try</span>:</div>
-<div class="c-code__line">        value = flowdata.derived.get(name)</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">except</span> Exception <span class="c-code__keyword">as</span> error:</div>
-<div class="c-code__line">        LOGGER.error(<span class="c-code__stringliteral">&quot;Reading %s failed: %s&quot;</span>, name, error)</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__keywordtype">None</span>, READ_FAILED</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">if</span> value.has_value():</div>
-<div class="c-code__line">        <span class="c-code__keywordflow">return</span> value.value(), <span class="c-code__keywordtype">None</span></div>
-<div class="c-code__line">    <span class="c-code__keywordflow">return</span> <span class="c-code__keywordtype">None</span>, value.no_value_message()</div>
-<div class="c-code__line"> </div>
-<div class="c-code__line"> </div>
-<div class="c-code__line"><span class="c-code__keyword">def </span>hide(text, license_key):</div>
-<div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;!</span></div>
-<div class="c-code__line"><span class="c-code__stringliteral">    The text with the License Key left out, for the server&#39;s log.</span></div>
-<div class="c-code__line"><span class="c-code__stringliteral">    &quot;&quot;&quot;</span></div>
-<div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__keywordflow">return</span> text.replace(license_key, <span class="c-code__stringliteral">&quot;(hidden)&quot;</span>) <span class="c-code__keywordflow">if</span> license_key <span class="c-code__keywordflow">else</span> text</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keyword">def </span>client_ip(address):</div>
@@ -425,7 +551,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2humanco
 <div class="c-code__line">        print_find_out_more()</div>
 <div class="c-code__line">        <span class="c-code__keywordflow">return</span></div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    license_key = ExampleUtils.get_license_key()</div>
+<div class="c-code__line">    license_key = ExampleUtils.get_license_key().strip()</div>
 <div class="c-code__line">    api = api_base(ExampleUtils.get_cloud_endpoint())</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__comment"># Before the flow, ask the cloud whether the key carries</span></div>
@@ -444,8 +570,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2humanco
 <div class="c-code__line"> </div>
 <div class="c-code__line">    <span class="c-code__keywordflow">if</span> <span class="c-code__keywordflow">not</span> license_key.strip():</div>
 <div class="c-code__line">        print(f<span class="c-code__stringliteral">&quot;No {ExampleUtils.LICENSE_KEY_ENV_VAR} set. The page still &quot;</span></div>
-<div class="c-code__line">              <span class="c-code__stringliteral">&quot;shows Passive and Active, but the package redeems a sealed &quot;</span></div>
-<div class="c-code__line">              <span class="c-code__stringliteral">&quot;result only with one, so the level after the browser tests &quot;</span></div>
+<div class="c-code__line">              <span class="c-code__stringliteral">&quot;shows Passive and Active, but this server redeems a sealed &quot;</span></div>
+<div class="c-code__line">              <span class="c-code__stringliteral">&quot;value only with one, so the level after the browser tests &quot;</span></div>
 <div class="c-code__line">              <span class="c-code__stringliteral">&quot;will be Medium.&quot;</span>)</div>
 <div class="c-code__line"> </div>
 <div class="c-code__line">    app = create_app(resource_key, license_key, api)</div>
@@ -456,10 +582,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2humanco
 <div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__keywordflow">if</span> __name__ == <span class="c-code__stringliteral">&quot;__main__&quot;</span>:</div>
 <div class="c-code__line">    main(sys.argv[1:])</div>
-<div class="ttc" id="anamespacefiftyone__pipeline__cloudrequestengine_1_1cloudrequestengine_html"><div class="ttname"><a href="namespacefiftyone__pipeline__cloudrequestengine_1_1cloudrequestengine.html">fiftyone_pipeline_cloudrequestengine.cloudrequestengine</a></div><div class="ttdef"><b>Definition</b> cloudrequestengine.py:1</div></div>
 <div class="ttc" id="anamespacefiftyone__pipeline__cloudrequestengine_1_1constants_html"><div class="ttname"><a href="namespacefiftyone__pipeline__cloudrequestengine_1_1constants.html">fiftyone_pipeline_cloudrequestengine.constants</a></div><div class="ttdef"><b>Definition</b> fiftyone_pipeline_cloudrequestengine/src/fiftyone_pipeline_cloudrequestengine/constants.py:1</div></div>
-<div class="ttc" id="anamespacefiftyone__pipeline__cloudrequestengine_1_1humanconfidence_html"><div class="ttname"><a href="namespacefiftyone__pipeline__cloudrequestengine_1_1humanconfidence.html">fiftyone_pipeline_cloudrequestengine.humanconfidence</a></div><div class="ttdoc">Human Confidence that reaches the publisher&#39;s server sealed.</div><div class="ttdef"><b>Definition</b> humanconfidence.py:1</div></div>
-<div class="ttc" id="anamespacefiftyone__pipeline__core_1_1pipelinebuilder_html"><div class="ttname"><a href="namespacefiftyone__pipeline__core_1_1pipelinebuilder.html">fiftyone_pipeline_core.pipelinebuilder</a></div><div class="ttdef"><b>Definition</b> pipelinebuilder.py:1</div></div>
 <div class="ttc" id="anamespacefiftyone__pipeline__examples_1_1example__utils_html"><div class="ttname"><a href="namespacefiftyone__pipeline__examples_1_1example__utils.html">fiftyone_pipeline_examples.example_utils</a></div><div class="ttdoc">Helpers shared by the examples, for reading their settings from the environment and for turning prope...</div><div class="ttdef"><b>Definition</b> example_utils.py:1</div></div>
 </div><!-- fragment --> </div><!-- primary -->
 </div><!-- inner -->

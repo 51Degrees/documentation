@@ -1,5 +1,6 @@
 var NAVTREEINDEX5 =
 {
+"interfacefiftyone_1_1devicedetection_1_1shared_1_1_device_data.html#af4844c34996783890a6558dda1faa6cc":[3,0,0,3,3,206],
 "interfacefiftyone_1_1devicedetection_1_1shared_1_1_device_data.html#af5309e8f104b5520e990c6cd3ad24fcd":[3,0,0,3,3,9],
 "interfacefiftyone_1_1devicedetection_1_1shared_1_1_device_data.html#af5977a4069841aae385bd032fb72ec29":[3,0,0,3,3,292],
 "interfacefiftyone_1_1devicedetection_1_1shared_1_1_device_data.html#af5c70f069cb51d98fec8eba3775a3825":[3,0,0,3,3,220],

@@ -1,5 +1,17 @@
 var NAVTREEINDEX4 =
 {
+"classtests_1_1test__close_1_1_closing_data.html#a7f5e63297cf8fb7b9c801528af3da42b":[2,18,8,0,0],
+"classtests_1_1test__close_1_1_closing_data.html#ab0a4e281390017c6483532a75699888f":[2,18,8,0,2],
+"classtests_1_1test__close_1_1_closing_element.html":[2,18,8,1],
+"classtests_1_1test__close_1_1_closing_element.html#a2c3c102415f4bd0ed6c65b14cbbdbb3c":[2,18,8,1,3],
+"classtests_1_1test__close_1_1_closing_element.html#a482501af61d25a8dc160f4ca08ab4d92":[2,18,8,1,1],
+"classtests_1_1test__close_1_1_closing_element.html#a53e578d3bad46d22359fbd90b27851b4":[2,18,8,1,0],
+"classtests_1_1test__close_1_1_closing_element.html#aa814bcd363abe35e808d4a3d80429e1e":[2,18,8,1,2],
+"classtests_1_1test__close_1_1_failing_element.html":[2,18,8,3],
+"classtests_1_1test__close_1_1_failing_element.html#a4820d38421ef307851064f1077c56fe6":[2,18,8,3,1],
+"classtests_1_1test__close_1_1_failing_element.html#ae44125d2bd1ee2e39b8ed1308fc95375":[2,18,8,3,0],
+"classtests_1_1test__close_1_1_plain_element.html":[2,18,8,2],
+"classtests_1_1test__close_1_1_plain_element.html#a75e1177ea5183a92098c7742af10381d":[2,18,8,2,1],
 "classtests_1_1test__close_1_1_plain_element.html#acba1ef944cbdfbe79c520866688483ae":[2,18,8,2,0],
 "classtests_1_1test__close_1_1_recorded_element.html":[2,18,8,4],
 "classtests_1_1test__close_1_1_recorded_element.html#a65e9fd8828a0a04e01a953dc5067bf5f":[2,18,8,4,2],
@@ -237,17 +249,5 @@ var NAVTREEINDEX4 =
 "classtests_1_1test__datafile__published__date_1_1_published_date_test_case.html#af5245a53a64578ce15f967a45f0c3b88":[2,18,22,2,6],
 "classtests_1_1test__datafile__published__date_1_1_watched_file_tests.html":[2,18,22,4],
 "classtests_1_1test__datafile__published__date_1_1_watched_file_tests.html#a3f178178fd4f6a741f0699e8b47a8d62":[2,18,22,4,3],
-"classtests_1_1test__datafile__published__date_1_1_watched_file_tests.html#a74e5199cbe22067eb8c360d7b255c721":[2,18,22,4,0],
-"classtests_1_1test__datafile__published__date_1_1_watched_file_tests.html#a836dc2566c16d0fbd4688dfdc677c265":[2,18,22,4,5],
-"classtests_1_1test__datafile__published__date_1_1_watched_file_tests.html#a8bb1b3ee4e2a2588555b4dd524fb73fd":[2,18,22,4,1],
-"classtests_1_1test__datafile__published__date_1_1_watched_file_tests.html#a9748189675474ca029800f82cc9088d6":[2,18,22,4,2],
-"classtests_1_1test__datafile__published__date_1_1_watched_file_tests.html#ad567aedaeb31209667ab8b17f5b993a3":[2,18,22,4,6],
-"classtests_1_1test__datafile__published__date_1_1_watched_file_tests.html#aeb1a651ece2f5fb0e9f1d0e9784b510b":[2,18,22,4,4],
-"classtests_1_1test__datafile__published__date_1_1_watched_file_tests.html#afdc403a01e889b6ba5aee0d773ff1b38":[2,18,22,4,7],
-"classtests_1_1test__datafile__refresh_1_1_data_file_refresh_tests.html":[2,18,23,1],
-"classtests_1_1test__datafile__refresh_1_1_data_file_refresh_tests.html#a6c706856cbd33bb895ae05d10b7aacb8":[2,18,23,1,3],
-"classtests_1_1test__datafile__refresh_1_1_data_file_refresh_tests.html#a8d9648d8902f1d9e20c6503ad93b3377":[2,18,23,1,2],
-"classtests_1_1test__datafile__refresh_1_1_data_file_refresh_tests.html#a95cb5e7d6837961f3e19ea719dd840b2":[2,18,23,1,4],
-"classtests_1_1test__datafile__refresh_1_1_data_file_refresh_tests.html#a968fb5ddcaee64d6e5c0399ab4f13c08":[2,18,23,1,0],
-"classtests_1_1test__datafile__refresh_1_1_data_file_refresh_tests.html#aaad1003b524a15de98da111f54816f20":[2,18,23,1,1]
+"classtests_1_1test__datafile__published__date_1_1_watched_file_tests.html#a74e5199cbe22067eb8c360d7b255c721":[2,18,22,4,0]
 };

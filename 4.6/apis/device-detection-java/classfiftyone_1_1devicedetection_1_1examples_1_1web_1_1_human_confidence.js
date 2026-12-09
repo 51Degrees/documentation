@@ -12,8 +12,8 @@ var classfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence =
     [ "DEFAULT_ENDPOINT", "classfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence.html#a4b512bdaa3b049bddf0433eab3d5549c", null ],
     [ "DEFAULT_PORT", "classfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence.html#a950ed6770e04ed2288b724dc703b295e", null ],
     [ "HTTP_PORTS_ENV_VAR", "classfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence.html#a24d0b9cc4c06e9754b1b361c54414710", null ],
+    [ "LICENSE_HEADER", "classfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence.html#a9d09e47de20bde1a5bb3bef6452f28d1", null ],
     [ "NOT_IN_KEY", "classfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence.html#ad501688fbf68ef1d5216ba7020d87af6", null ],
-    [ "PAGE_PARAMETER", "classfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence.html#a192b4e8c28bfb7976b4724fd18a66244", null ],
-    [ "PASSIVE_VALUES", "classfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence.html#abacdcb2dae235c42c0d6ecb07877f41a", null ],
+    [ "REDEEM_PATH", "classfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence.html#af4d8180029a4a0b31d7821e21cf13504", null ],
     [ "SEALED_PARAMETER", "classfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence.html#ab8e907839b34993dab3625b4a0886312", null ]
 ];
