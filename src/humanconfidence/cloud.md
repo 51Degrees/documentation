@@ -21,7 +21,7 @@ If you'd rather see how much of your traffic is people before you change what an
 
 First, [create a Resource Key from this link](https://configure.51degrees.com/AQRVdgJ-fPDE5gU130g). It opens with the properties Human Confidence needs already ticked. Add the License Key from your plan. See @ref Services_Cloud_ResourceKeys for more. The key sits in your holding page where anyone can read it, so limit it to your own domains. Otherwise someone else could use it and spend your requests.
 
-1. The first time a session asks for a protected page, the server sends a holding page with `Cache-Control: no-store`. The server also makes a random value for the session and keeps it in the session. The page loads `https://cloud.51degrees.com/api/v4/RESOURCE_KEY.js?transaction=VALUE`, with your Resource Key in place of `RESOURCE_KEY` and the session's value in place of `VALUE`. When the script completes, the page posts `derived.humanconfidence`, the sealed value, to `/human-check` on your server as `humanconfidence`, and reloads. If the script hasn't completed after 3 seconds, the page posts an empty value and reloads.
+1. The first time a session asks for a protected page, the server sends a holding page with `Cache-Control: no-store`. The server also makes a random value for the session and keeps it in the session. The page loads `https://cloud.51degrees.com/api/v4/RESOURCE_KEY.js?transaction=VALUE`, with your Resource Key in place of `RESOURCE_KEY` and the session's value in place of `VALUE`. When the script completes, the page posts `derived.humanconfidence`, the sealed value, to `/human-check` on your server as `humanconfidence`, and reloads. If the script hasn't completed after 10 seconds, the page posts an empty value and reloads.
 2. The server takes the session's value out of the session, so it's used once, and posts it as `transaction` with the sealed value as `sealedResult` to `https://cloud.51degrees.com/api/v4/hc/redeem`, with your License Key in the `X-51D-License-Key` header. A JSON answer whose `status` is `success` gives `humanConfidence`, which is High, Medium, or Low. A sealed value made for another session doesn't redeem, and counts as Medium. The server keeps the answer in the session for 30 minutes.
 3. Every later request for a protected page or API uses the kept value. When it's more than 30 minutes old, a page sends the holding page again, and the API refuses the call.
 
@@ -93,8 +93,8 @@ function send(value) {
     body: 'humanconfidence=' + encodeURIComponent(value || '')
   }).finally(function () { location.reload(); });
 }
-// If the script hasn't completed after 3 seconds, carry on without it.
-setTimeout(function () { send(''); }, 3000);
+// If the script hasn't completed after 10 seconds, carry on without it.
+setTimeout(function () { send(''); }, 10000);
 if (typeof fod !== 'undefined') {
   fod.complete(function (data) {
     send(data.derived && data.derived.humanconfidence);
@@ -261,8 +261,8 @@ function send(value) {
     body: 'humanconfidence=' + encodeURIComponent(value || '')
   }).finally(function () { location.reload(); });
 }
-// If the script hasn't completed after 3 seconds, carry on without it.
-setTimeout(function () { send(''); }, 3000);
+// If the script hasn't completed after 10 seconds, carry on without it.
+setTimeout(function () { send(''); }, 10000);
 if (typeof fod !== 'undefined') {
   fod.complete(function (data) {
     send(data.derived && data.derived.humanconfidence);
@@ -438,8 +438,8 @@ function send(value) {
     body: 'humanconfidence=' + encodeURIComponent(value || '')
   }).finally(function () { location.reload(); });
 }
-// If the script hasn't completed after 3 seconds, carry on without it.
-setTimeout(function () { send(''); }, 3000);
+// If the script hasn't completed after 10 seconds, carry on without it.
+setTimeout(function () { send(''); }, 10000);
 if (typeof fod !== 'undefined') {
   fod.complete(function (data) {
     send(data.derived && data.derived.humanconfidence);
