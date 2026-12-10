@@ -114,8 +114,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_integrations_
 <p>Select only the properties you will send. HardwareName, PriceBand, and ReleaseAge depend on the detected model. For some devices, including iPhones, the client script gathers additional evidence before sending the event.</p>
 <p>The key sits in your page where anyone can read it, so limit it to your own domains, otherwise someone else could spend your requests.</p>
 <h2 class="doxsection" id="step-2-send-the-pages-event-to-ga4">Step 2. Send the page's event to GA4<a class="headerlink" href="#step-2-send-the-pages-event-to-ga4" aria-label="Permalink to this section">🔗</a></h2>
-<p>Add the 51Degrees script below your Google tag (gtag.js), with your Resource Key in place of <code>RESOURCE_KEY</code>. When the script finishes, <code>fod.complete</code> passes the values to your function, and the function sends them to GA4 as one event called <code>fod</code>. A property that isn't on your key is left out of the event.</p>
-<div class="c-code__block c-code__block--outline"><div class="c-code__line">&lt;script src=&quot;https://cloud.51degrees.com/api/v4/RESOURCE_KEY.js&quot;&gt;&lt;/script&gt;</div>
+<p>Add the 51Degrees script below your Google tag (gtag.js), with your Resource Key in place of <code>RESOURCE_KEY</code> and your GA4 measurement ID in place of <code>MEASUREMENT_ID</code>. Your server makes a random value for each visitor's session, keeps it in the session, and puts it in the script address in place of <code>SESSION_TRANSACTION</code>, as step 3 of the <a class="el" href="_human_confidence__quickstart.html" title="Human Confidence quick start">Human Confidence quick start</a> says. When the script finishes, <code>fod.complete</code> passes the values to your function, and the function sends them to GA4 as one event called <code>fod</code>. A property that isn't on your key is left out of the event. Human Confidence is the exception. The page only has it sealed, so the function sends the sealed value to your server instead, with the visit's GA4 client ID and session ID, and step 3 sends it on to GA4.</p>
+<div class="c-code__block c-code__block--outline"><div class="c-code__line">&lt;script src=&quot;https://cloud.51degrees.com/api/v4/RESOURCE_KEY.js?transaction=SESSION_TRANSACTION&quot;&gt;&lt;/script&gt;</div>
 <div class="c-code__line">&lt;script&gt;</div>
 <div class="c-code__line">  var fodSent = false;</div>
 <div class="c-code__line">  fod.complete(function (data) {</div>
@@ -138,15 +138,348 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_integrations_
 <div class="c-code__line">    [&#39;countrycode&#39;, &#39;state&#39;, &#39;region&#39;]</div>
 <div class="c-code__line">      .forEach(function (property) { add(&#39;ip&#39;, property); });</div>
 <div class="c-code__line">    gtag(&#39;event&#39;, &#39;fod&#39;, params);</div>
+<div class="c-code__line">    // Human Confidence is sealed here. Send it to your server with this</div>
+<div class="c-code__line">    // visit&#39;s GA4 client ID and session ID, and the server sends the level</div>
+<div class="c-code__line">    // to GA4 on the same event.</div>
+<div class="c-code__line">    if (data.derived &amp;&amp; data.derived.humanconfidence) {</div>
+<div class="c-code__line">      gtag(&#39;get&#39;, &#39;MEASUREMENT_ID&#39;, &#39;client_id&#39;, function (clientId) {</div>
+<div class="c-code__line">        gtag(&#39;get&#39;, &#39;MEASUREMENT_ID&#39;, &#39;session_id&#39;, function (sessionId) {</div>
+<div class="c-code__line">          fetch(&#39;/human-check&#39;, {</div>
+<div class="c-code__line">            method: &#39;POST&#39;,</div>
+<div class="c-code__line">            body: new URLSearchParams({</div>
+<div class="c-code__line">              humanconfidence: data.derived.humanconfidence,</div>
+<div class="c-code__line">              ga_client_id: clientId || &#39;&#39;,</div>
+<div class="c-code__line">              ga_session_id: sessionId || &#39;&#39;</div>
+<div class="c-code__line">            })</div>
+<div class="c-code__line">          });</div>
+<div class="c-code__line">        });</div>
+<div class="c-code__line">      });</div>
+<div class="c-code__line">    }</div>
 <div class="c-code__line">  });</div>
 <div class="c-code__line">&lt;/script&gt;</div>
 </div><!-- fragment --><p>The event doesn't include a page view.</p>
-<p>You won't find Human Confidence in this event. The page only ever has it as a sealed value, which the page passes to your own server. Your server redeems the sealed value and sends <code>derived_humanconfidence</code> to GA4. <a class="el" href="_human_confidence__analytics.html" title="Human and bot traffic in your analytics">Human and bot traffic in your analytics</a> takes you through the steps.</p>
 <p>While testing, add <code>debug_mode: true</code> to the event parameters and watch for <code>fod</code> in DebugView (Admin, then Data display). Take it out before you go live.</p>
-<h2 class="doxsection" id="step-3-register-the-custom-dimensions">Step 3. Register the custom dimensions<a class="headerlink" href="#step-3-register-the-custom-dimensions" aria-label="Permalink to this section">🔗</a></h2>
+<h2 class="doxsection" id="step-3-send-human-confidence-from-your-server">Step 3. Send Human Confidence from your server<a class="headerlink" href="#step-3-send-human-confidence-from-your-server" aria-label="Permalink to this section">🔗</a></h2>
+<p>Your server redeems the sealed value, as step 4 of the <a class="el" href="_human_confidence__quickstart.html" title="Human Confidence quick start">Human Confidence quick start</a> shows, and then sends the level to GA4 through Google's <a href="https://developers.google.com/analytics/devguides/collection/protocol/ga4">Measurement Protocol</a>. It sends <code>derived_humanconfidence</code> on the same <code>fod</code> event, with the client ID and session ID the page sent, so GA4 joins it to the visit. A cloud that can't be reached gives Medium, and Medium is sent too.</p>
+<p>The send needs a Measurement Protocol API secret. Create one in GA4 under Admin, then Data streams, then your web stream, then Measurement Protocol API secrets. Google says the API secret is private, so keep it on your server and never put it in a page. The examples read the measurement ID and the secret from the <code>_51DEGREES_GA4_MEASUREMENT_ID</code> and <code>_51DEGREES_GA4_API_SECRET</code> environment variables, and send nothing unless both are set and the page sent a client ID.</p>
+<p>Here's the send in each language, from that language's Human Confidence gate example, which <a class="el" href="_services__cloud__human_confidence.html" title="Deploy Human Confidence with the cloud">Deploy Human Confidence with the cloud</a> shows in full. The names in capitals are set at the top of the example.</p>
+<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="php" onclick="showSnippet(this,'php')">PHP</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <button class="b-btn b-btn--tab" data-lang="python" onclick="showSnippet(this,'python')">Python</button>   <button class="b-btn b-btn--tab" data-lang="go" onclick="showSnippet(this,'go')">Go</button>   <button class="b-btn b-btn--tab" data-lang="rust" onclick="showSnippet(this,'rust')">Rust</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Choose a language to see the server code.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment">// Sends the level to GA4 as the page&#39;s own event, fod, through the</span></div>
+<div class="c-code__line"><span class="c-code__comment">// Measurement Protocol, so it joins the visitor&#39;s visit. It sends only when</span></div>
+<div class="c-code__line"><span class="c-code__comment">// both GA4 settings are set and the page sent its GA4 client ID.</span></div>
+<div class="c-code__line">async Task SendToGa4(<span class="c-code__keywordtype">string</span> answer, <span class="c-code__keywordtype">string</span>? clientId, <span class="c-code__keywordtype">string</span>? sessionId)</div>
+<div class="c-code__line">{</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (ga4Id.Length == 0 || ga4Secret.Length == 0</div>
+<div class="c-code__line">        || Regex.IsMatch(clientId ?? <span class="c-code__stringliteral">&quot;&quot;</span>, <span class="c-code__stringliteral">@&quot;^[A-Za-z0-9_.-]{1,100}\z&quot;</span>) == <span class="c-code__keyword">false</span>)</div>
+<div class="c-code__line">    {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    var parameters = <span class="c-code__keyword">new</span> Dictionary&lt;string, object&gt;</div>
+<div class="c-code__line">    {</div>
+<div class="c-code__line">        [<span class="c-code__stringliteral">&quot;derived_humanconfidence&quot;</span>] = answer,</div>
+<div class="c-code__line">    };</div>
+<div class="c-code__line">    <span class="c-code__comment">// The session ID joins the event to the visit the page&#39;s tag started.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (Regex.IsMatch(sessionId ?? <span class="c-code__stringliteral">&quot;&quot;</span>, <span class="c-code__stringliteral">@&quot;^[0-9]{1,15}\z&quot;</span>))</div>
+<div class="c-code__line">    {</div>
+<div class="c-code__line">        parameters[<span class="c-code__stringliteral">&quot;session_id&quot;</span>] =</div>
+<div class="c-code__line">            <span class="c-code__keywordtype">long</span>.Parse(sessionId!, CultureInfo.InvariantCulture);</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    <span class="c-code__keyword">using </span>var request = <span class="c-code__keyword">new</span> HttpRequestMessage(HttpMethod.Post, ga4Endpoint</div>
+<div class="c-code__line">        + <span class="c-code__stringliteral">&quot;?measurement_id=&quot;</span> + Uri.EscapeDataString(ga4Id)</div>
+<div class="c-code__line">        + <span class="c-code__stringliteral">&quot;&amp;api_secret=&quot;</span> + Uri.EscapeDataString(ga4Secret))</div>
+<div class="c-code__line">    {</div>
+<div class="c-code__line">        Content = <span class="c-code__keyword">new</span> StringContent(JsonSerializer.Serialize(<span class="c-code__keyword">new</span></div>
+<div class="c-code__line">        {</div>
+<div class="c-code__line">            client_id = clientId,</div>
+<div class="c-code__line">            events = new[] { new { name = <span class="c-code__stringliteral">&quot;fod&quot;</span>, @params = parameters } },</div>
+<div class="c-code__line">        })),</div>
+<div class="c-code__line">    };</div>
+<div class="c-code__line">    request.Content.Headers.ContentType =</div>
+<div class="c-code__line">        <span class="c-code__keyword">new</span> MediaTypeHeaderValue(<span class="c-code__stringliteral">&quot;application/json&quot;</span>);</div>
+<div class="c-code__line">    HttpResponseMessage response;</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">try</span></div>
+<div class="c-code__line">    {</div>
+<div class="c-code__line">        response = await cloud.SendAsync(request);</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">catch</span> (Exception e) when (e is HttpRequestException or TaskCanceledException)</div>
+<div class="c-code__line">    {</div>
+<div class="c-code__line">        <span class="c-code__comment">// The error&#39;s text can hold the URL, and so the API secret, so only</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// its kind is logged.</span></div>
+<div class="c-code__line">        Console.Error.WriteLine($<span class="c-code__stringliteral">&quot;GA4: {e.GetType().Name}&quot;</span>);</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    <span class="c-code__keyword">using</span> (response)</div>
+<div class="c-code__line">    {</div>
+<div class="c-code__line">        <span class="c-code__comment">// GA4 answers with no body. Its validation server answers with what</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// is wrong with the event, if anything.</span></div>
+<div class="c-code__line">        var text = await response.Content.ReadAsStringAsync();</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> (response.IsSuccessStatusCode == <span class="c-code__keyword">false</span> || text.Length &gt; 0)</div>
+<div class="c-code__line">        {</div>
+<div class="c-code__line">            Console.WriteLine($<span class="c-code__stringliteral">&quot;GA4: {(int)response.StatusCode} {text}&quot;</span>);</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="java" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
+<div class="c-code__line"><span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> sendToGa4(String answer, String clientId, String sessionId) {</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (GA4_ID.isEmpty() || GA4_SECRET.isEmpty() || clientId == <span class="c-code__keyword">null</span></div>
+<div class="c-code__line">            || clientId.matches(<span class="c-code__stringliteral">&quot;[A-Za-z0-9_.-]{1,100}&quot;</span>) == <span class="c-code__keyword">false</span>) {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    String params = <span class="c-code__stringliteral">&quot;{\&quot;derived_humanconfidence\&quot;:&quot;</span> + JSONObject.quote(answer);</div>
+<div class="c-code__line">    <span class="c-code__comment">// The session ID joins the event to the visit the page&#39;s tag started.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (sessionId != <span class="c-code__keyword">null</span> &amp;&amp; sessionId.matches(<span class="c-code__stringliteral">&quot;[0-9]{1,15}&quot;</span>)) {</div>
+<div class="c-code__line">        params += <span class="c-code__stringliteral">&quot;,\&quot;session_id\&quot;:&quot;</span> + Long.parseLong(sessionId);</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    String body = <span class="c-code__stringliteral">&quot;{\&quot;client_id\&quot;:&quot;</span> + JSONObject.quote(clientId)</div>
+<div class="c-code__line">            + <span class="c-code__stringliteral">&quot;,\&quot;events\&quot;:[{\&quot;name\&quot;:\&quot;fod\&quot;,\&quot;params\&quot;:&quot;</span> + params + <span class="c-code__stringliteral">&quot;}}]}&quot;</span>;</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">try</span> {</div>
+<div class="c-code__line">        HttpURLConnection connection = (HttpURLConnection) URI.create(</div>
+<div class="c-code__line">                GA4_ENDPOINT</div>
+<div class="c-code__line">                + <span class="c-code__stringliteral">&quot;?measurement_id=&quot;</span> + encode(GA4_ID)</div>
+<div class="c-code__line">                + <span class="c-code__stringliteral">&quot;&amp;api_secret=&quot;</span> + encode(GA4_SECRET)).toURL().openConnection();</div>
+<div class="c-code__line">        connection.setConnectTimeout(TIMEOUT_MS);</div>
+<div class="c-code__line">        connection.setReadTimeout(TIMEOUT_MS);</div>
+<div class="c-code__line">        connection.setRequestMethod(<span class="c-code__stringliteral">&quot;POST&quot;</span>);</div>
+<div class="c-code__line">        connection.setDoOutput(<span class="c-code__keyword">true</span>);</div>
+<div class="c-code__line">        connection.setRequestProperty(<span class="c-code__stringliteral">&quot;Content-Type&quot;</span>, <span class="c-code__stringliteral">&quot;application/json&quot;</span>);</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">try</span> (OutputStream out = connection.getOutputStream()) {</div>
+<div class="c-code__line">            out.write(body.getBytes(StandardCharsets.UTF_8));</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        <span class="c-code__keywordtype">int</span> status = connection.getResponseCode();</div>
+<div class="c-code__line">        InputStream in = status / 100 == 2</div>
+<div class="c-code__line">                ? connection.getInputStream()</div>
+<div class="c-code__line">                : connection.getErrorStream();</div>
+<div class="c-code__line">        <span class="c-code__comment">// GA4 answers with no body. Its validation server answers with what is</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// wrong with the event, if anything.</span></div>
+<div class="c-code__line">        String text = in == <span class="c-code__keyword">null</span> ? <span class="c-code__stringliteral">&quot;&quot;</span> : readAll(in);</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> (status / 100 != 2 || text.isEmpty() == <span class="c-code__keyword">false</span>) {</div>
+<div class="c-code__line">            System.out.println(<span class="c-code__stringliteral">&quot;GA4: &quot;</span> + status + <span class="c-code__stringliteral">&quot; &quot;</span> + text);</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">    } <span class="c-code__keywordflow">catch</span> (IOException | IllegalArgumentException e) {</div>
+<div class="c-code__line">        <span class="c-code__comment">// The error&#39;s text can hold the URL, and so the API secret, so only</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// its kind is logged.</span></div>
+<div class="c-code__line">        System.err.println(<span class="c-code__stringliteral">&quot;GA4: &quot;</span> + e.getClass().getSimpleName());</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="php" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
+<div class="c-code__line"><span class="c-code__keyword">function</span> sendToGa4(<span class="c-code__keywordtype">string</span> $answer, $clientId, $sessionId): void</div>
+<div class="c-code__line">{</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (GA4_ID === <span class="c-code__stringliteral">&#39;&#39;</span> || GA4_SECRET === <span class="c-code__stringliteral">&#39;&#39;</span> || !is_string($clientId) ||</div>
+<div class="c-code__line">        preg_match(<span class="c-code__stringliteral">&#39;/^[A-Za-z0-9_.-]{1,100}\z/&#39;</span>, $clientId) !== 1) {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    $params = [<span class="c-code__stringliteral">&#39;derived_humanconfidence&#39;</span> =&gt; $answer];</div>
+<div class="c-code__line">    <span class="c-code__comment">// The session ID joins the event to the visit the page&#39;s tag started.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (is_string($sessionId) &amp;&amp; preg_match(<span class="c-code__stringliteral">&#39;/^[0-9]{1,15}\z/&#39;</span>, $sessionId) === 1) {</div>
+<div class="c-code__line">        $params[<span class="c-code__stringliteral">&#39;session_id&#39;</span>] = (int) $sessionId;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    $curl = curl_init(GA4_ENDPOINT .</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&#39;?measurement_id=&#39;</span> . rawurlencode(GA4_ID) .</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&#39;&amp;api_secret=&#39;</span> . rawurlencode(GA4_SECRET));</div>
+<div class="c-code__line">    curl_setopt_array($curl, [</div>
+<div class="c-code__line">        CURLOPT_POST =&gt; <span class="c-code__keyword">true</span>,</div>
+<div class="c-code__line">        CURLOPT_HTTPHEADER =&gt; [<span class="c-code__stringliteral">&#39;Content-Type: application/json&#39;</span>],</div>
+<div class="c-code__line">        CURLOPT_POSTFIELDS =&gt; json_encode([</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&#39;client_id&#39;</span> =&gt; $clientId,</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&#39;events&#39;</span> =&gt; [[<span class="c-code__stringliteral">&#39;name&#39;</span> =&gt; <span class="c-code__stringliteral">&#39;fod&#39;</span>, <span class="c-code__stringliteral">&#39;params&#39;</span> =&gt; $params]]</div>
+<div class="c-code__line">        ]),</div>
+<div class="c-code__line">        CURLOPT_TIMEOUT_MS =&gt; TIMEOUT_MS,</div>
+<div class="c-code__line">        CURLOPT_NOSIGNAL =&gt; <span class="c-code__keyword">true</span>,</div>
+<div class="c-code__line">        CURLOPT_RETURNTRANSFER =&gt; <span class="c-code__keyword">true</span></div>
+<div class="c-code__line">    ]);</div>
+<div class="c-code__line">    $body = curl_exec($curl);</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (!is_string($body)) {</div>
+<div class="c-code__line">        <span class="c-code__comment">// curl&#39;s error text can hold the URL, and so the API secret, so</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// only its kind is logged.</span></div>
+<div class="c-code__line">        error_log(<span class="c-code__stringliteral">&#39;GA4: &#39;</span> . curl_strerror(curl_errno($curl)));</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);</div>
+<div class="c-code__line">    <span class="c-code__comment">// GA4 answers with no body. Its validation server answers with what is</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// wrong with the event, if anything.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($status &lt; 200 || $status &gt; 299 || $body !== <span class="c-code__stringliteral">&#39;&#39;</span>) {</div>
+<div class="c-code__line">        error_log(<span class="c-code__stringliteral">&quot;GA4: {$status} {$body}&quot;</span>);</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="node" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">/**</div>
+<div class="c-code__line"> * Sends the level to GA4 as the page&#39;s own event, fod, through the</div>
+<div class="c-code__line"> * Measurement Protocol, so it joins the visitor&#39;s visit. It sends only when</div>
+<div class="c-code__line"> * both GA4 settings are set and the page sent its GA4 client ID.</div>
+<div class="c-code__line"> *</div>
+<div class="c-code__line"> * @param {string} answer High, Medium or Low</div>
+<div class="c-code__line"> * @param {string|null} clientId the page&#39;s GA4 client ID</div>
+<div class="c-code__line"> * @param {string|null} sessionId the page&#39;s GA4 session ID</div>
+<div class="c-code__line"> */</div>
+<div class="c-code__line">async function sendToGa4 (answer, clientId, sessionId) {</div>
+<div class="c-code__line">  if (!GA4_ID || !GA4_SECRET || !/^[\w.-]{1,100}$/.test(clientId || &#39;&#39;)) {</div>
+<div class="c-code__line">    return;</div>
+<div class="c-code__line">  }</div>
+<div class="c-code__line">  const params = { derived_humanconfidence: answer };</div>
+<div class="c-code__line">  // The session ID joins the event to the visit the page&#39;s tag started.</div>
+<div class="c-code__line">  if (/^\d{1,15}$/.test(sessionId || &#39;&#39;)) params.session_id = Number(sessionId);</div>
+<div class="c-code__line">  try {</div>
+<div class="c-code__line">    const response = await fetch(GA4_ENDPOINT +</div>
+<div class="c-code__line">      &#39;?measurement_id=&#39; + encodeURIComponent(GA4_ID) +</div>
+<div class="c-code__line">      &#39;&amp;api_secret=&#39; + encodeURIComponent(GA4_SECRET), {</div>
+<div class="c-code__line">      method: &#39;POST&#39;,</div>
+<div class="c-code__line">      headers: { &#39;Content-Type&#39;: &#39;application/json&#39; },</div>
+<div class="c-code__line">      body: JSON.stringify({</div>
+<div class="c-code__line">        client_id: clientId,</div>
+<div class="c-code__line">        events: [{ name: &#39;fod&#39;, params }]</div>
+<div class="c-code__line">      }),</div>
+<div class="c-code__line">      signal: AbortSignal.timeout(TIMEOUT_MS)</div>
+<div class="c-code__line">    });</div>
+<div class="c-code__line">    // GA4 answers with no body. Its validation server answers with what is</div>
+<div class="c-code__line">    // wrong with the event, if anything.</div>
+<div class="c-code__line">    const text = await response.text();</div>
+<div class="c-code__line">    if (!response.ok || text) console.log(&#39;GA4:&#39;, response.status, text);</div>
+<div class="c-code__line">  } catch (error) {</div>
+<div class="c-code__line">    console.error(&#39;GA4:&#39;, error.message);</div>
+<div class="c-code__line">  }</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="python" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__keyword">def </span>send_to_ga4(answer, client_id, session_id):</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    Sends the level to GA4 as the page&#39;s own event, fod, through the</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    Measurement Protocol, so it joins the visitor&#39;s visit. It sends only</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    when both GA4 settings are set and the page sent its GA4 client ID.</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral"></span> </div>
+<div class="c-code__line"><span class="c-code__stringliteral">    answer is High, Medium or Low, and client_id and session_id the page&#39;s</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    GA4 client ID and session ID, or None.</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (<span class="c-code__keywordflow">not</span> GA4_ID <span class="c-code__keywordflow">or</span> <span class="c-code__keywordflow">not</span> GA4_SECRET <span class="c-code__keywordflow">or</span></div>
+<div class="c-code__line">            <span class="c-code__keywordflow">not</span> re.fullmatch(<span class="c-code__stringliteral">r&quot;[A-Za-z0-9_.-]{1,100}&quot;</span>, client_id <span class="c-code__keywordflow">or</span> <span class="c-code__stringliteral">&quot;&quot;</span>)):</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span></div>
+<div class="c-code__line">    params = {<span class="c-code__stringliteral">&quot;derived_humanconfidence&quot;</span>: answer}</div>
+<div class="c-code__line">    <span class="c-code__comment"># The session ID joins the event to the visit the page&#39;s tag started.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> re.fullmatch(<span class="c-code__stringliteral">r&quot;[0-9]{1,15}&quot;</span>, session_id <span class="c-code__keywordflow">or</span> <span class="c-code__stringliteral">&quot;&quot;</span>):</div>
+<div class="c-code__line">        params[<span class="c-code__stringliteral">&quot;session_id&quot;</span>] = int(session_id)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">try</span>:</div>
+<div class="c-code__line">        response = requests.post(</div>
+<div class="c-code__line">            GA4_ENDPOINT +</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;?measurement_id=&quot;</span> + urllib.parse.quote(GA4_ID, safe=<span class="c-code__stringliteral">&quot;&quot;</span>) +</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;&amp;api_secret=&quot;</span> + urllib.parse.quote(GA4_SECRET, safe=<span class="c-code__stringliteral">&quot;&quot;</span>),</div>
+<div class="c-code__line">            headers={<span class="c-code__stringliteral">&quot;Content-Type&quot;</span>: <span class="c-code__stringliteral">&quot;application/json&quot;</span>},</div>
+<div class="c-code__line">            data=json.dumps({</div>
+<div class="c-code__line">                <span class="c-code__stringliteral">&quot;client_id&quot;</span>: client_id,</div>
+<div class="c-code__line">                <span class="c-code__stringliteral">&quot;events&quot;</span>: [{<span class="c-code__stringliteral">&quot;name&quot;</span>: <span class="c-code__stringliteral">&quot;fod&quot;</span>, <span class="c-code__stringliteral">&quot;params&quot;</span>: params}]</div>
+<div class="c-code__line">            }, separators=(<span class="c-code__stringliteral">&quot;,&quot;</span>, <span class="c-code__stringliteral">&quot;:&quot;</span>)),</div>
+<div class="c-code__line">            timeout=TIMEOUT_SECONDS)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">except</span> requests.RequestException <span class="c-code__keyword">as</span> error:</div>
+<div class="c-code__line">        <span class="c-code__comment"># The error&#39;s text holds the URL, and so the API secret, so only</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># its kind is logged.</span></div>
+<div class="c-code__line">        print(<span class="c-code__stringliteral">&quot;GA4:&quot;</span>, type(error).__name__, file=sys.stderr, flush=<span class="c-code__keyword">True</span>)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># GA4 answers with no body. Its validation server answers with what is</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># wrong with the event, if anything.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> <span class="c-code__keywordflow">not</span> 200 &lt;= response.status_code &lt; 300 <span class="c-code__keywordflow">or</span> response.text:</div>
+<div class="c-code__line">        print(<span class="c-code__stringliteral">&quot;GA4:&quot;</span>, response.status_code, response.text, flush=<span class="c-code__keyword">True</span>)</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="go" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">// sendToGa4 sends the level to GA4 as the page&#39;s own event, fod, through the</div>
+<div class="c-code__line">// Measurement Protocol, so it joins the visitor&#39;s visit. It sends only when</div>
+<div class="c-code__line">// both GA4 settings are set and the page sent its GA4 client ID. answer is</div>
+<div class="c-code__line">// High, Medium or Low, and clientID and sessionID the page&#39;s GA4 client ID</div>
+<div class="c-code__line">// and session ID.</div>
+<div class="c-code__line">func sendToGa4(answer, clientID, sessionID string) {</div>
+<div class="c-code__line">    if ga4ID == &quot;&quot; || ga4Secret == &quot;&quot; || !ga4ClientID.MatchString(clientID) {</div>
+<div class="c-code__line">        return</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    params := map[string]any{&quot;derived_humanconfidence&quot;: answer}</div>
+<div class="c-code__line">    // The session ID joins the event to the visit the page&#39;s tag started.</div>
+<div class="c-code__line">    if ga4SessionID.MatchString(sessionID) {</div>
+<div class="c-code__line">        params[&quot;session_id&quot;], _ = strconv.ParseInt(sessionID, 10, 64)</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    body, _ := json.Marshal(struct {</div>
+<div class="c-code__line">        ClientID string `json:&quot;client_id&quot;`</div>
+<div class="c-code__line">        Events   []any  `json:&quot;events&quot;`</div>
+<div class="c-code__line">    }{clientID, []any{map[string]any{&quot;name&quot;: &quot;fod&quot;, &quot;params&quot;: params}}})</div>
+<div class="c-code__line">    request, err := http.NewRequest(http.MethodPost, ga4Endpoint+</div>
+<div class="c-code__line">        &quot;?measurement_id=&quot;+url.QueryEscape(ga4ID)+</div>
+<div class="c-code__line">        &quot;&amp;api_secret=&quot;+url.QueryEscape(ga4Secret), strings.NewReader(string(body)))</div>
+<div class="c-code__line">    if err != nil {</div>
+<div class="c-code__line">        fmt.Fprintln(os.Stderr, &quot;GA4: the endpoint is not a URL&quot;)</div>
+<div class="c-code__line">        return</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    request.Header.Set(&quot;Content-Type&quot;, &quot;application/json&quot;)</div>
+<div class="c-code__line">    response, err := client.Do(request)</div>
+<div class="c-code__line">    var text []byte</div>
+<div class="c-code__line">    if err == nil {</div>
+<div class="c-code__line">        defer response.Body.Close()</div>
+<div class="c-code__line">        text, err = io.ReadAll(response.Body)</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    if err != nil {</div>
+<div class="c-code__line">        // The error&#39;s text holds the URL, and so the API secret, so only its</div>
+<div class="c-code__line">        // kind is logged.</div>
+<div class="c-code__line">        kind := &quot;request failed&quot;</div>
+<div class="c-code__line">        if e, ok := err.(net.Error); ok &amp;&amp; e.Timeout() {</div>
+<div class="c-code__line">            kind = &quot;timeout&quot;</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        fmt.Fprintln(os.Stderr, &quot;GA4:&quot;, kind)</div>
+<div class="c-code__line">        return</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    // GA4 answers with no body. Its validation server answers with what is</div>
+<div class="c-code__line">    // wrong with the event, if anything.</div>
+<div class="c-code__line">    if response.StatusCode &lt; 200 || response.StatusCode &gt; 299 || len(text) &gt; 0 {</div>
+<div class="c-code__line">        fmt.Println(&quot;GA4:&quot;, response.StatusCode, string(text))</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="rust" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">/// Sends the level to GA4 as the page&#39;s own event, fod, through the</div>
+<div class="c-code__line">/// Measurement Protocol, so it joins the visitor&#39;s visit. It sends only when</div>
+<div class="c-code__line">/// both GA4 settings are set and the page sent its GA4 client ID. The answer</div>
+<div class="c-code__line">/// is High, Medium or Low, and the client ID and session ID are the page&#39;s.</div>
+<div class="c-code__line">async fn send_to_ga4(answer: &amp;str, client_id: Option&lt;&amp;str&gt;, session_id: Option&lt;&amp;str&gt;) {</div>
+<div class="c-code__line">    let client_id = client_id.unwrap_or_default();</div>
+<div class="c-code__line">    let client_id_ok = (1..=100).contains(&amp;client_id.len())</div>
+<div class="c-code__line">        &amp;&amp; client_id</div>
+<div class="c-code__line">            .bytes()</div>
+<div class="c-code__line">            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b&#39;_&#39; | b&#39;.&#39; | b&#39;-&#39;));</div>
+<div class="c-code__line">    if GA4_ID.is_empty() || GA4_SECRET.is_empty() || !client_id_ok {</div>
+<div class="c-code__line">        return;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    let mut params = serde_json::json!({ &quot;derived_humanconfidence&quot;: answer });</div>
+<div class="c-code__line">    // The session ID joins the event to the visit the page&#39;s tag started.</div>
+<div class="c-code__line">    let session_id = session_id.unwrap_or_default();</div>
+<div class="c-code__line">    if (1..=15).contains(&amp;session_id.len()) &amp;&amp; session_id.bytes().all(|b| b.is_ascii_digit()) {</div>
+<div class="c-code__line">        params[&quot;session_id&quot;] = session_id.parse::&lt;u64&gt;().unwrap_or_default().into();</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    let sent = CLIENT</div>
+<div class="c-code__line">        .post(format!(</div>
+<div class="c-code__line">            &quot;{}?measurement_id={}&amp;api_secret={}&quot;,</div>
+<div class="c-code__line">            *GA4_ENDPOINT,</div>
+<div class="c-code__line">            encode(&amp;GA4_ID),</div>
+<div class="c-code__line">            encode(&amp;GA4_SECRET)</div>
+<div class="c-code__line">        ))</div>
+<div class="c-code__line">        .json(&amp;serde_json::json!({</div>
+<div class="c-code__line">            &quot;client_id&quot;: client_id,</div>
+<div class="c-code__line">            &quot;events&quot;: [{ &quot;name&quot;: &quot;fod&quot;, &quot;params&quot;: params }]</div>
+<div class="c-code__line">        }))</div>
+<div class="c-code__line">        .send()</div>
+<div class="c-code__line">        .await;</div>
+<div class="c-code__line">    let answered = match sent {</div>
+<div class="c-code__line">        Ok(response) =&gt; {</div>
+<div class="c-code__line">            let status = response.status();</div>
+<div class="c-code__line">            response.text().await.map(|text| (status, text))</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        Err(error) =&gt; Err(error),</div>
+<div class="c-code__line">    };</div>
+<div class="c-code__line">    match answered {</div>
+<div class="c-code__line">        // GA4 answers with no body. Its validation server answers with what</div>
+<div class="c-code__line">        // is wrong with the event, if anything.</div>
+<div class="c-code__line">        Ok((status, text)) =&gt; {</div>
+<div class="c-code__line">            if !status.is_success() || !text.is_empty() {</div>
+<div class="c-code__line">                println!(&quot;GA4: {} {text}&quot;, status.as_u16());</div>
+<div class="c-code__line">            }</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        // The error&#39;s text holds the URL, and so the API secret, so only its</div>
+<div class="c-code__line">        // kind is logged.</div>
+<div class="c-code__line">        Err(error) if error.is_timeout() =&gt; eprintln!(&quot;GA4: timeout&quot;),</div>
+<div class="c-code__line">        Err(_) =&gt; eprintln!(&quot;GA4: request failed&quot;),</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div> </p>
+<p>To test it, point the send at Google's validation server, <code><a href="https://www.google-analytics.com/debug/mp/collect">https://www.google-analytics.com/debug/mp/collect</a></code>, with the <code>_51DEGREES_GA4_ENDPOINT</code> environment variable. It collects nothing, and answers with what's wrong with the event. An empty <code>validationMessages</code> list means it found nothing wrong. The examples log that answer.</p>
+<h2 class="doxsection" id="step-4-register-the-custom-dimensions">Step 4. Register the custom dimensions<a class="headerlink" href="#step-4-register-the-custom-dimensions" aria-label="Permalink to this section">🔗</a></h2>
 <p>In GA4, go to Admin, then Data display, then Custom definitions. Create a custom dimension for each parameter you send, with Event scope and the parameter name exactly as it is in the table, for example <code>device_priceband</code>.</p>
 <p>A standard GA4 property allows 50 event-scoped custom dimensions. Expect the values in reports 24 to 48 hours after the first events.</p>
-<h2 class="doxsection" id="step-4-build-the-reports">Step 4. Build the reports<a class="headerlink" href="#step-4-build-the-reports" aria-label="Permalink to this section">🔗</a></h2>
+<h2 class="doxsection" id="step-5-build-the-reports">Step 5. Build the reports<a class="headerlink" href="#step-5-build-the-reports" aria-label="Permalink to this section">🔗</a></h2>
 <p>Add any of the custom dimensions as a secondary dimension on a report, or build an exploration around them. Some places to start:</p>
 <ul>
 <li>Conversion rate by price band or by device age, to see whether people on newer or more expensive devices behave differently.</li>

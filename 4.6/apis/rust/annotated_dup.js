@@ -3,6 +3,7 @@ var annotated_dup =
     [ "BenchmarkResult", "struct_benchmark_result.html", "struct_benchmark_result" ],
     [ "BrowserTests", "struct_browser_tests.html", "struct_browser_tests" ],
     [ "CachedStarSignEngine", "struct_cached_star_sign_engine.html", "struct_cached_star_sign_engine" ],
+    [ "Call", "struct_call.html", "struct_call" ],
     [ "Captured", "struct_captured.html", "struct_captured" ],
     [ "Cloud", "struct_cloud.html", "struct_cloud" ],
     [ "DataFileNotes", "struct_data_file_notes.html", "struct_data_file_notes" ],
@@ -12,6 +13,7 @@ var annotated_dup =
     [ "ExampleOptions", "struct_example_options.html", "struct_example_options" ],
     [ "FakeOnPremiseEngine", "struct_fake_on_premise_engine.html", "struct_fake_on_premise_engine" ],
     [ "Host", "struct_host.html", "struct_host" ],
+    [ "Human", "struct_human.html", "struct_human" ],
     [ "Listed", "struct_listed.html", "struct_listed" ],
     [ "OnPremiseStarSignEngine", "struct_on_premise_star_sign_engine.html", "struct_on_premise_star_sign_engine" ],
     [ "Options", "struct_options.html", "struct_options" ],
@@ -23,9 +25,11 @@ var annotated_dup =
     [ "Settings", "struct_settings.html", "struct_settings" ],
     [ "SimpleClientSideElement", "struct_simple_client_side_element.html", "struct_simple_client_side_element" ],
     [ "SimpleStarSignElement", "struct_simple_star_sign_element.html", "struct_simple_star_sign_element" ],
+    [ "StandIn", "struct_stand_in.html", "struct_stand_in" ],
     [ "StandInAnswers", "struct_stand_in_answers.html", "struct_stand_in_answers" ],
     [ "StarSignBoundary", "struct_star_sign_boundary.html", "struct_star_sign_boundary" ],
     [ "StarSignData", "struct_star_sign_data.html", "struct_star_sign_data" ],
     [ "StubCloudElement", "struct_stub_cloud_element.html", "struct_stub_cloud_element" ],
-    [ "SuspiciousInputs", "struct_suspicious_inputs.html", "struct_suspicious_inputs" ]
+    [ "SuspiciousInputs", "struct_suspicious_inputs.html", "struct_suspicious_inputs" ],
+    [ "Visitor", "struct_visitor.html", "struct_visitor" ]
 ];

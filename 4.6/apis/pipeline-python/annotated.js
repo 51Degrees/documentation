@@ -171,6 +171,12 @@ var annotated =
           [ "IpIntelligenceCloud", "classfiftyone__pipeline__examples_1_1cloud_1_1engines_1_1_ip_intelligence_cloud.html", "classfiftyone__pipeline__examples_1_1cloud_1_1engines_1_1_ip_intelligence_cloud" ],
           [ "CountriesTranslationCloud", "classfiftyone__pipeline__examples_1_1cloud_1_1engines_1_1_countries_translation_cloud.html", "classfiftyone__pipeline__examples_1_1cloud_1_1engines_1_1_countries_translation_cloud" ]
         ] ],
+        [ "humanconfidence_gate", "namespacefiftyone__pipeline__examples_1_1cloud_1_1humanconfidence__gate.html", [
+          [ "Gate", "classfiftyone__pipeline__examples_1_1cloud_1_1humanconfidence__gate_1_1_gate.html", "classfiftyone__pipeline__examples_1_1cloud_1_1humanconfidence__gate_1_1_gate" ]
+        ] ],
+        [ "humanconfidence_ja4_gate", "namespacefiftyone__pipeline__examples_1_1cloud_1_1humanconfidence__ja4__gate.html", [
+          [ "Gate", "classfiftyone__pipeline__examples_1_1cloud_1_1humanconfidence__ja4__gate_1_1_gate.html", "classfiftyone__pipeline__examples_1_1cloud_1_1humanconfidence__ja4__gate_1_1_gate" ]
+        ] ],
         [ "humanconfidence_web", "namespacefiftyone__pipeline__examples_1_1cloud_1_1humanconfidence__web.html", [
           [ "app", "namespacefiftyone__pipeline__examples_1_1cloud_1_1humanconfidence__web_1_1app.html", [
             [ "Transactions", "classfiftyone__pipeline__examples_1_1cloud_1_1humanconfidence__web_1_1app_1_1_transactions.html", "classfiftyone__pipeline__examples_1_1cloud_1_1humanconfidence__web_1_1app_1_1_transactions" ],
@@ -196,6 +202,11 @@ var annotated =
     ] ],
     [ "simple_onpremise_engine", "namespacesimple__onpremise__engine.html", [
       [ "SimpleOnPremiseEngine", "classsimple__onpremise__engine_1_1_simple_on_premise_engine.html", "classsimple__onpremise__engine_1_1_simple_on_premise_engine" ]
+    ] ],
+    [ "test_cloud_humanconfidence_gates", "namespacetest__cloud__humanconfidence__gates.html", [
+      [ "StandIn", "classtest__cloud__humanconfidence__gates_1_1_stand_in.html", "classtest__cloud__humanconfidence__gates_1_1_stand_in" ],
+      [ "Example", "classtest__cloud__humanconfidence__gates_1_1_example.html", "classtest__cloud__humanconfidence__gates_1_1_example" ],
+      [ "Browser", "classtest__cloud__humanconfidence__gates_1_1_browser.html", "classtest__cloud__humanconfidence__gates_1_1_browser" ]
     ] ],
     [ "test_cloud_humanconfidence_web_offline", "namespacetest__cloud__humanconfidence__web__offline.html", [
       [ "StubResponse", "classtest__cloud__humanconfidence__web__offline_1_1_stub_response.html", "classtest__cloud__humanconfidence__web__offline_1_1_stub_response" ],

@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"_ip_intelligence__overview.html#integration-options-1":[2,0,0,2],
 "_ip_intelligence__overview.html#introduction-43":[2,0,0],
 "_ip_intelligence__overview.html#weighted-results":[2,0,0,1,2],
 "_ip_intelligence__overview.html#️-fraud-detection-and-security":[2,0,0,4,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "_pipeline_api__features__client_side_evidence.html#client-side-data":[8,3,3,1],
 "_pipeline_api__features__client_side_evidence.html#client-side-execution":[8,3,3,5,1,3],
 "_pipeline_api__features__client_side_evidence.html#comparison-summary":[8,3,3,5,3,1],
-"_pipeline_api__features__client_side_evidence.html#conceptual-static-approach":[8,3,3,5,3],
-"_pipeline_api__features__client_side_evidence.html#cookies-on-next-request":[8,3,3,3,1]
+"_pipeline_api__features__client_side_evidence.html#conceptual-static-approach":[8,3,3,5,3]
 };

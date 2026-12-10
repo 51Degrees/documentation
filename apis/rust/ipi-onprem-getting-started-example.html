@@ -101,8 +101,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ipi-onprem-get
 <div class="c-code__line"></div>
 <div class="c-code__line">fn <a class="code hl_function" href="ipi-onprem-getting-started_8rs.html#ae1c30422168a5bcd1e9c5c8c6ea91f7f">look_up</a>(</div>
 <div class="c-code__line">    <a class="code hl_variable" href="dd-onprem-getting-started_8rs.html#ab533a800544facf05fd1c8e50f92099a">data_file</a>: &amp;std::path::Path,</div>
-<div class="c-code__line">    <a class="code hl_variable" href="ipi-onprem-getting-started_8rs.html#a7707ba8c1851ca9fb8ad30d7096bfdb0">ips</a>: &amp;[<a class="code hl_variable" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>],</div>
-<div class="c-code__line">    <a class="code hl_variable" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5">available</a>: &amp;[<a class="code hl_variable" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a>],</div>
+<div class="c-code__line">    <a class="code hl_variable" href="ipi-onprem-getting-started_8rs.html#a7707ba8c1851ca9fb8ad30d7096bfdb0">ips</a>: &amp;[<a class="code hl_variable" href="human-confidence-examples_2src_2lib_8rs.html#a8c0b0a5150b4429023f04954512387bd">String</a>],</div>
+<div class="c-code__line">    <a class="code hl_variable" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5">available</a>: &amp;[<a class="code hl_variable" href="human-confidence-examples_2src_2lib_8rs.html#a8c0b0a5150b4429023f04954512387bd">String</a>],</div>
 <div class="c-code__line">    out: &amp;<a class="code hl_variable" href="star__sign_8rs.html#a4dfb142d47a422e580aa3795ccce5db6">mut</a> dyn Write,</div>
 <div class="c-code__line">) -&gt; anyhow::Result&lt;()&gt; {</div>
 <div class="c-code__line">    <span class="c-code__comment">// Build a pipeline containing a single on-premise IP Intelligence engine.</span></div>
@@ -128,8 +128,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ipi-onprem-get
 <div class="c-code__line">        <a class="code hl_variable" href="dd-onprem-getting-started_8rs.html#ab533a800544facf05fd1c8e50f92099a">data_file</a>.display()</div>
 <div class="c-code__line">    )?;</div>
 <div class="c-code__line"> </div>
-<div class="c-code__line">    <span class="c-code__keywordflow">for</span> <a class="code hl_variable" href="ipi-cloud-metadata_8rs.html#a2471e68871ec580a162997ded52956ad">ip</a> in <a class="code hl_variable" href="ipi-onprem-getting-started_8rs.html#a7707ba8c1851ca9fb8ad30d7096bfdb0">ips</a> {</div>
-<div class="c-code__line">        <a class="code hl_function" href="ipi-cloud-getting-started_8rs.html#a29b89e87fbe7e61ad002a5a4ade448c6">analyse_ip</a>(&amp;<a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>, <a class="code hl_variable" href="ipi-cloud-metadata_8rs.html#a2471e68871ec580a162997ded52956ad">ip</a>, <a class="code hl_variable" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5">available</a>, out)?;</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">for</span> <a class="code hl_variable" href="gates_8rs.html#a2471e68871ec580a162997ded52956ad">ip</a> in <a class="code hl_variable" href="ipi-onprem-getting-started_8rs.html#a7707ba8c1851ca9fb8ad30d7096bfdb0">ips</a> {</div>
+<div class="c-code__line">        <a class="code hl_function" href="ipi-cloud-getting-started_8rs.html#a29b89e87fbe7e61ad002a5a4ade448c6">analyse_ip</a>(&amp;<a class="code hl_function" href="human-confidence-examples_2src_2lib_8rs.html#a5373f26419cec96e5f5b95ec8230f7fe">pipeline</a>, <a class="code hl_variable" href="gates_8rs.html#a2471e68871ec580a162997ded52956ad">ip</a>, <a class="code hl_variable" href="ipi-web-getting-started-onprem_8rs.html#a911cbb6a095bcf777a3bfd243ad938e5">available</a>, out)?;</div>
 <div class="c-code__line">    }</div>
 <div class="c-code__line">    writeln!(out)?;</div>
 <div class="c-code__line"> </div>

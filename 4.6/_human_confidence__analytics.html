@@ -117,8 +117,655 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_human_confide
 <div class="c-code__line">&lt;/script&gt;</div>
 </div><!-- fragment --><ol type="1">
 <li>Hand <code>values</code> to whatever call your tool uses for custom dimensions or event properties. For GA4 that's one <code>gtag</code> event, and <a class="el" href="_integrations__google_analytics.html" title="Google Analytics 4 (GA4)">Google Analytics 4 (GA4)</a> walks through it.</li>
-<li>Redeem the sealed value on your server. Step 4 of the <a class="el" href="_human_confidence__quickstart.html" title="Human Confidence quick start">Human Confidence quick start</a> shows how. Then send the High, Medium, or Low you get back to your analytics tool as <code>derived_humanconfidence</code>. Send it from the server, through the tool's own server-side collection. So that the value joins the visit your tag recorded, have the page send its analytics ID with the sealed value, the <code>client_id</code> for GA4 or the visitor ID for Matomo, and have the server send both.</li>
+<li><p class="startli">Redeem the sealed value on your server. Step 4 of the <a class="el" href="_human_confidence__quickstart.html" title="Human Confidence quick start">Human Confidence quick start</a> shows how. Then send the High, Medium, or Low you get back to your analytics tool as <code>derived_humanconfidence</code>. Send it from the server, through the tool's own server-side collection. So that the value joins the visit your tag recorded, have the page send its analytics ID with the sealed value, the <code>client_id</code> for GA4 or the visitor ID for Matomo, and have the server send both.</p>
+<p class="startli">Here's the redeem in each language, from that language's Human Confidence gate example. The names in capitals, such as the License Key and the cloud's address, are set at the top of the example, which <a class="el" href="_services__cloud__human_confidence.html" title="Deploy Human Confidence with the cloud">Deploy Human Confidence with the cloud</a> shows in full.</p>
+</li>
 </ol>
+<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="php" onclick="showSnippet(this,'php')">PHP</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <button class="b-btn b-btn--tab" data-lang="python" onclick="showSnippet(this,'python')">Python</button>   <button class="b-btn b-btn--tab" data-lang="go" onclick="showSnippet(this,'go')">Go</button>   <button class="b-btn b-btn--tab" data-lang="rust" onclick="showSnippet(this,'rust')">Rust</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Choose a language to see the redeem code.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment">// Redeems a sealed value with the cloud, for the session&#39;s transaction.</span></div>
+<div class="c-code__line"><span class="c-code__comment">// Returns High, Medium or Low. Medium when the cloud can&#39;t be reached or</span></div>
+<div class="c-code__line"><span class="c-code__comment">// doesn&#39;t answer in 2 seconds.</span></div>
+<div class="c-code__line">async Task&lt;string&gt; Redeem(<span class="c-code__keywordtype">string</span> sealedValue, <span class="c-code__keywordtype">string</span>? transaction)</div>
+<div class="c-code__line">{</div>
+<div class="c-code__line">    <span class="c-code__comment">// An empty or oversized value is never sent, and counts as Medium. So is</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// a value from a session with no transaction, which can&#39;t be tied to it.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (sealedValue.Length == 0</div>
+<div class="c-code__line">        || Encoding.UTF8.GetByteCount(sealedValue) &gt; MaxSealedBytes</div>
+<div class="c-code__line">        || <span class="c-code__keywordtype">string</span>.IsNullOrEmpty(transaction))</div>
+<div class="c-code__line">    {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;Medium&quot;</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    <span class="c-code__keyword">using </span>var request = <span class="c-code__keyword">new</span> HttpRequestMessage(</div>
+<div class="c-code__line">        HttpMethod.Post, api + <span class="c-code__stringliteral">&quot;hc/redeem&quot;</span>)</div>
+<div class="c-code__line">    {</div>
+<div class="c-code__line">        <span class="c-code__comment">// The cloud redeems the value only for the transaction it was made</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// for.</span></div>
+<div class="c-code__line">        Content = <span class="c-code__keyword">new</span> FormUrlEncodedContent(<span class="c-code__keyword">new</span> Dictionary&lt;string, string&gt;</div>
+<div class="c-code__line">        {</div>
+<div class="c-code__line">            [<span class="c-code__stringliteral">&quot;sealedResult&quot;</span>] = sealedValue,</div>
+<div class="c-code__line">            [<span class="c-code__stringliteral">&quot;transaction&quot;</span>] = transaction,</div>
+<div class="c-code__line">        }),</div>
+<div class="c-code__line">    };</div>
+<div class="c-code__line">    <span class="c-code__comment">// The License Key goes in a header, never the URL or the page.</span></div>
+<div class="c-code__line">    request.Headers.Add(<span class="c-code__stringliteral">&quot;X-51D-License-Key&quot;</span>, license);</div>
+<div class="c-code__line">    HttpResponseMessage response;</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">try</span></div>
+<div class="c-code__line">    {</div>
+<div class="c-code__line">        response = await cloud.SendAsync(request);</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">catch</span> (Exception e) when (e is HttpRequestException or TaskCanceledException)</div>
+<div class="c-code__line">    {</div>
+<div class="c-code__line">        <span class="c-code__comment">// The cloud couldn&#39;t be reached in time, so the value is Medium.</span></div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;Medium&quot;</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    <span class="c-code__keyword">using</span> (response)</div>
+<div class="c-code__line">    {</div>
+<div class="c-code__line">        <span class="c-code__comment">// An error status counts as Medium.</span></div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> (response.IsSuccessStatusCode == <span class="c-code__keyword">false</span>)</div>
+<div class="c-code__line">        {</div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;Medium&quot;</span>;</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">try</span></div>
+<div class="c-code__line">        {</div>
+<div class="c-code__line">            <span class="c-code__keyword">using </span>var json = JsonDocument.Parse(</div>
+<div class="c-code__line">                await response.Content.ReadAsStringAsync());</div>
+<div class="c-code__line">            var root = json.RootElement;</div>
+<div class="c-code__line">            <span class="c-code__comment">// Any status other than success counts as Medium.</span></div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span> root.ValueKind == JsonValueKind.Object</div>
+<div class="c-code__line">                &amp;&amp; root.TryGetProperty(<span class="c-code__stringliteral">&quot;status&quot;</span>, out var status)</div>
+<div class="c-code__line">                &amp;&amp; status.ValueKind == JsonValueKind.String</div>
+<div class="c-code__line">                &amp;&amp; status.GetString() == <span class="c-code__stringliteral">&quot;success&quot;</span></div>
+<div class="c-code__line">                &amp;&amp; root.TryGetProperty(<span class="c-code__stringliteral">&quot;humanConfidence&quot;</span>, out var level)</div>
+<div class="c-code__line">                &amp;&amp; level.ValueKind == JsonValueKind.String</div>
+<div class="c-code__line">                &amp;&amp; level.GetString() is <span class="c-code__stringliteral">&quot;High&quot;</span> or <span class="c-code__stringliteral">&quot;Medium&quot;</span> or <span class="c-code__stringliteral">&quot;Low&quot;</span></div>
+<div class="c-code__line">                ? level.GetString()!</div>
+<div class="c-code__line">                : <span class="c-code__stringliteral">&quot;Medium&quot;</span>;</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">catch</span> (JsonException)</div>
+<div class="c-code__line">        {</div>
+<div class="c-code__line">            <span class="c-code__comment">// An answer that isn&#39;t JSON counts as Medium.</span></div>
+<div class="c-code__line">            <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;Medium&quot;</span>;</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>The <code>FiftyOne.Did</code> package also has a <code>HumanConfidenceClient</code> class that makes this call, and the <code>FiftyOne.Pipeline.CloudRequestEngine</code> package redeems a sealed value passed as <code>query.humanconfidence</code> evidence in a pipeline.  </div>   <div class="c-tabgroup__main" data-lang="java" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
+<div class="c-code__line"><span class="c-code__keyword">static</span> String redeem(String sealed, String transaction) {</div>
+<div class="c-code__line">    <span class="c-code__comment">// An empty or oversized value is never sent, and counts as Medium. So is</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// a value from a session with no transaction, which can&#39;t be tied to it.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (sealed == <span class="c-code__keyword">null</span> || sealed.isEmpty()</div>
+<div class="c-code__line">            || sealed.getBytes(StandardCharsets.UTF_8).length &gt; MAX_SEALED</div>
+<div class="c-code__line">            || transaction == <span class="c-code__keyword">null</span>) {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;Medium&quot;</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    String text = <span class="c-code__keyword">null</span>;</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">try</span> {</div>
+<div class="c-code__line">        HttpURLConnection connection = (HttpURLConnection)</div>
+<div class="c-code__line">                URI.create(CLOUD + <span class="c-code__stringliteral">&quot;hc/redeem&quot;</span>).toURL().openConnection();</div>
+<div class="c-code__line">        connection.setConnectTimeout(TIMEOUT_MS);</div>
+<div class="c-code__line">        connection.setReadTimeout(TIMEOUT_MS);</div>
+<div class="c-code__line">        connection.setRequestMethod(<span class="c-code__stringliteral">&quot;POST&quot;</span>);</div>
+<div class="c-code__line">        connection.setDoOutput(<span class="c-code__keyword">true</span>);</div>
+<div class="c-code__line">        <span class="c-code__comment">// The License Key goes in a header, never the URL or the page.</span></div>
+<div class="c-code__line">        connection.setRequestProperty(<span class="c-code__stringliteral">&quot;X-51D-License-Key&quot;</span>, LICENSE);</div>
+<div class="c-code__line">        connection.setRequestProperty(<span class="c-code__stringliteral">&quot;Content-Type&quot;</span>,</div>
+<div class="c-code__line">                <span class="c-code__stringliteral">&quot;application/x-www-form-urlencoded&quot;</span>);</div>
+<div class="c-code__line">        <span class="c-code__comment">// The cloud redeems the value only for the transaction it was made for.</span></div>
+<div class="c-code__line">        String body = <span class="c-code__stringliteral">&quot;sealedResult=&quot;</span> + URLEncoder.encode(sealed, <span class="c-code__stringliteral">&quot;UTF-8&quot;</span>)</div>
+<div class="c-code__line">                + <span class="c-code__stringliteral">&quot;&amp;transaction=&quot;</span> + URLEncoder.encode(transaction, <span class="c-code__stringliteral">&quot;UTF-8&quot;</span>);</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">try</span> (OutputStream out = connection.getOutputStream()) {</div>
+<div class="c-code__line">            out.write(body.getBytes(StandardCharsets.UTF_8));</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> (connection.getResponseCode() / 100 == 2) {</div>
+<div class="c-code__line">            text = readAll(connection.getInputStream());</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">    } <span class="c-code__keywordflow">catch</span> (IOException e) {</div>
+<div class="c-code__line">        <span class="c-code__comment">// The cloud couldn&#39;t be reached in time, so the value is Medium.</span></div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;Medium&quot;</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    <span class="c-code__comment">// An error status counts as Medium.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (text == <span class="c-code__keyword">null</span>) {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;Medium&quot;</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">try</span> {</div>
+<div class="c-code__line">        JSONObject json = <span class="c-code__keyword">new</span> JSONObject(text);</div>
+<div class="c-code__line">        String level = json.optString(<span class="c-code__stringliteral">&quot;humanConfidence&quot;</span>);</div>
+<div class="c-code__line">        <span class="c-code__comment">// Any status other than success counts as Medium.</span></div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;success&quot;</span>.equals(json.opt(<span class="c-code__stringliteral">&quot;status&quot;</span>))</div>
+<div class="c-code__line">                &amp;&amp; level.matches(<span class="c-code__stringliteral">&quot;High|Medium|Low&quot;</span>)</div>
+<div class="c-code__line">                ? level</div>
+<div class="c-code__line">                : <span class="c-code__stringliteral">&quot;Medium&quot;</span>;</div>
+<div class="c-code__line">    } <span class="c-code__keywordflow">catch</span> (JSONException e) {</div>
+<div class="c-code__line">        <span class="c-code__comment">// An answer that isn&#39;t JSON counts as Medium.</span></div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;Medium&quot;</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>The <code>pipeline.did</code> package also has a <code>HumanConfidenceClient</code> class that makes this call, and the <code>pipeline.cloudrequestengine</code> package redeems a sealed value passed as <code>query.humanconfidence</code> evidence in a pipeline.  </div>   <div class="c-tabgroup__main" data-lang="php" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
+<div class="c-code__line"><span class="c-code__keyword">function</span> redeem(<span class="c-code__keywordtype">string</span> $sealed, <span class="c-code__keywordtype">string</span> $transaction): string</div>
+<div class="c-code__line">{</div>
+<div class="c-code__line">    <span class="c-code__comment">// An empty or oversized value is never sent, and counts as Medium. So is</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// a value from a session with no transaction, which can&#39;t be tied to it.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($sealed === <span class="c-code__stringliteral">&#39;&#39;</span> || strlen($sealed) &gt; MAX_SEALED || $transaction === <span class="c-code__stringliteral">&#39;&#39;</span>) {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&#39;Medium&#39;</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    $curl = curl_init(CLOUD . <span class="c-code__stringliteral">&#39;hc/redeem&#39;</span>);</div>
+<div class="c-code__line">    curl_setopt_array($curl, [</div>
+<div class="c-code__line">        CURLOPT_POST =&gt; <span class="c-code__keyword">true</span>,</div>
+<div class="c-code__line">        <span class="c-code__comment">// The License Key goes in a header, never the URL or the page.</span></div>
+<div class="c-code__line">        CURLOPT_HTTPHEADER =&gt; [<span class="c-code__stringliteral">&#39;X-51D-License-Key: &#39;</span> . LICENSE],</div>
+<div class="c-code__line">        <span class="c-code__comment">// The cloud redeems the value only for the transaction it was made for.</span></div>
+<div class="c-code__line">        CURLOPT_POSTFIELDS =&gt; http_build_query([</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&#39;sealedResult&#39;</span> =&gt; $sealed,</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&#39;transaction&#39;</span> =&gt; $transaction</div>
+<div class="c-code__line">        ]),</div>
+<div class="c-code__line">        CURLOPT_TIMEOUT_MS =&gt; TIMEOUT_MS,</div>
+<div class="c-code__line">        CURLOPT_NOSIGNAL =&gt; <span class="c-code__keyword">true</span>,</div>
+<div class="c-code__line">        CURLOPT_RETURNTRANSFER =&gt; <span class="c-code__keyword">true</span></div>
+<div class="c-code__line">    ]);</div>
+<div class="c-code__line">    $body = curl_exec($curl);</div>
+<div class="c-code__line">    $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (!is_string($body)) {</div>
+<div class="c-code__line">        <span class="c-code__comment">// The cloud couldn&#39;t be reached in time, so the value is Medium.</span></div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&#39;Medium&#39;</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    <span class="c-code__comment">// An error status counts as Medium.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($status &lt; 200 || $status &gt; 299) {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&#39;Medium&#39;</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    $json = json_decode($body, <span class="c-code__keyword">true</span>);</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">    <span class="c-code__comment">// An answer that isn&#39;t JSON, or any status other than success, counts</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// as Medium.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> is_array($json) &amp;&amp; ($json[<span class="c-code__stringliteral">&#39;status&#39;</span>] ?? <span class="c-code__keyword">null</span>) === <span class="c-code__stringliteral">&#39;success&#39;</span> &amp;&amp;</div>
+<div class="c-code__line">        in_array($json[<span class="c-code__stringliteral">&#39;humanConfidence&#39;</span>] ?? <span class="c-code__keyword">null</span>, [<span class="c-code__stringliteral">&#39;High&#39;</span>, <span class="c-code__stringliteral">&#39;Medium&#39;</span>, <span class="c-code__stringliteral">&#39;Low&#39;</span>], <span class="c-code__keyword">true</span>)</div>
+<div class="c-code__line">        ? $json[<span class="c-code__stringliteral">&#39;humanConfidence&#39;</span>]</div>
+<div class="c-code__line">        : <span class="c-code__stringliteral">&#39;Medium&#39;</span>;</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>The <code>51degrees/fiftyone.pipeline.did</code> package also has a <code>HumanConfidenceClient</code> class that makes this call, and the <code>51degrees/fiftyone.pipeline.cloudrequestengine</code> package redeems a sealed value passed as <code>query.humanconfidence</code> evidence in a pipeline.  </div>   <div class="c-tabgroup__main" data-lang="node" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">/**</div>
+<div class="c-code__line"> * Redeems a sealed value with the cloud, for the session&#39;s transaction.</div>
+<div class="c-code__line"> *</div>
+<div class="c-code__line"> * @param {string} sealed the sealed value the page sent</div>
+<div class="c-code__line"> * @param {string|undefined} transaction the session&#39;s transaction value</div>
+<div class="c-code__line"> * @returns {Promise&lt;string&gt;} High, Medium or Low. Medium when the cloud</div>
+<div class="c-code__line"> * can&#39;t be reached or doesn&#39;t answer in 2 seconds</div>
+<div class="c-code__line"> */</div>
+<div class="c-code__line">async function redeem (sealed, transaction) {</div>
+<div class="c-code__line">  // An empty or oversized value is never sent, and counts as Medium. So is</div>
+<div class="c-code__line">  // a value from a session with no transaction, which can&#39;t be tied to it.</div>
+<div class="c-code__line">  if (!sealed || Buffer.byteLength(sealed) &gt; MAX_SEALED || !transaction) {</div>
+<div class="c-code__line">    return &#39;Medium&#39;;</div>
+<div class="c-code__line">  }</div>
+<div class="c-code__line">  let response;</div>
+<div class="c-code__line">  try {</div>
+<div class="c-code__line">    response = await fetch(CLOUD + &#39;hc/redeem&#39;, {</div>
+<div class="c-code__line">      method: &#39;POST&#39;,</div>
+<div class="c-code__line">      // The License Key goes in a header, never the URL or the page.</div>
+<div class="c-code__line">      headers: { &#39;X-51D-License-Key&#39;: LICENSE },</div>
+<div class="c-code__line">      // The cloud redeems the value only for the transaction it was made for.</div>
+<div class="c-code__line">      body: new URLSearchParams({ sealedResult: sealed, transaction }),</div>
+<div class="c-code__line">      signal: AbortSignal.timeout(TIMEOUT_MS)</div>
+<div class="c-code__line">    });</div>
+<div class="c-code__line">  } catch {</div>
+<div class="c-code__line">    // The cloud couldn&#39;t be reached in time, so the value is Medium.</div>
+<div class="c-code__line">    return &#39;Medium&#39;;</div>
+<div class="c-code__line">  }</div>
+<div class="c-code__line">  // An error status counts as Medium.</div>
+<div class="c-code__line">  if (!response.ok) return &#39;Medium&#39;;</div>
+<div class="c-code__line">  try {</div>
+<div class="c-code__line">    const json = await response.json();</div>
+<div class="c-code__line">    // Any status other than success counts as Medium.</div>
+<div class="c-code__line">    return json.status === &#39;success&#39; &amp;&amp;</div>
+<div class="c-code__line">      [&#39;High&#39;, &#39;Medium&#39;, &#39;Low&#39;].includes(json.humanConfidence)</div>
+<div class="c-code__line">      ? json.humanConfidence</div>
+<div class="c-code__line">      : &#39;Medium&#39;;</div>
+<div class="c-code__line">  } catch {</div>
+<div class="c-code__line">    // An answer that isn&#39;t JSON counts as Medium.</div>
+<div class="c-code__line">    return &#39;Medium&#39;;</div>
+<div class="c-code__line">  }</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>The <code>fiftyone.pipeline.did</code> package also has a <code>HumanConfidenceClient</code> class that makes this call, and the <code>fiftyone.pipeline.cloudrequestengine</code> package redeems a sealed value passed as <code>query.humanconfidence</code> evidence in a pipeline.  </div>   <div class="c-tabgroup__main" data-lang="python" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__keyword">def </span>redeem(sealed, transaction):</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    Redeems a sealed value with the cloud, for the session&#39;s transaction.</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral"></span> </div>
+<div class="c-code__line"><span class="c-code__stringliteral">    sealed is the sealed value the page sent, and transaction the session&#39;s</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    transaction value or None. Returns High, Medium or Low. Medium when</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    the cloud can&#39;t be reached or doesn&#39;t answer in 2 seconds.</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># An empty or oversized value is never sent, and counts as Medium. So is</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># a value from a session with no transaction, which can&#39;t be tied to it.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> <span class="c-code__keywordflow">not</span> sealed <span class="c-code__keywordflow">or</span> len(sealed.encode()) &gt; MAX_SEALED <span class="c-code__keywordflow">or</span> <span class="c-code__keywordflow">not</span> transaction:</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;Medium&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">try</span>:</div>
+<div class="c-code__line">        response = requests.post(</div>
+<div class="c-code__line">            CLOUD + <span class="c-code__stringliteral">&quot;hc/redeem&quot;</span>,</div>
+<div class="c-code__line">            <span class="c-code__comment"># The License Key goes in a header, never the URL or the page.</span></div>
+<div class="c-code__line">            headers={<span class="c-code__stringliteral">&quot;X-51D-License-Key&quot;</span>: LICENSE},</div>
+<div class="c-code__line">            <span class="c-code__comment"># The cloud redeems the value only for the transaction it was</span></div>
+<div class="c-code__line">            <span class="c-code__comment"># made for.</span></div>
+<div class="c-code__line">            data={<span class="c-code__stringliteral">&quot;sealedResult&quot;</span>: sealed, <span class="c-code__stringliteral">&quot;transaction&quot;</span>: transaction},</div>
+<div class="c-code__line">            timeout=TIMEOUT_SECONDS)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">except</span> requests.RequestException:</div>
+<div class="c-code__line">        <span class="c-code__comment"># The cloud couldn&#39;t be reached in time, so the value is Medium.</span></div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;Medium&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># An error status counts as Medium.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> <span class="c-code__keywordflow">not</span> 200 &lt;= response.status_code &lt; 300:</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;Medium&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">try</span>:</div>
+<div class="c-code__line">        result = response.json()</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">except</span> ValueError:</div>
+<div class="c-code__line">        <span class="c-code__comment"># An answer that isn&#39;t JSON counts as Medium.</span></div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;Medium&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># Any status other than success counts as Medium.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (isinstance(result, dict) <span class="c-code__keywordflow">and</span> result.get(<span class="c-code__stringliteral">&quot;status&quot;</span>) == <span class="c-code__stringliteral">&quot;success&quot;</span> <span class="c-code__keywordflow">and</span></div>
+<div class="c-code__line">            result.get(<span class="c-code__stringliteral">&quot;humanConfidence&quot;</span>) <span class="c-code__keywordflow">in</span> (<span class="c-code__stringliteral">&quot;High&quot;</span>, <span class="c-code__stringliteral">&quot;Medium&quot;</span>, <span class="c-code__stringliteral">&quot;Low&quot;</span>)):</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span> result[<span class="c-code__stringliteral">&quot;humanConfidence&quot;</span>]</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">return</span> <span class="c-code__stringliteral">&quot;Medium&quot;</span></div>
+</div><!-- fragment --><p>The <code>fiftyone_pipeline_did</code> package also has a <code>HumanConfidenceClient</code> class that makes this call, and the <code>fiftyone_pipeline_cloudrequestengine</code> package redeems a sealed value passed as <code>query.humanconfidence</code> evidence in a pipeline.  </div>   <div class="c-tabgroup__main" data-lang="go" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">// redeem redeems a sealed value with the cloud, for the session&#39;s</div>
+<div class="c-code__line">// transaction. It returns High, Medium or Low. Medium when the cloud can&#39;t</div>
+<div class="c-code__line">// be reached or doesn&#39;t answer in 2 seconds.</div>
+<div class="c-code__line">func redeem(sealed, transaction string) string {</div>
+<div class="c-code__line">    // An empty or oversized value is never sent, and counts as Medium. So is</div>
+<div class="c-code__line">    // a value from a session with no transaction, which can&#39;t be tied to it.</div>
+<div class="c-code__line">    if sealed == &quot;&quot; || len(sealed) &gt; maxSealed || transaction == &quot;&quot; {</div>
+<div class="c-code__line">        return &quot;Medium&quot;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    // The cloud redeems the value only for the transaction it was made for.</div>
+<div class="c-code__line">    body := url.Values{&quot;sealedResult&quot;: {sealed}, &quot;transaction&quot;: {transaction}}</div>
+<div class="c-code__line">    request, err := http.NewRequest(http.MethodPost, endpoint+&quot;hc/redeem&quot;,</div>
+<div class="c-code__line">        strings.NewReader(body.Encode()))</div>
+<div class="c-code__line">    if err != nil {</div>
+<div class="c-code__line">        return &quot;Medium&quot;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    request.Header.Set(&quot;Content-Type&quot;, &quot;application/x-www-form-urlencoded&quot;)</div>
+<div class="c-code__line">    // The License Key goes in a header, never the URL or the page.</div>
+<div class="c-code__line">    request.Header.Set(&quot;X-51D-License-Key&quot;, licenseKey)</div>
+<div class="c-code__line">    response, err := client.Do(request)</div>
+<div class="c-code__line">    if err != nil {</div>
+<div class="c-code__line">        // The cloud couldn&#39;t be reached in time, so the value is Medium.</div>
+<div class="c-code__line">        return &quot;Medium&quot;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    defer response.Body.Close()</div>
+<div class="c-code__line">    text, err := io.ReadAll(response.Body)</div>
+<div class="c-code__line">    if err != nil {</div>
+<div class="c-code__line">        // The answer didn&#39;t arrive in time, so the value is Medium.</div>
+<div class="c-code__line">        return &quot;Medium&quot;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    // An error status counts as Medium.</div>
+<div class="c-code__line">    if response.StatusCode &lt; 200 || response.StatusCode &gt; 299 {</div>
+<div class="c-code__line">        return &quot;Medium&quot;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    var answer struct {</div>
+<div class="c-code__line">        Status          string `json:&quot;status&quot;`</div>
+<div class="c-code__line">        HumanConfidence string `json:&quot;humanConfidence&quot;`</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    if json.Unmarshal(text, &amp;answer) != nil {</div>
+<div class="c-code__line">        // An answer that isn&#39;t JSON counts as Medium.</div>
+<div class="c-code__line">        return &quot;Medium&quot;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    // Any status other than success counts as Medium.</div>
+<div class="c-code__line">    switch {</div>
+<div class="c-code__line">    case answer.Status != &quot;success&quot;:</div>
+<div class="c-code__line">        return &quot;Medium&quot;</div>
+<div class="c-code__line">    case answer.HumanConfidence == &quot;High&quot;, answer.HumanConfidence == &quot;Medium&quot;,</div>
+<div class="c-code__line">        answer.HumanConfidence == &quot;Low&quot;:</div>
+<div class="c-code__line">        return answer.HumanConfidence</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    return &quot;Medium&quot;</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>The cloud request engine in <code>github.com/51Degrees/51degrees-go/pipeline/v4/cloud</code> also redeems a sealed value passed as <code>query.humanconfidence</code> evidence in a pipeline. Go has no <code>HumanConfidenceClient</code> class yet.  </div>   <div class="c-tabgroup__main" data-lang="rust" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">/// Redeems a sealed value with the cloud, for the session&#39;s transaction.</div>
+<div class="c-code__line">/// Returns High, Medium or Low. Medium when the cloud can&#39;t be reached or</div>
+<div class="c-code__line">/// doesn&#39;t answer in 2 seconds.</div>
+<div class="c-code__line">async fn redeem(sealed: &amp;str, transaction: Option&lt;String&gt;) -&gt; &amp;&#39;static str {</div>
+<div class="c-code__line">    // An empty or oversized value is never sent, and counts as Medium. So is</div>
+<div class="c-code__line">    // a value from a session with no transaction, which can&#39;t be tied to it.</div>
+<div class="c-code__line">    let Some(transaction) = transaction else {</div>
+<div class="c-code__line">        return &quot;Medium&quot;;</div>
+<div class="c-code__line">    };</div>
+<div class="c-code__line">    if sealed.is_empty() || sealed.len() &gt; MAX_SEALED {</div>
+<div class="c-code__line">        return &quot;Medium&quot;;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    let sent = CLIENT</div>
+<div class="c-code__line">        .post(format!(&quot;{}hc/redeem&quot;, *CLOUD))</div>
+<div class="c-code__line">        // The License Key goes in a header, never the URL or the page.</div>
+<div class="c-code__line">        .header(&quot;X-51D-License-Key&quot;, LICENSE.as_str())</div>
+<div class="c-code__line">        // The cloud redeems the value only for the transaction it was made for.</div>
+<div class="c-code__line">        .form(&amp;[(&quot;sealedResult&quot;, sealed), (&quot;transaction&quot;, &amp;transaction)])</div>
+<div class="c-code__line">        .send()</div>
+<div class="c-code__line">        .await;</div>
+<div class="c-code__line">    let Ok(response) = sent else {</div>
+<div class="c-code__line">        // The cloud couldn&#39;t be reached in time, so the value is Medium.</div>
+<div class="c-code__line">        return &quot;Medium&quot;;</div>
+<div class="c-code__line">    };</div>
+<div class="c-code__line">    // An error status counts as Medium.</div>
+<div class="c-code__line">    if !response.status().is_success() {</div>
+<div class="c-code__line">        return &quot;Medium&quot;;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    let Ok(json) = response.json::&lt;serde_json::Value&gt;().await else {</div>
+<div class="c-code__line">        // An answer that isn&#39;t JSON counts as Medium.</div>
+<div class="c-code__line">        return &quot;Medium&quot;;</div>
+<div class="c-code__line">    };</div>
+<div class="c-code__line">    // Any status other than success counts as Medium.</div>
+<div class="c-code__line">    if json[&quot;status&quot;] != &quot;success&quot; {</div>
+<div class="c-code__line">        return &quot;Medium&quot;;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    match json[&quot;humanConfidence&quot;].as_str() {</div>
+<div class="c-code__line">        Some(&quot;High&quot;) =&gt; &quot;High&quot;,</div>
+<div class="c-code__line">        Some(&quot;Low&quot;) =&gt; &quot;Low&quot;,</div>
+<div class="c-code__line">        _ =&gt; &quot;Medium&quot;,</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>The <code>fodid-client</code> crate also has a <code>HumanConfidenceClient</code> that makes this call, and the <code>fiftyone-cloud-request-engine</code> crate redeems a sealed value passed as <code>query.humanconfidence</code> evidence in a pipeline.  </div> </p>
+<p>For GA4, here's the send, from the same examples. It sends <code>derived_humanconfidence</code> on the page's <code>fod</code> event with the client ID and session ID the page sent, through Google's Measurement Protocol. <a class="el" href="_integrations__google_analytics.html" title="Google Analytics 4 (GA4)">Google Analytics 4 (GA4)</a> has the page's code and the settings it needs.</p>
+<p> <div class="c-tabgroup">   <button class="b-btn b-btn--tab" data-lang="dotnet" onclick="showSnippet(this,'dotnet')">C#</button>   <button class="b-btn b-btn--tab" data-lang="java" onclick="showSnippet(this,'java')">Java</button>   <button class="b-btn b-btn--tab" data-lang="php" onclick="showSnippet(this,'php')">PHP</button>   <button class="b-btn b-btn--tab" data-lang="node" onclick="showSnippet(this,'node')">Node.js</button>   <button class="b-btn b-btn--tab" data-lang="python" onclick="showSnippet(this,'python')">Python</button>   <button class="b-btn b-btn--tab" data-lang="go" onclick="showSnippet(this,'go')">Go</button>   <button class="b-btn b-btn--tab" data-lang="rust" onclick="showSnippet(this,'rust')">Rust</button>   <div class="c-tabgroup__main" data-lang="none" style="display:block;">  Choose a language to see the server code.  </div>   <div class="c-tabgroup__main" data-lang="dotnet" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__comment">// Sends the level to GA4 as the page&#39;s own event, fod, through the</span></div>
+<div class="c-code__line"><span class="c-code__comment">// Measurement Protocol, so it joins the visitor&#39;s visit. It sends only when</span></div>
+<div class="c-code__line"><span class="c-code__comment">// both GA4 settings are set and the page sent its GA4 client ID.</span></div>
+<div class="c-code__line">async Task SendToGa4(<span class="c-code__keywordtype">string</span> answer, <span class="c-code__keywordtype">string</span>? clientId, <span class="c-code__keywordtype">string</span>? sessionId)</div>
+<div class="c-code__line">{</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (ga4Id.Length == 0 || ga4Secret.Length == 0</div>
+<div class="c-code__line">        || Regex.IsMatch(clientId ?? <span class="c-code__stringliteral">&quot;&quot;</span>, <span class="c-code__stringliteral">@&quot;^[A-Za-z0-9_.-]{1,100}\z&quot;</span>) == <span class="c-code__keyword">false</span>)</div>
+<div class="c-code__line">    {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    var parameters = <span class="c-code__keyword">new</span> Dictionary&lt;string, object&gt;</div>
+<div class="c-code__line">    {</div>
+<div class="c-code__line">        [<span class="c-code__stringliteral">&quot;derived_humanconfidence&quot;</span>] = answer,</div>
+<div class="c-code__line">    };</div>
+<div class="c-code__line">    <span class="c-code__comment">// The session ID joins the event to the visit the page&#39;s tag started.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (Regex.IsMatch(sessionId ?? <span class="c-code__stringliteral">&quot;&quot;</span>, <span class="c-code__stringliteral">@&quot;^[0-9]{1,15}\z&quot;</span>))</div>
+<div class="c-code__line">    {</div>
+<div class="c-code__line">        parameters[<span class="c-code__stringliteral">&quot;session_id&quot;</span>] =</div>
+<div class="c-code__line">            <span class="c-code__keywordtype">long</span>.Parse(sessionId!, CultureInfo.InvariantCulture);</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    <span class="c-code__keyword">using </span>var request = <span class="c-code__keyword">new</span> HttpRequestMessage(HttpMethod.Post, ga4Endpoint</div>
+<div class="c-code__line">        + <span class="c-code__stringliteral">&quot;?measurement_id=&quot;</span> + Uri.EscapeDataString(ga4Id)</div>
+<div class="c-code__line">        + <span class="c-code__stringliteral">&quot;&amp;api_secret=&quot;</span> + Uri.EscapeDataString(ga4Secret))</div>
+<div class="c-code__line">    {</div>
+<div class="c-code__line">        Content = <span class="c-code__keyword">new</span> StringContent(JsonSerializer.Serialize(<span class="c-code__keyword">new</span></div>
+<div class="c-code__line">        {</div>
+<div class="c-code__line">            client_id = clientId,</div>
+<div class="c-code__line">            events = new[] { new { name = <span class="c-code__stringliteral">&quot;fod&quot;</span>, @params = parameters } },</div>
+<div class="c-code__line">        })),</div>
+<div class="c-code__line">    };</div>
+<div class="c-code__line">    request.Content.Headers.ContentType =</div>
+<div class="c-code__line">        <span class="c-code__keyword">new</span> MediaTypeHeaderValue(<span class="c-code__stringliteral">&quot;application/json&quot;</span>);</div>
+<div class="c-code__line">    HttpResponseMessage response;</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">try</span></div>
+<div class="c-code__line">    {</div>
+<div class="c-code__line">        response = await cloud.SendAsync(request);</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">catch</span> (Exception e) when (e is HttpRequestException or TaskCanceledException)</div>
+<div class="c-code__line">    {</div>
+<div class="c-code__line">        <span class="c-code__comment">// The error&#39;s text can hold the URL, and so the API secret, so only</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// its kind is logged.</span></div>
+<div class="c-code__line">        Console.Error.WriteLine($<span class="c-code__stringliteral">&quot;GA4: {e.GetType().Name}&quot;</span>);</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    <span class="c-code__keyword">using</span> (response)</div>
+<div class="c-code__line">    {</div>
+<div class="c-code__line">        <span class="c-code__comment">// GA4 answers with no body. Its validation server answers with what</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// is wrong with the event, if anything.</span></div>
+<div class="c-code__line">        var text = await response.Content.ReadAsStringAsync();</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> (response.IsSuccessStatusCode == <span class="c-code__keyword">false</span> || text.Length &gt; 0)</div>
+<div class="c-code__line">        {</div>
+<div class="c-code__line">            Console.WriteLine($<span class="c-code__stringliteral">&quot;GA4: {(int)response.StatusCode} {text}&quot;</span>);</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="java" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
+<div class="c-code__line"><span class="c-code__keyword">static</span> <span class="c-code__keywordtype">void</span> sendToGa4(String answer, String clientId, String sessionId) {</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (GA4_ID.isEmpty() || GA4_SECRET.isEmpty() || clientId == <span class="c-code__keyword">null</span></div>
+<div class="c-code__line">            || clientId.matches(<span class="c-code__stringliteral">&quot;[A-Za-z0-9_.-]{1,100}&quot;</span>) == <span class="c-code__keyword">false</span>) {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    String params = <span class="c-code__stringliteral">&quot;{\&quot;derived_humanconfidence\&quot;:&quot;</span> + JSONObject.quote(answer);</div>
+<div class="c-code__line">    <span class="c-code__comment">// The session ID joins the event to the visit the page&#39;s tag started.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (sessionId != <span class="c-code__keyword">null</span> &amp;&amp; sessionId.matches(<span class="c-code__stringliteral">&quot;[0-9]{1,15}&quot;</span>)) {</div>
+<div class="c-code__line">        params += <span class="c-code__stringliteral">&quot;,\&quot;session_id\&quot;:&quot;</span> + Long.parseLong(sessionId);</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    String body = <span class="c-code__stringliteral">&quot;{\&quot;client_id\&quot;:&quot;</span> + JSONObject.quote(clientId)</div>
+<div class="c-code__line">            + <span class="c-code__stringliteral">&quot;,\&quot;events\&quot;:[{\&quot;name\&quot;:\&quot;fod\&quot;,\&quot;params\&quot;:&quot;</span> + params + <span class="c-code__stringliteral">&quot;}}]}&quot;</span>;</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">try</span> {</div>
+<div class="c-code__line">        HttpURLConnection connection = (HttpURLConnection) URI.create(</div>
+<div class="c-code__line">                GA4_ENDPOINT</div>
+<div class="c-code__line">                + <span class="c-code__stringliteral">&quot;?measurement_id=&quot;</span> + encode(GA4_ID)</div>
+<div class="c-code__line">                + <span class="c-code__stringliteral">&quot;&amp;api_secret=&quot;</span> + encode(GA4_SECRET)).toURL().openConnection();</div>
+<div class="c-code__line">        connection.setConnectTimeout(TIMEOUT_MS);</div>
+<div class="c-code__line">        connection.setReadTimeout(TIMEOUT_MS);</div>
+<div class="c-code__line">        connection.setRequestMethod(<span class="c-code__stringliteral">&quot;POST&quot;</span>);</div>
+<div class="c-code__line">        connection.setDoOutput(<span class="c-code__keyword">true</span>);</div>
+<div class="c-code__line">        connection.setRequestProperty(<span class="c-code__stringliteral">&quot;Content-Type&quot;</span>, <span class="c-code__stringliteral">&quot;application/json&quot;</span>);</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">try</span> (OutputStream out = connection.getOutputStream()) {</div>
+<div class="c-code__line">            out.write(body.getBytes(StandardCharsets.UTF_8));</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        <span class="c-code__keywordtype">int</span> status = connection.getResponseCode();</div>
+<div class="c-code__line">        InputStream in = status / 100 == 2</div>
+<div class="c-code__line">                ? connection.getInputStream()</div>
+<div class="c-code__line">                : connection.getErrorStream();</div>
+<div class="c-code__line">        <span class="c-code__comment">// GA4 answers with no body. Its validation server answers with what is</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// wrong with the event, if anything.</span></div>
+<div class="c-code__line">        String text = in == <span class="c-code__keyword">null</span> ? <span class="c-code__stringliteral">&quot;&quot;</span> : readAll(in);</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">if</span> (status / 100 != 2 || text.isEmpty() == <span class="c-code__keyword">false</span>) {</div>
+<div class="c-code__line">            System.out.println(<span class="c-code__stringliteral">&quot;GA4: &quot;</span> + status + <span class="c-code__stringliteral">&quot; &quot;</span> + text);</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">    } <span class="c-code__keywordflow">catch</span> (IOException | IllegalArgumentException e) {</div>
+<div class="c-code__line">        <span class="c-code__comment">// The error&#39;s text can hold the URL, and so the API secret, so only</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// its kind is logged.</span></div>
+<div class="c-code__line">        System.err.println(<span class="c-code__stringliteral">&quot;GA4: &quot;</span> + e.getClass().getSimpleName());</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="php" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line"></div>
+<div class="c-code__line"><span class="c-code__keyword">function</span> sendToGa4(<span class="c-code__keywordtype">string</span> $answer, $clientId, $sessionId): void</div>
+<div class="c-code__line">{</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (GA4_ID === <span class="c-code__stringliteral">&#39;&#39;</span> || GA4_SECRET === <span class="c-code__stringliteral">&#39;&#39;</span> || !is_string($clientId) ||</div>
+<div class="c-code__line">        preg_match(<span class="c-code__stringliteral">&#39;/^[A-Za-z0-9_.-]{1,100}\z/&#39;</span>, $clientId) !== 1) {</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    $params = [<span class="c-code__stringliteral">&#39;derived_humanconfidence&#39;</span> =&gt; $answer];</div>
+<div class="c-code__line">    <span class="c-code__comment">// The session ID joins the event to the visit the page&#39;s tag started.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (is_string($sessionId) &amp;&amp; preg_match(<span class="c-code__stringliteral">&#39;/^[0-9]{1,15}\z/&#39;</span>, $sessionId) === 1) {</div>
+<div class="c-code__line">        $params[<span class="c-code__stringliteral">&#39;session_id&#39;</span>] = (int) $sessionId;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    $curl = curl_init(GA4_ENDPOINT .</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&#39;?measurement_id=&#39;</span> . rawurlencode(GA4_ID) .</div>
+<div class="c-code__line">        <span class="c-code__stringliteral">&#39;&amp;api_secret=&#39;</span> . rawurlencode(GA4_SECRET));</div>
+<div class="c-code__line">    curl_setopt_array($curl, [</div>
+<div class="c-code__line">        CURLOPT_POST =&gt; <span class="c-code__keyword">true</span>,</div>
+<div class="c-code__line">        CURLOPT_HTTPHEADER =&gt; [<span class="c-code__stringliteral">&#39;Content-Type: application/json&#39;</span>],</div>
+<div class="c-code__line">        CURLOPT_POSTFIELDS =&gt; json_encode([</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&#39;client_id&#39;</span> =&gt; $clientId,</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&#39;events&#39;</span> =&gt; [[<span class="c-code__stringliteral">&#39;name&#39;</span> =&gt; <span class="c-code__stringliteral">&#39;fod&#39;</span>, <span class="c-code__stringliteral">&#39;params&#39;</span> =&gt; $params]]</div>
+<div class="c-code__line">        ]),</div>
+<div class="c-code__line">        CURLOPT_TIMEOUT_MS =&gt; TIMEOUT_MS,</div>
+<div class="c-code__line">        CURLOPT_NOSIGNAL =&gt; <span class="c-code__keyword">true</span>,</div>
+<div class="c-code__line">        CURLOPT_RETURNTRANSFER =&gt; <span class="c-code__keyword">true</span></div>
+<div class="c-code__line">    ]);</div>
+<div class="c-code__line">    $body = curl_exec($curl);</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (!is_string($body)) {</div>
+<div class="c-code__line">        <span class="c-code__comment">// curl&#39;s error text can hold the URL, and so the API secret, so</span></div>
+<div class="c-code__line">        <span class="c-code__comment">// only its kind is logged.</span></div>
+<div class="c-code__line">        error_log(<span class="c-code__stringliteral">&#39;GA4: &#39;</span> . curl_strerror(curl_errno($curl)));</div>
+<div class="c-code__line"> </div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span>;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);</div>
+<div class="c-code__line">    <span class="c-code__comment">// GA4 answers with no body. Its validation server answers with what is</span></div>
+<div class="c-code__line">    <span class="c-code__comment">// wrong with the event, if anything.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> ($status &lt; 200 || $status &gt; 299 || $body !== <span class="c-code__stringliteral">&#39;&#39;</span>) {</div>
+<div class="c-code__line">        error_log(<span class="c-code__stringliteral">&quot;GA4: {$status} {$body}&quot;</span>);</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="node" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">/**</div>
+<div class="c-code__line"> * Sends the level to GA4 as the page&#39;s own event, fod, through the</div>
+<div class="c-code__line"> * Measurement Protocol, so it joins the visitor&#39;s visit. It sends only when</div>
+<div class="c-code__line"> * both GA4 settings are set and the page sent its GA4 client ID.</div>
+<div class="c-code__line"> *</div>
+<div class="c-code__line"> * @param {string} answer High, Medium or Low</div>
+<div class="c-code__line"> * @param {string|null} clientId the page&#39;s GA4 client ID</div>
+<div class="c-code__line"> * @param {string|null} sessionId the page&#39;s GA4 session ID</div>
+<div class="c-code__line"> */</div>
+<div class="c-code__line">async function sendToGa4 (answer, clientId, sessionId) {</div>
+<div class="c-code__line">  if (!GA4_ID || !GA4_SECRET || !/^[\w.-]{1,100}$/.test(clientId || &#39;&#39;)) {</div>
+<div class="c-code__line">    return;</div>
+<div class="c-code__line">  }</div>
+<div class="c-code__line">  const params = { derived_humanconfidence: answer };</div>
+<div class="c-code__line">  // The session ID joins the event to the visit the page&#39;s tag started.</div>
+<div class="c-code__line">  if (/^\d{1,15}$/.test(sessionId || &#39;&#39;)) params.session_id = Number(sessionId);</div>
+<div class="c-code__line">  try {</div>
+<div class="c-code__line">    const response = await fetch(GA4_ENDPOINT +</div>
+<div class="c-code__line">      &#39;?measurement_id=&#39; + encodeURIComponent(GA4_ID) +</div>
+<div class="c-code__line">      &#39;&amp;api_secret=&#39; + encodeURIComponent(GA4_SECRET), {</div>
+<div class="c-code__line">      method: &#39;POST&#39;,</div>
+<div class="c-code__line">      headers: { &#39;Content-Type&#39;: &#39;application/json&#39; },</div>
+<div class="c-code__line">      body: JSON.stringify({</div>
+<div class="c-code__line">        client_id: clientId,</div>
+<div class="c-code__line">        events: [{ name: &#39;fod&#39;, params }]</div>
+<div class="c-code__line">      }),</div>
+<div class="c-code__line">      signal: AbortSignal.timeout(TIMEOUT_MS)</div>
+<div class="c-code__line">    });</div>
+<div class="c-code__line">    // GA4 answers with no body. Its validation server answers with what is</div>
+<div class="c-code__line">    // wrong with the event, if anything.</div>
+<div class="c-code__line">    const text = await response.text();</div>
+<div class="c-code__line">    if (!response.ok || text) console.log(&#39;GA4:&#39;, response.status, text);</div>
+<div class="c-code__line">  } catch (error) {</div>
+<div class="c-code__line">    console.error(&#39;GA4:&#39;, error.message);</div>
+<div class="c-code__line">  }</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="python" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__keyword">def </span>send_to_ga4(answer, client_id, session_id):</div>
+<div class="c-code__line">    <span class="c-code__stringliteral">&quot;&quot;&quot;</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    Sends the level to GA4 as the page&#39;s own event, fod, through the</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    Measurement Protocol, so it joins the visitor&#39;s visit. It sends only</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    when both GA4 settings are set and the page sent its GA4 client ID.</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral"></span> </div>
+<div class="c-code__line"><span class="c-code__stringliteral">    answer is High, Medium or Low, and client_id and session_id the page&#39;s</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    GA4 client ID and session ID, or None.</span></div>
+<div class="c-code__line"><span class="c-code__stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> (<span class="c-code__keywordflow">not</span> GA4_ID <span class="c-code__keywordflow">or</span> <span class="c-code__keywordflow">not</span> GA4_SECRET <span class="c-code__keywordflow">or</span></div>
+<div class="c-code__line">            <span class="c-code__keywordflow">not</span> re.fullmatch(<span class="c-code__stringliteral">r&quot;[A-Za-z0-9_.-]{1,100}&quot;</span>, client_id <span class="c-code__keywordflow">or</span> <span class="c-code__stringliteral">&quot;&quot;</span>)):</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span></div>
+<div class="c-code__line">    params = {<span class="c-code__stringliteral">&quot;derived_humanconfidence&quot;</span>: answer}</div>
+<div class="c-code__line">    <span class="c-code__comment"># The session ID joins the event to the visit the page&#39;s tag started.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> re.fullmatch(<span class="c-code__stringliteral">r&quot;[0-9]{1,15}&quot;</span>, session_id <span class="c-code__keywordflow">or</span> <span class="c-code__stringliteral">&quot;&quot;</span>):</div>
+<div class="c-code__line">        params[<span class="c-code__stringliteral">&quot;session_id&quot;</span>] = int(session_id)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">try</span>:</div>
+<div class="c-code__line">        response = requests.post(</div>
+<div class="c-code__line">            GA4_ENDPOINT +</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;?measurement_id=&quot;</span> + urllib.parse.quote(GA4_ID, safe=<span class="c-code__stringliteral">&quot;&quot;</span>) +</div>
+<div class="c-code__line">            <span class="c-code__stringliteral">&quot;&amp;api_secret=&quot;</span> + urllib.parse.quote(GA4_SECRET, safe=<span class="c-code__stringliteral">&quot;&quot;</span>),</div>
+<div class="c-code__line">            headers={<span class="c-code__stringliteral">&quot;Content-Type&quot;</span>: <span class="c-code__stringliteral">&quot;application/json&quot;</span>},</div>
+<div class="c-code__line">            data=json.dumps({</div>
+<div class="c-code__line">                <span class="c-code__stringliteral">&quot;client_id&quot;</span>: client_id,</div>
+<div class="c-code__line">                <span class="c-code__stringliteral">&quot;events&quot;</span>: [{<span class="c-code__stringliteral">&quot;name&quot;</span>: <span class="c-code__stringliteral">&quot;fod&quot;</span>, <span class="c-code__stringliteral">&quot;params&quot;</span>: params}]</div>
+<div class="c-code__line">            }, separators=(<span class="c-code__stringliteral">&quot;,&quot;</span>, <span class="c-code__stringliteral">&quot;:&quot;</span>)),</div>
+<div class="c-code__line">            timeout=TIMEOUT_SECONDS)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">except</span> requests.RequestException <span class="c-code__keyword">as</span> error:</div>
+<div class="c-code__line">        <span class="c-code__comment"># The error&#39;s text holds the URL, and so the API secret, so only</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># its kind is logged.</span></div>
+<div class="c-code__line">        print(<span class="c-code__stringliteral">&quot;GA4:&quot;</span>, type(error).__name__, file=sys.stderr, flush=<span class="c-code__keyword">True</span>)</div>
+<div class="c-code__line">        <span class="c-code__keywordflow">return</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># GA4 answers with no body. Its validation server answers with what is</span></div>
+<div class="c-code__line">    <span class="c-code__comment"># wrong with the event, if anything.</span></div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> <span class="c-code__keywordflow">not</span> 200 &lt;= response.status_code &lt; 300 <span class="c-code__keywordflow">or</span> response.text:</div>
+<div class="c-code__line">        print(<span class="c-code__stringliteral">&quot;GA4:&quot;</span>, response.status_code, response.text, flush=<span class="c-code__keyword">True</span>)</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="go" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">// sendToGa4 sends the level to GA4 as the page&#39;s own event, fod, through the</div>
+<div class="c-code__line">// Measurement Protocol, so it joins the visitor&#39;s visit. It sends only when</div>
+<div class="c-code__line">// both GA4 settings are set and the page sent its GA4 client ID. answer is</div>
+<div class="c-code__line">// High, Medium or Low, and clientID and sessionID the page&#39;s GA4 client ID</div>
+<div class="c-code__line">// and session ID.</div>
+<div class="c-code__line">func sendToGa4(answer, clientID, sessionID string) {</div>
+<div class="c-code__line">    if ga4ID == &quot;&quot; || ga4Secret == &quot;&quot; || !ga4ClientID.MatchString(clientID) {</div>
+<div class="c-code__line">        return</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    params := map[string]any{&quot;derived_humanconfidence&quot;: answer}</div>
+<div class="c-code__line">    // The session ID joins the event to the visit the page&#39;s tag started.</div>
+<div class="c-code__line">    if ga4SessionID.MatchString(sessionID) {</div>
+<div class="c-code__line">        params[&quot;session_id&quot;], _ = strconv.ParseInt(sessionID, 10, 64)</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    body, _ := json.Marshal(struct {</div>
+<div class="c-code__line">        ClientID string `json:&quot;client_id&quot;`</div>
+<div class="c-code__line">        Events   []any  `json:&quot;events&quot;`</div>
+<div class="c-code__line">    }{clientID, []any{map[string]any{&quot;name&quot;: &quot;fod&quot;, &quot;params&quot;: params}}})</div>
+<div class="c-code__line">    request, err := http.NewRequest(http.MethodPost, ga4Endpoint+</div>
+<div class="c-code__line">        &quot;?measurement_id=&quot;+url.QueryEscape(ga4ID)+</div>
+<div class="c-code__line">        &quot;&amp;api_secret=&quot;+url.QueryEscape(ga4Secret), strings.NewReader(string(body)))</div>
+<div class="c-code__line">    if err != nil {</div>
+<div class="c-code__line">        fmt.Fprintln(os.Stderr, &quot;GA4: the endpoint is not a URL&quot;)</div>
+<div class="c-code__line">        return</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    request.Header.Set(&quot;Content-Type&quot;, &quot;application/json&quot;)</div>
+<div class="c-code__line">    response, err := client.Do(request)</div>
+<div class="c-code__line">    var text []byte</div>
+<div class="c-code__line">    if err == nil {</div>
+<div class="c-code__line">        defer response.Body.Close()</div>
+<div class="c-code__line">        text, err = io.ReadAll(response.Body)</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    if err != nil {</div>
+<div class="c-code__line">        // The error&#39;s text holds the URL, and so the API secret, so only its</div>
+<div class="c-code__line">        // kind is logged.</div>
+<div class="c-code__line">        kind := &quot;request failed&quot;</div>
+<div class="c-code__line">        if e, ok := err.(net.Error); ok &amp;&amp; e.Timeout() {</div>
+<div class="c-code__line">            kind = &quot;timeout&quot;</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        fmt.Fprintln(os.Stderr, &quot;GA4:&quot;, kind)</div>
+<div class="c-code__line">        return</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    // GA4 answers with no body. Its validation server answers with what is</div>
+<div class="c-code__line">    // wrong with the event, if anything.</div>
+<div class="c-code__line">    if response.StatusCode &lt; 200 || response.StatusCode &gt; 299 || len(text) &gt; 0 {</div>
+<div class="c-code__line">        fmt.Println(&quot;GA4:&quot;, response.StatusCode, string(text))</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div>   <div class="c-tabgroup__main" data-lang="rust" style="display:none;">  </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">/// Sends the level to GA4 as the page&#39;s own event, fod, through the</div>
+<div class="c-code__line">/// Measurement Protocol, so it joins the visitor&#39;s visit. It sends only when</div>
+<div class="c-code__line">/// both GA4 settings are set and the page sent its GA4 client ID. The answer</div>
+<div class="c-code__line">/// is High, Medium or Low, and the client ID and session ID are the page&#39;s.</div>
+<div class="c-code__line">async fn send_to_ga4(answer: &amp;str, client_id: Option&lt;&amp;str&gt;, session_id: Option&lt;&amp;str&gt;) {</div>
+<div class="c-code__line">    let client_id = client_id.unwrap_or_default();</div>
+<div class="c-code__line">    let client_id_ok = (1..=100).contains(&amp;client_id.len())</div>
+<div class="c-code__line">        &amp;&amp; client_id</div>
+<div class="c-code__line">            .bytes()</div>
+<div class="c-code__line">            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b&#39;_&#39; | b&#39;.&#39; | b&#39;-&#39;));</div>
+<div class="c-code__line">    if GA4_ID.is_empty() || GA4_SECRET.is_empty() || !client_id_ok {</div>
+<div class="c-code__line">        return;</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    let mut params = serde_json::json!({ &quot;derived_humanconfidence&quot;: answer });</div>
+<div class="c-code__line">    // The session ID joins the event to the visit the page&#39;s tag started.</div>
+<div class="c-code__line">    let session_id = session_id.unwrap_or_default();</div>
+<div class="c-code__line">    if (1..=15).contains(&amp;session_id.len()) &amp;&amp; session_id.bytes().all(|b| b.is_ascii_digit()) {</div>
+<div class="c-code__line">        params[&quot;session_id&quot;] = session_id.parse::&lt;u64&gt;().unwrap_or_default().into();</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">    let sent = CLIENT</div>
+<div class="c-code__line">        .post(format!(</div>
+<div class="c-code__line">            &quot;{}?measurement_id={}&amp;api_secret={}&quot;,</div>
+<div class="c-code__line">            *GA4_ENDPOINT,</div>
+<div class="c-code__line">            encode(&amp;GA4_ID),</div>
+<div class="c-code__line">            encode(&amp;GA4_SECRET)</div>
+<div class="c-code__line">        ))</div>
+<div class="c-code__line">        .json(&amp;serde_json::json!({</div>
+<div class="c-code__line">            &quot;client_id&quot;: client_id,</div>
+<div class="c-code__line">            &quot;events&quot;: [{ &quot;name&quot;: &quot;fod&quot;, &quot;params&quot;: params }]</div>
+<div class="c-code__line">        }))</div>
+<div class="c-code__line">        .send()</div>
+<div class="c-code__line">        .await;</div>
+<div class="c-code__line">    let answered = match sent {</div>
+<div class="c-code__line">        Ok(response) =&gt; {</div>
+<div class="c-code__line">            let status = response.status();</div>
+<div class="c-code__line">            response.text().await.map(|text| (status, text))</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        Err(error) =&gt; Err(error),</div>
+<div class="c-code__line">    };</div>
+<div class="c-code__line">    match answered {</div>
+<div class="c-code__line">        // GA4 answers with no body. Its validation server answers with what</div>
+<div class="c-code__line">        // is wrong with the event, if anything.</div>
+<div class="c-code__line">        Ok((status, text)) =&gt; {</div>
+<div class="c-code__line">            if !status.is_success() || !text.is_empty() {</div>
+<div class="c-code__line">                println!(&quot;GA4: {} {text}&quot;, status.as_u16());</div>
+<div class="c-code__line">            }</div>
+<div class="c-code__line">        }</div>
+<div class="c-code__line">        // The error&#39;s text holds the URL, and so the API secret, so only its</div>
+<div class="c-code__line">        // kind is logged.</div>
+<div class="c-code__line">        Err(error) if error.is_timeout() =&gt; eprintln!(&quot;GA4: timeout&quot;),</div>
+<div class="c-code__line">        Err(_) =&gt; eprintln!(&quot;GA4: request failed&quot;),</div>
+<div class="c-code__line">    }</div>
+<div class="c-code__line">}</div>
+</div><!-- fragment --><p>  </div> </p>
 <h2 class="doxsection" id="what-to-look-at">What to look at<a class="headerlink" href="#what-to-look-at" aria-label="Permalink to this section">🔗</a></h2>
 <p>Put Human Confidence next to the reports you already read.</p>
 <ul>

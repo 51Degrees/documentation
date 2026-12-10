@@ -1,5 +1,11 @@
 var NAVTREEINDEX5 =
 {
+"interfacefiftyone_1_1devicedetection_1_1shared_1_1_device_data.html#aefd09622f4ee00a3acb43de922b4f829":[3,0,0,3,3,255],
+"interfacefiftyone_1_1devicedetection_1_1shared_1_1_device_data.html#aeff47bfd2d05a42339644a3c057ffe36":[3,0,0,3,3,231],
+"interfacefiftyone_1_1devicedetection_1_1shared_1_1_device_data.html#af2b94fb33bb892b0e966b4d64cee285e":[3,0,0,3,3,270],
+"interfacefiftyone_1_1devicedetection_1_1shared_1_1_device_data.html#af33ce2344be2fac65f20f03bd805d479":[3,0,0,3,3,163],
+"interfacefiftyone_1_1devicedetection_1_1shared_1_1_device_data.html#af3f75b55527c97872ffc8dc8edc7f119":[3,0,0,3,3,77],
+"interfacefiftyone_1_1devicedetection_1_1shared_1_1_device_data.html#af455c8cb7cce6645059ad73e2afef880":[3,0,0,3,3,57],
 "interfacefiftyone_1_1devicedetection_1_1shared_1_1_device_data.html#af4844c34996783890a6558dda1faa6cc":[3,0,0,3,3,206],
 "interfacefiftyone_1_1devicedetection_1_1shared_1_1_device_data.html#af5309e8f104b5520e990c6cd3ad24fcd":[3,0,0,3,3,9],
 "interfacefiftyone_1_1devicedetection_1_1shared_1_1_device_data.html#af5977a4069841aae385bd032fb72ec29":[3,0,0,3,3,292],

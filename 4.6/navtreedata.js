@@ -47,8 +47,8 @@ var NAVTREEINDEX =
 [
 "_device_detection__cloud_to_on_premise.html",
 "_device_detection__other_integrations__wordpress.html#manual-installation-from-github",
-"_ip_intelligence__overview.html#introduction-43",
-"_pipeline_api__features__client_side_evidence.html#data-file-updates"
+"_ip_intelligence__overview.html#integration-options-1",
+"_pipeline_api__features__client_side_evidence.html#cookies-on-next-request"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

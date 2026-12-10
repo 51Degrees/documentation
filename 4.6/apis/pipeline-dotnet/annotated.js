@@ -501,5 +501,6 @@ var annotated =
         [ "IStarSignData", "interface_simple_client_side_element_1_1_data_1_1_i_star_sign_data.html", null ]
       ] ]
     ] ],
-    [ "FiftyOneExtensions", "class_fifty_one_extensions.html", "class_fifty_one_extensions" ]
+    [ "FiftyOneExtensions", "class_fifty_one_extensions.html", "class_fifty_one_extensions" ],
+    [ "Session", "class_session.html", null ]
 ];

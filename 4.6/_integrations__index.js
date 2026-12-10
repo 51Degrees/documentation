@@ -4,8 +4,9 @@ var _integrations__index =
       [ "The properties", "_integrations__google_analytics.html#the-properties", null ],
       [ "Step 1. Create a Resource Key", "_integrations__google_analytics.html#step-1-create-a-resource-key", null ],
       [ "Step 2. Send the page's event to GA4", "_integrations__google_analytics.html#step-2-send-the-pages-event-to-ga4", null ],
-      [ "Step 3. Register the custom dimensions", "_integrations__google_analytics.html#step-3-register-the-custom-dimensions", null ],
-      [ "Step 4. Build the reports", "_integrations__google_analytics.html#step-4-build-the-reports", null ],
+      [ "Step 3. Send Human Confidence from your server", "_integrations__google_analytics.html#step-3-send-human-confidence-from-your-server", null ],
+      [ "Step 4. Register the custom dimensions", "_integrations__google_analytics.html#step-4-register-the-custom-dimensions", null ],
+      [ "Step 5. Build the reports", "_integrations__google_analytics.html#step-5-build-the-reports", null ],
       [ "WordPress", "_integrations__google_analytics.html#wordpress", null ],
       [ "Find out more", "_integrations__google_analytics.html#find-out-more-9", null ]
     ] ],

@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dd-onprem-opti
 <div class="textblock"><p>Builds an on-premise Device Detection pipeline from an options file, in the shape of the <code>PipelineOptions</code> section of a .NET <code>appsettings.json</code> file, rather than with the fluent builder the getting-started example uses. It then reads device properties back from processed User-Agent evidence, along with properties only the Enterprise data file carries. The core of the example:</p>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line">pub fn <a class="code hl_function" href="dd-cloud-configurator_8rs.html#ac7e55d94d4b0d30224a9605be73e557f">run</a>(options: <a class="code hl_struct" href="struct_example_options.html">ExampleOptions</a>) -&gt; Result&lt;()&gt; {</div>
 <div class="c-code__line">    let text = std::fs::read_to_string(&amp;options.options_file).with_context(|| {</div>
-<div class="c-code__line">        format!(</div>
+<div class="c-code__line">        <a class="code hl_function" href="human-confidence-gate_2main_8rs.html#a7dad3d65b3bbb9479cf71323d6bc6800">format</a>!(</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;failed to read the options file {}&quot;</span>,</div>
 <div class="c-code__line">            options.options_file.display()</div>
 <div class="c-code__line">        )</div>

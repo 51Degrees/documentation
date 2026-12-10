@@ -9,5 +9,6 @@ var classfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence_tes
     [ "serverRedeemsAtHcRedeemWithTheSessionsTransaction", "classfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence_test.html#a68e1750384406b217578f1330069ad51", null ],
     [ "startedConsoleEndsWithFindOutMore", "classfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence_test.html#a32d02d08ede19d1d1c13c3d538101969", null ],
     [ "statusOtherThanSuccessIsMedium", "classfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence_test.html#af792bb475684aa33cc44209a5d376b88", null ],
+    [ "unreachableCloudIsMedium", "classfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence_test.html#a0424b82d145f5a3c444be94b9bf39cdb", null ],
     [ "withoutAResourceKeySaysHowToGetOne", "classfiftyone_1_1devicedetection_1_1examples_1_1web_1_1_human_confidence_test.html#ac52c4f0d2e2a9aa7c7c81ade98c3403f", null ]
 ];

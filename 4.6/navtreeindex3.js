@@ -1,5 +1,6 @@
 var NAVTREEINDEX3 =
 {
+"_pipeline_api__features__client_side_evidence.html#cookies-on-next-request":[8,3,3,3,1],
 "_pipeline_api__features__client_side_evidence.html#data-file-updates":[8,3,3,5,3,4],
 "_pipeline_api__features__client_side_evidence.html#dynamic-generation":[8,3,3,5,1,0],
 "_pipeline_api__features__client_side_evidence.html#dynamic-scenario-default":[8,3,3,5,0,0],

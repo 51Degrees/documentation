@@ -135,13 +135,14 @@ var NAVTREEINDEX1 =
 "_identifiers__p_m_p__preferences.html":[5,2,2],
 "_identifiers__p_m_p__sharing.html":[5,2,3],
 "_integrations__google_analytics.html":[6,0],
-"_integrations__google_analytics.html#find-out-more-9":[6,0,6],
+"_integrations__google_analytics.html#find-out-more-9":[6,0,7],
 "_integrations__google_analytics.html#step-1-create-a-resource-key":[6,0,1],
 "_integrations__google_analytics.html#step-2-send-the-pages-event-to-ga4":[6,0,2],
-"_integrations__google_analytics.html#step-3-register-the-custom-dimensions":[6,0,3],
-"_integrations__google_analytics.html#step-4-build-the-reports":[6,0,4],
+"_integrations__google_analytics.html#step-3-send-human-confidence-from-your-server":[6,0,3],
+"_integrations__google_analytics.html#step-4-register-the-custom-dimensions":[6,0,4],
+"_integrations__google_analytics.html#step-5-build-the-reports":[6,0,5],
 "_integrations__google_analytics.html#the-properties":[6,0,0],
-"_integrations__google_analytics.html#wordpress":[6,0,5],
+"_integrations__google_analytics.html#wordpress":[6,0,6],
 "_integrations__index.html":[6],
 "_integrations__open_r_t_b_mappings.html":[6,2],
 "_integrations__open_r_t_b_mappings.html#Integrations_OpenRTBMappings_DeviceType":[6,2,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX1 =
 "_ip_intelligence__overview.html#coverage":[2,0,0,1,0],
 "_ip_intelligence__overview.html#device-detection-integration":[2,0,0,1,3],
 "_ip_intelligence__overview.html#examples-and-getting-started-1":[2,0,0,3],
-"_ip_intelligence__overview.html#how-it-works-4":[2,0,0,0],
-"_ip_intelligence__overview.html#integration-options-1":[2,0,0,2]
+"_ip_intelligence__overview.html#how-it-works-4":[2,0,0,0]
 };

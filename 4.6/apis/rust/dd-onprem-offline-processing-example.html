@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dd-onprem-offl
 <div class="c-code__line">    <span class="c-code__comment">// Read the whole evidence file. It is a multi-document YAML stream, one</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// document per record, each a map of evidence key to value.</span></div>
 <div class="c-code__line">    let yaml = std::fs::read_to_string(&amp;options.evidence_file).with_context(|| {</div>
-<div class="c-code__line">        format!(</div>
+<div class="c-code__line">        <a class="code hl_function" href="human-confidence-gate_2main_8rs.html#a7dad3d65b3bbb9479cf71323d6bc6800">format</a>!(</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;failed to read the evidence file &#39;{}&#39;&quot;</span>,</div>
 <div class="c-code__line">            options.evidence_file.display()</div>
 <div class="c-code__line">        )</div>
@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dd-onprem-offl
 <div class="c-code__line">    <span class="c-code__comment">// Open the output file for writing. Each processed record is appended as one</span></div>
 <div class="c-code__line">    <span class="c-code__comment">// YAML document, separated by the `---` document marker.</span></div>
 <div class="c-code__line">    let <a class="code hl_variable" href="star__sign_8rs.html#a4dfb142d47a422e580aa3795ccce5db6">mut</a> output = std::fs::File::create(&amp;options.output_file).with_context(|| {</div>
-<div class="c-code__line">        format!(</div>
+<div class="c-code__line">        <a class="code hl_function" href="human-confidence-gate_2main_8rs.html#a7dad3d65b3bbb9479cf71323d6bc6800">format</a>!(</div>
 <div class="c-code__line">            <span class="c-code__stringliteral">&quot;failed to create the output file &#39;{}&#39;&quot;</span>,</div>
 <div class="c-code__line">            options.output_file.display()</div>
 <div class="c-code__line">        )</div>

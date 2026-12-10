@@ -78,9 +78,9 @@ Classes</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="c-table__row memitem:a0607e3bd2a607383ce91e0e3aacc28d3" id="r_a0607e3bd2a607383ce91e0e3aacc28d3"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a0607e3bd2a607383ce91e0e3aacc28d3">is_visitor_transport</a> (name:&amp;str) -&gt; <a class="el" href="#a082ad21e6866e9a190dc89595dcc37ae">bool</a></td></tr>
 <tr class="c-table__row memdesc:a0607e3bd2a607383ce91e0e3aacc28d3"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Whether a request header, URL parameter or form field of this name carries a value the service would take as the visitor's JA4, HTTP/2 settings or IP address.  <br /></td></tr>
-<tr class="c-table__row memitem:ac74eb47d129260243cbe09400807e129" id="r_ac74eb47d129260243cbe09400807e129"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#ac74eb47d129260243cbe09400807e129">without_visitor_parameters</a> (encoded:&amp;str) -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a></td></tr>
+<tr class="c-table__row memitem:ac74eb47d129260243cbe09400807e129" id="r_ac74eb47d129260243cbe09400807e129"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#ac74eb47d129260243cbe09400807e129">without_visitor_parameters</a> (encoded:&amp;str) -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#a8c0b0a5150b4429023f04954512387bd">String</a></td></tr>
 <tr class="c-table__row memdesc:ac74eb47d129260243cbe09400807e129"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A form or query string without the parameters [<code><a class="el" href="#a0607e3bd2a607383ce91e0e3aacc28d3" title="Whether a request header, URL parameter or form field of this name carries a value the service would ...">is_visitor_transport</a></code>] names.  <br /></td></tr>
-<tr class="c-table__row memitem:a42325dbace21d29270131210862461de" id="r_a42325dbace21d29270131210862461de"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a42325dbace21d29270131210862461de">decode_parameter_name</a> (name:&amp;str) -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a></td></tr>
+<tr class="c-table__row memitem:a42325dbace21d29270131210862461de" id="r_a42325dbace21d29270131210862461de"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#a42325dbace21d29270131210862461de">decode_parameter_name</a> (name:&amp;str) -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#a8c0b0a5150b4429023f04954512387bd">String</a></td></tr>
 <tr class="c-table__row memdesc:a42325dbace21d29270131210862461de"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A parameter name with its URL encoding undone, so an encoded name such as <code>%6Aa4</code> is recognised too.  <br /></td></tr>
 <tr class="c-table__row memitem:af2397fb5e873eae34d10f5b28d081337" id="r_af2397fb5e873eae34d10f5b28d081337"><td class="c-table__cell">fn&#160;</td><td class="c-table__cell"><a class="el" href="#af2397fb5e873eae34d10f5b28d081337">without_visitor_query</a> (uri:&amp;Uri) -&gt; Uri</td></tr>
 <tr class="c-table__row memdesc:af2397fb5e873eae34d10f5b28d081337"><td class="c-table__cell">&#160;</td><td class="c-table__cell">A URI with the parameters [<code><a class="el" href="#a0607e3bd2a607383ce91e0e3aacc28d3" title="Whether a request header, URL parameter or form field of this name carries a value the service would ...">is_visitor_transport</a></code>] names taken out of its query string.  <br /></td></tr>
@@ -194,7 +194,7 @@ Variables</h2></td></tr>
               <td class="c-table__cell">fn decode_parameter_name </td>
           <td>(</td>
           <td class="c-table__cell">name:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span></td><td>)</td>
-          <td> -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a></td>
+          <td> -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#a8c0b0a5150b4429023f04954512387bd">String</a></td>
         </tr>
           </table>
         </div>
@@ -225,7 +225,7 @@ Variables</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Whether a request header, URL parameter or form field of this name carries a value the service would take as the visitor's JA4, HTTP/2 settings or IP address. </p>
-<p>The browser can set any of these, so for Human Confidence they must come from this server and never from the visitor. X-Forwarded-For is one too, because the web crate takes the client IP from it before the connection's own address. </p>
+<p>The browser can set any of these, so for <a class="el" href="struct_human.html" title="The answer a session was given, until when, and for which visitor.">Human</a> Confidence they must come from this server and never from the visitor. X-Forwarded-For is one too, because the web crate takes the client IP from it before the connection's own address. </p>
 
 </div>
 </div>
@@ -302,7 +302,7 @@ Variables</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Takes the visitor's JA4, HTTP/2 and IP address values out of a request to the route through this server, from its headers, its query string and its form body, before the web crate turns them into evidence. </p>
-<p>Without this a visitor could choose the values the service judges for Human Confidence. The web crate then takes the client IP from this connection, which is the address this server measured. </p>
+<p>Without this a visitor could choose the values the service judges for <a class="el" href="struct_human.html" title="The answer a session was given, until when, and for which visitor.">Human</a> Confidence. The web crate then takes the client IP from this connection, which is the address this server measured. </p>
 
 </div>
 </div>
@@ -318,7 +318,7 @@ Variables</h2></td></tr>
               <td class="c-table__cell">fn without_visitor_parameters </td>
           <td>(</td>
           <td class="c-table__cell">encoded:&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>str</em></span></td><td>)</td>
-          <td> -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#aed72ec5ddc32fe7790932bca82982172">String</a></td>
+          <td> -&gt; <a class="el" href="human-confidence-examples_2src_2lib_8rs.html#a8c0b0a5150b4429023f04954512387bd">String</a></td>
         </tr>
           </table>
         </div>

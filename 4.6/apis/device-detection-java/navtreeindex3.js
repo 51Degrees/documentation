@@ -1,5 +1,11 @@
 var NAVTREEINDEX3 =
 {
+"classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base.html#a71408b87f55e514a0d614103c4b48bac":[3,0,0,3,4,167],
+"classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base.html#a718a853a94aceb756f50430388ca2cd2":[3,0,0,3,4,175],
+"classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base.html#a73ec6da8c667f1d62ea806cbbd1fd7c3":[3,0,0,3,4,192],
+"classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base.html#a741830b7e4f31cc0408cbf0bd669f2c8":[3,0,0,3,4,282],
+"classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base.html#a750d49c615ab3ef05c5c0028b402cdc4":[3,0,0,3,4,163],
+"classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base.html#a77958a3ff5433cfbf60e0719d35fe0a2":[3,0,0,3,4,15],
 "classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base.html#a77f96a45e315a487d9f9a28734f63066":[3,0,0,3,4,42],
 "classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base.html#a7934a17090559cb34ee6c788f2d3b769":[3,0,0,3,4,273],
 "classfiftyone_1_1devicedetection_1_1shared_1_1_device_data_base.html#a7968876b4bbc84d9bd88a9cde5dbf4b7":[3,0,0,3,4,40],
@@ -243,11 +249,5 @@ var NAVTREEINDEX3 =
 "interfacefiftyone_1_1devicedetection_1_1shared_1_1_device_data.html#a0b0b492eb97a7efaf8c626a92fb51206":[3,0,0,3,3,7],
 "interfacefiftyone_1_1devicedetection_1_1shared_1_1_device_data.html#a0ce02f64439f56d50b70b5a1ced336de":[3,0,0,3,3,21],
 "interfacefiftyone_1_1devicedetection_1_1shared_1_1_device_data.html#a11b5115d72311e278a8bd9e7b87add22":[3,0,0,3,3,233],
-"interfacefiftyone_1_1devicedetection_1_1shared_1_1_device_data.html#a122fa972f44ef59d135f5a9b81bd1a25":[3,0,0,3,3,153],
-"interfacefiftyone_1_1devicedetection_1_1shared_1_1_device_data.html#a12c9b866561c2c9555bad2368505f4bc":[3,0,0,3,3,174],
-"interfacefiftyone_1_1devicedetection_1_1shared_1_1_device_data.html#a1317276b212900b3a6a37f95464bfdef":[3,0,0,3,3,221],
-"interfacefiftyone_1_1devicedetection_1_1shared_1_1_device_data.html#a134eee1e1e11f2e6e3b7d8774b3f6c50":[3,0,0,3,3,285],
-"interfacefiftyone_1_1devicedetection_1_1shared_1_1_device_data.html#a139d6c18d26356c5132fc544495554ee":[3,0,0,3,3,182],
-"interfacefiftyone_1_1devicedetection_1_1shared_1_1_device_data.html#a13b4edca9d84e7820828e6ff63bd2cfb":[3,0,0,3,3,226],
-"interfacefiftyone_1_1devicedetection_1_1shared_1_1_device_data.html#a1461e057cf7aaccc2917f17a9696af1d":[3,0,0,3,3,13]
+"interfacefiftyone_1_1devicedetection_1_1shared_1_1_device_data.html#a122fa972f44ef59d135f5a9b81bd1a25":[3,0,0,3,3,153]
 };
