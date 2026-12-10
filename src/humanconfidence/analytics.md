@@ -453,6 +453,373 @@ async fn redeem(sealed: &str, transaction: Option<String>) -> &'static str {
 The `fodid-client` crate also has a `HumanConfidenceClient` that makes this call, and the `fiftyone-cloud-request-engine` crate redeems a sealed value passed as `query.humanconfidence` evidence in a pipeline.
 @endsnippet
 
+   For GA4, here's the send, from the same examples. It sends `derived_humanconfidence` on the page's `fod` event with the client ID and session ID the page sent, through Google's Measurement Protocol. @ref Integrations_GoogleAnalytics has the page's code and the settings it needs.
+
+@startsnippets
+@showsnippet{dotnet,C#}
+@showsnippet{java,Java}
+@showsnippet{php,PHP}
+@showsnippet{node,Node.js}
+@showsnippet{python,Python}
+@showsnippet{go,Go}
+@showsnippet{rust,Rust}
+@defaultsnippet{Choose a language to see the server code.}
+@startsnippet{dotnet}
+```cs
+// Sends the level to GA4 as the page's own event, fod, through the
+// Measurement Protocol, so it joins the visitor's visit. It sends only when
+// both GA4 settings are set and the page sent its GA4 client ID.
+async Task SendToGa4(string answer, string? clientId, string? sessionId)
+{
+    if (ga4Id.Length == 0 || ga4Secret.Length == 0
+        || Regex.IsMatch(clientId ?? "", @"^[A-Za-z0-9_.-]{1,100}\z") == false)
+    {
+        return;
+    }
+    var parameters = new Dictionary<string, object>
+    {
+        ["derived_humanconfidence"] = answer,
+    };
+    // The session ID joins the event to the visit the page's tag started.
+    if (Regex.IsMatch(sessionId ?? "", @"^[0-9]{1,15}\z"))
+    {
+        parameters["session_id"] =
+            long.Parse(sessionId!, CultureInfo.InvariantCulture);
+    }
+    using var request = new HttpRequestMessage(HttpMethod.Post, ga4Endpoint
+        + "?measurement_id=" + Uri.EscapeDataString(ga4Id)
+        + "&api_secret=" + Uri.EscapeDataString(ga4Secret))
+    {
+        Content = new StringContent(JsonSerializer.Serialize(new
+        {
+            client_id = clientId,
+            events = new[] { new { name = "fod", @params = parameters } },
+        })),
+    };
+    request.Content.Headers.ContentType =
+        new MediaTypeHeaderValue("application/json");
+    HttpResponseMessage response;
+    try
+    {
+        response = await cloud.SendAsync(request);
+    }
+    catch (Exception e) when (e is HttpRequestException or TaskCanceledException)
+    {
+        // The error's text can hold the URL, and so the API secret, so only
+        // its kind is logged.
+        Console.Error.WriteLine($"GA4: {e.GetType().Name}");
+        return;
+    }
+    using (response)
+    {
+        // GA4 answers with no body. Its validation server answers with what
+        // is wrong with the event, if anything.
+        var text = await response.Content.ReadAsStringAsync();
+        if (response.IsSuccessStatusCode == false || text.Length > 0)
+        {
+            Console.WriteLine($"GA4: {(int)response.StatusCode} {text}");
+        }
+    }
+}
+```
+@endsnippet
+@startsnippet{java}
+```java
+    /**
+     * Sends the level to GA4 as the page's own event, fod, through the
+     * Measurement Protocol, so it joins the visitor's visit. It sends only when
+     * both GA4 settings are set and the page sent its GA4 client ID.
+     *
+     * @param answer High, Medium or Low
+     * @param clientId the page's GA4 client ID, or null
+     * @param sessionId the page's GA4 session ID, or null
+     */
+    static void sendToGa4(String answer, String clientId, String sessionId) {
+        if (GA4_ID.isEmpty() || GA4_SECRET.isEmpty() || clientId == null
+                || clientId.matches("[A-Za-z0-9_.-]{1,100}") == false) {
+            return;
+        }
+        String params = "{\"derived_humanconfidence\":" + JSONObject.quote(answer);
+        // The session ID joins the event to the visit the page's tag started.
+        if (sessionId != null && sessionId.matches("[0-9]{1,15}")) {
+            params += ",\"session_id\":" + Long.parseLong(sessionId);
+        }
+        String body = "{\"client_id\":" + JSONObject.quote(clientId)
+                + ",\"events\":[{\"name\":\"fod\",\"params\":" + params + "}}]}";
+        try {
+            HttpURLConnection connection = (HttpURLConnection) URI.create(
+                    GA4_ENDPOINT
+                    + "?measurement_id=" + encode(GA4_ID)
+                    + "&api_secret=" + encode(GA4_SECRET)).toURL().openConnection();
+            connection.setConnectTimeout(TIMEOUT_MS);
+            connection.setReadTimeout(TIMEOUT_MS);
+            connection.setRequestMethod("POST");
+            connection.setDoOutput(true);
+            connection.setRequestProperty("Content-Type", "application/json");
+            try (OutputStream out = connection.getOutputStream()) {
+                out.write(body.getBytes(StandardCharsets.UTF_8));
+            }
+            int status = connection.getResponseCode();
+            InputStream in = status / 100 == 2
+                    ? connection.getInputStream()
+                    : connection.getErrorStream();
+            // GA4 answers with no body. Its validation server answers with what is
+            // wrong with the event, if anything.
+            String text = in == null ? "" : readAll(in);
+            if (status / 100 != 2 || text.isEmpty() == false) {
+                System.out.println("GA4: " + status + " " + text);
+            }
+        } catch (IOException | IllegalArgumentException e) {
+            // The error's text can hold the URL, and so the API secret, so only
+            // its kind is logged.
+            System.err.println("GA4: " + e.getClass().getSimpleName());
+        }
+    }
+```
+@endsnippet
+@startsnippet{php}
+```php
+/**
+ * Sends the level to GA4 as the page's own event, fod, through the
+ * Measurement Protocol, so it joins the visitor's visit. It sends only when
+ * both GA4 settings are set and the page sent its GA4 client ID.
+ *
+ * @param string $answer High, Medium or Low
+ * @param mixed $clientId the page's GA4 client ID, if it sent one
+ * @param mixed $sessionId the page's GA4 session ID, if it sent one
+ */
+function sendToGa4(string $answer, $clientId, $sessionId): void
+{
+    if (GA4_ID === '' || GA4_SECRET === '' || !is_string($clientId) ||
+        preg_match('/^[A-Za-z0-9_.-]{1,100}\z/', $clientId) !== 1) {
+        return;
+    }
+    $params = ['derived_humanconfidence' => $answer];
+    // The session ID joins the event to the visit the page's tag started.
+    if (is_string($sessionId) && preg_match('/^[0-9]{1,15}\z/', $sessionId) === 1) {
+        $params['session_id'] = (int) $sessionId;
+    }
+    $curl = curl_init(GA4_ENDPOINT .
+        '?measurement_id=' . rawurlencode(GA4_ID) .
+        '&api_secret=' . rawurlencode(GA4_SECRET));
+    curl_setopt_array($curl, [
+        CURLOPT_POST => true,
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
+        CURLOPT_POSTFIELDS => json_encode([
+            'client_id' => $clientId,
+            'events' => [['name' => 'fod', 'params' => $params]]
+        ]),
+        CURLOPT_TIMEOUT_MS => TIMEOUT_MS,
+        CURLOPT_NOSIGNAL => true,
+        CURLOPT_RETURNTRANSFER => true
+    ]);
+    $body = curl_exec($curl);
+    if (!is_string($body)) {
+        // curl's error text can hold the URL, and so the API secret, so
+        // only its kind is logged.
+        error_log('GA4: ' . curl_strerror(curl_errno($curl)));
+
+        return;
+    }
+    $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+    // GA4 answers with no body. Its validation server answers with what is
+    // wrong with the event, if anything.
+    if ($status < 200 || $status > 299 || $body !== '') {
+        error_log("GA4: {$status} {$body}");
+    }
+}
+```
+@endsnippet
+@startsnippet{node}
+```js
+/**
+ * Sends the level to GA4 as the page's own event, fod, through the
+ * Measurement Protocol, so it joins the visitor's visit. It sends only when
+ * both GA4 settings are set and the page sent its GA4 client ID.
+ *
+ * @param {string} answer High, Medium or Low
+ * @param {string|null} clientId the page's GA4 client ID
+ * @param {string|null} sessionId the page's GA4 session ID
+ */
+async function sendToGa4 (answer, clientId, sessionId) {
+  if (!GA4_ID || !GA4_SECRET || !/^[\w.-]{1,100}$/.test(clientId || '')) {
+    return;
+  }
+  const params = { derived_humanconfidence: answer };
+  // The session ID joins the event to the visit the page's tag started.
+  if (/^\d{1,15}$/.test(sessionId || '')) params.session_id = Number(sessionId);
+  try {
+    const response = await fetch(GA4_ENDPOINT +
+      '?measurement_id=' + encodeURIComponent(GA4_ID) +
+      '&api_secret=' + encodeURIComponent(GA4_SECRET), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        client_id: clientId,
+        events: [{ name: 'fod', params }]
+      }),
+      signal: AbortSignal.timeout(TIMEOUT_MS)
+    });
+    // GA4 answers with no body. Its validation server answers with what is
+    // wrong with the event, if anything.
+    const text = await response.text();
+    if (!response.ok || text) console.log('GA4:', response.status, text);
+  } catch (error) {
+    console.error('GA4:', error.message);
+  }
+}
+```
+@endsnippet
+@startsnippet{python}
+```python
+def send_to_ga4(answer, client_id, session_id):
+    """
+    Sends the level to GA4 as the page's own event, fod, through the
+    Measurement Protocol, so it joins the visitor's visit. It sends only
+    when both GA4 settings are set and the page sent its GA4 client ID.
+
+    answer is High, Medium or Low, and client_id and session_id the page's
+    GA4 client ID and session ID, or None.
+    """
+    if (not GA4_ID or not GA4_SECRET or
+            not re.fullmatch(r"[A-Za-z0-9_.-]{1,100}", client_id or "")):
+        return
+    params = {"derived_humanconfidence": answer}
+    # The session ID joins the event to the visit the page's tag started.
+    if re.fullmatch(r"[0-9]{1,15}", session_id or ""):
+        params["session_id"] = int(session_id)
+    try:
+        response = requests.post(
+            GA4_ENDPOINT +
+            "?measurement_id=" + urllib.parse.quote(GA4_ID, safe="") +
+            "&api_secret=" + urllib.parse.quote(GA4_SECRET, safe=""),
+            headers={"Content-Type": "application/json"},
+            data=json.dumps({
+                "client_id": client_id,
+                "events": [{"name": "fod", "params": params}]
+            }, separators=(",", ":")),
+            timeout=TIMEOUT_SECONDS)
+    except requests.RequestException as error:
+        # The error's text holds the URL, and so the API secret, so only
+        # its kind is logged.
+        print("GA4:", type(error).__name__, file=sys.stderr, flush=True)
+        return
+    # GA4 answers with no body. Its validation server answers with what is
+    # wrong with the event, if anything.
+    if not 200 <= response.status_code < 300 or response.text:
+        print("GA4:", response.status_code, response.text, flush=True)
+```
+@endsnippet
+@startsnippet{go}
+```go
+// sendToGa4 sends the level to GA4 as the page's own event, fod, through the
+// Measurement Protocol, so it joins the visitor's visit. It sends only when
+// both GA4 settings are set and the page sent its GA4 client ID. answer is
+// High, Medium or Low, and clientID and sessionID the page's GA4 client ID
+// and session ID.
+func sendToGa4(answer, clientID, sessionID string) {
+	if ga4ID == "" || ga4Secret == "" || !ga4ClientID.MatchString(clientID) {
+		return
+	}
+	params := map[string]any{"derived_humanconfidence": answer}
+	// The session ID joins the event to the visit the page's tag started.
+	if ga4SessionID.MatchString(sessionID) {
+		params["session_id"], _ = strconv.ParseInt(sessionID, 10, 64)
+	}
+	body, _ := json.Marshal(struct {
+		ClientID string `json:"client_id"`
+		Events   []any  `json:"events"`
+	}{clientID, []any{map[string]any{"name": "fod", "params": params}}})
+	request, err := http.NewRequest(http.MethodPost, ga4Endpoint+
+		"?measurement_id="+url.QueryEscape(ga4ID)+
+		"&api_secret="+url.QueryEscape(ga4Secret), strings.NewReader(string(body)))
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "GA4: the endpoint is not a URL")
+		return
+	}
+	request.Header.Set("Content-Type", "application/json")
+	response, err := client.Do(request)
+	var text []byte
+	if err == nil {
+		defer response.Body.Close()
+		text, err = io.ReadAll(response.Body)
+	}
+	if err != nil {
+		// The error's text holds the URL, and so the API secret, so only its
+		// kind is logged.
+		kind := "request failed"
+		if e, ok := err.(net.Error); ok && e.Timeout() {
+			kind = "timeout"
+		}
+		fmt.Fprintln(os.Stderr, "GA4:", kind)
+		return
+	}
+	// GA4 answers with no body. Its validation server answers with what is
+	// wrong with the event, if anything.
+	if response.StatusCode < 200 || response.StatusCode > 299 || len(text) > 0 {
+		fmt.Println("GA4:", response.StatusCode, string(text))
+	}
+}
+```
+@endsnippet
+@startsnippet{rust}
+```rust
+/// Sends the level to GA4 as the page's own event, fod, through the
+/// Measurement Protocol, so it joins the visitor's visit. It sends only when
+/// both GA4 settings are set and the page sent its GA4 client ID. The answer
+/// is High, Medium or Low, and the client ID and session ID are the page's.
+async fn send_to_ga4(answer: &str, client_id: Option<&str>, session_id: Option<&str>) {
+    let client_id = client_id.unwrap_or_default();
+    let client_id_ok = (1..=100).contains(&client_id.len())
+        && client_id
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'.' | b'-'));
+    if GA4_ID.is_empty() || GA4_SECRET.is_empty() || !client_id_ok {
+        return;
+    }
+    let mut params = serde_json::json!({ "derived_humanconfidence": answer });
+    // The session ID joins the event to the visit the page's tag started.
+    let session_id = session_id.unwrap_or_default();
+    if (1..=15).contains(&session_id.len()) && session_id.bytes().all(|b| b.is_ascii_digit()) {
+        params["session_id"] = session_id.parse::<u64>().unwrap_or_default().into();
+    }
+    let sent = CLIENT
+        .post(format!(
+            "{}?measurement_id={}&api_secret={}",
+            *GA4_ENDPOINT,
+            encode(&GA4_ID),
+            encode(&GA4_SECRET)
+        ))
+        .json(&serde_json::json!({
+            "client_id": client_id,
+            "events": [{ "name": "fod", "params": params }]
+        }))
+        .send()
+        .await;
+    let answered = match sent {
+        Ok(response) => {
+            let status = response.status();
+            response.text().await.map(|text| (status, text))
+        }
+        Err(error) => Err(error),
+    };
+    match answered {
+        // GA4 answers with no body. Its validation server answers with what
+        // is wrong with the event, if anything.
+        Ok((status, text)) => {
+            if !status.is_success() || !text.is_empty() {
+                println!("GA4: {} {text}", status.as_u16());
+            }
+        }
+        // The error's text holds the URL, and so the API secret, so only its
+        // kind is logged.
+        Err(error) if error.is_timeout() => eprintln!("GA4: timeout"),
+        Err(_) => eprintln!("GA4: request failed"),
+    }
+}
+```
+@endsnippet
+
 # What to look at
 
 Put Human Confidence next to the reports you already read.
