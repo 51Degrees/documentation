@@ -174,6 +174,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2humanco
 <div class="c-code__line"> </div>
 <div class="c-code__line">LOGGER = logging.getLogger(__name__)</div>
 <div class="c-code__line"> </div>
+<div class="c-code__line"><span class="c-code__comment"># Where to ask about a paid Resource Key, for a key that does not include</span></div>
+<div class="c-code__line"><span class="c-code__comment"># HumanConfidence.</span></div>
+<div class="c-code__line">CONTACT_US = <span class="c-code__stringliteral">&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_pipeline_cloudrequestengine-examples-src-fiftyone_pipeline_examples-cloud-humanconfidence_web-app.py&amp;utm_term=paid-resource-key&quot;</span></div>
+<div class="c-code__line"> </div>
 <div class="c-code__line"><span class="c-code__comment"># Where to go next. The page ends with these links, and the example prints</span></div>
 <div class="c-code__line"><span class="c-code__comment"># them when it stops before the page is served.</span></div>
 <div class="c-code__line">FIND_OUT_MORE = [</div>
@@ -562,9 +566,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cloud_2humanco
 <div class="c-code__line">        print(error)</div>
 <div class="c-code__line">        print_find_out_more()</div>
 <div class="c-code__line">        sys.exit(1)</div>
-<div class="c-code__line">    <span class="c-code__keywordflow">if</span> <span class="c-code__keywordflow">not</span> carried:</div>
-<div class="c-code__line">        print(<span class="c-code__stringliteral">&quot;Contact us: &quot;</span></div>
-<div class="c-code__line">              <span class="c-code__stringliteral">&quot;https://51degrees.com/contact-us?utm_source=code&amp;utm_medium=example&amp;utm_campaign=51degrees-python&amp;utm_content=fiftyone_pipeline_cloudrequestengine-examples-src-fiftyone_pipeline_examples-cloud-humanconfidence_web-app.py&amp;utm_term=human-confidence-required&quot;</span>)</div>
+<div class="c-code__line">    <span class="c-code__keywordflow">if</span> carried == <span class="c-code__keyword">False</span>:</div>
+<div class="c-code__line">        <span class="c-code__comment"># A key&#39;s properties are fixed when it is created, so the person</span></div>
+<div class="c-code__line">        <span class="c-code__comment"># must create a new key.</span></div>
+<div class="c-code__line">        print(f<span class="c-code__stringliteral">&quot;The Resource Key does not include {PROPERTY}.&quot;</span>)</div>
+<div class="c-code__line">        print(ExampleUtils.get_paid_key_note([PROPERTY], CONTACT_US))</div>
 <div class="c-code__line">        print_find_out_more()</div>
 <div class="c-code__line">        sys.exit(1)</div>
 <div class="c-code__line"> </div>
