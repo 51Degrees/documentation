@@ -85,7 +85,7 @@ you have a configuration that is not covered, [contact us](https://51degrees.com
       grabTestedVersions("51degrees-php", "php-onpremise-versions", [
           { title: "PHP Version", getValue: d => d.LanguageVersion }
       ], d => !d.Image.startsWith("windows") && phpAtLeast(d, "8.0"));
-      grabTestedVersions("pipeline-wordpress", "wordpress-versions", [
+      grabTestedVersions("51degrees-wordpress", "wordpress-versions", [
           { title: "PHP Version", getValue: d => d.LanguageVersion }
       ]);
       grabTestedVersions("51degrees-rust", "rust-versions", []);
@@ -160,7 +160,7 @@ These are automatically tested on [GitHub](https://github.com/51Degrees/51degree
 If you have a configuration that is not covered, please [contact us](https://51degrees.com/contact-us).
 @endsnippet
 @startsnippet{wordpress}
-These are automatically tested on [GitHub](https://github.com/51Degrees/pipeline-wordpress).
+These are automatically tested on [GitHub](https://github.com/51Degrees/51degrees-wordpress).
 <div id="wordpress-versions"></div>
 If you have a configuration that is not covered, please [contact us](https://51degrees.com/contact-us).
 @endsnippet
