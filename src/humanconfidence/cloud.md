@@ -534,7 +534,7 @@ The Pipeline is the normal route. Two others suit a server that doesn't run a Pi
 
 Each result also gives the value and the source, for example `humanConfidence` and `humanConfidenceSource` in Node.js.
 
-**Your own request.** Post a form to `https://cloud.51degrees.com/api/v4/hc/redeem` with `sealedResult`, `transaction`, and `license`, the License Key. The answer is a JSON object with `humanConfidence`, `status`, and, where `status` is `success`, `humanConfidenceSource`. Where `status` is `success` or `expired`, it also has `verifiedAt`, when the cloud checked the sealed result, and `secondsSinceVerified`.
+**Your own request.** Post a form to `%https://cloud.51degrees.com/api/v4/hc/redeem` with `sealedResult`, `transaction`, and `license`, the License Key. The answer is a JSON object with `humanConfidence`, `status`, and, where `status` is `success`, `humanConfidenceSource`. Where `status` is `success` or `expired`, it also has `verifiedAt`, when the cloud checked the sealed result, and `secondsSinceVerified`.
 
 Both routes give one of these statuses.
 
