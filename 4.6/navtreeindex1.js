@@ -1,11 +1,7 @@
 var NAVTREEINDEX1 =
 {
-"_device_detection__other_integrations__wordpress.html#manual-installation-from-github":[1,8,3,0,11],
-"_device_detection__other_integrations__wordpress.html#manual-installation-from-the-wordpress-plugin-directory":[1,8,3,0,10],
-"_device_detection__other_integrations__wordpress.html#optimize-by-device-and-location":[1,8,3,0],
-"_device_detection__other_integrations__wordpress.html#preference-management-platform-pmp":[1,8,3,0,4],
-"_device_detection__other_integrations__wordpress.html#robotstxt-and-crawler-control":[1,8,3,0,2],
-"_device_detection__other_integrations__wordpress.html#suspicious-activity-detection":[1,8,3,0,3],
+"_device_detection__other_integrations__wordpress.html#robotstxt-and-crawler-control":[1,8,2,0,2],
+"_device_detection__other_integrations__wordpress.html#suspicious-activity-detection":[1,8,2,0,3],
 "_device_detection__overview.html":[1,0],
 "_device_detection__overview.html#advanced-capabilities":[1,0,0,1],
 "_device_detection__overview.html#all-examples":[1,0,0,5,3],
@@ -68,8 +64,6 @@ var NAVTREEINDEX1 =
 "_human_confidence__analytics.html#get-the-values-into-the-page":[3,3,1],
 "_human_confidence__analytics.html#what-to-look-at":[3,3,2],
 "_human_confidence__analytics.html#what-to-send":[3,3,0],
-"_human_confidence__google_analytics.html":[3,4],
-"_human_confidence__google_analytics.html#google-analytics-4-documentation":[3,4,0],
 "_human_confidence__index.html":[3],
 "_human_confidence__overview.html":[3,0],
 "_human_confidence__overview.html#crawlers-that-say-what-they-are":[3,0,0,2],
@@ -249,5 +243,11 @@ var NAVTREEINDEX1 =
 "_ip_intelligence__overview.html#coverage":[2,0,0,1,0],
 "_ip_intelligence__overview.html#device-detection-integration":[2,0,0,1,3],
 "_ip_intelligence__overview.html#examples-and-getting-started-1":[2,0,0,3],
-"_ip_intelligence__overview.html#how-it-works-4":[2,0,0,0]
+"_ip_intelligence__overview.html#how-it-works-4":[2,0,0,0],
+"_ip_intelligence__overview.html#integration-options-1":[2,0,0,2],
+"_ip_intelligence__overview.html#introduction-43":[2,0,0],
+"_ip_intelligence__overview.html#weighted-results":[2,0,0,1,2],
+"_ip_intelligence__overview.html#️-fraud-detection-and-security":[2,0,0,4,3],
+"_ip_intelligence__overview.html#️-reverse-geocoding":[2,0,0,4,5],
+"_ip_intelligence__quickstart.html":[2,1]
 };

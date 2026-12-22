@@ -46,9 +46,9 @@ var NAVTREEHIDESYNC = true;
 var NAVTREEINDEX =
 [
 "_device_detection__cloud_to_on_premise.html",
-"_device_detection__other_integrations__wordpress.html#manual-installation-from-github",
-"_ip_intelligence__overview.html#integration-options-1",
-"_pipeline_api__features__client_side_evidence.html#cookies-on-next-request"
+"_device_detection__other_integrations__wordpress.html#robotstxt-and-crawler-control",
+"_ip_intelligence__quickstart.html#choose-your-integration-2",
+"_pipeline_api__features__client_side_evidence.html#implementation-considerations"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

@@ -1,8 +1,5 @@
 var _device_detection__other_integrations__index =
 [
-    [ "Prebid (Moved)", "_device_detection__other_integrations__prebid.html", [
-      [ "Prebid integration documentation", "_device_detection__other_integrations__prebid.html#prebid-integration-documentation", null ]
-    ] ],
     [ "Nginx", "_device_detection__other_integrations__nginx.html", [
       [ "Introduction", "_device_detection__other_integrations__nginx.html#introduction-29", null ],
       [ "Prerequisites", "_device_detection__other_integrations__nginx.html#prerequisites", null ],
@@ -57,8 +54,5 @@ var _device_detection__other_integrations__index =
         [ "Migrating server-side code", "_device_detection__other_integrations__u_a_parser.html#migrating-server-side-code", null ],
         [ "Live code demo", "_device_detection__other_integrations__u_a_parser.html#live-code-demo", null ]
       ] ]
-    ] ],
-    [ "OpenRTB mappings", "_device_detection__other_integrations__open_r_t_b_mappings.html", [
-      [ "OpenRTB mapping documentation", "_device_detection__other_integrations__open_r_t_b_mappings.html#openrtb-mapping-documentation", null ]
     ] ]
 ];

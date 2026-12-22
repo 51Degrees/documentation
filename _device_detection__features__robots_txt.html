@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_device_detect
 <div class="g-docs__inner">
 <div class="g-docs__primary" id="primary">
 <div class="textblock"><h2 class="doxsection" id="introduction-19">Introduction<a class="headerlink" href="#introduction-19" aria-label="Permalink to this section">🔗</a></h2>
-<p>A <code>robots.txt</code> file is a plain text file hosted at the root of a website (for example <code><a href="https://example.com/robots.txt">https://example.com/robots.txt</a></code>) that tells web crawlers which parts of the site they are or are not allowed to access. It follows the <a href="https://www.rfc-editor.org/rfc/rfc9309.html">Robots Exclusion Protocol</a>, where each block declares one or more <code>User-Agent</code> lines followed by <code>Allow:</code> and/or <code>Disallow:</code> directives that the named crawlers should respect.</p>
+<p>A <code>robots.txt</code> file is a plain text file hosted at the root of a website (for example <code>https://example.com/robots.txt</code>) that tells web crawlers which parts of the site they are or are not allowed to access. It follows the <a href="https://www.rfc-editor.org/rfc/rfc9309.html">Robots Exclusion Protocol</a>, where each block declares one or more <code>User-Agent</code> lines followed by <code>Allow:</code> and/or <code>Disallow:</code> directives that the named crawlers should respect.</p>
 <p>Maintaining a <code>robots.txt</code> file by crawler usage can be difficult. The crawler list changes, operators use multiple product tokens, and one crawler can serve more than one purpose.</p>
 <p>The <code>RobotsTxtEngine</code> shipped in the <a href="https://github.com/51Degrees/51degrees-dotnet/tree/main/device-detection/RobotsTxt">device-detection-dotnet</a> package solves this problem by generating a <code>robots.txt</code> document on demand from the up-to-date 51Degrees crawler dataset, driven by a small set of allow/disallow choices expressed in terms of <a class="el" href="_device_detection__features__crawlers.html" title="Crawlers">crawler usages</a> rather than individual user-agents.</p>
 <h2 class="doxsection" id="availability">Availability<a class="headerlink" href="#availability" aria-label="Permalink to this section">🔗</a></h2>
@@ -106,8 +106,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_device_detect
 </div><!-- fragment --><p>the wildcard catch-all block at the bottom of the generated <code>robots.txt</code> is augmented with one <code>TDL:</code> line per supplied URI, each preceded by a <code># Terms &lt;url&gt;</code> comment. If no valid TDL URI is supplied the wildcard block is emitted as a plain <code>Allow: /</code>.</p>
 <p>The <code>tdl</code> value can be:</p>
 <ul>
-<li>A single absolute URI, e.g. <code><a href="https://example.com/terms.txt">https://example.com/terms.txt</a></code>.</li>
-<li>Multiple URIs, separated by <code>,</code> or <code>|</code>, e.g. <code><a href="https://a.example/terms,https://b.example/terms">https://a.example/terms,https://b.example/terms</a></code>.</li>
+<li>A single absolute URI, e.g. <code>https://example.com/terms.txt</code>.</li>
+<li>Multiple URIs, separated by <code>,</code> or <code>|</code>, e.g. <code>https://a.example/terms,https://b.example/terms</code>.</li>
 <li>A short macro id that the engine resolves to a current URL via an <code>ITdlSourceResolver</code>. The default resolver ships with one known macro, <b><code>MOW-SOCW</code></b>, which substitutes the address of the latest version of the Movement for an Open Web <a href="https://m4ow.uk/socw/3.txt">Search Only Contract</a>, such as <code><a href="https://m4ow.uk/socw/3.txt">https://m4ow.uk/socw/3.txt</a></code>.</li>
 </ul>
 <p>Entries that are neither absolute URIs nor known macro ids are silently dropped, per the IETF-Robots TDL specification. If everything supplied is dropped, the engine falls back to the standard <code>Allow: /</code> wildcard block.</p>
@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_device_detect
 </div><!-- fragment --><p>In the example above:</p>
 <ul>
 <li><code>robotstxt.search=allow</code> and <code>robotstxt.analytics=allow</code> allow every crawler whose <code>CrawlerUsage</code> includes <code>Search</code> or <code>Analytics</code>. Every other known crawler gets its own <code>Disallow:</code> block. Keep <code>search</code> in the allow set unless you intend to block search engines, because a request allowing only <code>analytics</code> blocks Googlebot.</li>
-<li><code>robotstxt.tdl=<a href="https://m4ow.uk/socw/3.txt,https://custom.url/tdl">https://m4ow.uk/socw/3.txt,https://custom.url/tdl</a></code> adds two TDL entries to the wildcard <code>Allow:</code> block, version 3 of the Movement for an Open Web <a href="https://m4ow.uk/socw/3.txt">Search Only Contract</a> and a custom absolute URL of your own license agreement, in the order supplied.</li>
+<li><code>robotstxt.tdl=https://m4ow.uk/socw/3.txt,https://custom.url/tdl</code> adds two TDL entries to the wildcard <code>Allow:</code> block, version 3 of the Movement for an Open Web <a href="https://m4ow.uk/socw/3.txt">Search Only Contract</a> and a custom absolute URL of your own license agreement, in the order supplied.</li>
 </ul>
 <p>Send at least one <code>robotstxt.&lt;usage&gt;</code> parameter. A request without one returns no <code>robotstxt</code> element.</p>
 <p>The response is a standard 51Degrees Cloud JSON document, with the generated text in the <code>plaintext</code> and <code>annotatedtext</code> values of the <code>robotstxt</code> element:</p>
@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_device_detect
 <div class="c-code__line">  }</div>
 <div class="c-code__line">}</div>
 </div><!-- fragment --><p>The Resource Key must include <code>robotstxt.plaintext</code>, <code>robotstxt.annotatedtext</code>, or both. If you use only a License Key, request the properties in the <code>values</code> parameter instead. Use <code>plaintext</code> in production and <code>annotatedtext</code> for internal review of the generated rules.</p>
-<p>Create a Resource Key that includes <code>robotstxt.plaintext</code> and <code>robotstxt.annotatedtext</code> at <a href="https://configure.51degrees.com">configure.51degrees.com</a>. Leave its domain list empty when your server makes the request, because a key limited to domains refuses requests that come from anywhere else.</p>
+<p>Create a Resource Key that includes <code>robotstxt.plaintext</code> and <code>robotstxt.annotatedtext</code> at <a href="https://51degrees.com/configure">51degrees.com/configure</a>. Leave its domain list empty when your server makes the request, because a key limited to domains refuses requests that come from anywhere else.</p>
 <h2 class="doxsection" id="on-premise-engine-configuration">On-premise engine configuration<a class="headerlink" href="#on-premise-engine-configuration" aria-label="Permalink to this section">🔗</a></h2>
 <p>The engine is built via <code>RobotsTxtEngineBuilder</code> and added to a Pipeline that also contains a <code>DeviceDetectionHashEngine</code> (the engine reads the crawler list out of the loaded device-detection data file at <code>AddPipeline</code> time).</p>
 <p>Builder parameters:</p>

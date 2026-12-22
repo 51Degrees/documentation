@@ -31,8 +31,5 @@ var _human_confidence__index =
       [ "What to look at", "_human_confidence__analytics.html#what-to-look-at", null ],
       [ "Crawlers that never run the page", "_human_confidence__analytics.html#crawlers-that-never-run-the-page", null ],
       [ "Find out more", "_human_confidence__analytics.html#find-out-more", null ]
-    ] ],
-    [ "Google Analytics 4 (Moved)", "_human_confidence__google_analytics.html", [
-      [ "Google Analytics 4 documentation", "_human_confidence__google_analytics.html#google-analytics-4-documentation", null ]
     ] ]
 ];
