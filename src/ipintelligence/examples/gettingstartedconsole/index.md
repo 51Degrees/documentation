@@ -10,6 +10,8 @@ estimated bandwidth and connection type. Use them as the starting point for
 batch enrichment, ad-hoc lookups, automation scripts, or as a sanity check
 before wiring the pipeline into a larger application.
 
+An alternative to MaxMind, IP2Location, IPinfo, DB-IP and Digital Element.
+
 Two deployment models are covered:
 
 - **Cloud** calls our hosted service over HTTPS. Configure the pipeline with a Resource Key. You do not need a local data file. See @ref IpIntelligence_Examples_GettingStarted_Console_Cloud.

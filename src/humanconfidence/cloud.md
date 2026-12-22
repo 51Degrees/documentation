@@ -19,10 +19,10 @@ If you'd rather see how much of your traffic is people before you change what an
 
 # Step 1. Check the visitor in the page and decide on your server
 
-First, [create a Resource Key from this link](https://configure.51degrees.com/AQRVdgJ-fPDE5gU130g). It opens with the properties Human Confidence needs already ticked. Add the License Key from your plan. See @ref Services_Cloud_ResourceKeys for more. The key sits in your holding page where anyone can read it, so limit it to your own domains. Otherwise someone else could use it and spend your requests.
+First, [create a Resource Key from this link](https://51degrees.com/configure/AQRVdgJ-fPDE5gU130g). It opens with the properties Human Confidence needs already ticked. Add the License Key from your plan. See @ref Services_Cloud_ResourceKeys for more. The key sits in your holding page where anyone can read it, so limit it to your own domains. Otherwise someone else could use it and spend your requests.
 
-1. The first time a session asks for a protected page, the server sends a holding page with `Cache-Control: no-store`. The server also makes a random value for the session and keeps it in the session. The page loads `https://cloud.51degrees.com/api/v4/RESOURCE_KEY.js?transaction=VALUE`, with your Resource Key in place of `RESOURCE_KEY` and the session's value in place of `VALUE`. When the script completes, the page posts `derived.humanconfidence`, the sealed value, to `/human-check` on your server as `humanconfidence`, and reloads. If the script hasn't completed after 10 seconds, the page posts an empty value and reloads.
-2. The server takes the session's value out of the session, so it's used once, and posts it as `transaction` with the sealed value as `sealedResult` to `https://cloud.51degrees.com/api/v4/hc/redeem`, with your License Key in the `X-51D-License-Key` header. A JSON answer whose `status` is `success` gives `humanConfidence`, which is High, Medium, or Low. A sealed value made for another session doesn't redeem, and counts as Medium. The server keeps the answer in the session for 30 minutes.
+1. The first time a session asks for a protected page, the server sends a holding page with `Cache-Control: no-store`. The server also makes a random value for the session and keeps it in the session. The page loads `%https://cloud.51degrees.com/api/v4/RESOURCE_KEY.js?transaction=VALUE`, with your Resource Key in place of `RESOURCE_KEY` and the session's value in place of `VALUE`. When the script completes, the page posts `derived.humanconfidence`, the sealed value, to `/human-check` on your server as `humanconfidence`, and reloads. If the script hasn't completed after 10 seconds, the page posts an empty value and reloads.
+2. The server takes the session's value out of the session, so it's used once, and posts it as `transaction` with the sealed value as `sealedResult` to `%https://cloud.51degrees.com/api/v4/hc/redeem`, with your License Key in the `X-51D-License-Key` header. A JSON answer whose `status` is `success` gives `humanConfidence`, which is High, Medium, or Low. A sealed value made for another session doesn't redeem, and counts as Medium. The server keeps the answer in the session for 30 minutes.
 3. Every later request for a protected page or API uses the kept value. When it's more than 30 minutes old, a page sends the holding page again, and the API refuses the call.
 
 It's fine for the Resource Key to be in a page, because that's what it's made for. The License Key is different. It goes in a request header and stays on your server, so don't put it in a URL or in a page. The examples read both keys from the `_51DEGREES_RESOURCE_KEY` and `_51DEGREES_LICENSE_KEY` environment variables. With `_51DEGREES_GA4_MEASUREMENT_ID` and `_51DEGREES_GA4_API_SECRET` set as well, they also send each level to Google Analytics 4, as @ref Integrations_GoogleAnalytics describes.
@@ -3064,7 +3064,7 @@ The gate treats search engine crawlers like any other visitor. If your product p
 
 Use this route only if your host's TLS terminator or load balancer reports the visitor's JA4 and HTTP/2 settings. Most don't, in which case stay with step 1. This route has no holding page. Your server sends what it measures to the cloud, and Human Confidence comes straight back. From there your server decides what each value gets, as in step 2.
 
-1. When a session first asks for a protected page, the server asks the cloud. It posts a form to `https://cloud.51degrees.com/api/v4/json`. The form holds your License Key as `license`, `values=derived.humanconfidence,derived.humanconfidencesource`, the visitor's headers, the visitor's JA4 as `ja4`, the visitor's HTTP/2 settings as `h2`, and the visitor's IP address as `client-ip`. The server reads `derived.humanconfidence` from the JSON response and caches it in the session, along with the visitor's IP address, JA4, and HTTP/2 settings.
+1. When a session first asks for a protected page, the server asks the cloud. It posts a form to `%https://cloud.51degrees.com/api/v4/json`. The form holds your License Key as `license`, `values=derived.humanconfidence,derived.humanconfidencesource`, the visitor's headers, the visitor's JA4 as `ja4`, the visitor's HTTP/2 settings as `h2`, and the visitor's IP address as `client-ip`. The server reads `derived.humanconfidence` from the JSON response and caches it in the session, along with the visitor's IP address, JA4, and HTTP/2 settings.
 2. Later requests for a protected page or API use the cached value for as long as the IP address, JA4, and HTTP/2 settings all match. If one of them is different, the session counts as unchecked. When that happens a page asks the cloud again, and the API refuses the call.
 
 On this route your server sends the License Key in the form body, and the key stays on your server. Don't put the License Key in the URL or in a page. The examples take it from the `_51DEGREES_LICENSE_KEY` environment variable.
@@ -5496,9 +5496,9 @@ async fn main() {
 
 Start one of the step 1 servers with your keys and try the following. The addresses are the same whichever server you run.
 
-1. Run `curl -i http://localhost:5151/products/1`. You get the holding page back, with `Cache-Control: no-store`. Because curl doesn't run the script, nothing gets posted to `/human-check`.
-2. Run `curl -i http://localhost:5151/api/prices/1`. The response is `403 Forbidden`. curl didn't send a session cookie, so the session hasn't been checked.
-3. Open http://localhost:5151/products/1 in your browser. Your browser shows the holding page, and the holding page posts the sealed value and reloads. What you see next depends on the answer. With High you get the product page, with Medium the challenge, and with Low `/automated-access`.
+1. Run `curl -i %http://localhost:5151/products/1`. You get the holding page back, with `Cache-Control: no-store`. Because curl doesn't run the script, nothing gets posted to `/human-check`.
+2. Run `curl -i %http://localhost:5151/api/prices/1`. The response is `403 Forbidden`. curl didn't send a session cookie, so the session hasn't been checked.
+3. Open %http://localhost:5151/products/1 in your browser. Your browser shows the holding page, and the holding page posts the sealed value and reloads. What you see next depends on the answer. With High you get the product page, with Medium the challenge, and with Low `/automated-access`.
 
 On your own computer, the server from the section on JA4, HTTP/2 and the IP address has no TLS terminator to report the visitor's JA4 and HTTP/2 settings. The answer has no value, so every visitor ends up at the challenge. If you want to see High, Medium, and Low with that server, put it behind a TLS terminator or load balancer that reports them, and set `_51DEGREES_JA4_HEADER` and `_51DEGREES_H2_HEADER`.
 
@@ -5507,7 +5507,7 @@ On your own computer, the server from the section on JA4, HTTP/2 and the IP addr
 - [Bots and humans](https://51degrees.com/bots-and-humans)
 - [How likely is your traffic to be from real humans?](https://51degrees.com/blog/how-to-detect-bot-traffic-and-charge-ai), our post on what each answer means
 - [Robots.txt generator](https://51degrees.com/robots-txt)
-- [Human Confidence in the property dictionary](https://51degrees.com/developers/property-dictionary?item=Derived%7CHuman%20Detection)
+- [Human Confidence in the property dictionary](https://51degrees.com/developers/property-dictionary?item=Humans%20and%20bots%7CHuman%20Detection)
 - @ref HumanConfidence_Analytics
 
 Human Confidence needs the Pro plan, which you can [buy online](https://51degrees.com/referrer?url=https%3A%2F%2F51degrees-eu.chargifypay.com%2Fsubscribe%2Fsby5q4mtwdrd%2Fpro-monthly&conversion=SignUp), or the Bespoke plan for your own servers. Ask us about Bespoke through the [contact page](https://51degrees.com/contact-us).

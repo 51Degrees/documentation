@@ -47,8 +47,8 @@ Human Confidence comes from the 51Degrees cloud service. It isn't in the on-prem
 
 ## Quick start
 
-1. [Create a Resource Key from this link](https://configure.51degrees.com/AQRVdgJ-fPDE5gU130g). It opens with the properties Human Confidence needs already ticked. Add the License Key from your plan and create the key.
-2. Open `https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.json` in a browser to check the key. Don't expect High, Medium, or Low in `derived.humanconfidence`. It holds a sealed string that the browser can't read.
+1. [Create a Resource Key from this link](https://51degrees.com/configure/AQRVdgJ-fPDE5gU130g). It opens with the properties Human Confidence needs already ticked. Add the License Key from your plan and create the key.
+2. Open `%https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.json` in a browser to check the key. Don't expect High, Medium, or Low in `derived.humanconfidence`. It holds a sealed string that the browser can't read.
 3. Add the script to a page, with your Resource Key in place of `YOUR_RESOURCE_KEY`. Your server makes a random value for each visitor's session, keeps it in the session, and puts it in the script address as `transaction`, in place of `SESSION_TRANSACTION`. Send that page with `Cache-Control: no-store`, so no cache gives one visitor's value to another, and take the value out of the session when you redeem, so it's used once. When the script finishes, the page sends the sealed value to your own server.
    ```html
    <script src="https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.js?transaction=SESSION_TRANSACTION"></script>
@@ -66,7 +66,7 @@ Human Confidence comes from the 51Degrees cloud service. It isn't in the on-prem
      });
    </script>
    ```
-4. On your server, redeem the sealed value straight away. Post it as `sealedResult` to `https://cloud.51degrees.com/api/v4/hc/redeem`, and send your License Key either in the `X-51D-License-Key` header or as the `license` form field. Send the session's value as `transaction` too. A sealed value made for another session doesn't redeem with it. Keep the License Key on your server and never put it in a page. The answer is JSON. Its `humanConfidence` is High, Medium, or Low, and its `status` is `success` when the value was redeemed. Any other `status` means the value wasn't redeemed, so treat the answer as Medium. The other values are `expired`, `replayed`, `unreadable`, and `unconfirmed`, which comes with a 503. You can redeem a sealed value once, and only within 10 seconds of it being made. Your server can then act on the value or send it to your analytics.
+4. On your server, redeem the sealed value straight away. Post it as `sealedResult` to `%https://cloud.51degrees.com/api/v4/hc/redeem`, and send your License Key either in the `X-51D-License-Key` header or as the `license` form field. Send the session's value as `transaction` too. A sealed value made for another session doesn't redeem with it. Keep the License Key on your server and never put it in a page. The answer is JSON. Its `humanConfidence` is High, Medium, or Low, and its `status` is `success` when the value was redeemed. Any other `status` means the value wasn't redeemed, so treat the answer as Medium. The other values are `expired`, `replayed`, `unreadable`, and `unconfirmed`, which comes with a 503. You can redeem a sealed value once, and only within 10 seconds of it being made. Your server can then act on the value or send it to your analytics.
 
    Here's the call in each language, from that language's Human Confidence gate example. It never sends an empty value, one over 16384 bytes, or one from a session with no transaction, and each of those counts as Medium. So does an answer that doesn't come within 2 seconds. The names in capitals, such as the License Key and the cloud's address, are set at the top of the example, which @ref Services_Cloud_HumanConfidence shows in full.
 
@@ -474,6 +474,6 @@ The `fodid-client` crate also has a `HumanConfidenceClient` that makes this call
 - @ref HumanConfidence_Overview
 - @ref Services_Cloud_ResourceKeys
 - @ref PipelineApi_Features_ClientSideEvidence, for how the 51Degrees script works in the browser
-- [Human Confidence in the property dictionary](https://51degrees.com/developers/property-dictionary?item=Derived%7CHuman%20Detection)
+- [Human Confidence in the property dictionary](https://51degrees.com/developers/property-dictionary?item=Humans%20and%20bots%7CHuman%20Detection)
 
 Human Confidence needs the Pro plan, which you can [buy online](https://51degrees.com/referrer?url=https%3A%2F%2F51degrees-eu.chargifypay.com%2Fsubscribe%2Fsby5q4mtwdrd%2Fpro-monthly&conversion=SignUp), or the Bespoke plan for your own servers. Ask us about Bespoke through the [contact page](https://51degrees.com/contact-us).

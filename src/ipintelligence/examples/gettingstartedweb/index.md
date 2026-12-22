@@ -9,6 +9,8 @@ and connection-type properties (country, region, city, ASN, registered name,
 estimated bandwidth, mobile carrier, and more) to your handler so you can
 personalize the response, enforce regional rules, or route traffic.
 
+An alternative to MaxMind, IP2Location, IPinfo, DB-IP and Digital Element.
+
 Two deployment models are covered:
 
 - **Cloud** calls our hosted service over HTTPS. You do not manage a local data file or detection binary. See @ref IpIntelligence_Examples_GettingStarted_Web_Cloud.

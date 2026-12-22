@@ -32,9 +32,11 @@
         left: 0;
         bottom: 0;
         width: 320px;
-        // !important here also takes precedence over Doxygen's inline height
-        // (which happens to compute a similar value, but is fragile).
-        height: calc(100vh - 57px - size(-2)) !important;
+        // top and bottom set the height: the nav fills the viewport below the
+        // 113px header, so its last items can be scrolled into view. A fixed
+        // calc() height ran past the bottom of the viewport and cut them off.
+        // !important also takes precedence over Doxygen's inline height.
+        height: auto !important;
         overflow-y: scroll;
       }
     }
