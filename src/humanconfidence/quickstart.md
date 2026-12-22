@@ -48,7 +48,7 @@ Human Confidence comes from the 51Degrees cloud service. It isn't in the on-prem
 ## Quick start
 
 1. [Create a Resource Key from this link](https://51degrees.com/configure/AQRVdgJ-fPDE5gU130g). It opens with the properties Human Confidence needs already ticked. Add the License Key from your plan and create the key.
-2. Open `https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.json` in a browser to check the key. Don't expect High, Medium, or Low in `derived.humanconfidence`. It holds a sealed string that the browser can't read.
+2. Open `%https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.json` in a browser to check the key. Don't expect High, Medium, or Low in `derived.humanconfidence`. It holds a sealed string that the browser can't read.
 3. Add the script to a page, with your Resource Key in place of `YOUR_RESOURCE_KEY`. Your server makes a random value for each visitor's session, keeps it in the session, and puts it in the script address as `transaction`, in place of `SESSION_TRANSACTION`. Send that page with `Cache-Control: no-store`, so no cache gives one visitor's value to another, and take the value out of the session when you redeem, so it's used once. When the script finishes, the page sends the sealed value to your own server.
    ```html
    <script src="https://cloud.51degrees.com/api/v4/YOUR_RESOURCE_KEY.js?transaction=SESSION_TRANSACTION"></script>
