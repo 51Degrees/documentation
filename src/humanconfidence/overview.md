@@ -35,8 +35,10 @@ You can do either on its own, or measure first and act once you know your number
 
 ---
 
-## Crawlers that say what they are
+## Crawlers and signed requests
 
 Search engines and other crawlers that name themselves don't need Human Confidence. The crawler properties identify them by name and by what they use your content for, and those properties are on every plan, including the free one.
+
+A request whose User-Agent names a crawler always gets Low. So does a request that carries a Web Bot Auth signature, wherever its signature headers reach Human Confidence. `IsCrawler` is `True` for both, and Human Confidence reads it. See @ref PipelineApi_Features_AgentSignature for which requests count as signed.
 
 Human Confidence needs the Pro plan, which you can [buy online](https://51degrees.com/referrer?url=https%3A%2F%2F51degrees-eu.chargifypay.com%2Fsubscribe%2Fsby5q4mtwdrd%2Fpro-monthly&conversion=SignUp), or the Bespoke plan for your own servers. Ask us about Bespoke through the [contact page](https://51degrees.com/contact-us).

@@ -3046,6 +3046,8 @@ async fn main() {
 | Low | Almost certainly no person is reading it. | Send the visitor to a page that says how to license your content or data, [like ours](https://51degrees.com/ai-notice), and log the visit. | Refuse with `403` and log the call. |
 | No value | It couldn't be worked out. The response says why. | Treat it as Medium. | Refuse with `403`. |
 
+Whenever the cloud gives a value, it's Low for a visitor whose User-Agent names a crawler. It's also Low for a request to the cloud that carries a Web Bot Auth signature. A crawler that never runs the script stays on the holding page, so your server never asks the cloud about it.
+
 A Low visit is almost always software, so you can serve it something made for software rather than a page made for people. The examples refuse it, and these are the other treatments websites use, alone or together:
 
 - **The page without what you sell.** A retailer serves the product page without prices and stock, a listing site answers a search with no contact details, and a publisher serves the first paragraph of the article.
@@ -3058,7 +3060,7 @@ Whatever Low gets, send Medium somewhere a person can prove themselves, and let 
 
 The examples send Medium, and no value, to `/challenge` and Low to `/automated-access`, and the example price API refuses every session that is not High. Replace those two pages with your own. When a visitor passes your challenge, set the cached value to High so they can carry on.
 
-The gate treats search engine crawlers like any other visitor. If your product pages must appear in search results, let genuine search engine crawlers skip the gate. [Google](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests) and [Bing](https://www.bing.com/webmasters/help/how-to-verify-bingbot-3905dc26) explain how to check that a crawler really is theirs.
+The cloud's answer for a search engine crawler is Low, and one that never runs the script stays on the holding page. Either way, the gate keeps it from your pages unless you let it skip the gate. If your product pages must appear in search results, let genuine search engine crawlers skip the gate. [Google](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests) and [Bing](https://www.bing.com/webmasters/help/how-to-verify-bingbot-3905dc26) explain how to check that a crawler really is theirs.
 
 # If your edge can measure JA4, HTTP/2 and the IP address
 
@@ -3074,7 +3076,7 @@ Your server has to give the cloud the visitor's JA4 and HTTP/2 settings (`h2`), 
 Things to check when you adapt the code:
 
 - The server sends only the headers the cloud uses, as the 51Degrees SDKs do. Their names are the entries starting `header.` in the list at https://cloud.51degrees.com/api/v4/evidencekeys. Other headers, such as `Authorization`, stay on your server. Every example but PHP reads that list on its first check and keeps it. The PHP example reads it on every check, because PHP keeps nothing between requests, so cache it if you check often.
-- A visitor can set `protocol`, `id.usage`, `id.email`, `id.salt`, `signature`, `signature-input`, and `signature-agent` to anything, so the server drops them once it has copied the headers. `protocol` describes the connection, and only your server knows that. Only send the `signature` headers if your own server verifies Web Bot Auth. The examples don't.
+- A visitor can set `protocol`, `id.usage`, `id.email`, `id.salt`, `signature`, `signature-input`, and `signature-agent` to anything, so the server drops them once it has copied the headers. `protocol` describes the connection, and only your server knows that. Only send the `signature` headers if your own server verifies Web Bot Auth. The examples don't. With them dropped, the cloud never sees a Web Bot Auth signature on this route.
 - The server sets `client-ip` last. A visitor's own `Client-IP` header can't then replace the address. If your site sits behind a load balancer or a CDN, make sure the address is the visitor's and not the load balancer's. Each example has a comment where this matters.
 - Node.js writes IPv4 addresses in the form `::ffff:203.0.113.7`. The Node.js code removes the `::ffff:` part before sending the address.
 - Make sure the headers that `_51DEGREES_JA4_HEADER` and `_51DEGREES_H2_HEADER` name come from your TLS terminator or load balancer, and that it replaces any the visitor sends. If it doesn't, a visitor could send their own. The examples also drop any `ja4` or `h2` header from the visitor before they add those values.

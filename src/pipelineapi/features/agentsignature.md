@@ -16,8 +16,11 @@ says nothing about whether the agent can be trusted.
 
 The **agent signatures** @flowelement reads the three request headers that a
 signed request carries, checks the signature, and adds an @elementdata to
-the @flowdata saying what the signature proves. A signed request looks like
-this, wrapped here for width, as the real headers are each on one line:
+the @flowdata saying what the signature proves. It also sets `IsCrawler`
+to `True` for a request that carries a Web Bot Auth signature, see
+[Signed requests and IsCrawler](@ref AgentSignature_IsCrawler). A signed
+request looks like this, wrapped here for width, as the real headers are
+each on one line:
 
 ```
 Signature-Agent: sig="https://signer.example.com"
@@ -275,13 +278,61 @@ signing today, not only against its own fixtures.
   evidence is
   [pipeline-dotnet issue 374](https://github.com/51Degrees/pipeline-dotnet/issues/374).
 - **The 51Degrees cloud service does not offer these properties yet.** The
-  feature is on-premise only for now, because verification needs to fetch
-  the agent's keys from the machine that took the request.
+  cloud does set `IsCrawler` to `True` for a request to the cloud that
+  carries a Web Bot Auth signature, see
+  [Signed requests and IsCrawler](@ref AgentSignature_IsCrawler).
 
-`IsCrawler` and the other crawler properties are a separate thing and the
-two work together. `IsCrawler` says what an agent declares about itself, and
-`AgentSignature` says what an agent has proved. See
-[Crawlers](@ref DeviceDetection_Features_Crawlers) for the crawler
+# Signed requests and IsCrawler {#AgentSignature_IsCrawler}
+
+For a request that carries a Web Bot Auth signature, the element sets
+`IsCrawler` to `True` in the device detection results. It does so whatever
+the `User-Agent` header says and whatever status `AgentSignature` reports.
+Human Confidence then reads `IsCrawler` and gives Low, whether or not the
+51Degrees JavaScript ran.
+
+`IsCrawler` records that a request says it's automated, and a signed
+request says so even when its `User-Agent` looks like a browser's.
+
+A request carries a Web Bot Auth signature when two things are true. It
+has both a `Signature` header and a `Signature-Input` header, and at least
+one signature in them is tagged `web-bot-auth`.
+
+A signature is tagged when a `Signature-Input` member has
+`tag="web-bot-auth"` and a `Signature` member has the same label. This
+follows
+[section 5.2](https://datatracker.ietf.org/doc/html/draft-ietf-webbotauth-httpsig-protocol-01#section-5.2)
+of the protocol draft, which says the "tag MUST be web-bot-auth".
+
+These requests don't count, and `IsCrawler` stays as device detection set
+it:
+
+- A request with neither a `Signature` nor a `Signature-Input` header,
+  which reports `Absent`
+- A request with one of the two headers and not the other
+- A request whose `Signature` or `Signature-Input` header can't be read
+- A request whose signatures all carry another tag or none, which reports
+  `Invalid` with the `TagMismatch` reason
+- A request with a `Signature-Agent` header alone
+
+A missing or unreadable `Signature-Agent` header doesn't stop a request
+counting. Where the other two headers carry a tagged signature and
+`Signature-Agent` can't be read, the request reports `Invalid` with the
+`Malformed` reason and still counts.
+
+The outcome of the check doesn't matter either. Every `Invalid`,
+`Unverified`, `Timeout`, and `Verified` outcome that comes from a tagged
+signature sets `IsCrawler`.
+
+Add the element to the @Pipeline after device detection. Device detection
+writes `IsCrawler` when it runs, so a value it wrote later would replace
+the element's. The element mustn't be a member of a
+[parallel](@ref PipelineApi_Features_ParallelExecution) group.
+
+Where the @Pipeline has no device detection, the element writes nothing to
+device detection's results and gives no error or warning. Its own
+properties are set as usual.
+
+See [Crawlers](@ref DeviceDetection_Features_Crawlers) for the crawler
 properties.
 
 # Example
