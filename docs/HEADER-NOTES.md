@@ -48,30 +48,25 @@ substitutions:
 already interpolated into `<title>` below), so each page gets its own
 description rather than a project-wide blurb.
 
-## Why the title is the page name then " | 51Degrees" or the API's name
+## Why every title is the page name then " | 51Degrees"
 
-The `<title>` takes one of two forms, chosen by `PROJECT_BRIEF`:
+Every page has the title `$title | 51Degrees`, the form the rest of
+51degrees.com uses. That covers this repository's own pages, for example
+"Pipeline | 51Degrees", and the API reference pages that every API's
+Doxyfile builds with this header, for example "Member List | 51Degrees".
 
-- This repository's own pages, which leave `PROJECT_BRIEF` empty, are
-  `$title | 51Degrees`, the form the rest of 51degrees.com uses, for
-  example "Pipeline | 51Degrees".
-- API reference pages, built by every API's Doxyfile with this header,
-  are `$title | $projectname`, for example
-  "Member List | 51Degrees Pipeline .NET". Every API's Doxyfile sets
-  `PROJECT_BRIEF`, so the brief is how the template tells the two apart.
+Semrush reports a title over 70 characters as too long, so the API's name
+is not in the title. The C/C++ API's name, "51Degrees Device Detection
+C/C++", is 22 characters longer than "51Degrees", and its class pages,
+such as "FiftyoneDegrees::DeviceDetection::Hash::EngineHash Class
+Reference", are long already. A page name of up to 58 characters keeps
+the title within 70.
 
-The project name used to go in front (`51Degrees API Documentation: ` is
-29 characters), which took long page names past 70 characters, the length
-above which Semrush reports a title as too long. On this repository's
-pages the project name now shows only in the masthead tagline, so a page
-name of up to 58 characters keeps the title within 70, and two pages with
-the same name get the same title and description.
-
-API reference pages keep their API's name because Doxygen names many of
-them itself, such as "Member List", "Main Page" and
-"__init__.py File Reference". With " | 51Degrees" those names repeat
-across every API, giving hundreds of pages the same title. With the API's
-name they repeat only within one API.
+The API's name shows in the masthead tagline, and its brief in the
+description, `$title - $projectbrief - 51Degrees documentation.` Doxygen
+names some reference pages itself, such as "Member List", "Main Page" and
+"Graph Legend", so those pages have the same title in every API and differ
+in their address, and in their description where the APIs' briefs differ.
 
 ## Why the stylesheets come before the scripts and the inline `<style>` block
 
