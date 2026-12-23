@@ -62,11 +62,11 @@ such as "FiftyoneDegrees::DeviceDetection::Hash::EngineHash Class
 Reference", are long already. A page name of up to 58 characters keeps
 the title within 70.
 
-The API's name shows in the masthead tagline and in the description,
-`$title - $projectbrief - 51Degrees documentation.` Doxygen names some
-reference pages itself, such as "Member List", "Main Page" and "Graph
-Legend", so those pages have the same title in every API and differ in
-their description and address.
+The API's name shows in the masthead tagline, and its brief in the
+description, `$title - $projectbrief - 51Degrees documentation.` Doxygen
+names some reference pages itself, such as "Member List", "Main Page" and
+"Graph Legend", so those pages have the same title in every API and differ
+in their address, and in their description where the APIs' briefs differ.
 
 ## Why the stylesheets come before the scripts and the inline `<style>` block
 
