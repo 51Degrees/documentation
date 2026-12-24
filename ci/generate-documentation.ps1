@@ -251,8 +251,8 @@ Write-Host "::endgroup::"
 # the full 51Degrees design system, but a /documentation/* page uses only
 # the chrome subset (header/footer/search/sidenav defined in the doxygen
 # templates) plus whatever the body markup references, so this drops the
-# unused remainder (configurator, demo and marketing components). Mirrors
-# the website's PurgeCSS pass (Website/website/scripts/purge-css.js). Runs
+# unused remainder (configurator, demo and marketing components), as the
+# website's own PurgeCSS pass does for its pages. Runs
 # before the minify step below so csso minifies the already-purged
 # docs-main.css into docs-main.min.css. npm ci here installs the tooling
 # (purgecss, terser, csso) once for both this step and the minify step.
@@ -273,14 +273,9 @@ Write-Host "::group::Minifying Doxygen-emitted JS and CSS"
 node ci/minify-docs-assets.js gh-pages
 Write-Host "::endgroup::"
 
-# Scan the freshly generated HTML for content-quality regressions
-# before it gets published. Companion to the Website-side
-# ContentValidator (postbuild/ContentValidator.cs); see
-# 51Degrees/documentation issue #151 for context. The 2026-05-25
-# scheduled build ran clean ("scanned 5150 pages, 0 content issues
-# found"), so the baseline is genuinely zero -- run with
-# -FailOnFinding from here on to break the build on any regression
-# rather than waiting for someone to spot the warning in the log.
+# Scan the generated HTML for content-quality problems before it is
+# published. The documentation has none, so -FailOnFinding breaks the
+# build on the first one.
 Write-Host "::group::Validating generated HTML"
 & "$PSScriptRoot/validate-html.ps1" -Path "gh-pages/$version" -FailOnFinding
 Write-Host "::endgroup::"

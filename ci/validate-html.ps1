@@ -3,9 +3,7 @@
 <#
 .SYNOPSIS
     Walks the generated HTML under -Path and warns about content-quality
-    issues. Companion to the Website-side ContentValidator
-    (postbuild/ContentValidator.cs in 51Degrees/Website), filed against
-    51Degrees/documentation issue #151.
+    issues, as the website's own content validator does for its pages.
 
 .DESCRIPTION
     Currently scans for one Semrush-rule-117 case: an <img> element with
@@ -16,8 +14,8 @@
     or template stubs whose real img is populated later.
 
     Logged as warnings by default; pass -FailOnFinding to gate the build
-    on a non-zero count. Default-warn matches the Website-side behaviour
-    so we can watch the trend on a real build before adding teeth.
+    on a non-zero count. Warning by default matches the website's
+    validator.
 
 .PARAMETER Path
     Root directory to walk recursively for *.html.
@@ -48,8 +46,7 @@ $pagesScanned = 0
 $issues = [System.Collections.Generic.List[string]]::new()
 
 # Doxygen's HTML never spans an <img> tag across multiple lines, so a
-# single-line regex is sufficient. The Website-side validator uses
-# HtmlAgilityPack for the same job; ps1 stays leaner without it.
+# single-line regex is sufficient, and this script needs no HTML parser.
 $imgRe = [regex]'<img\b[^>]*?>'
 
 foreach ($f in $files) {
