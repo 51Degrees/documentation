@@ -70,7 +70,7 @@ included in this way rather than being added directly to the page.
 Used to add an anchor to a location in the page which can be linked to. Linking to an anchor links to the page, then scrolls to the anchor.
 
 # Example Grabber
-The `examplegrabber.js` file is used to load language specific examples onto a general example page. The file must be included in a ``<script>`` tag, then buttons and a ``<div>`` must be set up correctly.
+The `examplegrabber.js` file is used to load language specific examples onto a general example page. The file must be included in a ``<script>`` tag, then tabs and a ``<div>`` must be set up correctly.
 
 All pages have the JavaScript is included already with
 
@@ -82,18 +82,18 @@ from the `header.html` file.
 
 ## External Examples
 
-A button can be added to view the example in Java:
+A tab can be added to view the example in Java:
 
 ``` html
-<button class="b-btn b-btn--secondary examplebtn" onclick="grabExample(this, 'pipeline-java','hash_2_getting_started_8java')">Java Code</button>
+<a class="b-btn b-btn--tab examplebtn" href="apis/pipeline-java/hash_2_getting_started_8java-example.html">Java Code</a>
 ```
 
 There are a few things to note here:
-* the class must be ``"b-btn b-btn--secondary examplebtn"``. ``"b-btn"`` makes it a button, ``"b-btn--secondary"`` makes it unselected, and ``"examplebtn"`` is used to identify it to the ``grabExample`` method;
-* the ``onclick`` event is what sets up the button to load the example using the ``grabExample`` method defined in `examplegrabber.js`. The arguments are:
-	* ``this`` enables that button to appear selected by removing the ``"b-btn--secondary"`` class;
-	* ``'pipeline-java'`` is the name of the repository which the example lives in (this must have the same prefix as this repository);
-	* ``'hash_2_getting_started_8java'`` is the name of the example to load. The actual name of the page will end in ``'-example.html'``, but this will be added by the method.
+* the tab is a link to the example's own page, so the example can be found and read without the script. When the script runs, choosing the tab shows the example on this page and the link is not followed.
+* the class must be ``"b-btn b-btn--tab examplebtn"``. ``"b-btn"`` and ``"b-btn--tab"`` make the link look like a tab, and the script adds ``"b-btn--tab--is-active"`` to the tab whose example is shown.
+* the ``href`` is relative to the page and names the example to load:
+	* ``pipeline-java`` is the name the API's documentation is published under, as listed in `ci/apis.ps1`.
+	* ``hash_2_getting_started_8java`` is the name of the example. The name of its page ends in ``-example.html``.
 
 Then a ``<div>`` with the id ``"grabbed-example"`` can be added which the ``examplegrabber`` will load the example into:
 
@@ -111,7 +111,7 @@ The following aliases are available to make including example simpler (these do 
 
 | Alias | Meaning |
 | ----- | ------- |
-| `@grabexample{project,name,label}` | `<button class=\"b-btn b-btn--secondary examplebtn\" onclick=\"grabExample(this, 'project', 'name')\">label</button>` |
+| `@grabexample{project,name,label}` | `<a class=\"b-btn b-btn--tab examplebtn\" href=\"apis/project/name-example.html\">label</a>` |
 | `@grabbedexample` | `<div id=\"grabbed-example\"></div>` |
 
 

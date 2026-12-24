@@ -104,6 +104,17 @@
     a {
       @include make-link-docs();
     }
+    // An example tab is a link to the example's own page, and looks like
+    // the tabs that are buttons.
+    a.b-btn--tab {
+      &,
+      #{$states} {
+        color: inherit;
+        font-weight: $font-weight-regular;
+        line-height: 1.15;
+        text-decoration: none;
+      }
+    }
     .image img {
       max-width: 100%;
     }
