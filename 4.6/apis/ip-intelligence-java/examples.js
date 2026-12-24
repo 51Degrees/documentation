@@ -7,6 +7,7 @@ var examples =
     [ "console/GettingStartedMixed.java", "console_2_getting_started_mixed_8java-example.html", null ],
     [ "console/GettingStartedOnPrem.java", "console_2_getting_started_on_prem_8java-example.html", null ],
     [ "console/MetadataCloud.java", "console_2_metadata_cloud_8java-example.html", null ],
+    [ "console/MetadataOnPrem.java", "console_2_metadata_on_prem_8java-example.html", null ],
     [ "console/MetricsOnPrem.java", "console_2_metrics_on_prem_8java-example.html", null ],
     [ "console/OfflineProcessing.java", "console_2_offline_processing_8java-example.html", null ],
     [ "console/PerformanceBenchmark.java", "console_2_performance_benchmark_8java-example.html", null ],

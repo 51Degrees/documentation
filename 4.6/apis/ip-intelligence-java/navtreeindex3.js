@@ -1,10 +1,11 @@
 var NAVTREEINDEX3 =
 {
-"console_2_metrics_on_prem_8java-example.html":[4,7],
-"console_2_offline_processing_8java-example.html":[4,8],
-"console_2_performance_benchmark_8java-example.html":[4,9],
-"console_2_suspicious_on_prem_8java-example.html":[4,10],
-"console_2_update_data_file_8java-example.html":[4,11],
+"console_2_metadata_on_prem_8java-example.html":[4,7],
+"console_2_metrics_on_prem_8java-example.html":[4,8],
+"console_2_offline_processing_8java-example.html":[4,9],
+"console_2_performance_benchmark_8java-example.html":[4,10],
+"console_2_suspicious_on_prem_8java-example.html":[4,11],
+"console_2_update_data_file_8java-example.html":[4,12],
 "deprecated.html":[2],
 "enumfiftyone_1_1ipintelligence_1_1_enums_1_1_i_p_intelligence_algorithm.html":[3,0,0,4,0],
 "enumfiftyone_1_1ipintelligence_1_1_enums_1_1_i_p_intelligence_algorithm.html#a35f6a58583d630dd265d0f8e8773e0a8":[3,0,0,4,0,0],
@@ -82,5 +83,5 @@ var NAVTREEINDEX3 =
 "interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#af263470a90683b9f9b79764132231a3f":[3,0,0,3,3,3],
 "interfacefiftyone_1_1ipintelligence_1_1shared_1_1_i_p_intelligence_data.html#afaebb5d1657acc0048e77ce1f884fcda":[3,0,0,3,3,29],
 "pages.html":[],
-"web_2_getting_started_api_8java-example.html":[4,12]
+"web_2_getting_started_api_8java-example.html":[4,13]
 };

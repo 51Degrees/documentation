@@ -1,10 +1,10 @@
 var NAVTREEINDEX0 =
 {
 "/documentation/4.6/index.html":[1],
-"_getting_started_web_cloud_8java-example.html":[4,14],
-"_getting_started_web_cloud_mixed_8java-example.html":[4,13],
-"_getting_started_web_mixed_8java-example.html":[4,15],
-"_getting_started_web_on_prem_8java-example.html":[4,16],
+"_getting_started_web_cloud_8java-example.html":[4,15],
+"_getting_started_web_cloud_mixed_8java-example.html":[4,14],
+"_getting_started_web_mixed_8java-example.html":[4,16],
+"_getting_started_web_on_prem_8java-example.html":[4,17],
 "annotated.html":[3],
 "classfiftyone_1_1ipintelligence_1_1_enums.html":[3,0,0,4],
 "classfiftyone_1_1ipintelligence_1_1_enums.html#a30cd505364340809040cc35edc32ec9c":[3,0,0,4,1],
