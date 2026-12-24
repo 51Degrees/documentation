@@ -68,6 +68,30 @@ names some reference pages itself, such as "Member List", "Main Page" and
 "Graph Legend", so those pages have the same title in every API and differ
 in their address, and in their description where the APIs' briefs differ.
 
+## Why an API reference title keeps its full name, even over 70 characters
+
+An API reference title keeps the full name that identifies the page, for
+example "FiftyoneDegrees::IpIntelligence::EngineBase Class Reference |
+51Degrees". A title over 70 characters is accepted when the only way under
+70 is to cut that name.
+
+A Doxygen setting that changes what developers read is never changed to
+satisfy an audit tool's check. `HIDE_SCOPE_NAMES` is one. Doxygen describes
+it as "If set to YES, the scope will be hidden", so classes that differ
+only in their namespace would share a title. The IP Intelligence C/C++ API
+has `FiftyoneDegrees::Common::EngineBase` and
+`FiftyoneDegrees::IpIntelligence::EngineBase`, and the same pair for
+`Collection< K, V >`. The Device Detection C/C++ API has
+`FiftyoneDegrees::Common::EngineBase` too, so
+`FiftyoneDegrees::IpIntelligence::EngineBase` would also share a title with
+a different class in another API.
+
+Google sets no length limit on a title and asks for distinct ones. Its
+[title link guidance](https://developers.google.com/search/docs/appearance/title-link)
+says "there's no limit on how long a `<title>` element can be", and "It's
+important to have distinct text that describes the content of the page in
+the `<title>` element for each page on your site."
+
 ## Why the stylesheets come before the scripts and the inline `<style>` block
 
 The doxygen template used to emit `tabs.css` first, then every script
