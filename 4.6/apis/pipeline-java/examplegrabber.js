@@ -77,14 +77,78 @@ var LABEL_LANGUAGE = {
     'Node': 'node'
 };
 
+// The address of an example's own page, which an example tab links to,
+// relative to the page or with a path in front.
+var EXAMPLE_ADDRESS = /(?:^|\/)apis\/([^\/]+)\/([^\/]+)-example\.html$/;
+
 /**
- * Get the example a tab grabs from its grabExample call.
- * @param btn the tab button
+ * Get the example a tab shows. An example tab is a link to the example's
+ * own page, so the address names the example. On a page built with button
+ * tabs, the grabExample call in the onclick names it.
+ * @param btn the tab
  * @return the project and the name of the example, or null
  */
 function getTabExample(btn) {
-    var match = /grabExample\(\s*this\s*,\s*'([^']+)'\s*,\s*'([^']+)'/.exec(btn.getAttribute('onclick') || '');
+    var match = EXAMPLE_ADDRESS.exec(btn.getAttribute('href') || '') ||
+        /grabExample\(\s*this\s*,\s*'([^']+)'\s*,\s*'([^']+)'/.exec(btn.getAttribute('onclick') || '');
     return match ? { project: match[1], name: match[2] } : null;
+}
+
+/**
+ * Get the example tab that is a link, from the element an event came from.
+ * @param target the element the event came from
+ * @return the tab, or null if the element is not in an example tab
+ */
+function getLinkTab(target) {
+    var tab = target && target.closest ? target.closest('a.b-btn--tab') : null;
+    return tab !== null && getTabExample(tab) !== null ? tab : null;
+}
+
+/**
+ * True if the visitor held a key that changes what a click or a key press
+ * does, such as the one that opens a link in a new tab.
+ * @param event the click or key press
+ */
+function hasModifier(event) {
+    return event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
+}
+
+// A click on an example tab shows the example in place, and the link is not
+// followed. Enter on the tab arrives here as a click. A click with a modifier
+// key or another mouse button follows the link to the example's own page, and
+// so does every click when this script does not run.
+document.addEventListener('click', function(event) {
+    var tab = getLinkTab(event.target);
+    if (tab === null || event.button !== 0 || hasModifier(event)) {
+        return;
+    }
+    event.preventDefault();
+    chooseTab(tab);
+});
+
+// Space chooses an example tab, as it does a tab that is a button.
+document.addEventListener('keydown', function(event) {
+    var tab = getLinkTab(event.target);
+    if (tab === null || hasModifier(event) ||
+        (event.key !== ' ' && event.key !== 'Spacebar')) {
+        return;
+    }
+    event.preventDefault();
+    chooseTab(tab);
+});
+
+/**
+ * Give every example tab that is a link the role of a button, which is how
+ * it behaves once this script runs, so assistive technology announces it as
+ * it announces the tabs that are buttons.
+ */
+function markLinkTabs() {
+    var tabs = document.querySelectorAll('.c-tabgroup a.b-btn--tab');
+    for (var i = 0; i < tabs.length; i++) {
+        if (getTabExample(tabs[i]) !== null) {
+            tabs[i].setAttribute('role', 'button');
+        }
+    }
 }
 
 /**
@@ -183,12 +247,15 @@ function chooseTab(caller) {
     showLanguage(language, caller);
 }
 
-$(document).ready(function() { showLanguage(readSnippetLanguage()); });
+$(document).ready(function() {
+    markLinkTabs();
+    showLanguage(readSnippetLanguage());
+});
 
 /**
  * Grab the example from the target language project, parse, and place in
  * the 'grabbed-example' div.
- * @param caller the button which called the function.
+ * @param caller the tab the example belongs to.
  * @param project the repository name to get the example from
  * e.g. 'device-detection-cxx'.
  * @param name the name of the example to get e.g. '_hash_2_getting_started_8cpp'.
