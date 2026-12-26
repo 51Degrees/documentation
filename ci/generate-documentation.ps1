@@ -123,6 +123,42 @@ $baseTag = "<base href=`"/documentation/$version/`">"
 # served from 51degrees.github.io and from previews, so every canonical
 # and hreflang link names the full 51degrees.com address.
 $siteUrl = "https://51degrees.com"
+# A page that two APIs build from the same source, such as the shared code
+# both C/C++ APIs document, carries a canonical to one API's copy, so that
+# search engines index it once. Each entry names the API whose copies point
+# elsewhere and the API they point at. A copy points there only when its
+# text is the same in both, leaving out the head, the navigation, the
+# project's name and brief, and the source listings' hover tooltips,
+# because a canonical must name a page with the same content (RFC 6596
+# section 3).
+$sharedApiPages = @(
+    @{ From = 'apis/device-detection-cxx'; To = 'apis/ip-intelligence-cxx' }
+)
+function Get-SharedPageText([string]$Html) {
+    $text = $Html -replace '(?is)<head>.*?</head>|<script.*?</script>|<style.*?</style>', ' '
+    $text = $text -replace '(?is)<div id="(projectname|projectbrief|titlearea|main-nav|nav-sync|side-nav|nav-tree|nav-path)".*?</div>', ' '
+    $text = $text -replace '(?is)<div class="ttc".*?</div>\s*</div>', ' '
+    $text = $text -replace '<[^>]+>', ' '
+    return ($text -replace '\s+', ' ').Trim()
+}
+$canonicalTargets = @{}
+foreach ($shared in $sharedApiPages) {
+    $fromDir = Join-Path "gh-pages/$version" $shared.From
+    $toDir = Join-Path "gh-pages/$version" $shared.To
+    if (!(Test-Path $fromDir) -or !(Test-Path $toDir)) {
+        continue
+    }
+    Get-ChildItem -File -Filter "*.html" -Path $fromDir | ForEach-Object {
+        $copy = Join-Path $toDir $_.Name
+        if ((Test-Path $copy) -and
+            (Get-SharedPageText (Get-Content -Raw $_.FullName)) -ceq
+            (Get-SharedPageText (Get-Content -Raw $copy))) {
+            $canonicalTargets["$($shared.From)/$($_.Name)"] = "$($shared.To)/$($_.Name)"
+        }
+    }
+}
+Write-Host "$($canonicalTargets.Count) pages carry a canonical to another API's copy of the same page."
+
 $mirrored = [System.Collections.Generic.List[string]]::new()
 $canonicalsAdded = 0
 $hreflangsAdded = 0
@@ -132,11 +168,12 @@ Get-ChildItem -Recurse -File -Filter "*.html" -Path "gh-pages/$version" | ForEac
     New-Item -ItemType Directory -Force (Split-Path $dest) | Out-Null
     $content = Get-Content $_.FullName -Raw
 
-    # Canonical pointing at the unversioned URL on 51degrees.com. Both the
-    # versioned source and the unversioned mirror canonicalise here, so
-    # search engines consolidate on that address whichever host served
-    # the page.
-    $canonicalTag = "<link rel=`"canonical`" href=`"$siteUrl/documentation/$rel`">"
+    # Canonical pointing at the unversioned URL on 51degrees.com, or at the
+    # other API's copy for a page in $canonicalTargets. Both the versioned
+    # source and the unversioned mirror canonicalise here, so search
+    # engines consolidate on that address whichever host served the page.
+    $canonicalRel = if ($canonicalTargets.ContainsKey($rel)) { $canonicalTargets[$rel] } else { $rel }
+    $canonicalTag = "<link rel=`"canonical`" href=`"$siteUrl/documentation/$canonicalRel`">"
 
     # hreflang alternate sharing the canonical's href, in en-US like the
     # rest of 51degrees.com.
