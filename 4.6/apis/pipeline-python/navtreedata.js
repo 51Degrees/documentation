@@ -25,7 +25,7 @@
 var NAVTREE =
 [
   [ "51Degrees Pipeline Python", "index.html", [
-    [ "51Degrees Pipeline API", "index.html", null ],
+    [ "51Degrees Pipeline for Python", "index.html", null ],
     [ "General Docs", "/documentation/4.6/index.html", null ],
     [ "Classes", "annotated.html", "annotated" ],
     [ "Examples", "examples.html", "examples" ]

@@ -25,8 +25,8 @@
 var NAVTREE =
 [
   [ "51Degrees IP Intelligence C/C++", "index.html", [
+    [ "51Degrees IP Intelligence for C/C++", "index.html", null ],
     [ "General Docs", "/documentation/4.6/index.html", null ],
-    [ "51Degrees Ip Intelligence API", "md__r_e_a_d_m_e.html", null ],
     [ "Deprecated List", "deprecated.html", null ],
     [ "C++ Namespaces", "namespaces.html", "namespaces" ],
     [ "Examples", "examples.html", "examples" ]

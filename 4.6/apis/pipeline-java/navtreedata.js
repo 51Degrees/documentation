@@ -25,7 +25,7 @@
 var NAVTREE =
 [
   [ "51Degrees Pipeline Java", "index.html", [
-    [ "51Degrees Pipeline", "index.html", null ],
+    [ "51Degrees Pipeline for Java", "index.html", null ],
     [ "General Docs", "/documentation/4.6/index.html", null ],
     [ "Deprecated List", "deprecated.html", null ],
     [ "Classes", "annotated.html", "annotated" ],

@@ -25,7 +25,7 @@
 var NAVTREE =
 [
   [ "51Degrees Device Detection Java", "index.html", [
-    [ "51Degrees Device Detection Engines", "index.html", null ],
+    [ "51Degrees Device Detection for Java", "index.html", null ],
     [ "General Docs", "/documentation/4.6/index.html", null ],
     [ "Deprecated List", "deprecated.html", null ],
     [ "Classes", "annotated.html", "annotated" ],

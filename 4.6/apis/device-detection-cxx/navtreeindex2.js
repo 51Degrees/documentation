@@ -9,7 +9,7 @@ var NAVTREEINDEX2 =
 "deprecated.html":[2],
 "examples.html":[4],
 "index.html":[],
-"md__r_e_a_d_m_e.html":[1],
+"index.html":[0],
 "namespace_fiftyone_degrees.html":[3,0],
 "namespace_fiftyone_degrees_1_1_common.html":[3,0,0],
 "namespace_fiftyone_degrees_1_1_common.html#a7e5e82f45d65fc6f1a983433c1a7dcbb":[3,0,0,24],

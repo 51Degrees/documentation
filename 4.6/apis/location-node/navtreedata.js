@@ -25,7 +25,7 @@
 var NAVTREE =
 [
   [ "51Degrees Geo-Location Node.js", "index.html", [
-    [ "51Degrees Geo-Location Engines", "index.html", null ],
+    [ "51Degrees Geo-Location for Node.js", "index.html", null ],
     [ "General Docs", "/documentation/4.6/index.html", null ],
     [ "Classes", "annotated.html", "annotated" ],
     [ "Examples", "examples.html", "examples" ]

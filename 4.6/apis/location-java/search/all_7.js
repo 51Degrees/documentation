@@ -1,7 +1,7 @@
 var searchData=
 [
   ['generatekey_0',['generateKey',['../../pipeline-java/classfiftyone_1_1pipeline_1_1engines_1_1fiftyone_1_1trackers_1_1_share_usage_tracker.html#a6b47e810116779910f2768d4bd1d6745',1,'fiftyone::pipeline::engines::fiftyone::trackers::ShareUsageTracker::generateKey()'],['../../pipeline-java/classfiftyone_1_1pipeline_1_1engines_1_1caching_1_1_data_keyed_cache_base.html#aa0399fa1b0c63ac5c2e4cf652ead1f8f',1,'fiftyone::pipeline::engines::caching::DataKeyedCacheBase::generateKey()'],['../../pipeline-java/interfacefiftyone_1_1pipeline_1_1core_1_1data_1_1_flow_data.html#a461ecca739569208c63f9e1e4d6a716f',1,'fiftyone::pipeline::core::data::FlowData::generateKey()']]],
-  ['geo_20location_20engines_1',['51Degrees Geo-Location Engines',['../index.html',1,'']]],
+  ['geo_20location_20for_20java_1',['51Degrees Geo-Location for Java',['../index.html',1,'']]],
   ['geodata_2',['GeoData',['../interfacefiftyone_1_1geolocation_1_1core_1_1data_1_1_geo_data.html',1,'fiftyone::geolocation::core::data']]],
   ['geodatadefault_3',['GeoDataDefault',['../classfiftyone_1_1geolocation_1_1core_1_1data_1_1_geo_data_default.html',1,'fiftyone.geolocation.core.data.GeoDataDefault'],['../classfiftyone_1_1geolocation_1_1core_1_1data_1_1_geo_data_default.html#a8aa80e88aee345aa6f129f8e6daf129a',1,'fiftyone.geolocation.core.data.GeoDataDefault.GeoDataDefault()']]],
   ['geoenginehelper_4',['GeoEngineHelper',['../classfiftyone_1_1geolocation_1_1core_1_1_geo_engine_helper.html',1,'fiftyone.geolocation.core.GeoEngineHelper'],['../classfiftyone_1_1geolocation_1_1core_1_1_geo_engine_helper.html#ab9db555126357974d1a8f1bf985ce1be',1,'fiftyone.geolocation.core.GeoEngineHelper.GeoEngineHelper()']]],

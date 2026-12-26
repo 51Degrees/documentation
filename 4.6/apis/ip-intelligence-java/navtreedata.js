@@ -25,7 +25,7 @@
 var NAVTREE =
 [
   [ "51Degrees IP Intelligence Java", "index.html", [
-    [ "51Degrees IP Intelligence Engines", "index.html", null ],
+    [ "51Degrees IP Intelligence for Java", "index.html", null ],
     [ "General Docs", "/documentation/4.6/index.html", null ],
     [ "Deprecated List", "deprecated.html", null ],
     [ "Classes", "annotated.html", "annotated" ],
