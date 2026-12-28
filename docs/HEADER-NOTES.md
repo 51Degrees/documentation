@@ -34,7 +34,10 @@ substitutions:
 
 - When `PROJECT_BRIEF` is set (the common case for API repos):
   `<meta name="description"
-    content="$title - $projectbrief - 51Degrees documentation."/>`
+    content="$pagetitle - 51Degrees documentation."/>`. `$pagetitle`
+  already names the API, and it differs between pages that share a
+  `$title`, such as the Rust API's several `lib.rs` files, so their
+  descriptions differ too.
 - When only `PROJECT_NAME` is set (this repository's own pages):
   `<meta name="description"
     content="$title - 51Degrees documentation."/>`
