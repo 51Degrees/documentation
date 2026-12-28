@@ -48,49 +48,39 @@ substitutions:
 already interpolated into `<title>` below), so each page gets its own
 description rather than a project-wide blurb.
 
-## Why every title is the page name then " | 51Degrees"
+## Why every title is the page's short name, the API, then " | 51Degrees"
 
-Every page has the title `$title | 51Degrees`, the form the rest of
-51degrees.com uses. That covers this repository's own pages, for example
-"Pipeline | 51Degrees", and the API reference pages that every API's
-Doxyfile builds with this header, for example "Member List | 51Degrees".
+Every page has the title `$pagetitle | 51Degrees`. `$pagetitle` is a
+marker that the 51Degrees build of Doxygen, in the tools repository, adds. When a Doxyfile has no
+PROJECT_BRIEF, as this repository's own does not, it is the same as
+`$title`, so those pages keep titles such as "Pipeline | 51Degrees".
 
-Semrush reports a title over 70 characters as too long, so the API's name
-is not in the title. The C/C++ API's name, "51Degrees Device Detection
-C/C++", is 22 characters longer than "51Degrees", and its class pages,
-such as "FiftyoneDegrees::DeviceDetection::Hash::EngineHash Class
-Reference", are long already. A page name of up to 58 characters keeps
-the title within 70.
+In an API's build, a class, namespace or file page gives its name without
+the scope or path in front of it, its kind and the API, for example
+"MissingPropertyResult Class | Pipeline for .NET | 51Degrees". The API is
+the PROJECT_BRIEF without its leading "51Degrees". Other pages give their
+title and the API, unless the title names the API already, as each API's
+main page does. Two pages that would have the same title take their full
+title instead, and then their path. The page heading keeps the full name,
+so developers read what they read before.
 
-The API's name shows in the masthead tagline, and its brief in the
-description, `$title - $projectbrief - 51Degrees documentation.` Doxygen
-names some reference pages itself, such as "Member List", "Main Page" and
-"Graph Legend", so those pages have the same title in every API and differ
-in their address, and in their description where the APIs' briefs differ.
-
-## Why an API reference title keeps its full name, even over 70 characters
-
-An API reference title keeps the full name that identifies the page, for
-example "FiftyoneDegrees::IpIntelligence::EngineBase Class Reference |
-51Degrees". A title over 70 characters is accepted when the only way under
-70 is to cut that name.
-
-A Doxygen setting that changes what developers read is never changed to
-satisfy an audit tool's check. `HIDE_SCOPE_NAMES` is one. Doxygen describes
-it as "If set to YES, the scope will be hidden", so classes that differ
-only in their namespace would share a title. The IP Intelligence C/C++ API
-has `FiftyoneDegrees::Common::EngineBase` and
-`FiftyoneDegrees::IpIntelligence::EngineBase`, and the same pair for
-`Collection< K, V >`. The Device Detection C/C++ API has
-`FiftyoneDegrees::Common::EngineBase` too, so
-`FiftyoneDegrees::IpIntelligence::EngineBase` would also share a title with
-a different class in another API.
+The Semrush audit of 51degrees.com on 26 December 2026 reached every API
+tree. It found 837 indexable API reference pages with a title over 70
+characters, the namespace making most of the length, and it compares
+titles ignoring case, so "FiftyOne.Pipeline.Core.Configuration.PipelineOptions"
+in .NET and "fiftyone.pipeline.core.configuration.PipelineOptions" in Java
+counted as one title. Naming the API keeps the titles apart across the
+APIs, and leaving out the scope keeps most of them within 70 characters.
 
 Google sets no length limit on a title and asks for distinct ones. Its
 [title link guidance](https://developers.google.com/search/docs/appearance/title-link)
 says "there's no limit on how long a `<title>` element can be", and "It's
 important to have distinct text that describes the content of the page in
 the `<title>` element for each page on your site."
+
+`HIDE_SCOPE_NAMES` is not used for this, because it changes the page as
+developers read it, and classes that differ only in their namespace would
+then share a heading.
 
 ## Why the stylesheets come before the scripts and the inline `<style>` block
 
