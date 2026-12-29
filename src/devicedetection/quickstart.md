@@ -213,7 +213,7 @@ To get started with Go device detection On-premise:
 @startsnippet{rust}
 ### Standalone pipeline / offline processing
 
-1. Add the [`fiftyone-device-detection`](https://crates.io/crates/fiftyone-device-detection) crate from crates.io (for example with `cargo add fiftyone-device-detection`).
+1. Add the [`fiftyone-device-detection`](https://docs.rs/crate/fiftyone-device-detection/latest) crate from crates.io (for example with `cargo add fiftyone-device-detection`).
 2. Follow the appropriate example from the options below:
   * [Cloud Example](@ref DeviceDetection_Examples_GettingStarted_Console_Cloud) - Negligible processing and memory overhead but slower due to Internet latency.
   * [On-premise Example](@ref DeviceDetection_Examples_GettingStarted_Console_OnPremise) - Device detection processing is performed locally using a data file that must be kept updated.

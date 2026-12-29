@@ -162,7 +162,7 @@ For web applications, you can integrate IP Intelligence into your HTTP handlers:
 @startsnippet{rust}
 ### Console applications
 
-1. Add the [`fiftyone-ip-intelligence`](https://crates.io/crates/fiftyone-ip-intelligence) crate from crates.io (for example with `cargo add fiftyone-ip-intelligence`).
+1. Add the [`fiftyone-ip-intelligence`](https://docs.rs/crate/fiftyone-ip-intelligence/latest) crate from crates.io (for example with `cargo add fiftyone-ip-intelligence`).
 2. Choose your deployment option:
    * [On-premise Example](@ref IpIntelligence_Examples_GettingStarted_Console_OnPremise) - Local processing with a data file.
    * [Cloud Example](@ref IpIntelligence_Examples_GettingStarted_Console_Cloud) - The 51Degrees cloud service, no local data file.

@@ -55,6 +55,32 @@ foreach ($_ in $repoMap.GetEnumerator()) {
 }
 Write-Host "::endgroup::"
 
+# The folder holding an API's Doxyfile.
+function Get-DocsFolder([string]$api, $source) {
+    if ($source -is [hashtable]) { return "$apis/$($source.Repo)/$($source.Docs)" }
+    return "$apis/$api/docs"
+}
+
+# The home page links each API's main page and its All pages page, which
+# links every page of the API that search engines index. The list is written
+# into the home page's source from apis.ps1, naming each API by its
+# PROJECT_BRIEF without "51Degrees" in front.
+Write-Host "::group::Listing the APIs on the home page"
+$apiList = foreach ($_ in $repoMap.GetEnumerator()) {
+    $api = $_.Key
+    $brief = Select-String -Path "$(Get-DocsFolder $api $_.Value)/Doxyfile" `
+        -Pattern '^PROJECT_BRIEF\s*=\s*"?(.*?)"?\s*$' | Select-Object -First 1
+    $name = $brief ? ($brief.Matches[0].Groups[1].Value -replace '^51Degrees ', '') : ''
+    if (!$name) { $name = $api }
+    "- [$name](/documentation/apis/$api/index.html), [all pages](/documentation/apis/$api/allpages.html)"
+}
+$mainPage = "src/main.md"
+$placeholder = '<!-- The build lists the APIs here. -->'
+$text = Get-Content -Raw $mainPage
+if (!$text.Contains($placeholder)) { throw "$mainPage has no '$placeholder' line." }
+Set-Content -NoNewline $mainPage $text.Replace($placeholder, ($apiList -join "`n"))
+Write-Host "::endgroup::"
+
 Write-Host "::group::Generating docs"
 Push-Location "docs"
 try { & $doxygen } finally { Pop-Location }
@@ -75,7 +101,14 @@ foreach ($_ in $repoMap.GetEnumerator()) {
         Write-Host "::group::Generating $api docs$($source ? " with examples ($source)" : $null)"
     }
     Push-Location $docs
-    try { & $doxygen } finally { Pop-Location }
+    try {
+        # Every API writes the All pages page that the home page links.
+        Set-Content "Doxyfile.allpages" ((Get-Content -Raw "Doxyfile") + "`nHTML_ALL_PAGES = YES`n")
+        & $doxygen "Doxyfile.allpages"
+    } finally {
+        Remove-Item -Force -ErrorAction SilentlyContinue "Doxyfile.allpages"
+        Pop-Location
+    }
     $dest = New-Item -Force -ItemType Directory "$version/apis/$api"
     Move-Item $output/* $dest
     Write-Host "::endgroup::"

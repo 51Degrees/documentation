@@ -182,6 +182,12 @@ Everything you need to succeed:
 - [Feature comparisons](@ref ProductSummaries_FeatureMatrix)
 - [Performance benchmarks](@ref ProductSummaries_Benchmarks)
 
+### API reference
+
+Each API's reference, and a page that links all of it:
+
+<!-- The build lists the APIs here. -->
+
 ---
 
 ## 💬 Get support
