@@ -78,7 +78,7 @@ $mainPage = "src/main.md"
 $placeholder = '<!-- The build lists the APIs here. -->'
 $text = Get-Content -Raw $mainPage
 if (!$text.Contains($placeholder)) { throw "$mainPage has no '$placeholder' line." }
-Set-Content -NoNewline $mainPage $text.Replace($placeholder, ($apiList -join "`n"))
+Set-Content -Path $mainPage -Value $text.Replace($placeholder, ($apiList -join "`n")) -NoNewline
 Write-Host "::endgroup::"
 
 Write-Host "::group::Generating docs"
