@@ -184,6 +184,8 @@ Everything you need to succeed:
 
 ### API reference
 
+[All pages](allpages.html) links every page of this documentation outside the API references.
+
 Each API's reference, and a page that links all of it:
 
 <!-- The build lists the APIs here. -->

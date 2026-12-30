@@ -198,6 +198,19 @@ from DoxyGen substitutions; eliminating the proxy's remaining canonical
 / hreflang / title rewrites needs a feature in the custom 51Degrees
 DoxyGen build, not a template change.
 
+## Why `<main>` starts with a `<div>` that nothing here closes
+
+After the header, Doxygen writes `</div><!-- top -->`. It closes a
+`<div id="top">` that its own default header opens around the title area and
+the navigation. In this template the title area closes itself before
+`<main>`, so the end tag needs a `<div>` inside `<main>` to close. Without
+one, a browser closes `<main>` and `l-index__content` there, and every page's
+content ends up outside `<main>`.
+
+The `<div>` has no `id="top"`, because Doxygen's `navtree.js` measures the
+element with that id as the page header, and its stylesheet hides it in print.
+The masthead here is laid out by `docs-main.css` alone.
+
 ## Why the search box starts hidden
 
 The search box hands the visitor's question to the 51degrees.com assistant,
