@@ -23,7 +23,8 @@ var index =
       [ "Documentation hub", "index.html#documentation-hub", [
         [ "💡 Quick starts", "index.html#autotoc_md-quick-starts", null ],
         [ "Detailed guides", "index.html#detailed-guides", null ],
-        [ "Advanced topics", "index.html#advanced-topics", null ]
+        [ "Advanced topics", "index.html#advanced-topics", null ],
+        [ "API reference", "index.html#api-reference", null ]
       ] ],
       [ "💬 Get support", "index.html#autotoc_md-get-support", null ]
     ] ]

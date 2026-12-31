@@ -207,6 +207,7 @@ var NAVTREEINDEX3 =
 "index.html":[],
 "index.html":[0],
 "index.html#advanced-topics":[0,0,5,2],
+"index.html#api-reference":[0,0,5,3],
 "index.html#autotoc_md-advanced-analytics":[0,0,4,3],
 "index.html#autotoc_md-enhanced-user-experience":[0,0,4,0],
 "index.html#autotoc_md-get-support":[0,0,6],
