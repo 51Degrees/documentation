@@ -55,9 +55,49 @@ foreach ($_ in $repoMap.GetEnumerator()) {
 }
 Write-Host "::endgroup::"
 
+# Runs Doxygen in a folder on its Doxyfile with the option added. Every build
+# writes the All pages page, which the home page links.
+function Invoke-Doxygen([string]$folder, [string]$option) {
+    $options = 'HTML_ALL_PAGES = YES', $option
+    Push-Location $folder
+    try {
+        Set-Content "Doxyfile.allpages" ((Get-Content -Raw "Doxyfile") + "`n$($options -join "`n")`n")
+        & $doxygen "Doxyfile.allpages"
+    } finally {
+        Remove-Item -Force -ErrorAction SilentlyContinue "Doxyfile.allpages"
+        Pop-Location
+    }
+}
+
+# The folder holding an API's Doxyfile.
+function Get-DocsFolder([string]$api, $source) {
+    if ($source -is [hashtable]) { return "$apis/$($source.Repo)/$($source.Docs)" }
+    return "$apis/$api/docs"
+}
+
+# The home page links each API's main page and its All pages page, which
+# links every page of the API that search engines index. The list is written
+# into the home page's source from apis.ps1, naming each API by its
+# PROJECT_BRIEF without "51Degrees" in front.
+Write-Host "::group::Listing the APIs on the home page"
+$apiList = foreach ($_ in $repoMap.GetEnumerator()) {
+    $api = $_.Key
+    $brief = Select-String -Path "$(Get-DocsFolder $api $_.Value)/Doxyfile" `
+        -Pattern '^PROJECT_BRIEF\s*=\s*"?(.*?)"?\s*$' | Select-Object -First 1
+    $name = $brief ? ($brief.Matches[0].Groups[1].Value -replace '^51Degrees ', '') : ''
+    if (!$name) { $name = $api }
+    "- [$name](/documentation/apis/$api/index.html), [all pages](/documentation/apis/$api/allpages.html)"
+}
+$mainPage = "src/main.md"
+$placeholder = '<!-- The build lists the APIs here. -->'
+$text = Get-Content -Raw $mainPage
+if (!$text.Contains($placeholder)) { throw "$mainPage has no '$placeholder' line." }
+Set-Content -Path $mainPage -Value $text.Replace($placeholder, ($apiList -join "`n")) -NoNewline
+Write-Host "::endgroup::"
+
 Write-Host "::group::Generating docs"
-Push-Location "docs"
-try { & $doxygen } finally { Pop-Location }
+# A page that mostly links to other pages is kept out of search.
+Invoke-Doxygen "docs" 'HTML_NOINDEX_LINK_PAGES = YES'
 $version = (Get-ChildItem -Directory -Filter '4.*')[0].Name
 Write-Host "::endgroup::"
 
@@ -74,8 +114,9 @@ foreach ($_ in $repoMap.GetEnumerator()) {
         $output = "$apis/$api/$version"
         Write-Host "::group::Generating $api docs$($source ? " with examples ($source)" : $null)"
     }
-    Push-Location $docs
-    try { & $doxygen } finally { Pop-Location }
+    # An API's short pages are kept out of search, whether they describe code
+    # or come from a \page or a Markdown file.
+    Invoke-Doxygen $docs 'HTML_NOINDEX_THIN_PAGES = YES'
     $dest = New-Item -Force -ItemType Directory "$version/apis/$api"
     Move-Item $output/* $dest
     Write-Host "::endgroup::"

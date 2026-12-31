@@ -213,7 +213,7 @@ echo $humanConfidence->hasValue ?
 ```
 @endsnippet
 @startsnippet{rust}
-Add the [fiftyone-derived-properties](https://crates.io/crates/fiftyone-derived-properties) crate from crates.io. The source and its readme are in [derived-properties](https://github.com/51Degrees/51degrees-rust/tree/main/derived-properties). The scripts are compiled into the crate, so the element runs where there is no file system, such as in WebAssembly. The [derived-property](https://github.com/51Degrees/51degrees-rust/blob/main/examples/pipeline-examples/src/bin/derived-property.rs) example shows a script held in the code, a script read from a file, the same Pipeline built from an options file, and a property with no value.
+Add the [fiftyone-derived-properties](https://docs.rs/crate/fiftyone-derived-properties/latest) crate from crates.io. The source and its readme are in [derived-properties](https://github.com/51Degrees/51degrees-rust/tree/main/derived-properties). The scripts are compiled into the crate, so the element runs where there is no file system, such as in WebAssembly. The [derived-property](https://github.com/51Degrees/51degrees-rust/blob/main/examples/pipeline-examples/src/bin/derived-property.rs) example shows a script held in the code, a script read from a file, the same Pipeline built from an options file, and a property with no value.
 
 ```{rust}
 use std::sync::Arc;
