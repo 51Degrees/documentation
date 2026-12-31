@@ -388,7 +388,7 @@ Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Add a value override to the override values array. </p>
-<p>Where the array already holds a value for the property the new value replaces it, which needs no free item and therefore works whether or not the array is full. Where the property is new to the array and the array is full nothing is stored, the values already held are left as they are, and the status of the array is set to insufficient capacity for the caller to read. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Where the array already holds a value for the property the new value replaces it, which needs no free item and therefore works whether or not the array is full. Where the property is new to the array and the array is full nothing is stored, the values already held are left as they are, and the status of the array is set to insufficient capacity for the caller to read. The same happens with a value that doesn't fit in a string, whether or not the array already holds a value for the property. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">values</td><td>the override values array to add the value to </td></tr>
     <tr><td class="paramname">requiredPropertyIndex</td><td>the index in the dataset's required properties of the property to override the value of </td></tr>

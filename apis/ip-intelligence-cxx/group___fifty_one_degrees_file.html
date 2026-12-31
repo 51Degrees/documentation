@@ -126,7 +126,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group___fifty_
 <div class="c-code__line">}</div>
 <div class="ttc" id="agroup___fifty_one_degrees_exceptions_html_ga840c1eb91356648b93534dd99495c7dd"><div class="ttname"><a href="group___fifty_one_degrees_exceptions.html#ga840c1eb91356648b93534dd99495c7dd">FIFTYONE_DEGREES_EXCEPTION_OKAY</a></div><div class="ttdeci">#define FIFTYONE_DEGREES_EXCEPTION_OKAY</div><div class="ttdoc">Macro used to check if there is no exception currently.</div><div class="ttdef"><b>Definition</b> exceptions.h:157</div></div>
 <div class="ttc" id="agroup___fifty_one_degrees_exceptions_html_gae78f9f100e8f25f01c57fd36e7a6aa18"><div class="ttname"><a href="group___fifty_one_degrees_exceptions.html#gae78f9f100e8f25f01c57fd36e7a6aa18">FIFTYONE_DEGREES_EXCEPTION_CREATE</a></div><div class="ttdeci">#define FIFTYONE_DEGREES_EXCEPTION_CREATE</div><div class="ttdoc">Macro used to create an exception.</div><div class="ttdef"><b>Definition</b> exceptions.h:200</div></div>
-<div class="ttc" id="agroup___fifty_one_degrees_file_html_gae1e78286866f6910b04fc1bc162ccc4b"><div class="ttname"><a href="#gae1e78286866f6910b04fc1bc162ccc4b">fiftyoneDegreesFilePoolRelease</a></div><div class="ttdeci">void fiftyoneDegreesFilePoolRelease(fiftyoneDegreesFilePool *filePool)</div><div class="ttdoc">Releases the file handles contained in the pool and frees any internal memory used by the pool.</div><div class="ttdef"><b>Definition</b> file.c:1065</div></div>
+<div class="ttc" id="agroup___fifty_one_degrees_file_html_gae1e78286866f6910b04fc1bc162ccc4b"><div class="ttname"><a href="#gae1e78286866f6910b04fc1bc162ccc4b">fiftyoneDegreesFilePoolRelease</a></div><div class="ttdeci">void fiftyoneDegreesFilePoolRelease(fiftyoneDegreesFilePool *filePool)</div><div class="ttdoc">Releases the file handles contained in the pool and frees any internal memory used by the pool.</div><div class="ttdef"><b>Definition</b> file.c:1085</div></div>
 <div class="ttc" id="agroup___fifty_one_degrees_status_html_gga887881c8b6ec9f0c8510913831ebd19ea7c080613fa211ed9bb9f3a58f4a433d4"><div class="ttname"><a href="group___fifty_one_degrees_status.html#gga887881c8b6ec9f0c8510913831ebd19ea7c080613fa211ed9bb9f3a58f4a433d4">FIFTYONE_DEGREES_STATUS_SUCCESS</a></div><div class="ttdeci">@ FIFTYONE_DEGREES_STATUS_SUCCESS</div><div class="ttdoc">All okay.</div><div class="ttdef"><b>Definition</b> status.h:82</div></div>
 <div class="ttc" id="astructfiftyone_degrees_file_pool_html"><div class="ttname"><a href="structfiftyone_degrees_file_pool.html">fiftyoneDegreesFilePool</a></div><div class="ttdoc">Stack of handles used to read data from a single source file.</div><div class="ttdef"><b>Definition</b> file.h:231</div></div>
 <div class="ttc" id="aunionfiftyone_degrees_file_handle_html"><div class="ttname"><a href="unionfiftyone_degrees_file_handle.html">fiftyoneDegreesFileHandle</a></div><div class="ttdoc">File handle node in the stack of handles.</div><div class="ttdef"><b>Definition</b> file.h:223</div></div>
@@ -239,7 +239,7 @@ Functions</h2></td></tr>
 
 <p>Define the max path length on the target system. </p>
 <p>For Windows this is <code>260</code> characters, and <code>4096</code> on most UNIX systems. The compiler defined values are not used here as although Windows MSVC always defined <code>_MAX_PATH</code>, UNIX systems do not consistently define the <code>PATH_MAX</code> macro resulting in undefined behavior. For this reason the length of <code>4096</code> is used as this is almost always the case. </p>
-<dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="_ip_intelligence_2_getting_started_8cpp-example.html#_a24">IpIntelligence/GettingStarted.cpp</a>, <a class="el" href="_ip_intelligence_2_meta_data_8cpp-example.html#_a19">IpIntelligence/MetaData.cpp</a>, <a class="el" href="_ip_intelligence_2_reload_from_file_8cpp-example.html#_a14">IpIntelligence/ReloadFromFile.cpp</a>, <a class="el" href="_ip_intelligence_2_reload_from_memory_8cpp-example.html#_a16">IpIntelligence/ReloadFromMemory.cpp</a>, and <a class="el" href="_ip_intelligence_2_strongly_typed_8cpp-example.html#_a22">IpIntelligence/StronglyTyped.cpp</a>.</dd>
+<dl class="c-list-definition examples"><dt class="c-list-definition__title">Examples</dt><dd><a class="el" href="_ip_intelligence_2_getting_started_8cpp-example.html#_a24">IpIntelligence/GettingStarted.cpp</a>, <a class="el" href="_ip_intelligence_2_getting_started_web_8cpp-example.html#_a27">IpIntelligence/GettingStartedWeb.cpp</a>, <a class="el" href="_ip_intelligence_2_meta_data_8cpp-example.html#_a19">IpIntelligence/MetaData.cpp</a>, <a class="el" href="_ip_intelligence_2_reload_from_file_8cpp-example.html#_a14">IpIntelligence/ReloadFromFile.cpp</a>, <a class="el" href="_ip_intelligence_2_reload_from_memory_8cpp-example.html#_a16">IpIntelligence/ReloadFromMemory.cpp</a>, and <a class="el" href="_ip_intelligence_2_strongly_typed_8cpp-example.html#_a22">IpIntelligence/StronglyTyped.cpp</a>.</dd>
 </dl>
 
 </div>
@@ -380,7 +380,8 @@ Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Copy a file from one location to another. </p>
-<p>If there was an error while creating or copying the file, then the appropriate status code will be returned. If the status code is anything other than <a class="el" href="group___fifty_one_degrees_status.html#gga887881c8b6ec9f0c8510913831ebd19ea7c080613fa211ed9bb9f3a58f4a433d4" title="All okay.">FIFTYONE_DEGREES_STATUS_SUCCESS</a> then the new file will not exist. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>If there was an error while creating or copying the file, then the appropriate status code will be returned. If the status code is anything other than <a class="el" href="group___fifty_one_degrees_status.html#gga887881c8b6ec9f0c8510913831ebd19ea7c080613fa211ed9bb9f3a58f4a433d4" title="All okay.">FIFTYONE_DEGREES_STATUS_SUCCESS</a> then the new file will not exist.</p>
+<p>Except on Windows, only the owner of the new file can write to it. Others can read it if the umask of the process lets them. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">source</td><td>path to the file to copy </td></tr>
     <tr><td class="paramname">destination</td><td>path to the file to create </td></tr>
@@ -650,11 +651,11 @@ Functions</h2></td></tr>
 <p>Gets the last, file name, segment of the full file path. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">filePath</td><td>full path to the file. </td></tr>
+    <tr><td class="paramname">filePath</td><td>path to the file. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the file name from the file path. </dd></dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the file name from the file path, which is the whole path if it has no separator. </dd></dl>
 
 </div>
 </div>
@@ -1127,7 +1128,7 @@ Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Writes binary data to the file path provided, closing the file once finished. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>A new file has the permissions the process gives the files it creates. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">fileName</td><td>full path to the file to write to </td></tr>
     <tr><td class="paramname">data</td><td>binary data to write </td></tr>

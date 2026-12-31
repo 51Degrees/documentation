@@ -99,6 +99,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 <p>A project that uses an installed copy of the libraries finds them with <code>find_package(51Degrees CONFIG REQUIRED)</code> and links <code>51Degrees::hash-c</code> or <code>51Degrees::hash-cxx</code>, which bring the libraries above. The headers are then included as, for example, <code>&lt;51degrees/dd/hash/hash.h&gt;</code>. <a href="../../README.md#installing">Installing</a> in the repository README says how to install them.</p>
 <h2>Visual Studio</h2>
 <p>The Visual Studio solution contains static libraries which have all the dependencies set up correctly, so referencing these in a Visual Studio solution should be fairly self explanatory.</p>
+<h1>Build options</h1>
+<p>The options of the <a href="../../src/common/README.md#build-options">common library</a> apply here too. Three more set when a lookup makes a filter before it scans a table of hashes. Making the filter reads every record of the table, so all three limits must be met. They change how long a lookup takes, and not its result. Each is a number given as a compile flag, such as <code>-DFIFTYONE_DEGREES_SCAN_FILTER_MAX_RECORDS=2048</code>.</p>
+<table class="c-table">
+<tr class="c-table__row--heading">
+<td class="c-table__cell">Flag  </td><td class="c-table__cell">Default  </td><td class="c-table__cell">Limit  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>FIFTYONE_DEGREES_SCAN_FILTER_MAX_RECORDS</code>  </td><td class="c-table__cell">1024  </td><td class="c-table__cell">The most records the table can have  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>FIFTYONE_DEGREES_SCAN_FILTER_MIN_POSITIONS</code>  </td><td class="c-table__cell">8  </td><td class="c-table__cell">The fewest positions in the evidence left to compare  </td></tr>
+<tr class="c-table__row">
+<td class="c-table__cell"><code>FIFTYONE_DEGREES_SCAN_FILTER_RECORDS_PER_POSITION</code>  </td><td class="c-table__cell">16  </td><td class="c-table__cell">The most records for each of those positions  </td></tr>
+</table>
 <h1>Memory and the required properties</h1>
 <p>The configuration, <code><a class="el" href="structfiftyone_degrees_config_hash.html" title="Hash specific configuration structure.">fiftyoneDegreesConfigHash</a></code> in C and <code><a class="el" href="group___fifty_one_degrees_hash_synonyms.html#ga57af4ba244b4cebab0cf24de6d6d3008" title="Synonym for fiftyoneDegreesConfigHash type.">ConfigHash</a></code> in C++, has a setting <code>loadRequiredPropertiesOnly</code> (<code>setLoadRequiredPropertiesOnly()</code> in C++) that works as the setting of the same name does for <a href="../ipi/README.md#memory-and-the-required-properties">IP Intelligence</a>. It applies when the required properties name some but not all of the properties in the data file. Only what they read is then held in memory:</p>
 <ul>
@@ -123,6 +135,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 <p>IP Intelligence also has <code>defaultValuesInMemory</code>. Device Detection does not, because a Hash lookup uses no default value. The default value of a property is read only when meta data is built, and a property that a profile has no value for returns no value (the <code>addValuesFromProfile</code> path in <code>src/dd/hash/hash.c</code>).</p>
 <h1><a class="el" href="group___fifty_one_degrees_synonyms.html#gaead00debc1ea5066dfb07617645860c1" title="Synonym for fiftyoneDegreesHeader type.">Header</a> length limit</h1>
 <p>A pseudo header joins the values of several HTTP headers into one value, for example <code>Sec-CH-UA</code>, <code>Sec-CH-UA-Mobile</code>, <code>Sec-CH-UA-Platform</code> and <code>User-Agent</code>. The value is built in working memory that is allocated when a set of results is created, and detection does not grow that memory. A single header such as <code>User-Agent</code> has the same limit. A value longer than the limit is ignored. Detection moves on to the next header, no error is reported, and the result can rest on less detailed evidence. If no other header is usable, the results hold no match, as they do for evidence with no usable header. A direct call with a <code>User-Agent</code> over the limit gives the same results as evidence holding that value.</p>
+<p>The evidence <code>51D_GetHighEntropyValues</code> and <code>51D_StructuredUserAgent</code> is turned into headers in working memory of its own, which is twice the limit. The decoded <code>51D_GetHighEntropyValues</code> is held there too. Only one value is used. It's the first that can be read whole and has room for all of its headers, with the query before the cookies. If there's no such value, the first that gives any header is used, up to the header there's no room for or that can't be read. The rest are left out, and detection uses the ones the request sent instead.</p>
+<p>A build with exceptions disabled can't tell if a value was read to its end, so there a value counts as whole when there's room for all the headers read from it.</p>
 <p>The limit is <code>maxMatchedUserAgentLength</code> in the device detection configuration, which defaults to 500. It counts bytes, including one separator between each value of a pseudo header.</p>
 <p>To raise the limit, set a larger value before the data set is created:</p>
 <table class="c-table">

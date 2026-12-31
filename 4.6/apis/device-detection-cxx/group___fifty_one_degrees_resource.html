@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group___fifty_
 <p>A resource manager is freed, along with its resource, using the <a class="el" href="#gaafa0bcda0487c58d01d1232d074aa3cc" title="Frees any data associated with the manager and releases the manager.">fiftyoneDegreesResourceManagerFree</a> method. This frees the resource being managed. If the resource has active handles, then a free method does not block. Instead the resource is freed when the last handle is released.</p>
 <p>No handle may be taken from the manager, and the resource may not be replaced, once the free has started. Handles taken before then can be released at any time, during or after the free, on any thread. A release reads only the handle, so the memory of the manager structure itself can be freed once <a class="el" href="#gaafa0bcda0487c58d01d1232d074aa3cc" title="Frees any data associated with the manager and releases the manager.">fiftyoneDegreesResourceManagerFree</a> has returned.</p>
 <h2>Replace</h2>
-<p>A resource can be replaced using the <a class="el" href="#ga46f0b82b957ae929d64f6dc2593ab6eb" title="Replaces the resource with the new resource.">fiftyoneDegreesResourceReplace</a> method. This swaps the resource being managed so that any new requests for a handle return the new resource. The existing resource is freed once the last active handle to it has been released.</p>
+<p>A resource can be replaced using the <a class="el" href="#gaa0f9a18b19a3357211845cbb78de2fdf" title="Replaces the resource with the new resource.">fiftyoneDegreesResourceReplace</a> method. This swaps the resource being managed so that any new requests for a handle return the new resource. The existing resource is freed once the last active handle to it has been released.</p>
 <h2>Usage Example</h2>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__keyword">typedef</span> <span class="c-code__keyword">struct </span>someResourceType {</div>
 <div class="c-code__line">    <a class="code hl_struct" href="structfiftyone_degrees_resource_handle.html">fiftyoneDegreesResourceHandle</a> *handle; </div>
@@ -124,9 +124,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group___fifty_
 <div class="ttc" id="agroup___fifty_one_degrees_resource_html_gaaa6a8fc5162663f3fb795998d593a70e"><div class="ttname"><a href="#gaaa6a8fc5162663f3fb795998d593a70e">fiftyoneDegreesResourceHandleIncUse</a></div><div class="ttdeci">fiftyoneDegreesResourceHandle * fiftyoneDegreesResourceHandleIncUse(fiftyoneDegreesResourceManager *manager)</div><div class="ttdoc">Increments the usage counter for the resource and returns a handle that can be used to reference it.</div></div>
 <div class="ttc" id="agroup___fifty_one_degrees_resource_html_gaafa0bcda0487c58d01d1232d074aa3cc"><div class="ttname"><a href="#gaafa0bcda0487c58d01d1232d074aa3cc">fiftyoneDegreesResourceManagerFree</a></div><div class="ttdeci">void fiftyoneDegreesResourceManagerFree(fiftyoneDegreesResourceManager *manager)</div><div class="ttdoc">Frees any data associated with the manager and releases the manager.</div></div>
 <div class="ttc" id="agroup___fifty_one_degrees_resource_html_gafeb970573bbca087638f51dbc6b3e04e"><div class="ttname"><a href="#gafeb970573bbca087638f51dbc6b3e04e">fiftyoneDegreesResourceHandleDecUse</a></div><div class="ttdeci">void fiftyoneDegreesResourceHandleDecUse(fiftyoneDegreesResourceHandle *handle)</div><div class="ttdoc">Decrements the usage counter.</div></div>
-<div class="ttc" id="agroup___fifty_one_degrees_synonyms_html_gae0ecd1fc988dbb64ff0232a001e090bf"><div class="ttname"><a href="group___fifty_one_degrees_synonyms.html#gae0ecd1fc988dbb64ff0232a001e090bf">Free</a></div><div class="ttdeci">#define Free</div><div class="ttdoc">Synonym for fiftyoneDegreesFree function.</div><div class="ttdef"><b>Definition</b> common/fiftyone.h:272</div></div>
-<div class="ttc" id="astructfiftyone_degrees_resource_handle_html"><div class="ttname"><a href="structfiftyone_degrees_resource_handle.html">fiftyoneDegreesResourceHandle</a></div><div class="ttdoc">Handle for a shared resource.</div><div class="ttdef"><b>Definition</b> resource.h:180</div></div>
-<div class="ttc" id="astructfiftyone_degrees_resource_manager_html"><div class="ttname"><a href="structfiftyone_degrees_resource_manager.html">fiftyoneDegreesResourceManager</a></div><div class="ttdoc">Manager structure used to provide access to a shared and changing resource.</div><div class="ttdef"><b>Definition</b> resource.h:197</div></div>
+<div class="ttc" id="agroup___fifty_one_degrees_synonyms_html_gae0ecd1fc988dbb64ff0232a001e090bf"><div class="ttname"><a href="group___fifty_one_degrees_synonyms.html#gae0ecd1fc988dbb64ff0232a001e090bf">Free</a></div><div class="ttdeci">#define Free</div><div class="ttdoc">Synonym for fiftyoneDegreesFree function.</div><div class="ttdef"><b>Definition</b> common/fiftyone.h:274</div></div>
+<div class="ttc" id="astructfiftyone_degrees_resource_handle_html"><div class="ttname"><a href="structfiftyone_degrees_resource_handle.html">fiftyoneDegreesResourceHandle</a></div><div class="ttdoc">Handle for a shared resource.</div><div class="ttdef"><b>Definition</b> resource.h:181</div></div>
+<div class="ttc" id="astructfiftyone_degrees_resource_manager_html"><div class="ttname"><a href="structfiftyone_degrees_resource_manager.html">fiftyoneDegreesResourceManager</a></div><div class="ttdoc">Manager structure used to provide access to a shared and changing resource.</div><div class="ttdef"><b>Definition</b> resource.h:198</div></div>
 </div><!-- fragment --> </div><h2 class="g-docs__section-heading">
 Collaboration diagram for Resource Manager:</h2>
 <div class="dyncontent">
@@ -159,8 +159,8 @@ Functions</h2></td></tr>
 <tr class="c-table__row memdesc:gafeb970573bbca087638f51dbc6b3e04e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Decrements the usage counter.  <br /></td></tr>
 <tr class="c-table__row memitem:gaa7135f1055f9e5430a64462d6de485ef" id="r_gaa7135f1055f9e5430a64462d6de485ef"><td class="c-table__cell">int32_t&#160;</td><td class="c-table__cell"><a class="el" href="#gaa7135f1055f9e5430a64462d6de485ef">fiftyoneDegreesResourceHandleGetUse</a> (<a class="el" href="structfiftyone_degrees_resource_handle.html">fiftyoneDegreesResourceHandle</a> *handle)</td></tr>
 <tr class="c-table__row memdesc:gaa7135f1055f9e5430a64462d6de485ef"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Return the current usage counter.  <br /></td></tr>
-<tr class="c-table__row memitem:ga46f0b82b957ae929d64f6dc2593ab6eb" id="r_ga46f0b82b957ae929d64f6dc2593ab6eb"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="#ga46f0b82b957ae929d64f6dc2593ab6eb">fiftyoneDegreesResourceReplace</a> (<a class="el" href="structfiftyone_degrees_resource_manager.html">fiftyoneDegreesResourceManager</a> *manager, void *newResource, <a class="el" href="structfiftyone_degrees_resource_handle.html">fiftyoneDegreesResourceHandle</a> **newResourceHandle)</td></tr>
-<tr class="c-table__row memdesc:ga46f0b82b957ae929d64f6dc2593ab6eb"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Replaces the resource with the new resource.  <br /></td></tr>
+<tr class="c-table__row memitem:gaa0f9a18b19a3357211845cbb78de2fdf" id="r_gaa0f9a18b19a3357211845cbb78de2fdf"><td class="c-table__cell">bool&#160;</td><td class="c-table__cell"><a class="el" href="#gaa0f9a18b19a3357211845cbb78de2fdf">fiftyoneDegreesResourceReplace</a> (<a class="el" href="structfiftyone_degrees_resource_manager.html">fiftyoneDegreesResourceManager</a> *manager, void *newResource, <a class="el" href="structfiftyone_degrees_resource_handle.html">fiftyoneDegreesResourceHandle</a> **newResourceHandle)</td></tr>
+<tr class="c-table__row memdesc:gaa0f9a18b19a3357211845cbb78de2fdf"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Replaces the resource with the new resource.  <br /></td></tr>
 </table>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="g-docs__section-heading">Macro Definition Documentation</h2>
 <a id="ga2403d9855048e9a61db11a7511ba9048" name="ga2403d9855048e9a61db11a7511ba9048"></a>
@@ -314,7 +314,7 @@ Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Frees any data associated with the manager and releases the manager. </p>
-<p>The resource, and the memory of a handle still in use, are freed when the last use is released. It allocates no memory, and leaves the manager with no active handle. It must not run at the same time as <a class="el" href="#gaaa6a8fc5162663f3fb795998d593a70e" title="Increments the usage counter for the resource and returns a handle that can be used to reference it.">fiftyoneDegreesResourceHandleIncUse</a> or <a class="el" href="#ga46f0b82b957ae929d64f6dc2593ab6eb" title="Replaces the resource with the new resource.">fiftyoneDegreesResourceReplace</a> for the same manager, and neither may be called after it.</p>
+<p>The resource, and the memory of a handle still in use, are freed when the last use is released. It allocates no memory, and leaves the manager with no active handle. It must not run at the same time as <a class="el" href="#gaaa6a8fc5162663f3fb795998d593a70e" title="Increments the usage counter for the resource and returns a handle that can be used to reference it.">fiftyoneDegreesResourceHandleIncUse</a> or <a class="el" href="#gaa0f9a18b19a3357211845cbb78de2fdf" title="Replaces the resource with the new resource.">fiftyoneDegreesResourceReplace</a> for the same manager, and neither may be called after it.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">manager</td><td>the resource manager to be freed </td></tr>
@@ -371,8 +371,8 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="ga46f0b82b957ae929d64f6dc2593ab6eb" name="ga46f0b82b957ae929d64f6dc2593ab6eb"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ga46f0b82b957ae929d64f6dc2593ab6eb">&#9670;&#160;</a></span>fiftyoneDegreesResourceReplace()</h2>
+<a id="gaa0f9a18b19a3357211845cbb78de2fdf" name="gaa0f9a18b19a3357211845cbb78de2fdf"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#gaa0f9a18b19a3357211845cbb78de2fdf">&#9670;&#160;</a></span>fiftyoneDegreesResourceReplace()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -380,7 +380,7 @@ Functions</h2></td></tr>
         <div class="g-table g-table--overflow">
           <table class="c-table c-table--article">
             <tr class="c-table__row">
-              <td class="c-table__cell">void fiftyoneDegreesResourceReplace </td>
+              <td class="c-table__cell">bool fiftyoneDegreesResourceReplace </td>
           <td>(</td>
           <td class="c-table__cell"><a class="el" href="structfiftyone_degrees_resource_manager.html">fiftyoneDegreesResourceManager</a> *</td>          <td class="c-table__cell"><span class="paramname"><em>manager</em></span>, </td>
         </tr>
@@ -400,7 +400,8 @@ Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Replaces the resource with the new resource. </p>
-<p>If the existing resource is not being used it will be freed. Otherwise it is left to the decrement function to free the resource when the usage count is zero. The memory of the replaced handle itself, a few tens of bytes, is kept until the manager is freed, because a thread can still be reading it. If there is not enough memory for the new handle, it is set to NULL and the manager is unchanged. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>If the existing resource is not being used it will be freed. Otherwise it is left to the decrement function to free the resource when the usage count is zero. The memory of the replaced handle itself, a few tens of bytes, is kept until the manager is freed, because a thread can still be reading it. If there is not enough memory for the new handle, it is set to NULL and the manager is unchanged.</p>
+<p>The value returned, and not the handle, shows whether the resource was replaced. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">manager</td><td>the resource manager to initialise with the resource </td></tr>
     <tr><td class="paramname">newResource</td><td>pointer to the resource which the manager should manage access to </td></tr>
@@ -408,6 +409,7 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">true if the resource was replaced, or false if there is not enough memory and the new resource stays with the caller </dd></dl>
 
 </div>
 </div>

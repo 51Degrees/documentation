@@ -68,6 +68,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_fiftyone
 <div class="textblock"><p>Base evidence class containing evidence to be processed by an engine. </p>
 <p>This wraps a dynamically generated C evidence structure.</p>
 <p>The class extends the map&lt;string, string&gt; template to add a method of constructing a C evidence structure from the key value pairs.</p>
+<p>The methods here that take a key ignore its case, so a value set under a key that is already present replaces the value held, and the key held stays as it was first written. The map's other methods, which are try_emplace, emplace_hint, extract, merge, swap, lower_bound, upper_bound, equal_range, and contains, compare keys exactly, and so does every method called through a reference to the map. One of those can add a second item whose key differs only in case. An engine is then given both, in the order of the map. If those methods replace items without changing how many there are, the new ones might be found only in the case they were added in. A call to extract and then try_emplace can do that, and so can swap.</p>
+<p>An instance is for one thread at a time, reads included, as finding a key can list the keys held.</p>
 <h2>Usage Example</h2>
 <div class="c-code__block c-code__block--outline"><div class="c-code__line"><span class="c-code__keyword">using namespace </span><a class="code hl_namespace" href="namespace_fiftyone_degrees_1_1_common.html">FiftyoneDegrees::Common</a>;</div>
 <div class="c-code__line"><a class="code hl_class" href="class_fiftyone_degrees_1_1_common_1_1_engine_base.html">EngineBase</a> *engine;</div>
@@ -111,6 +113,10 @@ Public Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a6a733389c83d287d056dabb3edd60f38" id="r_a6a733389c83d287d056dabb3edd60f38"><td class="c-table__cell"><a id="a6a733389c83d287d056dabb3edd60f38" name="a6a733389c83d287d056dabb3edd60f38"></a>
 virtual&#160;</td><td class="c-table__cell"><b>~EvidenceBase</b> ()</td></tr>
 <tr class="c-table__row memdesc:a6a733389c83d287d056dabb3edd60f38"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Free all the underlying memory containing the evidence. <br /></td></tr>
+<tr class="c-table__row memitem:a7fff5f2edd7028cdc370183035297103" id="r_a7fff5f2edd7028cdc370183035297103"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="#a7fff5f2edd7028cdc370183035297103">EvidenceBase</a> (const EvidenceBase &amp;other)</td></tr>
+<tr class="c-table__row memdesc:a7fff5f2edd7028cdc370183035297103"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Construct a new instance with a copy of the evidence in another.  <br /></td></tr>
+<tr class="c-table__row memitem:ab41a17a818e7dab40149a1621570e076" id="r_ab41a17a818e7dab40149a1621570e076"><td class="c-table__cell"><a class="el" href="#a32037e44b058ce986538331237b72430">EvidenceBase</a>&#160;&amp;&#160;</td><td class="c-table__cell"><a class="el" href="#ab41a17a818e7dab40149a1621570e076">operator=</a> (const <a class="el" href="#a32037e44b058ce986538331237b72430">EvidenceBase</a> &amp;other)</td></tr>
+<tr class="c-table__row memdesc:ab41a17a818e7dab40149a1621570e076"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Replace the evidence with a copy of that in another instance.  <br /></td></tr>
 <tr id="pub-methods-1" class="c-table__row"><td class="c-table__cell" colspan="2"><h3 class="c-table__heading">Getters</h3></td></tr>
 <tr class="c-table__row memitem:a53dfb5b5922bb4dc3010df5094d50c69" id="r_a53dfb5b5922bb4dc3010df5094d50c69"><td class="c-table__cell"><a class="el" href="structfiftyone_degrees_evidence_key_value_pair_array.html">fiftyoneDegreesEvidenceKeyValuePairArray</a>&#160;*&#160;</td><td class="c-table__cell"><a class="el" href="#a53dfb5b5922bb4dc3010df5094d50c69">get</a> ()</td></tr>
 <tr class="c-table__row memdesc:a53dfb5b5922bb4dc3010df5094d50c69"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the underlying C structure containing the evidence.  <br /></td></tr>
@@ -122,13 +128,211 @@ void&#160;</td><td class="c-table__cell"><b>clear</b> ()</td></tr>
 <tr class="c-table__row memdesc:ac10e1c43828cba52204980a3b3f8faeb"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Remove the evidence item at the position indicated.  <br /></td></tr>
 <tr class="c-table__row memitem:a7877fe71622e39629016b593d07dfba9" id="r_a7877fe71622e39629016b593d07dfba9"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="#a7877fe71622e39629016b593d07dfba9">erase</a> (iterator first, iterator last)</td></tr>
 <tr class="c-table__row memdesc:a7877fe71622e39629016b593d07dfba9"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Remove the evidence items between the two position indicated.  <br /></td></tr>
+<tr class="c-table__row memitem:a8774daeea8565e42b02fd2f8d1ec4a9a" id="r_a8774daeea8565e42b02fd2f8d1ec4a9a"><td class="c-table__cell">string&#160;&amp;&#160;</td><td class="c-table__cell"><a class="el" href="#a8774daeea8565e42b02fd2f8d1ec4a9a">operator[]</a> (const string &amp;key)</td></tr>
+<tr class="c-table__row memdesc:a8774daeea8565e42b02fd2f8d1ec4a9a"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the value for a key, ignoring its case, adding an empty value if the key is not present.  <br /></td></tr>
+<tr class="c-table__row memitem:ae0b5cf1b5cde413e12acc2b02b03dd0e" id="r_ae0b5cf1b5cde413e12acc2b02b03dd0e"><td class="c-table__cell">std::pair&lt;&#160;iterator,&#160;bool&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#ae0b5cf1b5cde413e12acc2b02b03dd0e">insert</a> (const value_type &amp;item)</td></tr>
+<tr class="c-table__row memdesc:ae0b5cf1b5cde413e12acc2b02b03dd0e"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Add an item, unless its key is present, ignoring its case.  <br /></td></tr>
+<tr class="c-table__row memitem:aa5a780912bc03abcaafadadc20c30df5" id="r_aa5a780912bc03abcaafadadc20c30df5"><td class="c-table__cell">std::pair&lt;&#160;iterator,&#160;bool&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#aa5a780912bc03abcaafadadc20c30df5">insert</a> (value_type &amp;&amp;item)</td></tr>
+<tr class="c-table__row memdesc:aa5a780912bc03abcaafadadc20c30df5"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Add an item, unless its key is present, ignoring its case.     <br /></td></tr>
+<tr class="c-table__row memitem:abc3c90c3c3b5fd2e00bc127567d33e20" id="r_abc3c90c3c3b5fd2e00bc127567d33e20"><td class="c-table__cell" colspan="2">template&lt;class <a class="el" href="group___fifty_one_degrees_synonyms.html#ga522ca5fb70c69eca75cde263aaf1030a">Item</a>, class = typename std::enable_if&lt;				std::is_constructible&lt;value_type, Item&amp;&amp;&gt;::value&gt;::type&gt; </td></tr>
+<tr class="c-table__row memitem:abc3c90c3c3b5fd2e00bc127567d33e20 template"><td class="c-table__cell">std::pair&lt;&#160;iterator,&#160;bool&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#abc3c90c3c3b5fd2e00bc127567d33e20">insert</a> (<a class="el" href="group___fifty_one_degrees_synonyms.html#ga522ca5fb70c69eca75cde263aaf1030a">Item</a> &amp;&amp;item)</td></tr>
+<tr class="c-table__row memdesc:abc3c90c3c3b5fd2e00bc127567d33e20"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Add an item, unless its key is present, ignoring its case.     <br /></td></tr>
+<tr class="c-table__row memitem:a8ba4b2540509c336798a4e4eee840ae6" id="r_a8ba4b2540509c336798a4e4eee840ae6"><td class="c-table__cell">iterator&#160;</td><td class="c-table__cell"><a class="el" href="#a8ba4b2540509c336798a4e4eee840ae6">insert</a> (const_iterator position, const value_type &amp;item)</td></tr>
+<tr class="c-table__row memdesc:a8ba4b2540509c336798a4e4eee840ae6"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Add an item, unless its key is present, ignoring its case.  <br /></td></tr>
+<tr class="c-table__row memitem:a866dc0b2587114b5718157b11438f157" id="r_a866dc0b2587114b5718157b11438f157"><td class="c-table__cell" colspan="2">template&lt;class <a class="el" href="group___fifty_one_degrees_synonyms.html#ga522ca5fb70c69eca75cde263aaf1030a">Item</a>, class = typename std::enable_if&lt;				std::is_constructible&lt;value_type, Item&amp;&amp;&gt;::value&gt;::type&gt; </td></tr>
+<tr class="c-table__row memitem:a866dc0b2587114b5718157b11438f157 template"><td class="c-table__cell">iterator&#160;</td><td class="c-table__cell"><a class="el" href="#a866dc0b2587114b5718157b11438f157">insert</a> (const_iterator position, <a class="el" href="group___fifty_one_degrees_synonyms.html#ga522ca5fb70c69eca75cde263aaf1030a">Item</a> &amp;&amp;item)</td></tr>
+<tr class="c-table__row memdesc:a866dc0b2587114b5718157b11438f157"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Add an item, unless its key is present, ignoring its case.     <br /></td></tr>
+<tr class="c-table__row memitem:a9f849a7fb8693825ab74d2dbced712be" id="r_a9f849a7fb8693825ab74d2dbced712be"><td class="c-table__cell" colspan="2">template&lt;class Iterator&gt; </td></tr>
+<tr class="c-table__row memitem:a9f849a7fb8693825ab74d2dbced712be template"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="#a9f849a7fb8693825ab74d2dbced712be">insert</a> (Iterator first, Iterator last)</td></tr>
+<tr class="c-table__row memdesc:a9f849a7fb8693825ab74d2dbced712be"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Add each item, unless its key is present, ignoring its case.  <br /></td></tr>
+<tr class="c-table__row memitem:adc7a7146585d0397f9f4997bc9e17255" id="r_adc7a7146585d0397f9f4997bc9e17255"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="#adc7a7146585d0397f9f4997bc9e17255">insert</a> (std::initializer_list&lt; value_type &gt; items)</td></tr>
+<tr class="c-table__row memdesc:adc7a7146585d0397f9f4997bc9e17255"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Add each item, unless its key is present, ignoring its case.  <br /></td></tr>
+<tr class="c-table__row memitem:aa782c90f61035c5e9687cdbbce2cdca5" id="r_aa782c90f61035c5e9687cdbbce2cdca5"><td class="c-table__cell" colspan="2">template&lt;class... Arguments&gt; </td></tr>
+<tr class="c-table__row memitem:aa782c90f61035c5e9687cdbbce2cdca5 template"><td class="c-table__cell">std::pair&lt;&#160;iterator,&#160;bool&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#aa782c90f61035c5e9687cdbbce2cdca5">emplace</a> (Arguments &amp;&amp;... arguments)</td></tr>
+<tr class="c-table__row memdesc:aa782c90f61035c5e9687cdbbce2cdca5"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Add an item, unless its key is present, ignoring its case.  <br /></td></tr>
+<tr class="c-table__row memitem:ad7c80bb5160abfbca6ba6abfaa081ca0" id="r_ad7c80bb5160abfbca6ba6abfaa081ca0"><td class="c-table__cell" colspan="2">template&lt;class <a class="el" href="class_fiftyone_degrees_1_1_common_1_1_value.html">Value</a>&gt; </td></tr>
+<tr class="c-table__row memitem:ad7c80bb5160abfbca6ba6abfaa081ca0 template"><td class="c-table__cell">std::pair&lt;&#160;iterator,&#160;bool&#160;&gt;&#160;</td><td class="c-table__cell"><a class="el" href="#ad7c80bb5160abfbca6ba6abfaa081ca0">insert_or_assign</a> (const string &amp;key, <a class="el" href="class_fiftyone_degrees_1_1_common_1_1_value.html">Value</a> &amp;&amp;value)</td></tr>
+<tr class="c-table__row memdesc:ad7c80bb5160abfbca6ba6abfaa081ca0"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Set the value for a key, ignoring its case.  <br /></td></tr>
+<tr class="c-table__row memitem:aeff526678aef21f286df50b65d0d0464" id="r_aeff526678aef21f286df50b65d0d0464"><td class="c-table__cell" colspan="2">template&lt;class <a class="el" href="class_fiftyone_degrees_1_1_common_1_1_value.html">Value</a>&gt; </td></tr>
+<tr class="c-table__row memitem:aeff526678aef21f286df50b65d0d0464 template"><td class="c-table__cell">iterator&#160;</td><td class="c-table__cell"><a class="el" href="#aeff526678aef21f286df50b65d0d0464">insert_or_assign</a> (const_iterator position, const string &amp;key, <a class="el" href="class_fiftyone_degrees_1_1_common_1_1_value.html">Value</a> &amp;&amp;value)</td></tr>
+<tr class="c-table__row memdesc:aeff526678aef21f286df50b65d0d0464"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Set the value for a key, ignoring its case.  <br /></td></tr>
+<tr class="c-table__row memitem:aae418495ea8bdc8ca0448586220b2583" id="r_aae418495ea8bdc8ca0448586220b2583"><td class="c-table__cell">iterator&#160;</td><td class="c-table__cell"><a class="el" href="#aae418495ea8bdc8ca0448586220b2583">find</a> (const string &amp;key)</td></tr>
+<tr class="c-table__row memdesc:aae418495ea8bdc8ca0448586220b2583"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Find an item by its key, ignoring its case.  <br /></td></tr>
+<tr class="c-table__row memitem:aab30db03fbcb18a712102cfc45e29dfc" id="r_aab30db03fbcb18a712102cfc45e29dfc"><td class="c-table__cell">const_iterator&#160;</td><td class="c-table__cell"><a class="el" href="#aab30db03fbcb18a712102cfc45e29dfc">find</a> (const string &amp;key) const</td></tr>
+<tr class="c-table__row memdesc:aab30db03fbcb18a712102cfc45e29dfc"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Find an item by its key, ignoring its case.     <br /></td></tr>
+<tr class="c-table__row memitem:a10e2941336d806e42cd19e41cbe330ff" id="r_a10e2941336d806e42cd19e41cbe330ff"><td class="c-table__cell">size_type&#160;</td><td class="c-table__cell"><a class="el" href="#a10e2941336d806e42cd19e41cbe330ff">count</a> (const string &amp;key) const</td></tr>
+<tr class="c-table__row memdesc:a10e2941336d806e42cd19e41cbe330ff"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the number of items with a key, ignoring its case.  <br /></td></tr>
+<tr class="c-table__row memitem:af721b01538c62924e3a82ef28d67726d" id="r_af721b01538c62924e3a82ef28d67726d"><td class="c-table__cell">string&#160;&amp;&#160;</td><td class="c-table__cell"><a class="el" href="#af721b01538c62924e3a82ef28d67726d">at</a> (const string &amp;key)</td></tr>
+<tr class="c-table__row memdesc:af721b01538c62924e3a82ef28d67726d"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the value for a key that is present, ignoring its case.  <br /></td></tr>
+<tr class="c-table__row memitem:a756e74e8e77f3e23ddbc8d8e7fd45614" id="r_a756e74e8e77f3e23ddbc8d8e7fd45614"><td class="c-table__cell">const&#160;string&#160;&amp;&#160;</td><td class="c-table__cell"><a class="el" href="#a756e74e8e77f3e23ddbc8d8e7fd45614">at</a> (const string &amp;key) const</td></tr>
+<tr class="c-table__row memdesc:a756e74e8e77f3e23ddbc8d8e7fd45614"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get the value for a key that is present, ignoring its case.     <br /></td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-pro-methods" class="g-docs__section-heading"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
 <tr class="c-table__row memitem:a8c7937e2ab8a7b0834a81c9372d28a33" id="r_a8c7937e2ab8a7b0834a81c9372d28a33"><td class="c-table__cell">virtual&#160;bool&#160;</td><td class="c-table__cell"><a class="el" href="#a8c7937e2ab8a7b0834a81c9372d28a33">isRelevant</a> (<a class="el" href="group___fifty_one_degrees_common.html#ga1ff9010650f2716970e86c12c5a97a76">fiftyoneDegreesEvidencePrefix</a> prefix)</td></tr>
 <tr class="c-table__row memdesc:a8c7937e2ab8a7b0834a81c9372d28a33"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Get whether or not the evidence key prefix is relevant or not.  <br /></td></tr>
 </table>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="g-docs__section-heading">Constructor &amp; Destructor Documentation</h2>
+<a id="a7fff5f2edd7028cdc370183035297103" name="a7fff5f2edd7028cdc370183035297103"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a7fff5f2edd7028cdc370183035297103">&#9670;&#160;</a></span>EvidenceBase()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">FiftyoneDegrees::Common::EvidenceBase::EvidenceBase </td>
+          <td>(</td>
+          <td class="c-table__cell">const EvidenceBase &amp;</td>          <td class="c-table__cell"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Construct a new instance with a copy of the evidence in another. </p>
+<p>The C evidence structure is not shared. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>instance to copy </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Member Function Documentation</h2>
+<a id="af721b01538c62924e3a82ef28d67726d" name="af721b01538c62924e3a82ef28d67726d"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#af721b01538c62924e3a82ef28d67726d">&#9670;&#160;</a></span>at() <span class="c-member__count">[1/2]</span></h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">string &amp; FiftyoneDegrees::Common::EvidenceBase::at </td>
+          <td>(</td>
+          <td class="c-table__cell">const string &amp;</td>          <td class="c-table__cell"><span class="paramname"><em>key</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Get the value for a key that is present, ignoring its case. </p>
+<p>Throws std::out_of_range if it is not. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>of the item </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value held </dd></dl>
+
+</div>
+</div>
+<a id="a756e74e8e77f3e23ddbc8d8e7fd45614" name="a756e74e8e77f3e23ddbc8d8e7fd45614"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a756e74e8e77f3e23ddbc8d8e7fd45614">&#9670;&#160;</a></span>at() <span class="c-member__count">[2/2]</span></h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const string &amp; FiftyoneDegrees::Common::EvidenceBase::at </td>
+          <td>(</td>
+          <td class="c-table__cell">const string &amp;</td>          <td class="c-table__cell"><span class="paramname"><em>key</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Get the value for a key that is present, ignoring its case.    </p>
+<p>Throws std::out_of_range if it is not. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>of the item </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value held    </dd></dl>
+
+</div>
+</div>
+<a id="a10e2941336d806e42cd19e41cbe330ff" name="a10e2941336d806e42cd19e41cbe330ff"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a10e2941336d806e42cd19e41cbe330ff">&#9670;&#160;</a></span>count()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">size_type FiftyoneDegrees::Common::EvidenceBase::count </td>
+          <td>(</td>
+          <td class="c-table__cell">const string &amp;</td>          <td class="c-table__cell"><span class="paramname"><em>key</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Get the number of items with a key, ignoring its case. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>of the item </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">1 if the key is present, otherwise 0 </dd></dl>
+
+</div>
+</div>
+<a id="aa782c90f61035c5e9687cdbbce2cdca5" name="aa782c90f61035c5e9687cdbbce2cdca5"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aa782c90f61035c5e9687cdbbce2cdca5">&#9670;&#160;</a></span>emplace()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<div class="c-member__small">
+template&lt;class... Arguments&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">std::pair&lt; iterator, bool &gt; FiftyoneDegrees::Common::EvidenceBase::emplace </td>
+          <td>(</td>
+          <td class="c-table__cell">Arguments &amp;&amp;...</td>          <td class="c-table__cell"><span class="paramname"><em>arguments</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Add an item, unless its key is present, ignoring its case. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">arguments</td><td>to construct the item from </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the item held under the key, and true if it was added </dd></dl>
+
+</div>
+</div>
 <a id="a7877fe71622e39629016b593d07dfba9" name="a7877fe71622e39629016b593d07dfba9"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a7877fe71622e39629016b593d07dfba9">&#9670;&#160;</a></span>erase() <span class="c-member__count">[1/2]</span></h2>
 
@@ -192,6 +396,66 @@ Protected Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="aae418495ea8bdc8ca0448586220b2583" name="aae418495ea8bdc8ca0448586220b2583"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aae418495ea8bdc8ca0448586220b2583">&#9670;&#160;</a></span>find() <span class="c-member__count">[1/2]</span></h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">iterator FiftyoneDegrees::Common::EvidenceBase::find </td>
+          <td>(</td>
+          <td class="c-table__cell">const string &amp;</td>          <td class="c-table__cell"><span class="paramname"><em>key</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Find an item by its key, ignoring its case. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>of the item </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the item, or end() if the key is not present </dd></dl>
+
+</div>
+</div>
+<a id="aab30db03fbcb18a712102cfc45e29dfc" name="aab30db03fbcb18a712102cfc45e29dfc"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aab30db03fbcb18a712102cfc45e29dfc">&#9670;&#160;</a></span>find() <span class="c-member__count">[2/2]</span></h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">const_iterator FiftyoneDegrees::Common::EvidenceBase::find </td>
+          <td>(</td>
+          <td class="c-table__cell">const string &amp;</td>          <td class="c-table__cell"><span class="paramname"><em>key</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Find an item by its key, ignoring its case.    </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>of the item </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the item, or end() if the key is not present    </dd></dl>
+
+</div>
+</div>
 <a id="a53dfb5b5922bb4dc3010df5094d50c69" name="a53dfb5b5922bb4dc3010df5094d50c69"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#a53dfb5b5922bb4dc3010df5094d50c69">&#9670;&#160;</a></span>get()</h2>
 
@@ -213,6 +477,379 @@ Protected Member Functions</h2></td></tr>
 
 <p>Get the underlying C structure containing the evidence. </p>
 <p>This only includes evidence which is relevant to the engine. Any evidence which is irrelevant will not be included in the result. </p><dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">pointer to a populated C evidence structure </dd></dl>
+
+</div>
+</div>
+<a id="ae0b5cf1b5cde413e12acc2b02b03dd0e" name="ae0b5cf1b5cde413e12acc2b02b03dd0e"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ae0b5cf1b5cde413e12acc2b02b03dd0e">&#9670;&#160;</a></span>insert() <span class="c-member__count">[1/7]</span></h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">std::pair&lt; iterator, bool &gt; FiftyoneDegrees::Common::EvidenceBase::insert </td>
+          <td>(</td>
+          <td class="c-table__cell">const value_type &amp;</td>          <td class="c-table__cell"><span class="paramname"><em>item</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Add an item, unless its key is present, ignoring its case. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">item</td><td>to add </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the item held under the key, and true if it was added </dd></dl>
+
+</div>
+</div>
+<a id="a8ba4b2540509c336798a4e4eee840ae6" name="a8ba4b2540509c336798a4e4eee840ae6"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a8ba4b2540509c336798a4e4eee840ae6">&#9670;&#160;</a></span>insert() <span class="c-member__count">[2/7]</span></h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">iterator FiftyoneDegrees::Common::EvidenceBase::insert </td>
+          <td>(</td>
+          <td class="c-table__cell">const_iterator</td>          <td class="c-table__cell"><span class="paramname"><em>position</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">const value_type &amp;</td>          <td class="c-table__cell"><span class="paramname"><em>item</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Add an item, unless its key is present, ignoring its case. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">position</td><td>is not used, as the key gives the position </td></tr>
+    <tr><td class="paramname">item</td><td>to add </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the item held under the key </dd></dl>
+
+</div>
+</div>
+<a id="a866dc0b2587114b5718157b11438f157" name="a866dc0b2587114b5718157b11438f157"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a866dc0b2587114b5718157b11438f157">&#9670;&#160;</a></span>insert() <span class="c-member__count">[3/7]</span></h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<div class="c-member__small">
+template&lt;class <a class="el" href="group___fifty_one_degrees_synonyms.html#ga522ca5fb70c69eca75cde263aaf1030a">Item</a>, class = typename std::enable_if&lt;				std::is_constructible&lt;value_type, Item&amp;&amp;&gt;::value&gt;::type&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">iterator FiftyoneDegrees::Common::EvidenceBase::insert </td>
+          <td>(</td>
+          <td class="c-table__cell">const_iterator</td>          <td class="c-table__cell"><span class="paramname"><em>position</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"><a class="el" href="group___fifty_one_degrees_synonyms.html#ga522ca5fb70c69eca75cde263aaf1030a">Item</a> &amp;&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>item</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Add an item, unless its key is present, ignoring its case.    </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">position</td><td>is not used, as the key gives the position </td></tr>
+    <tr><td class="paramname">item</td><td>to add </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the item held under the key    </dd></dl>
+
+</div>
+</div>
+<a id="abc3c90c3c3b5fd2e00bc127567d33e20" name="abc3c90c3c3b5fd2e00bc127567d33e20"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#abc3c90c3c3b5fd2e00bc127567d33e20">&#9670;&#160;</a></span>insert() <span class="c-member__count">[4/7]</span></h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<div class="c-member__small">
+template&lt;class <a class="el" href="group___fifty_one_degrees_synonyms.html#ga522ca5fb70c69eca75cde263aaf1030a">Item</a>, class = typename std::enable_if&lt;				std::is_constructible&lt;value_type, Item&amp;&amp;&gt;::value&gt;::type&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">std::pair&lt; iterator, bool &gt; FiftyoneDegrees::Common::EvidenceBase::insert </td>
+          <td>(</td>
+          <td class="c-table__cell"><a class="el" href="group___fifty_one_degrees_synonyms.html#ga522ca5fb70c69eca75cde263aaf1030a">Item</a> &amp;&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>item</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Add an item, unless its key is present, ignoring its case.    </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">item</td><td>to add </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the item held under the key, and true if it was added    </dd></dl>
+
+</div>
+</div>
+<a id="a9f849a7fb8693825ab74d2dbced712be" name="a9f849a7fb8693825ab74d2dbced712be"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a9f849a7fb8693825ab74d2dbced712be">&#9670;&#160;</a></span>insert() <span class="c-member__count">[5/7]</span></h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<div class="c-member__small">
+template&lt;class Iterator&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">void FiftyoneDegrees::Common::EvidenceBase::insert </td>
+          <td>(</td>
+          <td class="c-table__cell">Iterator</td>          <td class="c-table__cell"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">Iterator</td>          <td class="c-table__cell"><span class="paramname"><em>last</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Add each item, unless its key is present, ignoring its case. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">first</td><td>item to add </td></tr>
+    <tr><td class="paramname">last</td><td>position after the last item to add </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="adc7a7146585d0397f9f4997bc9e17255" name="adc7a7146585d0397f9f4997bc9e17255"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#adc7a7146585d0397f9f4997bc9e17255">&#9670;&#160;</a></span>insert() <span class="c-member__count">[6/7]</span></h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">void FiftyoneDegrees::Common::EvidenceBase::insert </td>
+          <td>(</td>
+          <td class="c-table__cell">std::initializer_list&lt; value_type &gt;</td>          <td class="c-table__cell"><span class="paramname"><em>items</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Add each item, unless its key is present, ignoring its case. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">items</td><td>to add </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa5a780912bc03abcaafadadc20c30df5" name="aa5a780912bc03abcaafadadc20c30df5"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aa5a780912bc03abcaafadadc20c30df5">&#9670;&#160;</a></span>insert() <span class="c-member__count">[7/7]</span></h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">std::pair&lt; iterator, bool &gt; FiftyoneDegrees::Common::EvidenceBase::insert </td>
+          <td>(</td>
+          <td class="c-table__cell">value_type &amp;&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>item</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Add an item, unless its key is present, ignoring its case.    </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">item</td><td>to add </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the item held under the key, and true if it was added    </dd></dl>
+
+</div>
+</div>
+<a id="ad7c80bb5160abfbca6ba6abfaa081ca0" name="ad7c80bb5160abfbca6ba6abfaa081ca0"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ad7c80bb5160abfbca6ba6abfaa081ca0">&#9670;&#160;</a></span>insert_or_assign() <span class="c-member__count">[1/2]</span></h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<div class="c-member__small">
+template&lt;class <a class="el" href="class_fiftyone_degrees_1_1_common_1_1_value.html">Value</a>&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">std::pair&lt; iterator, bool &gt; FiftyoneDegrees::Common::EvidenceBase::insert_or_assign </td>
+          <td>(</td>
+          <td class="c-table__cell">const string &amp;</td>          <td class="c-table__cell"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"><a class="el" href="class_fiftyone_degrees_1_1_common_1_1_value.html">Value</a> &amp;&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Set the value for a key, ignoring its case. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>of the item </td></tr>
+    <tr><td class="paramname">value</td><td>to add, or to replace the value held </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the item held under the key, and true if it was added </dd></dl>
+
+</div>
+</div>
+<a id="aeff526678aef21f286df50b65d0d0464" name="aeff526678aef21f286df50b65d0d0464"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#aeff526678aef21f286df50b65d0d0464">&#9670;&#160;</a></span>insert_or_assign() <span class="c-member__count">[2/2]</span></h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+<div class="c-member__small">
+template&lt;class <a class="el" href="class_fiftyone_degrees_1_1_common_1_1_value.html">Value</a>&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">iterator FiftyoneDegrees::Common::EvidenceBase::insert_or_assign </td>
+          <td>(</td>
+          <td class="c-table__cell">const_iterator</td>          <td class="c-table__cell"><span class="paramname"><em>position</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell">const string &amp;</td>          <td class="c-table__cell"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr class="c-table__row">
+          <td class="c-table__cell"></td>
+          <td></td>
+          <td class="c-table__cell"><a class="el" href="class_fiftyone_degrees_1_1_common_1_1_value.html">Value</a> &amp;&amp;</td>          <td class="c-table__cell"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+          </table>
+        </div>
+      </div>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="c-member__body">
+
+<p>Set the value for a key, ignoring its case. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">position</td><td>is not used, as the key gives the position </td></tr>
+    <tr><td class="paramname">key</td><td>of the item </td></tr>
+    <tr><td class="paramname">value</td><td>to add, or to replace the value held </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the item held under the key </dd></dl>
 
 </div>
 </div>
@@ -253,6 +890,66 @@ Protected Member Functions</h2></td></tr>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">true if the key prefix relevant and should be used </dd></dl>
 
 <p>Reimplemented in <a class="el" href="class_fiftyone_degrees_1_1_device_detection_1_1_evidence_device_detection.html#ac7c951d81d6ee0fff91d5901a1946488">FiftyoneDegrees::DeviceDetection::EvidenceDeviceDetection</a>.</p>
+
+</div>
+</div>
+<a id="ab41a17a818e7dab40149a1621570e076" name="ab41a17a818e7dab40149a1621570e076"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#ab41a17a818e7dab40149a1621570e076">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell"><a class="el" href="#a32037e44b058ce986538331237b72430">EvidenceBase</a> &amp; FiftyoneDegrees::Common::EvidenceBase::operator= </td>
+          <td>(</td>
+          <td class="c-table__cell">const <a class="el" href="#a32037e44b058ce986538331237b72430">EvidenceBase</a> &amp;</td>          <td class="c-table__cell"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Replace the evidence with a copy of that in another instance. </p>
+<p>The C evidence structure is not shared. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>instance to copy </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">this instance </dd></dl>
+
+</div>
+</div>
+<a id="a8774daeea8565e42b02fd2f8d1ec4a9a" name="a8774daeea8565e42b02fd2f8d1ec4a9a"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#a8774daeea8565e42b02fd2f8d1ec4a9a">&#9670;&#160;</a></span>operator[]()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">string &amp; FiftyoneDegrees::Common::EvidenceBase::operator[] </td>
+          <td>(</td>
+          <td class="c-table__cell">const string &amp;</td>          <td class="c-table__cell"><span class="paramname"><em>key</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Get the value for a key, ignoring its case, adding an empty value if the key is not present. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>of the item </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the value held </dd></dl>
 
 </div>
 </div>

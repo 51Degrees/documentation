@@ -68,9 +68,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group___fifty_
 <div class="textblock"><p>Byte array structures containing raw data bytes. </p>
 <p><a class="el" href="group___fifty_one_degrees_synonyms.html#ga9abc642ddb7d2753731782c82b8afec1" title="Synonym for fiftyoneDegreesString type.">String</a> structures containing the string and length.</p>
 <h2>Introduction</h2>
-<p>The <a class="el" href="group___fifty_one_degrees_synonyms.html#ga9abc642ddb7d2753731782c82b8afec1" title="Synonym for fiftyoneDegreesString type.">String</a> structure allows a string and its length to be stored in one structure. This avoids unnecessary calls to strlen. Both the string and its length are allocated in a single operation, so the size of the actual structure (when including the string terminator) is sizeof(<a class="el" href="structfiftyone_degrees_string.html">fiftyoneDegreesString</a>) + length. This means that the string itself starts at "value" and continues into the rest of the allocated memory.</p>
+<p>The <a class="el" href="group___fifty_one_degrees_synonyms.html#ga9abc642ddb7d2753731782c82b8afec1" title="Synonym for fiftyoneDegreesString type.">String</a> structure allows a string and its length to be stored in one structure. This avoids unnecessary calls to strlen. Both the string and its length are allocated in a single operation, so the size of the actual structure (when including the string terminator) is sizeof(<a class="el" href="structfiftyone_degrees_string.html" title="String structure containing its value and size which maps to the string byte format used in data file...">fiftyoneDegreesString</a>) + length. This means that the string itself starts at "value" and continues into the rest of the allocated memory.</p>
 <h2>Get</h2>
-<p>Getting a const char * from a <a class="el" href="structfiftyone_degrees_string.html">fiftyoneDegreesString</a> structure can be done by casting a reference to the "value" field: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">(<span class="c-code__keyword">const</span> <span class="c-code__keywordtype">char</span>*)&amp;string-&gt;value</div>
+<p>Getting a const char * from a <a class="el" href="structfiftyone_degrees_string.html" title="String structure containing its value and size which maps to the string byte format used in data file...">fiftyoneDegreesString</a> structure can be done by casting a reference to the "value" field: </p><div class="c-code__block c-code__block--outline"><div class="c-code__line">(<span class="c-code__keyword">const</span> <span class="c-code__keywordtype">char</span>*)&amp;string-&gt;value</div>
 </div><!-- fragment --><p> However, this can be simplified by using the <a class="el" href="#ga4ea1078e4c9e3c7668251f9e03023e59" title="Macro used to check for NULL before returning the string as a const char *.">FIFTYONE_DEGREES_STRING</a> macro which also performs a NULL check on the structure to avoid a segmentation fault.</p>
 <h2>Compare</h2>
 <p>This file contains two case insensitive string comparison methods as standards like <code>stricmp</code> vary across compilers.</p>
@@ -85,9 +85,11 @@ Collaboration diagram for String:</h2>
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-nested-classes" class="g-docs__section-heading"><a id="nested-classes" name="nested-classes"></a>
 Structs</h2></td></tr>
 <tr class="c-table__row memitem:fiftyoneDegreesVarLengthByteArray" id="r_fiftyoneDegreesVarLengthByteArray"><td class="c-table__cell">struct &#160;</td><td class="c-table__cell"><a class="el" href="structfiftyone_degrees_var_length_byte_array.html">fiftyoneDegreesVarLengthByteArray</a></td></tr>
+<tr class="c-table__row memdesc:"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Structure containing raw bytes and size from data files.  <a href="structfiftyone_degrees_var_length_byte_array.html#details">More...</a><br /></td></tr>
 <tr class="c-table__row memitem:fiftyoneDegreesStoredBinaryValue" id="r_fiftyoneDegreesStoredBinaryValue"><td class="c-table__cell">union &#160;</td><td class="c-table__cell"><a class="el" href="unionfiftyone_degrees_stored_binary_value.html">fiftyoneDegreesStoredBinaryValue</a></td></tr>
 <tr class="c-table__row memdesc:"><td class="c-table__cell">&#160;</td><td class="c-table__cell">"Packed" value that can be present inside "strings" of dataset.  <a href="unionfiftyone_degrees_stored_binary_value.html#details">More...</a><br /></td></tr>
 <tr class="c-table__row memitem:fiftyoneDegreesString" id="r_fiftyoneDegreesString"><td class="c-table__cell">struct &#160;</td><td class="c-table__cell"><a class="el" href="structfiftyone_degrees_string.html">fiftyoneDegreesString</a></td></tr>
+<tr class="c-table__row memdesc:"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="group___fifty_one_degrees_synonyms.html#ga9abc642ddb7d2753731782c82b8afec1" title="Synonym for fiftyoneDegreesString type.">String</a> structure containing its value and size which maps to the string byte format used in data files.  <a href="structfiftyone_degrees_string.html#details">More...</a><br /></td></tr>
 <tr class="c-table__row memitem:fiftyoneDegreesStringBuilder" id="r_fiftyoneDegreesStringBuilder"><td class="c-table__cell">struct &#160;</td><td class="c-table__cell"><a class="el" href="structfiftyone_degrees_string_builder.html">fiftyoneDegreesStringBuilder</a></td></tr>
 <tr class="c-table__row memdesc:"><td class="c-table__cell">&#160;</td><td class="c-table__cell"><a class="el" href="group___fifty_one_degrees_synonyms.html#ga9abc642ddb7d2753731782c82b8afec1" title="Synonym for fiftyoneDegreesString type.">String</a> buffer for building strings with memory checks.  <a href="structfiftyone_degrees_string_builder.html#details">More...</a><br /></td></tr>
 </table><table class="c-table c-table--directory">
@@ -170,12 +172,12 @@ Functions</h2></td></tr>
       </div>
 </div><div class="c-member__body">
 <b>Value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line">(<span class="c-code__keyword">const</span> <span class="c-code__keywordtype">char</span>*)(s == NULL ? NULL : &amp;((<a class="code hl_struct" href="structfiftyone_degrees_string.html">fiftyoneDegreesString</a>*)s)-&gt;value)</div>
-<div class="ttc" id="astructfiftyone_degrees_string_html"><div class="ttname"><a href="structfiftyone_degrees_string.html">fiftyoneDegreesString</a></div><div class="ttdef"><b>Definition</b> string.h:97</div></div>
+<div class="ttc" id="astructfiftyone_degrees_string_html"><div class="ttname"><a href="structfiftyone_degrees_string.html">fiftyoneDegreesString</a></div><div class="ttdoc">String structure containing its value and size which maps to the string byte format used in data file...</div><div class="ttdef"><b>Definition</b> string.h:97</div></div>
 </div><!-- fragment -->
 <p>Macro used to check for NULL before returning the string as a const char *. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">s</td><td>pointer to the <a class="el" href="structfiftyone_degrees_string.html">fiftyoneDegreesString</a> </td></tr>
+    <tr><td class="paramname">s</td><td>pointer to the <a class="el" href="structfiftyone_degrees_string.html" title="String structure containing its value and size which maps to the string byte format used in data file...">fiftyoneDegreesString</a> </td></tr>
   </table>
   </dd>
 </dl>

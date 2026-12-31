@@ -380,7 +380,8 @@ Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Copy a file from one location to another. </p>
-<p>If there was an error while creating or copying the file, then the appropriate status code will be returned. If the status code is anything other than <a class="el" href="group___fifty_one_degrees_status.html#gga887881c8b6ec9f0c8510913831ebd19ea7c080613fa211ed9bb9f3a58f4a433d4" title="All okay.">FIFTYONE_DEGREES_STATUS_SUCCESS</a> then the new file will not exist. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>If there was an error while creating or copying the file, then the appropriate status code will be returned. If the status code is anything other than <a class="el" href="group___fifty_one_degrees_status.html#gga887881c8b6ec9f0c8510913831ebd19ea7c080613fa211ed9bb9f3a58f4a433d4" title="All okay.">FIFTYONE_DEGREES_STATUS_SUCCESS</a> then the new file will not exist.</p>
+<p>Except on Windows, only the owner of the new file can write to it. Others can read it if the umask of the process lets them. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">source</td><td>path to the file to copy </td></tr>
     <tr><td class="paramname">destination</td><td>path to the file to create </td></tr>
@@ -650,11 +651,11 @@ Functions</h2></td></tr>
 <p>Gets the last, file name, segment of the full file path. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">filePath</td><td>full path to the file. </td></tr>
+    <tr><td class="paramname">filePath</td><td>path to the file. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the file name from the file path. </dd></dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">the file name from the file path, which is the whole path if it has no separator. </dd></dl>
 
 </div>
 </div>
@@ -1127,7 +1128,7 @@ Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Writes binary data to the file path provided, closing the file once finished. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>A new file has the permissions the process gives the files it creates. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">fileName</td><td>full path to the file to write to </td></tr>
     <tr><td class="paramname">data</td><td>binary data to write </td></tr>

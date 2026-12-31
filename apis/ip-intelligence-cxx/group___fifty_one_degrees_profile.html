@@ -408,7 +408,7 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">full (with tail) struct size </dd></dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">full (with tail) struct size, or the largest uint32_t when the size is more </dd></dl>
 
 </div>
 </div>
@@ -713,7 +713,7 @@ Functions</h2></td></tr>
     <tr><td class="paramname">values</td><td>collection containing all values </td></tr>
     <tr><td class="paramname">profiles</td><td>collection containing the profiles referenced by the profile offsets </td></tr>
     <tr><td class="paramname">profileOffsets</td><td>collection containing all profile offsets (any form) </td></tr>
-    <tr><td class="paramname">offsetValueExtractor</td><td>converts <code>profileOffsets</code> value to "pure" offset </td></tr>
+    <tr><td class="paramname">offsetValueExtractor</td><td>converts <code>profileOffsets</code> value to "pure" offset. <a class="el" href="#ga8bba1a1fc21e5dca10902f58f66c682d" title="Function that extracts &quot;pure&quot; profile offset from a fiftyoneDegreesProfileOffset.">fiftyoneDegreesProfileOffsetToPureOffset</a> needs values that are at least the size of a <a class="el" href="structfiftyone_degrees_profile_offset.html" title="Structure containing the unique id of the profile, and the offset needed to retrieve the actual profi...">fiftyoneDegreesProfileOffset</a>, and smaller ones are corrupt data. Any other extractor needs at least 4 bytes, and must read only the first 4 of a value that is smaller than a <a class="el" href="structfiftyone_degrees_profile_offset.html" title="Structure containing the unique id of the profile, and the offset needed to retrieve the actual profi...">fiftyoneDegreesProfileOffset</a> </td></tr>
     <tr><td class="paramname">propertyName</td><td>name of the property the value relates to </td></tr>
     <tr><td class="paramname">valueName</td><td>name of the value to iterate the profiles for </td></tr>
     <tr><td class="paramname">state</td><td>pointer to data needed by the callback method </td></tr>

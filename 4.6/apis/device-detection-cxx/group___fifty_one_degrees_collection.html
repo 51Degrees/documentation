@@ -700,7 +700,7 @@ Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Where a collection is fixed width and contains an ordered list of items this method is used to perform a divide and conquer search. </p>
-<p>The state and the comparer are used to compare the current index with the value being sought. If an item is found in the collection the item parameter will contain that item when the method completes. The caller will therefore need to release the item when it's finished with it. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>The state and the comparer are used to compare the current index with the value being sought. If an item is found in the collection the item parameter will contain that item when the method completes. The caller will therefore need to release the item when it's finished with it. If the comparer sets the exception, the item has already been released. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">collection</td><td>to be searched </td></tr>
     <tr><td class="paramname">item</td><td>memory to be used to store the current value being compared. Will have a lock on the item at the index returned if an item is found. The caller should release the item when finished with it. </td></tr>
@@ -1241,7 +1241,7 @@ Functions</h2></td></tr>
     <tr><td class="paramname">buffer</td><td>of at least the scan buffer size </td></tr>
     <tr><td class="paramname">position</td><td>in the data file of the first record </td></tr>
     <tr><td class="paramname">count</td><td>number of records </td></tr>
-    <tr><td class="paramname">recordBytes</td><td>size of each record </td></tr>
+    <tr><td class="paramname">recordBytes</td><td>size of each record. Corrupt data is returned when there are records and the size is zero or larger than the scan buffer. </td></tr>
     <tr><td class="paramname">method</td><td>called for each record </td></tr>
     <tr><td class="paramname">state</td><td>provided to the method </td></tr>
   </table>

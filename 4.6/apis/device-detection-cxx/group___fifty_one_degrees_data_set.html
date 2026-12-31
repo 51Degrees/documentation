@@ -125,6 +125,8 @@ Functions</h2></td></tr>
 <tr class="c-table__row memdesc:gae08c9b55b5ce27e20b916a6be8492d1a"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Releases a reference to a data set which has been fetched via the DataSetGet method.  <br /></td></tr>
 <tr class="c-table__row memitem:gaa123fd449857f5500fb5aaa6e20a498f" id="r_gaa123fd449857f5500fb5aaa6e20a498f"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="#gaa123fd449857f5500fb5aaa6e20a498f">fiftyoneDegreesDataSetFree</a> (<a class="el" href="structfiftyone_degrees_data_set_base.html">fiftyoneDegreesDataSetBase</a> *dataSet)</td></tr>
 <tr class="c-table__row memdesc:gaa123fd449857f5500fb5aaa6e20a498f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Closes the data set by freeing anything which has been initialised at creation.  <br /></td></tr>
+<tr class="c-table__row memitem:gab329a2c2cca80280dbfa8d0e34738dcf" id="r_gab329a2c2cca80280dbfa8d0e34738dcf"><td class="c-table__cell"><a class="el" href="group___fifty_one_degrees_status.html#ga887881c8b6ec9f0c8510913831ebd19e">fiftyoneDegreesStatusCode</a>&#160;</td><td class="c-table__cell"><a class="el" href="#gab329a2c2cca80280dbfa8d0e34738dcf">fiftyoneDegreesDataSetCopyTempDirs</a> (<a class="el" href="structfiftyone_degrees_data_set_base.html">fiftyoneDegreesDataSetBase</a> *dataSet)</td></tr>
+<tr class="c-table__row memdesc:gab329a2c2cca80280dbfa8d0e34738dcf"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Replaces the temp directories in the configuration of the data set with a copy that belongs to the data set.  <br /></td></tr>
 <tr class="c-table__row memitem:ga77e496cea5bbdfa08cc23dd0bf0455c3" id="r_ga77e496cea5bbdfa08cc23dd0bf0455c3"><td class="c-table__cell"><a class="el" href="group___fifty_one_degrees_status.html#ga887881c8b6ec9f0c8510913831ebd19e">fiftyoneDegreesStatusCode</a>&#160;</td><td class="c-table__cell"><a class="el" href="#ga77e496cea5bbdfa08cc23dd0bf0455c3">fiftyoneDegreesDataSetReloadManagerFromMemory</a> (<a class="el" href="structfiftyone_degrees_resource_manager.html">fiftyoneDegreesResourceManager</a> *manager, void *source, <a class="el" href="group___fifty_one_degrees_file.html#ga03afb3a21c9c17ffc67601df949c2017">fiftyoneDegreesFileOffset</a> length, size_t dataSetSize, <a class="el" href="#gab05e861cf101b0093e0cfae12c3a4643">fiftyoneDegreesDataSetInitFromMemoryMethod</a> initDataSet, void(*freeDataSet)(void *), <a class="el" href="structfiftyone_degrees_exception.html">fiftyoneDegreesException</a> *exception)</td></tr>
 <tr class="c-table__row memdesc:ga77e496cea5bbdfa08cc23dd0bf0455c3"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Reload the data set being used by the resource manager using a data file loaded into contiguous memory.  <br /></td></tr>
 <tr class="c-table__row memitem:ga5bfe3dee2933a6465ea4158641dc5aca" id="r_ga5bfe3dee2933a6465ea4158641dc5aca"><td class="c-table__cell"><a class="el" href="group___fifty_one_degrees_status.html#ga887881c8b6ec9f0c8510913831ebd19e">fiftyoneDegreesStatusCode</a>&#160;</td><td class="c-table__cell"><a class="el" href="#ga5bfe3dee2933a6465ea4158641dc5aca">fiftyoneDegreesDataSetReloadManagerFromFile</a> (<a class="el" href="structfiftyone_degrees_resource_manager.html">fiftyoneDegreesResourceManager</a> *manager, const char *fileName, size_t dataSetSize, <a class="el" href="#gac149d8ba462b32a339ee202e1c707597">fiftyoneDegreesDataSetInitFromFileMethod</a> initDataSet, void(*freeDataSet)(void *), <a class="el" href="structfiftyone_degrees_exception.html">fiftyoneDegreesException</a> *exception)</td></tr>
@@ -225,6 +227,36 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="g-docs__section-heading">Function Documentation</h2>
+<a id="gab329a2c2cca80280dbfa8d0e34738dcf" name="gab329a2c2cca80280dbfa8d0e34738dcf"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#gab329a2c2cca80280dbfa8d0e34738dcf">&#9670;&#160;</a></span>fiftyoneDegreesDataSetCopyTempDirs()</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell"><a class="el" href="group___fifty_one_degrees_status.html#ga887881c8b6ec9f0c8510913831ebd19e">fiftyoneDegreesStatusCode</a> fiftyoneDegreesDataSetCopyTempDirs </td>
+          <td>(</td>
+          <td class="c-table__cell"><a class="el" href="structfiftyone_degrees_data_set_base.html">fiftyoneDegreesDataSetBase</a> *</td>          <td class="c-table__cell"><span class="paramname"><em>dataSet</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Replaces the temp directories in the configuration of the data set with a copy that belongs to the data set. </p>
+<p>An engine calls this as soon as it has copied the configuration, and <a class="el" href="#gaa123fd449857f5500fb5aaa6e20a498f" title="Closes the data set by freeing anything which has been initialised at creation.">fiftyoneDegreesDataSetFree</a> frees them. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dataSet</td><td>pointer to the data set with its config member set </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc"><a class="el" href="group___fifty_one_degrees_status.html#gga887881c8b6ec9f0c8510913831ebd19ea7c080613fa211ed9bb9f3a58f4a433d4" title="All okay.">FIFTYONE_DEGREES_STATUS_SUCCESS</a>, or <a class="el" href="group___fifty_one_degrees_status.html#gga887881c8b6ec9f0c8510913831ebd19ea2b6f3b7240d065b609d401eae69dd007" title="Lack of memory.">FIFTYONE_DEGREES_STATUS_INSUFFICIENT_MEMORY</a> with no temp directories </dd></dl>
+
+</div>
+</div>
 <a id="gaa123fd449857f5500fb5aaa6e20a498f" name="gaa123fd449857f5500fb5aaa6e20a498f"></a>
 <h2 class="c-member__title"><span class="c-member__anchor"><a href="#gaa123fd449857f5500fb5aaa6e20a498f">&#9670;&#160;</a></span>fiftyoneDegreesDataSetFree()</h2>
 
@@ -245,7 +277,7 @@ Functions</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Closes the data set by freeing anything which has been initialised at creation. </p>
-<p>This does not free the data set structure itself. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>This does not free the data set structure itself. It frees the temp directories in the configuration, so an engine that sets them must first call <a class="el" href="#gab329a2c2cca80280dbfa8d0e34738dcf" title="Replaces the temp directories in the configuration of the data set with a copy that belongs to the da...">fiftyoneDegreesDataSetCopyTempDirs</a>. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">dataSet</td><td>pointer to the data set to complete </td></tr>
   </table>
@@ -599,6 +631,7 @@ Functions</h2></td></tr>
 
 <p>Reload the data set being used by the resource manager using a data file loaded into contiguous memory. </p>
 <p>When initialising the data, the configuration that manager was first created with is used.</p>
+<p>If the configuration has freeData set, the memory is freed with the new data set, or before this returns if the reload fails. Otherwise it stays with the caller.</p>
 <p>If the data passed in is successfully initialised, the current data set is replaced The old data will remain in memory until the last reference to it is released. The new data set keeps the master file name of the one it replaces, so a later reload from the original file reads that file. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">manager</td><td>pointer to the resource manager to reload the data set for </td></tr>

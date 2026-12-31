@@ -135,13 +135,15 @@ void&#160;</td><td class="c-table__cell"><b>fiftyoneDegreesSetUpMemoryTracking</
 <tr class="c-table__row memdesc:gabb9e2c906250afcc74e5320c7f44f55b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Setup memory tracking by resetting memory tracking and setting all Malloc/Free function pointers to pointer to TrackingMalloc/Free functions. <br /></td></tr>
 <tr class="c-table__row memitem:ga61283c2b02c5f98d1eb0a558a143301f" id="r_ga61283c2b02c5f98d1eb0a558a143301f"><td class="c-table__cell">size_t&#160;</td><td class="c-table__cell"><a class="el" href="#ga61283c2b02c5f98d1eb0a558a143301f">fiftyoneDegreesUnsetMemoryTracking</a> ()</td></tr>
 <tr class="c-table__row memdesc:ga61283c2b02c5f98d1eb0a558a143301f"><td class="c-table__cell">&#160;</td><td class="c-table__cell">This function works in collaboration with fiftyoneDegreesSetUpMemoryTracking.  <br /></td></tr>
-<tr class="c-table__row memitem:gaee7e80de4c8f906fc7caf351cf5b957c" id="r_gaee7e80de4c8f906fc7caf351cf5b957c"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="#gaee7e80de4c8f906fc7caf351cf5b957c">fiftyoneDegreesMemoryTrackingStartMeasuring</a> ()</td></tr>
-<tr class="c-table__row memdesc:gaee7e80de4c8f906fc7caf351cf5b957c"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Starts measuring the memory the calling thread allocates, as the size functions do.  <br /></td></tr>
+<tr class="c-table__row memitem:gaf9788fcbe6bf88ef8332b0f72239727b" id="r_gaf9788fcbe6bf88ef8332b0f72239727b"><td class="c-table__cell">bool&#160;</td><td class="c-table__cell"><a class="el" href="#gaf9788fcbe6bf88ef8332b0f72239727b">fiftyoneDegreesMemoryTrackingStartMeasuring</a> ()</td></tr>
+<tr class="c-table__row memdesc:gaf9788fcbe6bf88ef8332b0f72239727b"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Starts measuring the memory the calling thread allocates, as the size functions do.  <br /></td></tr>
 <tr class="c-table__row memitem:ga01cfb014ae1d5848c19fdf6f00478869" id="r_ga01cfb014ae1d5848c19fdf6f00478869"><td class="c-table__cell">void&#160;</td><td class="c-table__cell"><a class="el" href="#ga01cfb014ae1d5848c19fdf6f00478869">fiftyoneDegreesMemoryTrackingStopMeasuring</a> ()</td></tr>
-<tr class="c-table__row memdesc:ga01cfb014ae1d5848c19fdf6f00478869"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Stops the measurement <a class="el" href="#gaee7e80de4c8f906fc7caf351cf5b957c" title="Starts measuring the memory the calling thread allocates, as the size functions do.">fiftyoneDegreesMemoryTrackingStartMeasuring</a> started.  <br /></td></tr>
+<tr class="c-table__row memdesc:ga01cfb014ae1d5848c19fdf6f00478869"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Stops the measurement <a class="el" href="#gaf9788fcbe6bf88ef8332b0f72239727b" title="Starts measuring the memory the calling thread allocates, as the size functions do.">fiftyoneDegreesMemoryTrackingStartMeasuring</a> started.  <br /></td></tr>
 </table><table class="c-table c-table--directory">
 <tr class="c-table__row heading"><td class="c-table__cell" colspan="2"><h2 id="header-var-members" class="g-docs__section-heading"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
+<tr class="c-table__row memitem:gaea9d75b3066a67609175644a17202d28" id="r_gaea9d75b3066a67609175644a17202d28"><td class="c-table__cell">EXTERNAL_VAR&#160;void(*&#160;</td><td class="c-table__cell"><a class="el" href="#gaea9d75b3066a67609175644a17202d28">fiftyoneDegreesMemoryTrackingMeasuringStarted</a> )(void)</td></tr>
+<tr class="c-table__row memdesc:gaea9d75b3066a67609175644a17202d28"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Called by the measuring thread as soon as each measurement has started, or NULL, the default, to call nothing.  <br /></td></tr>
 <tr class="c-table__row memitem:ga9013d602c35456c538604f331526b3e3" id="r_ga9013d602c35456c538604f331526b3e3"><td class="c-table__cell">EXTERNAL_VAR&#160;void&#160;*(*&#160;</td><td class="c-table__cell"><a class="el" href="#ga9013d602c35456c538604f331526b3e3">fiftyoneDegreesMalloc</a> )(size_t __size)</td></tr>
 <tr class="c-table__row memdesc:ga9013d602c35456c538604f331526b3e3"><td class="c-table__cell">&#160;</td><td class="c-table__cell">Pointer to the method used to allocate memory.  <br /></td></tr>
 <tr class="c-table__row memitem:ga0c94072191ad207d6c277dd09d44d670" id="r_ga0c94072191ad207d6c277dd09d44d670"><td class="c-table__cell">EXTERNAL_VAR&#160;void&#160;*(*&#160;</td><td class="c-table__cell"><a class="el" href="#ga0c94072191ad207d6c277dd09d44d670">fiftyoneDegreesMallocAligned</a> )(int alignment, size_t __size)</td></tr>
@@ -208,8 +210,8 @@ Variables</h2></td></tr>
 <b>Value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line"><a class="code hl_define" href="#ga324438f865ea2ca8e4f54ec68e885c0d">FIFTYONE_DEGREES_ALLOCATOR_READ</a>( \</div>
 <div class="c-code__line">    fiftyoneDegreesFreeAligned, \</div>
 <div class="c-code__line">    <a class="code hl_typedef" href="#ga504f10fdff8834416e1d896c82afa714">fiftyoneDegreesFreeFunction</a>)(p)</div>
-<div class="ttc" id="agroup___fifty_one_degrees_memory_html_ga324438f865ea2ca8e4f54ec68e885c0d"><div class="ttname"><a href="#ga324438f865ea2ca8e4f54ec68e885c0d">FIFTYONE_DEGREES_ALLOCATOR_READ</a></div><div class="ttdeci">#define FIFTYONE_DEGREES_ALLOCATOR_READ(p, t)</div><div class="ttdoc">Reads one of the pointers above in a single atomic access with acquire order, as the memory tracker c...</div><div class="ttdef"><b>Definition</b> memory.h:258</div></div>
-<div class="ttc" id="agroup___fifty_one_degrees_memory_html_ga504f10fdff8834416e1d896c82afa714"><div class="ttname"><a href="#ga504f10fdff8834416e1d896c82afa714">fiftyoneDegreesFreeFunction</a></div><div class="ttdeci">void(* fiftyoneDegreesFreeFunction)(void *__ptr)</div><div class="ttdoc">Type of fiftyoneDegreesFree and fiftyoneDegreesFreeAligned.</div><div class="ttdef"><b>Definition</b> memory.h:241</div></div>
+<div class="ttc" id="agroup___fifty_one_degrees_memory_html_ga324438f865ea2ca8e4f54ec68e885c0d"><div class="ttname"><a href="#ga324438f865ea2ca8e4f54ec68e885c0d">FIFTYONE_DEGREES_ALLOCATOR_READ</a></div><div class="ttdeci">#define FIFTYONE_DEGREES_ALLOCATOR_READ(p, t)</div><div class="ttdoc">Reads one of the pointers above in a single atomic access with acquire order, as the memory tracker c...</div><div class="ttdef"><b>Definition</b> memory.h:280</div></div>
+<div class="ttc" id="agroup___fifty_one_degrees_memory_html_ga504f10fdff8834416e1d896c82afa714"><div class="ttname"><a href="#ga504f10fdff8834416e1d896c82afa714">fiftyoneDegreesFreeFunction</a></div><div class="ttdeci">void(* fiftyoneDegreesFreeFunction)(void *__ptr)</div><div class="ttdoc">Type of fiftyoneDegreesFree and fiftyoneDegreesFreeAligned.</div><div class="ttdef"><b>Definition</b> memory.h:263</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -262,7 +264,7 @@ Variables</h2></td></tr>
 <b>Value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line"><a class="code hl_define" href="#ga324438f865ea2ca8e4f54ec68e885c0d">FIFTYONE_DEGREES_ALLOCATOR_READ</a>( \</div>
 <div class="c-code__line">    fiftyoneDegreesMallocAligned, \</div>
 <div class="c-code__line">    <a class="code hl_typedef" href="#gac32e8c79c036f1917946a89d074d1927">fiftyoneDegreesMallocAlignedFunction</a>)(a, s)</div>
-<div class="ttc" id="agroup___fifty_one_degrees_memory_html_gac32e8c79c036f1917946a89d074d1927"><div class="ttname"><a href="#gac32e8c79c036f1917946a89d074d1927">fiftyoneDegreesMallocAlignedFunction</a></div><div class="ttdeci">void *(* fiftyoneDegreesMallocAlignedFunction)(int alignment, size_t __size)</div><div class="ttdoc">Type of fiftyoneDegreesMallocAligned.</div><div class="ttdef"><b>Definition</b> memory.h:236</div></div>
+<div class="ttc" id="agroup___fifty_one_degrees_memory_html_gac32e8c79c036f1917946a89d074d1927"><div class="ttname"><a href="#gac32e8c79c036f1917946a89d074d1927">fiftyoneDegreesMallocAlignedFunction</a></div><div class="ttdeci">void *(* fiftyoneDegreesMallocAlignedFunction)(int alignment, size_t __size)</div><div class="ttdoc">Type of fiftyoneDegreesMallocAligned.</div><div class="ttdef"><b>Definition</b> memory.h:258</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -287,7 +289,7 @@ Variables</h2></td></tr>
 <b>Value:</b><div class="c-code__block c-code__block--outline"><div class="c-code__line"><a class="code hl_define" href="#ga324438f865ea2ca8e4f54ec68e885c0d">FIFTYONE_DEGREES_ALLOCATOR_READ</a>( \</div>
 <div class="c-code__line">    fiftyoneDegreesMalloc, \</div>
 <div class="c-code__line">    <a class="code hl_typedef" href="#gab45b0f2d98ca52ecee945e42dcc1f9c8">fiftyoneDegreesMallocFunction</a>)(s)</div>
-<div class="ttc" id="agroup___fifty_one_degrees_memory_html_gab45b0f2d98ca52ecee945e42dcc1f9c8"><div class="ttname"><a href="#gab45b0f2d98ca52ecee945e42dcc1f9c8">fiftyoneDegreesMallocFunction</a></div><div class="ttdeci">void *(* fiftyoneDegreesMallocFunction)(size_t __size)</div><div class="ttdoc">Type of fiftyoneDegreesMalloc.</div><div class="ttdef"><b>Definition</b> memory.h:232</div></div>
+<div class="ttc" id="agroup___fifty_one_degrees_memory_html_gab45b0f2d98ca52ecee945e42dcc1f9c8"><div class="ttname"><a href="#gab45b0f2d98ca52ecee945e42dcc1f9c8">fiftyoneDegreesMallocFunction</a></div><div class="ttdeci">void *(* fiftyoneDegreesMallocFunction)(size_t __size)</div><div class="ttdoc">Type of fiftyoneDegreesMalloc.</div><div class="ttdef"><b>Definition</b> memory.h:254</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -415,7 +417,7 @@ Variables</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">true if the advance succeeded, otherwise false </dd></dl>
+<dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">true if the advance succeeded, otherwise false and the reader stays where it was </dd></dl>
 
 </div>
 </div>
@@ -737,8 +739,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="gaee7e80de4c8f906fc7caf351cf5b957c" name="gaee7e80de4c8f906fc7caf351cf5b957c"></a>
-<h2 class="c-member__title"><span class="c-member__anchor"><a href="#gaee7e80de4c8f906fc7caf351cf5b957c">&#9670;&#160;</a></span>fiftyoneDegreesMemoryTrackingStartMeasuring()</h2>
+<a id="gaf9788fcbe6bf88ef8332b0f72239727b" name="gaf9788fcbe6bf88ef8332b0f72239727b"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#gaf9788fcbe6bf88ef8332b0f72239727b">&#9670;&#160;</a></span>fiftyoneDegreesMemoryTrackingStartMeasuring()</h2>
 
 <div class="c-member__main">
 <div class="c-member__head">
@@ -746,7 +748,7 @@ Variables</h2></td></tr>
         <div class="g-table g-table--overflow">
           <table class="c-table c-table--article">
             <tr class="c-table__row">
-              <td class="c-table__cell">void fiftyoneDegreesMemoryTrackingStartMeasuring </td>
+              <td class="c-table__cell">bool fiftyoneDegreesMemoryTrackingStartMeasuring </td>
           <td>(</td>
           <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -757,7 +759,7 @@ Variables</h2></td></tr>
 </div><div class="c-member__body">
 
 <p>Starts measuring the memory the calling thread allocates, as the size functions do. </p>
-<p>Resets the counts and points the allocation and free functions at the tracking ones. Until <a class="el" href="#ga01cfb014ae1d5848c19fdf6f00478869" title="Stops the measurement fiftyoneDegreesMemoryTrackingStartMeasuring started.">fiftyoneDegreesMemoryTrackingStopMeasuring</a> is called, memory that any other thread allocates is neither counted nor recorded, and memory another thread frees is not taken from the count. </p>
+<p>Resets the counts and points the allocation and free functions at the tracking ones. Until <a class="el" href="#ga01cfb014ae1d5848c19fdf6f00478869" title="Stops the measurement fiftyoneDegreesMemoryTrackingStartMeasuring started.">fiftyoneDegreesMemoryTrackingStopMeasuring</a> is called, memory that any other thread allocates is neither counted nor recorded, and memory another thread frees is not taken from the count. More than one thread can measure at the same time, each with its own count, which <a class="el" href="#gad6bacf115e6190b08c546951c9ef4766" title="Gets the maximum total number of bytes that have been allocated using the fiftyoneDegreesMemoryTracki...">fiftyoneDegreesMemoryTrackingGetMax</a> and <a class="el" href="#ga435a0c12b0c379b6331d78a712b9068f" title="Gets the current number of bytes allocated using the tracking malloc and free methods.">fiftyoneDegreesMemoryTrackingGetAllocated</a> give to that thread. While only one thread measures, any thread can read, reset, and stop its count. With more than one, each thread has to do so for its own. A thread whose measurement another thread stopped ends no other with its next stop. With no memory for its own count, nothing starts, and the counts and the allocation functions are left as they were. Setting tracking up, or unsetting it, also resets the count while only one thread measures. A thread that ends without stopping leaves its measurement running, so stop it first. </p><dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">true if the measurement started, or false if there was no memory for the calling thread's count </dd></dl>
 
 </div>
 </div>
@@ -780,8 +782,8 @@ Variables</h2></td></tr>
       </div>
 </div><div class="c-member__body">
 
-<p>Stops the measurement <a class="el" href="#gaee7e80de4c8f906fc7caf351cf5b957c" title="Starts measuring the memory the calling thread allocates, as the size functions do.">fiftyoneDegreesMemoryTrackingStartMeasuring</a> started. </p>
-<p>Points the allocation and free functions at the standard ones and resets the counts, so read them first. </p>
+<p>Stops the measurement <a class="el" href="#gaf9788fcbe6bf88ef8332b0f72239727b" title="Starts measuring the memory the calling thread allocates, as the size functions do.">fiftyoneDegreesMemoryTrackingStartMeasuring</a> started. </p>
+<p>Points the allocation and free functions at the standard ones, unless another thread still measures, and resets the counts, so read them first. </p>
 
 </div>
 </div>
@@ -932,6 +934,30 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 <dl class="c-list-definition section return"><dt class="c-list-definition__title">Returns</dt><dd class="c-list-definition__desc">pointer to allocated memory or NULL </dd></dl>
+
+</div>
+</div>
+<a id="gaea9d75b3066a67609175644a17202d28" name="gaea9d75b3066a67609175644a17202d28"></a>
+<h2 class="c-member__title"><span class="c-member__anchor"><a href="#gaea9d75b3066a67609175644a17202d28">&#9670;&#160;</a></span>fiftyoneDegreesMemoryTrackingMeasuringStarted</h2>
+
+<div class="c-member__main">
+<div class="c-member__head">
+      <div class="c-member__split">
+        <div class="g-table g-table--overflow">
+          <table class="c-table c-table--article">
+            <tr class="c-table__row">
+              <td class="c-table__cell">EXTERNAL_VAR void( * fiftyoneDegreesMemoryTrackingMeasuringStarted) (void) </td>
+          <td>(</td>
+          <td class="c-table__cell">void</td>          <td class="c-table__cell"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+          </table>
+        </div>
+      </div>
+</div><div class="c-member__body">
+
+<p>Called by the measuring thread as soon as each measurement has started, or NULL, the default, to call nothing. </p>
+<p>For the tests, which have another thread allocate while a size function measures. Set it only while no thread measures. </p>
 
 </div>
 </div>

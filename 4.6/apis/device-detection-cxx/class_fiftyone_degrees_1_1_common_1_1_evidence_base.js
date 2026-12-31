@@ -2,9 +2,27 @@ var class_fiftyone_degrees_1_1_common_1_1_evidence_base =
 [
     [ "EvidenceBase", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#a32037e44b058ce986538331237b72430", null ],
     [ "~EvidenceBase", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#a6a733389c83d287d056dabb3edd60f38", null ],
+    [ "EvidenceBase", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#a7fff5f2edd7028cdc370183035297103", null ],
+    [ "at", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#af721b01538c62924e3a82ef28d67726d", null ],
+    [ "at", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#a756e74e8e77f3e23ddbc8d8e7fd45614", null ],
     [ "clear", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#a18105a88049cd8c4e4928a88a43e6f60", null ],
+    [ "count", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#a10e2941336d806e42cd19e41cbe330ff", null ],
+    [ "emplace", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#aa782c90f61035c5e9687cdbbce2cdca5", null ],
     [ "erase", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#a7877fe71622e39629016b593d07dfba9", null ],
     [ "erase", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#ac10e1c43828cba52204980a3b3f8faeb", null ],
+    [ "find", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#aae418495ea8bdc8ca0448586220b2583", null ],
+    [ "find", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#aab30db03fbcb18a712102cfc45e29dfc", null ],
     [ "get", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#a53dfb5b5922bb4dc3010df5094d50c69", null ],
-    [ "isRelevant", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#a8c7937e2ab8a7b0834a81c9372d28a33", null ]
+    [ "insert", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#ae0b5cf1b5cde413e12acc2b02b03dd0e", null ],
+    [ "insert", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#a8ba4b2540509c336798a4e4eee840ae6", null ],
+    [ "insert", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#a866dc0b2587114b5718157b11438f157", null ],
+    [ "insert", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#abc3c90c3c3b5fd2e00bc127567d33e20", null ],
+    [ "insert", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#a9f849a7fb8693825ab74d2dbced712be", null ],
+    [ "insert", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#adc7a7146585d0397f9f4997bc9e17255", null ],
+    [ "insert", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#aa5a780912bc03abcaafadadc20c30df5", null ],
+    [ "insert_or_assign", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#ad7c80bb5160abfbca6ba6abfaa081ca0", null ],
+    [ "insert_or_assign", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#aeff526678aef21f286df50b65d0d0464", null ],
+    [ "isRelevant", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#a8c7937e2ab8a7b0834a81c9372d28a33", null ],
+    [ "operator=", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#ab41a17a818e7dab40149a1621570e076", null ],
+    [ "operator[]", "class_fiftyone_degrees_1_1_common_1_1_evidence_base.html#a8774daeea8565e42b02fd2f8d1ec4a9a", null ]
 ];

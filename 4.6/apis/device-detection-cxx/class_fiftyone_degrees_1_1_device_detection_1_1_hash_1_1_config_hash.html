@@ -720,7 +720,7 @@ virtual&#160;</td><td class="c-table__cell"><b>~ConfigBase</b> ()</td></tr>
 </div><div class="c-member__body">
 
 <p>Set the maximum difference in hash value to allow when finding hashes during the processing of HTTP headers. </p>
-<p>If the difference is exceeded, the result is considered invalid and values will not be returned. By default this is 0. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>If the difference is exceeded, the result is considered invalid and values will not be returned. By default this is 0. The search for a match with a difference or a drift ends without one after a fixed amount of work for each component. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">difference</td><td>to set </td></tr>
   </table>
@@ -749,7 +749,7 @@ virtual&#160;</td><td class="c-table__cell"><b>~ConfigBase</b> ()</td></tr>
 </div><div class="c-member__body">
 
 <p>Set the maximum drift to allow when matching hashes. </p>
-<p>If the drift is exceeded, the result is considered invalid and values will not be returned. By default this is 0. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>If the drift is exceeded, the result is considered invalid and values will not be returned. By default this is 0. The search ends as it does for the difference. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">drift</td><td>to set </td></tr>
   </table>
