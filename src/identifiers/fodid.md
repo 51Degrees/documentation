@@ -184,7 +184,7 @@ A 51Did is a binary OWID envelope wrapping a 51Degrees payload (see *Terminology
 | Node.js  | `fiftyone.pipeline.did`           | <https://www.npmjs.com/package/fiftyone.pipeline.did>              |
 | Python   | `fiftyone-pipeline-did`           | <https://pypi.org/project/fiftyone-pipeline-did/>                  |
 | PHP      | `51degrees/fiftyone.pipeline.did` | <https://packagist.org/packages/51degrees/fiftyone.pipeline.did>   |
-| Rust     | `fodid-client`                    | <https://crates.io/crates/fodid-client>                            |
+| Rust     | `fodid-client`                    | <https://docs.rs/crate/fodid-client/latest>                        |
 
 Every reader exposes the same surface, set out in the [package surface](https://github.com/51Degrees/specifications/blob/main/did-specification/package-surface.md) part of the specification. A reader parses the payload and exposes the usage and whether it was stated directly, the type, the licence id, the match key and the address of the terms document the identifier was issued under, and it refuses a payload whose version it does not know, naming the version. Reading an identifier and verifying its signature are separate questions, and the signature is verified through the envelope's own reader against a public key. The byte offsets stay out of every package's public surface so that application code never reads the layout by hand. The .NET package is the reference implementation.
 
